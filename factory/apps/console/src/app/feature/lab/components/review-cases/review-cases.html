@@ -1,0 +1,32 @@
+<section class="flex flex-col gap-3" data-review-cases>
+  <div class="flex flex-col gap-1">
+    <h2 class="text-lead font-medium">{{ text.casesHeading }}</h2>
+    <p class="text-body-sm text-text-secondary">{{ text.casesLead }}</p>
+  </div>
+  @for (reviewer of reviewers(); track reviewer.role) {
+    <details
+      class="rounded-lg border border-border bg-canvas p-3"
+      [attr.data-cases]="reviewer.role"
+    >
+      <summary class="cursor-pointer text-body-sm">
+        <span class="font-medium">{{ reviewer.label }}</span>
+        · {{ reviewer.open }} {{ text.open }} · {{ reviewer.fixed }} {{ text.fixed }}
+        <span class="text-text-tertiary">· {{ reviewer.file }}</span>
+      </summary>
+      <ul class="mt-2 flex flex-col gap-2 text-body-sm">
+        @for (item of reviewer.cases; track item.id) {
+          <li class="flex flex-col gap-1 border-t border-border pt-2">
+            <span
+              ><span class="font-medium">{{ item.id }}</span> · {{ item.status }} ·
+              {{ item.severity }} <code>{{ item.rule }}</code> {{ item.file }}</span
+            >
+            <span>{{ item.message }}</span>
+            <span class="text-text-secondary">{{ item.reason }}</span>
+          </li>
+        } @empty {
+          <li class="text-text-secondary">{{ text.noCases }}</li>
+        }
+      </ul>
+    </details>
+  }
+</section>

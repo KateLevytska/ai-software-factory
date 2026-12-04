@@ -1,0 +1,39 @@
+<ht-gallery-section tag="ht-checkbox">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    @for (state of checkboxStates; track state.id) {
+      <ht-gallery-cell [name]="state.id" [class]="state.look">
+        <ht-checkbox [checked]="state.checked" [disabled]="state.disabled">{{
+          checkboxLabel
+        }}</ht-checkbox>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-password-requirements">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-3">
+    <ht-gallery-cell name="none"
+      ><ht-password-requirements [password]="passwords.none"
+    /></ht-gallery-cell>
+    <ht-gallery-cell name="some"
+      ><ht-password-requirements [password]="passwords.partial"
+    /></ht-gallery-cell>
+    <ht-gallery-cell name="all"
+      ><ht-password-requirements [password]="passwords.all"
+    /></ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-password-strength">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-3">
+    <ht-gallery-cell name="weak"
+      ><ht-password-strength [password]="passwords.weak"
+    /></ht-gallery-cell>
+    <ht-gallery-cell name="medium"
+      ><ht-password-strength [password]="passwords.medium"
+    /></ht-gallery-cell>
+    <ht-gallery-cell name="strong"
+      ><ht-password-strength [password]="passwords.strong"
+    /></ht-gallery-cell>
+  </div>
+</ht-gallery-section>

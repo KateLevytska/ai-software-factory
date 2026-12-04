@@ -1,0 +1,102 @@
+<section class="flex flex-col gap-4">
+  <h2 class="font-heading text-lead text-text">{{ text.title }}</h2>
+  <ht-tabs
+    [tabs]="tabs"
+    [value]="params().tab"
+    (valueChange)="showTab($event)"
+    [label]="text.title"
+  >
+    @switch (view()) {
+      @case (views.Loading) {
+        <ul class="flex flex-col gap-4" aria-busy="true">
+          @for (skeleton of skeletons; track skeleton) {
+            <li><ht-skeleton-card [variant]="skeletonVariant" /></li>
+          }
+        </ul>
+      }
+      @case (views.Error) {
+        <ht-error-state>
+          <ht-button slot="action" [variant]="secondary" (click)="retryList()">{{
+            text.retry
+          }}</ht-button>
+          <span slot="title">{{ text.loadFailedTitle }}</span>
+          {{ errorHint() }}
+        </ht-error-state>
+      }
+      @case (views.Empty) {
+        <ht-empty-state>
+          <span slot="title">{{ empty().title }}</span>
+          {{ empty().hint }}
+          @if (offersHotels()) {
+            <ht-link-button slot="action" [variant]="secondary" [link]="hotelsLink">{{
+              text.hotels
+            }}</ht-link-button>
+          }
+        </ht-empty-state>
+      }
+      @case (views.Loaded) {
+        <ul class="flex flex-col gap-4">
+          @for (booking of items(); track booking.id) {
+            <li>
+              <ht-my-booking-card
+                [booking]="booking"
+                (detailsRequested)="openDetails($event)"
+                (cancelRequested)="askCancel($event)"
+                (reviewRequested)="askReview($event)"
+              />
+            </li>
+          }
+        </ul>
+        @if ((shown()?.pageCount ?? 1) > 1) {
+          <div class="pt-6">
+            <ht-pager
+              [page]="params().page"
+              [pageCount]="shown()?.pageCount ?? 1"
+              (pageChange)="showPage($event)"
+            />
+          </div>
+        }
+      }
+    }
+  </ht-tabs>
+</section>
+<ht-booking-details-dialog
+  [open]="detailsOpen()"
+  (openChange)="closeDetails()"
+  [view]="detailsView()"
+  [booking]="detailsBooking()"
+  (retried)="retryDetails()"
+/>
+<ht-confirm-dialog
+  [open]="cancelOpen()"
+  (openChange)="closeCancel()"
+  [variant]="cancelVariant"
+  [busy]="cancelling.busy()"
+  (confirmed)="cancel()"
+>
+  <span slot="title">{{ text.cancelTitle }}</span>
+  {{ cancelQuestion() }}
+  @if (cancelling.message(); as message) {
+    <ht-alert
+      ><span slot="title">{{ message }}</span></ht-alert
+    >
+  }
+  <span slot="cancel">{{ text.cancelBack }}</span>
+  <span slot="confirm">{{ text.cancel }}</span>
+</ht-confirm-dialog>
+@if (reviewTarget(); as target) {
+  <ht-review-dialog
+    [open]="reviewOpen()"
+    (openChange)="closeReview()"
+    [bookingId]="target.id"
+    [hotelName]="target.hotelName"
+    [place]="target.place"
+    [photo]="target.photo"
+    [score]="score()"
+    [view]="reviewView()"
+    [busy]="reviewing.busy()"
+    [failure]="reviewFailure()"
+    [refusals]="reviewRefusals()"
+    (submitted)="sendReview($event)"
+  />
+}

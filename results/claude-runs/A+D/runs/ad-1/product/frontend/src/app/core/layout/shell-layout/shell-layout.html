@@ -1,0 +1,20 @@
+<ht-app-header [user]="user()" (signedOut)="signOut()">
+  @if (showBell()) {
+    <ht-notification-bell
+      headerActions
+      [unreadCount]="unreadCount()"
+      [items]="items()"
+      [hasMore]="hasMore()"
+      [texts]="bellText"
+      (opened)="loadNotifications(false)"
+      (moreRequested)="loadNotifications(true)"
+      (readAll)="readAll()"
+      (selected)="openNotification($event)"
+    />
+  }
+</ht-app-header>
+<main class="page-outlet flex flex-1 flex-col pt-18">
+  <router-outlet />
+</main>
+<ht-app-footer />
+<p-confirmdialog />

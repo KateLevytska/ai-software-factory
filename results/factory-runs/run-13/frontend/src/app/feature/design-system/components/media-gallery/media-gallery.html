@@ -1,0 +1,44 @@
+<ht-gallery-section tag="ht-photo-viewer">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    <ht-gallery-cell [name]="text.thumbnailsShown">
+      <ht-photo-viewer
+        [open]="open()"
+        [activeIndex]="viewerIndex"
+        [photos]="photos"
+        origin=""
+        [inFlow]="true"
+      />
+    </ht-gallery-cell>
+    <ht-gallery-cell [name]="text.thumbnailsHidden">
+      <ht-photo-viewer
+        [open]="open()"
+        [activeIndex]="viewerIndex"
+        [photos]="photos"
+        origin=""
+        [inFlow]="true"
+        [thumbnailsShown]="false"
+      />
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-photo-gallery">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    @for (sample of galleries; track sample.variant) {
+      <ht-gallery-cell [name]="sample.variant">
+        <ht-photo-gallery [photos]="sample.photos" origin="" />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-photos-queue">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    <ht-gallery-cell [name]="text.queue">
+      <ht-photos-queue [items]="queueItems" />
+    </ht-gallery-cell>
+    <ht-gallery-cell [name]="text.queueEmpty">
+      <ht-photos-queue />
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>

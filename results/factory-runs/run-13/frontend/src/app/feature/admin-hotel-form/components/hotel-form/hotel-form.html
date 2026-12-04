@@ -1,0 +1,78 @@
+<form novalidate class="flex flex-col gap-6" (submit)="$event.preventDefault(); onSubmit()">
+  <ht-form-section>
+    <span slot="title">{{ text.sectionPlace }}</span>
+    <ht-text-field [formField]="hotelForm.name" [label]="text.name" [hint]="text.nameHint" />
+    <ht-text-field [formField]="hotelForm.city" [label]="text.city" [hint]="text.cityHint" />
+    <ht-select-field
+      [formField]="hotelForm.country"
+      [label]="text.country"
+      [options]="options().countries"
+      [filter]="true"
+    />
+    <ht-select-field
+      [formField]="hotelForm.stars"
+      [label]="text.stars"
+      [options]="options().stars"
+    />
+    <div class="sm:col-span-2">
+      <ht-text-area [formField]="hotelForm.description" [label]="text.description" />
+    </div>
+  </ht-form-section>
+  <ht-form-section>
+    <span slot="title">{{ text.sectionTime }}</span>
+    <ht-select-field
+      [formField]="hotelForm.timeZone"
+      [label]="text.timeZone"
+      [hint]="text.timeZoneHint"
+      [options]="options().timeZones"
+      [filter]="true"
+      [searchLabel]="text.timeZoneSearch"
+    />
+    <ht-text-field
+      [formField]="hotelForm.checkInTime"
+      [label]="text.arrival"
+      [hint]="text.arrivalHint"
+    />
+    <div class="sm:col-span-2">
+      <ht-text-field
+        [formField]="hotelForm.mapLink"
+        [label]="text.mapLink"
+        [hint]="text.mapLinkHint"
+      />
+    </div>
+  </ht-form-section>
+  <ht-form-section>
+    <span slot="title">{{ text.sectionPeople }}</span>
+    <ht-multiselect-field
+      [formField]="hotelForm.amenities"
+      [label]="text.amenities"
+      [options]="options().amenities"
+    />
+    <ht-multiselect-field
+      [formField]="hotelForm.receptionistIds"
+      [label]="text.receptionists"
+      [hint]="text.receptionistsHint"
+      [options]="receptionists()"
+      [filter]="true"
+    />
+    @if (receptionistsFailed()) {
+      <div class="flex flex-wrap items-center gap-3 sm:col-span-2">
+        <p role="alert" class="text-body-sm text-danger">{{ text.receptionistsFailed }}</p>
+        <ht-button [variant]="secondary" (click)="receptionistsRetry.emit()">{{
+          text.retry
+        }}</ht-button>
+      </div>
+    }
+  </ht-form-section>
+  <ht-form-section>
+    <span slot="title">{{ text.sectionPhotos }}</span>
+    <div class="sm:col-span-2"><ng-content select="[slot=photos]" /></div>
+  </ht-form-section>
+  <ht-form-footer
+    [status]="saveStatus()"
+    [disabled]="hotelForm().invalid() || photosBusy() || receptionistsFailed()"
+    [errorTitle]="text.errorTitle"
+    [backLink]="backLink()"
+    (retry)="onSubmit()"
+  />
+</form>

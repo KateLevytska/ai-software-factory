@@ -1,0 +1,36 @@
+<h2 class="font-medium">{{ text.title }}</h2>
+<p class="text-body-sm text-text-tertiary">{{ text.hint }}</p>
+<ul class="flex flex-col gap-2" data-open-findings>
+  @for (item of open(); track item.id) {
+    <li
+      class="flex items-start justify-between gap-3 rounded-md border border-border p-3 text-body-sm"
+      [attr.data-finding]="item.id"
+    >
+      <fc-report-item [item]="item" />
+      <p-button
+        type="button"
+        severity="secondary"
+        size="small"
+        [label]="text.skip"
+        (onClick)="skipped.emit(item.id)"
+      />
+    </li>
+  } @empty {
+    <li class="text-body-sm text-text-secondary">{{ text.nothingOpen }}</li>
+  }
+</ul>
+@for (group of history(); track group.status) {
+  <details
+    class="rounded-md border border-border p-3 text-body-sm"
+    [attr.data-history]="group.status"
+  >
+    <summary class="cursor-pointer font-medium">
+      {{ group.label }} ({{ group.items.length }})
+    </summary>
+    <ul class="mt-2 flex flex-col gap-2 text-text-secondary">
+      @for (item of group.items; track item.id) {
+        <li><fc-report-item [item]="item" /></li>
+      }
+    </ul>
+  </details>
+}

@@ -1,0 +1,30 @@
+{
+  "description": "Full-screen layout of the sign-in and registration pages (pattern auth-split): logo, eyebrow and heading, the page's form on the calm side of the brand photo.",
+  "nameRequired": false,
+  "variants": {
+    "app": {
+      "dir": "",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "app",
+  "requires": [
+    "core/routing/app-route.enum.ts",
+    "core/layout/brand-logo/brand-logo.ts"
+  ],
+  "next": [
+    "Leave core/config/brand.config.ts as it is: every value reads PRODUCT_CONFIG (identity.name, brand.logo and logoSize, brand.photos — product.variables.yaml, read by the Factory from the approved files): never type a name, a path, a size or a focus",
+    "Match the overlay to brand.photos → auth-background's contentSide: left keeps bg-linear-to-r; right takes bg-linear-to-l and moves the column with md:ml-auto (the photo's focus is read from PRODUCT_CONFIG)",
+    "Use it in every page of the pattern: <__prefix__-auth-layout [eyebrow]=\"text.eyebrow\" [heading]=\"text.title\">form and footer link</__prefix__-auth-layout>",
+    "Register those pages as routes outside the shell layout (FE-UI-04)"
+  ],
+  "keepExisting": [
+    "core/config/brand.config.ts",
+    "shared/ui/cover-photo/cover-photo.ts",
+    "shared/ui/cover-photo/cover-photo.html",
+    "shared/ui/cover-photo/cover-photo.spec.ts",
+    "shared/ui/cover-photo/photo-focus.enum.ts",
+    "shared/ui/cover-photo/to-photo-focus.util.ts",
+    "shared/ui/cover-photo/to-photo-focus.util.spec.ts"
+  ]
+}

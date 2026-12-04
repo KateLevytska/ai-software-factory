@@ -1,0 +1,33 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names              |  Raw size | Estimated transfer size
+main-KNM3INSJ.js    | main               | 285.44 kB |                51.04 kB
+chunk-DWuEq5aS.js   | -                  | 224.73 kB |                65.52 kB
+chunk-D8h32ixE.js   | -                  | 158.98 kB |                44.03 kB
+styles-7EFOWKMB.css | styles             |  60.29 kB |                 8.46 kB
+chunk-2w4kg1EY.js   | -                  | 832 bytes |               832 bytes
+
+                    | Initial total      | 730.26 kB |               169.88 kB
+
+Lazy chunk files    | Names              |  Raw size | Estimated transfer size
+chunk-vqxfck6R.js   | -                  | 135.82 kB |                27.86 kB
+chunk-BvgOLBP5.js   | -                  | 120.00 kB |                21.94 kB
+chunk-CPeFO_O4.js   | -                  |  85.34 kB |                17.66 kB
+chunk-DJWTeVLs.js   | design-system-page |  80.71 kB |                17.62 kB
+chunk-YQ3UZv34.js   | -                  |  78.15 kB |                18.98 kB
+chunk-B08yMtBP.js   | profile-page       |  51.32 kB |                12.53 kB
+chunk-DuOsiuWy.js   | -                  |  47.00 kB |                 7.75 kB
+chunk-DgjapoXY.js   | -                  |  43.61 kB |                 9.53 kB
+chunk-C9BmI71E.js   | -                  |  38.41 kB |                 9.35 kB
+chunk-kcLBd8xt.js   | reception-page     |  38.07 kB |                10.52 kB
+chunk-C5kIsMDE.js   | -                  |  37.66 kB |                 9.40 kB
+chunk-CjTieDG7.js   | hotel-page         |  33.93 kB |                 9.41 kB
+chunk-DUchrDtx.js   | -                  |  32.04 kB |                 8.24 kB
+chunk-Th-8LdM5.js   | -                  |  31.25 kB |                 7.71 kB
+chunk-D7Wtuf7o.js   | admin-staff-page   |  28.89 kB |                 8.28 kB
+...and 126 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [3.337 seconds] - 2026-12-03T19:35:14.754Z
+
+Output location: /Users/Kateryna/Local Sites/thesis/ai-software-factory/workspace/hotel-booking-app/frontend/dist/sandbox
+

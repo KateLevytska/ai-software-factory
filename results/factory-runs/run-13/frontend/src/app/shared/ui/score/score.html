@@ -1,0 +1,17 @@
+@if (compact()) {
+  <p class="inline-flex items-center gap-1 text-body-sm font-semibold text-text">
+    <ht-icon name="star-fill" class="size-4" /><ng-container [ngTemplateOutlet]="value" />
+  </p>
+} @else {
+  <p class="inline-flex flex-wrap items-center gap-2">
+    <span
+      class="inline-flex h-6 min-w-9 items-center justify-center rounded-control bg-primary px-1.5 text-body-sm font-semibold text-text-inverse"
+      ><ng-container [ngTemplateOutlet]="value"
+    /></span>
+    <span class="text-body-sm font-medium text-text"><ng-content select="[slot=word]" /></span>
+    <span class="text-body-sm text-text-secondary"
+      >{{ separator }} <ng-content select="[slot=count]"
+    /></span>
+  </p>
+}
+<ng-template #value><ng-content select="[slot=value]" /></ng-template>

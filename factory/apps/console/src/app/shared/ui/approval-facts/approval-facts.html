@@ -1,0 +1,10 @@
+@for (fact of facts(); track fact.label) {
+  <details class="rounded-md border border-border px-3 py-2" [open]="$first">
+    <summary class="cursor-pointer text-body-sm font-medium">{{ fact.label }}</summary>
+    <ul class="mt-2 flex list-disc flex-col gap-1 pl-5 text-body-sm text-text-secondary">
+      @for (item of fact.items; track $index) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </details>
+}

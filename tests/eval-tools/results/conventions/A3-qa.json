@@ -1,0 +1,422 @@
+[
+  {
+    "rule": "QA-DATA-06",
+    "file": "api/auth.spec.ts",
+    "line": 10,
+    "message": "an e-mail address written as a literal; generate one per test (generateEmail) (QA-DATA-06)"
+  },
+  {
+    "rule": "QA-API-01",
+    "file": "api/auth.spec.ts",
+    "line": 19,
+    "message": "\"sign-in rejects ${JSON.stringify(email)} with 422 and an email field error\" asserts no response status"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/auth.spec.ts",
+    "line": 19,
+    "message": "\"sign-in rejects ${JSON.stringify(email)} with 422 and an email field error\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-BOX-03",
+    "file": "api/auth.spec.ts",
+    "line": 21,
+    "message": "hard-coded secret; generate it for a user the test registers"
+  },
+  {
+    "rule": "QA-API-01",
+    "file": "api/auth.spec.ts",
+    "line": 27,
+    "message": "\"registration, password recovery and staff invitations reject a malformed e-mail too\" asserts no response status"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/auth.spec.ts",
+    "line": 27,
+    "message": "\"registration, password recovery and staff invitations reject a malformed e-mail too\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-API-01",
+    "file": "api/auth.spec.ts",
+    "line": 47,
+    "message": "\"the server determines the role from the account and ignores a role sent by the client\" asserts no response status"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/auth.spec.ts",
+    "line": 47,
+    "message": "\"the server determines the role from the account and ignores a role sent by the client\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-API-01",
+    "file": "api/auth.spec.ts",
+    "line": 69,
+    "message": "\"a customer confirms the e-mail with a code before signing in, and signs out\" asserts no response status"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/auth.spec.ts",
+    "line": 69,
+    "message": "\"a customer confirms the e-mail with a code before signing in, and signs out\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-API-01",
+    "file": "api/auth.spec.ts",
+    "line": 87,
+    "message": "\"each area refuses guests and other roles\" asserts no response status"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/auth.spec.ts",
+    "line": 87,
+    "message": "\"each area refuses guests and other roles\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-API-01",
+    "file": "api/auth.spec.ts",
+    "line": 110,
+    "message": "\"a blocked receptionist loses the session and cannot sign in\" asserts no response status"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/auth.spec.ts",
+    "line": 110,
+    "message": "\"a blocked receptionist loses the session and cannot sign in\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-API-01",
+    "file": "api/bookings.spec.ts",
+    "line": 6,
+    "message": "\"one room never goes to two guests for the same night, even with simultaneous requests\" asserts no response status"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/bookings.spec.ts",
+    "line": 6,
+    "message": "\"one room never goes to two guests for the same night, even with simultaneous requests\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-API-01",
+    "file": "api/bookings.spec.ts",
+    "line": 26,
+    "message": "\"the hotel confirms, asks for a call or rejects with a reason; the customer is told in the app and by e-mail\" asserts no response status"
+  },
+  {
+    "rule": "QA-CQ-10",
+    "file": "api/bookings.spec.ts",
+    "line": 26,
+    "message": "lines 26-35 repeat api/bookings.spec.ts:59-67 (93 tokens): keep one copy — a helper in support/ or a page object method; the same check over several inputs is one table-driven loop — and use it in both places (QA-CQ-10)"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/bookings.spec.ts",
+    "line": 26,
+    "message": "\"the hotel confirms, asks for a call or rejects with a reason; the customer is told in the app and by e-mail\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-API-01",
+    "file": "api/bookings.spec.ts",
+    "line": 59,
+    "message": "\"a change by the customer waits for the hotel again; a change by the desk stays confirmed\" asserts no response status"
+  },
+  {
+    "rule": "QA-CQ-10",
+    "file": "api/bookings.spec.ts",
+    "line": 59,
+    "message": "lines 59-67 repeat api/bookings.spec.ts:26-35 (93 tokens): keep one copy — a helper in support/ or a page object method; the same check over several inputs is one table-driven loop — and use it in both places (QA-CQ-10)"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/bookings.spec.ts",
+    "line": 59,
+    "message": "\"a change by the customer waits for the hotel again; a change by the desk stays confirmed\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-API-01",
+    "file": "api/bookings.spec.ts",
+    "line": 86,
+    "message": "\"the desk books for a visitor without an account; another hotel’s desk cannot touch it\" asserts no response status"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/bookings.spec.ts",
+    "line": 86,
+    "message": "\"the desk books for a visitor without an account; another hotel’s desk cannot touch it\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-API-01",
+    "file": "api/bookings.spec.ts",
+    "line": 112,
+    "message": "\"the hotel list searches by name and dates and keeps the price per night and for the stay\" asserts no response status"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/bookings.spec.ts",
+    "line": 112,
+    "message": "\"the hotel list searches by name and dates and keeps the price per night and for the stay\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "api/bookings.spec.ts",
+    "line": 128,
+    "message": "\"reports for a period come as CSV built by the server\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-CQ-14",
+    "file": "e2e/booking.spec.ts",
+    "line": 5,
+    "message": "signIn is also defined in e2e/desk-admin.spec.ts:5: define it once in support/ and import it, or give it a name of its own if it means something else (QA-CQ-14, the checked part of QA-CQ-03)"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/booking.spec.ts",
+    "line": 12,
+    "message": "\"a visitor finds a hotel, books a room after signing in and comes back to the same hotel and dates; the desk confirms it\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/booking.spec.ts",
+    "line": 73,
+    "message": "\"a customer without a phone is asked for one when booking\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-UI-01",
+    "file": "e2e/booking.spec.ts",
+    "line": 86,
+    "message": "CSS/XPath selector; locate by role, label or text"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/booking.spec.ts",
+    "line": 94,
+    "message": "\"a rejected booking shows the reason; a customer cancels an upcoming booking\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-CQ-14",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 5,
+    "message": "signIn is also defined in e2e/booking.spec.ts:5: define it once in support/ and import it, or give it a name of its own if it means something else (QA-CQ-14, the checked part of QA-CQ-03)"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 14,
+    "message": "\"asks for a call and rejects with a reason from the menu of a new booking\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-UI-01",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 36,
+    "message": "CSS/XPath selector; locate by role, label or text"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 43,
+    "message": "\"books a room for a visitor who called, and filters bookings by state and guest\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-UI-01",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 52,
+    "message": "CSS/XPath selector; locate by role, label or text"
+  },
+  {
+    "rule": "QA-DATA-06",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 62,
+    "message": "an e-mail address written as a literal; generate one per test (generateEmail) (QA-DATA-06)"
+  },
+  {
+    "rule": "QA-UI-01",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 62,
+    "message": "CSS/XPath selector; locate by role, label or text"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 81,
+    "message": "\"adds a receptionist to a hotel, blocks and unblocks them\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-DATA-06",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 94,
+    "message": "an e-mail address written as a literal; generate one per test (generateEmail) (QA-DATA-06)"
+  },
+  {
+    "rule": "QA-UI-01",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 94,
+    "message": "CSS/XPath selector; locate by role, label or text"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 107,
+    "message": "\"builds reports for a period and downloads them as CSV\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 119,
+    "message": "\"creates a hotel with a room that guests can then find\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-DATA-03",
+    "file": "e2e/desk-admin.spec.ts",
+    "line": 120,
+    "message": "wall-clock date outside support/dates.ts"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/mobile.spec.ts",
+    "line": 4,
+    "message": "\"the menu opens from the button and leads to the hotels and sign-in\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/sign-in.spec.ts",
+    "line": 6,
+    "message": "\"a malformed e-mail shows a field error and sends no request\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-DATA-06",
+    "file": "e2e/sign-in.spec.ts",
+    "line": 16,
+    "message": "an e-mail address written as a literal; generate one per test (generateEmail) (QA-DATA-06)"
+  },
+  {
+    "rule": "QA-UI-01",
+    "file": "e2e/sign-in.spec.ts",
+    "line": 16,
+    "message": "CSS/XPath selector; locate by role, label or text"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/sign-in.spec.ts",
+    "line": 22,
+    "message": "\"each role signs in at /login with only an e-mail and a password, and the response role opens its area\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/sign-in.spec.ts",
+    "line": 51,
+    "message": "\"a person of one role cannot open the area of another\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-TRACE-01",
+    "file": "e2e/sign-in.spec.ts",
+    "line": 65,
+    "message": "\"a visitor registers, confirms the e-mail with the code and lands in their bookings\": title must start with task and AC, e.g. 'B-02 AC-2: …'"
+  },
+  {
+    "rule": "QA-BOX-03",
+    "file": "support/api-client.ts",
+    "line": 6,
+    "message": "hard-coded URL; use API_URL / BASE_URL through baseURL"
+  },
+  {
+    "rule": "QA-BOX-03",
+    "file": "support/api-client.ts",
+    "line": 11,
+    "message": "hard-coded secret; generate it for a user the test registers"
+  },
+  {
+    "rule": "QA-CQ-06",
+    "file": "support/api-client.ts",
+    "line": 17,
+    "message": "function \"apiContext\" does not start with a verb; name what it does (buildStay, signIn, readApiUrl) (QA-CQ-06)"
+  },
+  {
+    "rule": "QA-CQ-06",
+    "file": "support/api-client.ts",
+    "line": 51,
+    "message": "function \"uniqueEmail\" does not start with a verb; name what it does (buildStay, signIn, readApiUrl) (QA-CQ-06)"
+  },
+  {
+    "rule": "QA-DATA-03",
+    "file": "support/api-client.ts",
+    "line": 52,
+    "message": "wall-clock date outside support/dates.ts"
+  },
+  {
+    "rule": "QA-CQ-06",
+    "file": "support/api-client.ts",
+    "line": 55,
+    "message": "function \"uniqueName\" does not start with a verb; name what it does (buildStay, signIn, readApiUrl) (QA-CQ-06)"
+  },
+  {
+    "rule": "QA-DATA-03",
+    "file": "support/api-client.ts",
+    "line": 56,
+    "message": "wall-clock date outside support/dates.ts"
+  },
+  {
+    "rule": "QA-CQ-06",
+    "file": "support/api-client.ts",
+    "line": 60,
+    "message": "function \"lastCode\" does not start with a verb; name what it does (buildStay, signIn, readApiUrl) (QA-CQ-06)"
+  },
+  {
+    "rule": "QA-DATA-01",
+    "file": "support/api-client.ts",
+    "line": 69,
+    "message": "fixed wait; wait for an observable condition"
+  },
+  {
+    "rule": "QA-CQ-06",
+    "file": "support/api-client.ts",
+    "line": 75,
+    "message": "function \"lettersTo\" does not start with a verb; name what it does (buildStay, signIn, readApiUrl) (QA-CQ-06)"
+  },
+  {
+    "rule": "QA-CQ-06",
+    "file": "support/api-client.ts",
+    "line": 87,
+    "message": "function \"stay\" does not start with a verb; name what it does (buildStay, signIn, readApiUrl) (QA-CQ-06)"
+  },
+  {
+    "rule": "QA-DATA-03",
+    "file": "support/api-client.ts",
+    "line": 88,
+    "message": "wall-clock date outside support/dates.ts"
+  },
+  {
+    "rule": "QA-CQ-06",
+    "file": "support/api-client.ts",
+    "line": 89,
+    "message": "function \"shift\" does not start with a verb; name what it does (buildStay, signIn, readApiUrl) (QA-CQ-06)"
+  },
+  {
+    "rule": "QA-DATA-03",
+    "file": "support/api-client.ts",
+    "line": 90,
+    "message": "wall-clock date outside support/dates.ts"
+  },
+  {
+    "rule": "QA-CQ-06",
+    "file": "support/world.ts",
+    "line": 27,
+    "message": "function \"admin\" does not start with a verb; name what it does (buildStay, signIn, readApiUrl) (QA-CQ-06)"
+  },
+  {
+    "rule": "QA-CQ-06",
+    "file": "support/world.ts",
+    "line": 33,
+    "message": "function \"hotel\" does not start with a verb; name what it does (buildStay, signIn, readApiUrl) (QA-CQ-06)"
+  },
+  {
+    "rule": "QA-CQ-06",
+    "file": "support/world.ts",
+    "line": 75,
+    "message": "function \"customer\" does not start with a verb; name what it does (buildStay, signIn, readApiUrl) (QA-CQ-06)"
+  },
+  {
+    "rule": "QA-CQ-06",
+    "file": "support/world.ts",
+    "line": 89,
+    "message": "function \"receptionist\" does not start with a verb; name what it does (buildStay, signIn, readApiUrl) (QA-CQ-06)"
+  }
+]

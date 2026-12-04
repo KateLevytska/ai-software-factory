@@ -1,0 +1,12 @@
+<button
+  type="button"
+  aria-haspopup="dialog"
+  [attr.aria-expanded]="expanded()"
+  [class]="buttonClass"
+  (click)="pressed.emit($event)"
+>
+  <ht-icon name="bell" class="size-5" /><span class="sr-only">{{ words() }}</span>
+  @if (showBadge()) {
+    <ht-badge [variant]="countVariant" [corner]="true">{{ unreadCount() }}</ht-badge>
+  }
+</button>

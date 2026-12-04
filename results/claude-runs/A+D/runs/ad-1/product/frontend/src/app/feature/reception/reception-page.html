@@ -1,0 +1,109 @@
+<ht-photo-backdrop [photo]="backdrop">
+  <div class="flex flex-col gap-6 px-6 py-10 md:px-16">
+    <h1 class="font-heading text-title on-scrim md:text-display">{{ greeting() }}</h1>
+    <ht-desk-filters
+      [value]="board.currentFilter()"
+      [hotels]="board.hotels()"
+      [rooms]="board.rooms()"
+      (changed)="board.applyFilter($event)"
+    />
+    <div class="flex flex-col gap-3 on-scrim sm:flex-row sm:items-center sm:justify-between">
+      <p class="font-heading text-subtitle" aria-live="polite">{{ found() }}</p>
+      <button pButton type="button" class="w-full sm:w-auto" (click)="createOpen.set(true)">
+        {{ text.create }}
+      </button>
+    </div>
+    <div class="bg-canvas on-canvas"><ht-alert-message [text]="request.message()" /></div>
+    @switch (status()) {
+      @case (loadStatus.Loading) {
+        <div
+          class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+          role="status"
+          [attr.aria-label]="text.loading"
+        >
+          @for (item of skeletons; track item) {
+            <div class="h-64 animate-pulse glass-card motion-reduce:animate-none"></div>
+          }
+        </div>
+      }
+      @case (loadStatus.Failed) {
+        <div class="flex items-center gap-4 bg-canvas p-4 on-canvas" role="alert">
+          <p>{{ text.failed }}</p>
+          <button pButton type="button" [outlined]="true" (click)="board.reload()">
+            {{ text.retry }}
+          </button>
+        </div>
+      }
+      @case (loadStatus.Empty) {
+        <p class="bg-canvas p-4 on-canvas">{{ text.empty }}</p>
+      }
+      @default {
+        <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          @for (card of board.cards(); track card.booking.id) {
+            <ht-desk-booking-card
+              [card]="card"
+              [busy]="request.busy()"
+              (acted)="handle(card.booking, $event)"
+            />
+          }
+        </div>
+        <ht-page-pager
+          [page]="board.currentPage()"
+          (pageChange)="board.choosePage($event)"
+          [pageCount]="board.pageCount()"
+          [texts]="pagerText"
+        />
+      }
+    }
+  </div>
+</ht-photo-backdrop>
+@if (openedCard(); as card) {
+  <p-dialog
+    [(visible)]="detailsOpen"
+    [modal]="true"
+    [header]="card.booking.hotelName"
+    [dismissableMask]="true"
+    styleClass="w-full max-w-md"
+    appendTo="body"
+  >
+    <ht-desk-booking-card
+      [card]="card"
+      [busy]="request.busy()"
+      (acted)="detailsOpen.set(false); handle(card.booking, $event)"
+    />
+  </p-dialog>
+}
+@if (rejectOpen()) {
+  <ht-reject-dialog
+    [(visible)]="rejectOpen"
+    [busy]="request.busy()"
+    [message]="request.message()"
+    (rejected)="reject($event)"
+  />
+}
+@if (changeDialog(); as initial) {
+  <ht-stay-change-dialog
+    [(visible)]="changeOpen"
+    [heading]="changeTitle"
+    [initial]="initial"
+    [withLocation]="false"
+    [rooms]="board.changeChoices()"
+    [limits]="limits"
+    [busy]="request.busy()"
+    [message]="request.message()"
+    (queryChange)="askChangeRooms($event)"
+    (submitted)="change($event)"
+  />
+}
+@if (createOpen()) {
+  <ht-create-booking-dialog
+    [(visible)]="createOpen"
+    [hotels]="board.hotels()"
+    [rooms]="board.createChoices()"
+    [limits]="limits"
+    [busy]="createRequest.busy()"
+    [message]="createMessage()"
+    (queryChange)="askCreateRooms($event)"
+    (created)="create($event)"
+  />
+}

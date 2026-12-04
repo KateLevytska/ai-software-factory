@@ -1,0 +1,44 @@
+<ht-gallery-section tag="ht-link">
+  <ht-gallery-cell name="default">
+    <ht-link [link]="homeLink">{{ text.linkWords }}</ht-link>
+  </ht-gallery-cell>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-alert">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    @for (sample of alerts; track sample.name) {
+      <ht-gallery-cell [name]="sample.name">
+        <ht-alert [variant]="sample.variant">
+          <span slot="title">{{ sample.title }}</span>
+          {{ sample.words }}
+        </ht-alert>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-auth-form">
+  <ht-gallery-cell name="default">
+    <div class="bg-scrim p-6 on-scrim">
+      <ht-auth-form>
+        <span slot="eyebrow">{{ text.eyebrow }}</span>
+        <h3 slot="title" class="font-heading text-title text-text">{{ text.title }}</h3>
+        <span slot="lead">{{ text.lead }}</span>
+        <p>{{ text.content }}</p>
+      </ht-auth-form>
+    </div>
+  </ht-gallery-cell>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-auth-page">
+  <ht-gallery-cell name="default" class="[&_ht-page>div]:min-h-120">
+    <ht-auth-page>
+      <ht-auth-form>
+        <span slot="eyebrow">{{ text.eyebrow }}</span>
+        <h3 slot="title" class="font-heading text-title text-text">{{ text.title }}</h3>
+        <span slot="lead">{{ text.lead }}</span>
+        <p>{{ text.content }}</p>
+      </ht-auth-form>
+    </ht-auth-page>
+  </ht-gallery-cell>
+</ht-gallery-section>

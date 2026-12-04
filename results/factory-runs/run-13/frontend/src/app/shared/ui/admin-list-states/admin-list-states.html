@@ -1,0 +1,31 @@
+@switch (view()) {
+  @case (views.Loading) {
+    <div role="status" class="flex flex-col gap-3">
+      <span class="sr-only">{{ texts().loading }}</span>
+      @for (skeleton of skeletons; track skeleton) {
+        <ht-skeleton-card [variant]="rowSkeleton" />
+      }
+    </div>
+  }
+  @case (views.Empty) {
+    <ht-empty-state>
+      <span slot="title">{{ texts().emptyTitle }}</span>
+      {{ texts().emptyHint }}
+      <ht-link-button slot="action" [link]="addLink()"
+        ><ht-icon name="plus" slot="icon" class="size-4" />{{ texts().add }}</ht-link-button
+      >
+    </ht-empty-state>
+  }
+  @case (views.Error) {
+    <ht-error-state>
+      <span slot="title">{{ texts().errorTitle }}</span>
+      {{ texts().errorHint }}
+      <ht-button slot="action" [variant]="secondary" (click)="retry.emit()">{{
+        texts().retry
+      }}</ht-button>
+    </ht-error-state>
+  }
+  @case (views.Loaded) {
+    <ng-content />
+  }
+}

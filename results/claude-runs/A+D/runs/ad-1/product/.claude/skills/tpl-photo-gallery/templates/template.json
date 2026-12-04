@@ -1,0 +1,23 @@
+{
+  "description": "A gallery of an item's photos (pattern resource-details): one large photo and two small ones — large on the left and two stacked on the right from md, large on top and two side by side on phones — and Photos · N opening every photo full screen with thumbnails, arrows and Esc.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "Put the gallery under the page's header: <__prefix__-photo-gallery [photos]=\"resource.photos\" [texts]=\"text.gallery\" />; the photos come in the API's order, the first is the large one",
+    "Texts of the gallery (PhotoGalleryTexts) in the page's constants (FE-TEXT-01): the button with the count, the photos' alt and the close label"
+  ],
+  "keepExisting": [
+    "shared/ui/cover-photo/cover-photo.ts",
+    "shared/ui/cover-photo/cover-photo.html",
+    "shared/ui/cover-photo/cover-photo.spec.ts",
+    "shared/ui/cover-photo/photo-focus.enum.ts",
+    "shared/ui/icon/icon.ts",
+    "shared/ui/icon/icon.spec.ts"
+  ]
+}

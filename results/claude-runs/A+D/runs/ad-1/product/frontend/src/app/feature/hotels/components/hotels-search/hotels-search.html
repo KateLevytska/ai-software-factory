@@ -1,0 +1,29 @@
+<form novalidate (submit)="$event.preventDefault(); search()">
+  <ht-search-panel>
+    <ht-search-field class="lg:w-72" [label]="text.destination" fieldId="destination">
+      <ht-icon fieldIcon name="map-marker" />
+      <p-select
+        inputId="destination"
+        class="w-full"
+        [formField]="searchForm.destination"
+        [options]="options()"
+        optionLabel="label"
+        optionValue="value"
+        [filter]="true"
+        [ariaLabel]="text.destination"
+        [pt]="{ root: { class: 'w-full border-0 shadow-none' } }"
+      />
+    </ht-search-field>
+    <ht-stay-fields [stay]="searchForm.stay" [guests]="searchForm.guests" [limits]="limits()" />
+    <button
+      pButton
+      searchAction
+      type="submit"
+      class="w-full lg:w-auto"
+      [loading]="busy()"
+      [disabled]="busy() || searchForm().invalid()"
+    >
+      {{ text.find }}
+    </button>
+  </ht-search-panel>
+</form>

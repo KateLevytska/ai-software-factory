@@ -1,0 +1,27 @@
+{
+  "mode": "a",
+  "run": 13,
+  "factoryRevision": "678e523152c4178c41f7e6483a83307481007468",
+  "skeletonRoot": "9b67f5a03aafb7b0299a137a0f04bac0092da260",
+  "runnerSource": "experiment-codex-a-02",
+  "sha256": {
+    ".gitignore": "a3f3db6687094c0792c7a381734575567879e782bfa025172686113236c0c1c2",
+    "PROMPT.md": "5b418c7efb72d619fab5467864145d2bdafe1d1326ecf30ba1a5d245905cd966",
+    "README.md": "805da47e253e68970e2e5ed7aa7bcddbdc3089937e9b867ac04089c7075e62a1",
+    "decision-sheet.md": "35fce9ca01bb7ace26e63b252225c53e150d78a76fbf695b7c7d57c378fc668a",
+    "login.command": "2e5121743c0edc4f316bba4e160290fa8ab7983faaf9e424dc637d307c5900c1",
+    "pause.command": "af1da9c97adf9bcd3e51359521fc4767df6300212d6a802416e90f3b13830bc9",
+    "resume.command": "4bbadc0e4322524c06e777da80d4bc8a5c97d10e2a9a564758fb79e3a73c9047",
+    "run.sh": "106a50d022d0931fef795974df5db5e8d33168b721659119d9395214becdde45",
+    "settings.env.example": "80e12ee656c598e634c0dd04b273a1e450b803dcbdbd45e7216bddeb80be4187",
+    "stack.md": "d07cc9793de3f4f64b579a112f7ad775dc90afe2f393e4d8f78453ba4c390048",
+    "start.command": "9e2e3497d8b46ed610d54a2feedd5855c14484e9cc4a43c7aff2e58d834dc559",
+    "tools/check-a.sh": "083e0e6a9f9233caceb88ec35400a4e22595b20386ce3b83635abf9a2c4f99e9",
+    "tools/control.mjs": "f910aac017db710b5b467e8d4f6c1bea771dcc14dd11cd427ec40c80b091e005",
+    "tools/pause-test.mjs": "9745b73e15daaaed2449faa86a4080be9bdd54b42d908afa408c10bff4b83dc5",
+    "tools/prepare-a.mjs": "71c3a513c87ca267a63569abe2325a08e988604d9bfc6df42715671e34ef53f9",
+    "tools/runtime.mjs": "24e5845fb392bd9bbbe2d8616efddebfecb85e0ef758dbd01e44da57158ccf26",
+    "tools/self-test.mjs": "451acdcfd2339495ecdc160011f8762764142c79cfd52d9d095a83f1fd5e86a2",
+    "watch.command": "5c9d5db46cb2cde430b1c2f44ebbc345abeb978edc4ed17d00e31458a9acf93f"
+  }
+}

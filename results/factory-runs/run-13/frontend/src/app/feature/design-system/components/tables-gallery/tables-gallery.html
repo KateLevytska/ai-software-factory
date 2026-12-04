@@ -1,0 +1,67 @@
+<ht-gallery-section tag="ht-tabs">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    @for (sample of tabs; track sample.name) {
+      <ht-gallery-cell [name]="sample.name">
+        <ht-tabs [tabs]="sample.tabs" [label]="sample.label" [(value)]="sample.chosen" />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-pager">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
+    @for (sample of pagers; track sample.name) {
+      <ht-gallery-cell [name]="sample.name">
+        <ht-pager [(page)]="sample.current" [pageCount]="sample.pageCount" />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-data-table">
+  <div class="grid grid-cols-1 items-start gap-4">
+    @for (sample of tables; track sample.name) {
+      <ht-gallery-cell [name]="sample.name">
+        <ht-data-table
+          [variant]="sample.variant"
+          [columns]="columns"
+          [rows]="sample.rows"
+          [rowKey]="rowKey"
+          [rowLabel]="rowLabel"
+          [cellTone]="cellTone"
+          [(selected)]="sample.chosen"
+          [(sortedBy)]="sample.sort"
+          [(page)]="sample.page"
+          [pageCount]="sample.pageCount"
+          [loadingLabel]="text.loadingStaff"
+        >
+          <ng-template #cell let-row let-column="column">
+            @switch (column.key) {
+              @case ('name') {
+                {{ row.name ?? text.notSet }}
+                @if (row.isYou) {
+                  <span class="text-text-secondary">{{ text.you }}</span>
+                }
+              }
+              @case ('status') {
+                <ht-badge [variant]="row.statusVariant">{{ row.status }}</ht-badge>
+              }
+              @case ('hotel') {
+                {{ row.hotel ?? text.noHotel }}
+              }
+              @case ('createdAt') {
+                {{ row.createdAt }}
+              }
+              @case ('lastSignIn') {
+                {{ row.lastSignIn ?? text.neverSignedIn }}
+              }
+              @default {
+                {{ row[column.key] }}
+              }
+            }
+          </ng-template>
+        </ht-data-table>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>

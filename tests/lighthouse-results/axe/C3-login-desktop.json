@@ -1,0 +1,420 @@
+{
+ "url": "http://localhost:4543/login",
+ "viewport": "desktop",
+ "violations": [],
+ "incomplete": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "cat.color",
+    "wcag2aa",
+    "wcag143",
+    "TTv5",
+    "TT13.c",
+    "EN-301-549",
+    "EN-9.1.4.3",
+    "ACT",
+    "RGAAv4",
+    "RGAA-3.2.1"
+   ],
+   "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/auth-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span slot=\"eyebrow\">Вхід</span>",
+     "target": [
+      "span[slot=\"eyebrow\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/auth-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<h1 slot=\"title\" class=\"font-heading text-title text-text\">З поверненням</h1>",
+     "target": [
+      "h1"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/auth-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span slot=\"lead\">Увійдіть електронною поштою та паролем.</span>",
+     "target": [
+      "span[slot=\"lead\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "emptyValue",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has no value; test color contrast with a value entered"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<input pinputtext=\"\" placeholder=\" \" class=\"bg-canvas border bor...\" id=\"ht-field-0\" type=\"email\" required=\"\" autocomplete=\"email\" aria-label=\"Електронна пошта\" aria-invalid=\"false\" aria-describedby=\"ht-field-0-hint\" data-p=\"\" data-pc-id=\"pc2\" pc2=\"\" data-pc-name=\"inputtext\" ...>",
+     "target": [
+      "#ht-field-0"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/auth-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"group-aria-invalid:hidden min-h-5 text-body-sm text-text-secondary\" id=\"ht-field-0-hint\">наприклад, username@domain.com</p>",
+     "target": [
+      "#ht-field-0-hint"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "emptyValue",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has no value; test color contrast with a value entered"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<input pinputtext=\"\" placeholder=\" \" autocapitalize=\"off\" spellcheck=\"false\" class=\"bg-canvas border bor...\" id=\"ht-field-1\" type=\"password\" required=\"\" autocomplete=\"current-password\" aria-label=\"Пароль\" aria-invalid=\"false\" data-p=\"\" data-pc-id=\"pc3\" pc3=\"\" data-pc-name=\"inputtext\" ...>",
+     "target": [
+      "#ht-field-1"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element has no value; test color contrast with a value entered"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/auth-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<a class=\"inline-flex min-h-control items-center text-body font-semibold text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus\" href=\"/password-reset\">Забули пароль?</a>",
+     "target": [
+      "a[href$=\"password-reset\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/auth-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"flex flex-wrap items-center gap-x-2\">",
+     "target": [
+      ".flex-wrap.gap-x-2:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/auth-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<a class=\"inline-flex min-h-control items-center text-body font-semibold text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus\" href=\"/register\">Зареєструватися</a>",
+     "target": [
+      "a[href$=\"register\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/auth-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"flex flex-wrap items-center gap-x-2\">",
+     "target": [
+      ".flex-wrap.gap-x-2:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/auth-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<a class=\"inline-flex min-h-control items-center text-body font-semibold text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus\" href=\"/invitation\">Прийняти</a>",
+     "target": [
+      "a[href$=\"invitation\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+# Gates the Quality Service runs before an architect task may leave VALIDATING:
+# the contract serves the approved specification and the server enforces the
+# domain rules where the domain package says it must (thesis 2.3.3, 2.4.1).
+version: 0.1.0
+role: solution-architect
+
+scope:
+  roots:
+    - docs/architecture
+    - contracts
+
+gates:
+  - id: output-contract
+    kind: schema
+    description: Agent result is valid against io-contract.json#/output
+    blocking: true
+
+  - id: contract-coverage
+    kind: consistency
+    description: Every use case is served by an operation or marked client-only; every operation serves a use case
+    blocking: true
+
+  - id: rule-enforcement
+    kind: consistency
+    description: Server rules relied on by the specification have an operation with a 4xx code; atomic rules have a storage constraint
+    blocking: true
+
+  - id: impact-backlog
+    kind: consistency
+    description: Tasks proposed by an amendment form a valid graph of enabled roles, skill-index kinds and known rules
+    kinds:
+      - Contract amendment
+    blocking: true
+
+  - id: question-scope
+    kind: consistency
+    description: Questions to the product owner are business questions; none asks about a decided factory default (skill factory-defaults)
+    blocking: true
+
+  - id: scope
+    kind: diff
+    description: Only docs/architecture/ and contracts/ change
+    blocking: true
+
+onFailure:
+  maxAutoRework: 2

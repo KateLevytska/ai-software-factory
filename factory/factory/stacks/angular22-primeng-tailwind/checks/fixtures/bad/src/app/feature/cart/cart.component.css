@@ -1,0 +1,3 @@
+.cart { @apply flex; }
+.p-select { color: red !important; }
+:host ::ng-deep .x { color: red; }

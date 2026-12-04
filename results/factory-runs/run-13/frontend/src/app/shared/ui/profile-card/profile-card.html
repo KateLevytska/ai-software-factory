@@ -1,0 +1,16 @@
+<section [class]="rootClass">
+  <div class="flex flex-col items-start gap-3">
+    <ng-content select="[slot=photo]" />
+    <ng-content select="[slot=photo-action]" />
+    <p class="text-body-sm text-text-secondary">{{ photoHint() }}</p>
+    @if (photoError(); as message) {
+      <p role="alert" class="text-body-sm text-danger">{{ message }}</p>
+    }
+  </div>
+  <div class="flex min-w-0 flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <h2 class="font-heading text-lead text-text">{{ name() }} ({{ role() }})</h2>
+    </div>
+    <ng-content />
+  </div>
+</section>

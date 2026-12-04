@@ -1,0 +1,32 @@
+<form
+  class="panel-host flex flex-col gap-3 bg-canvas p-4 on-canvas lg:flex-row lg:items-start"
+  novalidate
+  (submit)="$event.preventDefault(); search()"
+>
+  <ht-stay-fields [stay]="searchForm.stay" [guests]="searchForm.guests" [limits]="limits()" />
+  <p-select
+    class="w-full lg:w-56"
+    [formField]="searchForm.rooms"
+    [options]="roomOptions"
+    optionLabel="label"
+    optionValue="value"
+    [ariaLabel]="text.roomCount"
+  />
+  <p-select
+    class="w-full lg:w-56"
+    [formField]="searchForm.category"
+    [options]="categoryOptions()"
+    optionLabel="label"
+    optionValue="value"
+    [ariaLabel]="text.category"
+  />
+  <button
+    pButton
+    type="submit"
+    class="w-full lg:w-auto"
+    [loading]="busy()"
+    [disabled]="busy() || searchForm().invalid()"
+  >
+    {{ text.find }}
+  </button>
+</form>

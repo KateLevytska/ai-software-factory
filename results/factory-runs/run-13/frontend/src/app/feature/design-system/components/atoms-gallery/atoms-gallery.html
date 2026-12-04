@@ -1,0 +1,43 @@
+<ht-gallery-section tag="ht-icon">
+  <ul class="flex flex-wrap items-center gap-6">
+    @for (name of iconNames; track name) {
+      <li class="flex flex-col items-center gap-1 text-body-sm">
+        <ht-icon [name]="name" class="size-6" />
+        {{ name }}
+      </li>
+    }
+  </ul>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-button">
+  @for (variant of buttonVariants; track variant) {
+    <ht-gallery-cell [name]="variant">
+      <div class="flex flex-wrap items-center gap-4">
+        @for (state of buttonStates; track state.id) {
+          <ht-button
+            [variant]="variant"
+            [disabled]="state.disabled"
+            [busy]="state.busy"
+            [ariaLabel]="variant === iconVariant ? text.iconButtonName : undefined"
+            [class]="buttonLook[variant][state.id]"
+          >
+            @if (state.hasIcon || variant === iconVariant) {
+              <ht-icon slot="icon" [name]="buttonIcon[variant]" />
+            }
+            {{ buttonLabel[variant] }}
+          </ht-button>
+        }
+      </div>
+    </ht-gallery-cell>
+  }
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-badge">
+  <ul class="flex flex-wrap items-center gap-4">
+    @for (variant of badgeVariants; track variant) {
+      <li>
+        <ht-badge [variant]="variant">{{ badgeLabel[variant] }}</ht-badge>
+      </li>
+    }
+  </ul>
+</ht-gallery-section>

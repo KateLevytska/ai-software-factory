@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-software-factory:core:agents:frontend-reviewer:io-contract:0.1.0",
+  "title": "Frontend Reviewer I/O contract",
+  "version": "0.1.0",
+  "description": "Read-only: changedFiles must be empty. taskId is the reviewed task; runId is the review run.",
+  "$defs": {
+    "artifactRef": {
+      "type": "object",
+      "required": ["type", "id", "version"],
+      "properties": {
+        "type": {
+          "enum": [
+            "TaskSpecification",
+            "AcceptanceCriteria",
+            "RunChanges",
+            "QualityReport",
+            "StackConventions",
+            "Architecture",
+            "ApiContract",
+            "DataModel",
+            "DomainPackage"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "input": {
+    "type": "object",
+    "required": ["taskId", "runId", "artifacts"],
+    "properties": {
+      "taskId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "attempt": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "artifacts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "description": "The reviewed task with its AC, the changes and gate results of the reviewed run, the conventions of its stack and the approved architecture."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "required": ["taskId", "runId", "status", "changedFiles", "acTrace", "selfCheck", "review"],
+    "additionalProperties": false,
+    "properties": {
+      "taskId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "status": {
+        "enum": ["completed", "needs_rework", "needs_input", "failed"],
+        "description": "completed = ready for VALIDATING; needs_rework = handback required; failed = could not proceed (technical); needs_input = questions for the product owner, the run waits for the answers."
+      },
+      "summary": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "changedFiles": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["path", "change"],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "change": {
+              "enum": ["added", "modified", "deleted"]
+            }
+          },
+          "additionalProperties": false
+        },
+        "maxItems": 0
+      },
+      "review": {
+        "type": "object",
+        "required": ["verdict", "checked", "findings"],
+        "additionalProperties": false,
+        "properties": {
+          "verdict": {
+            "enum": ["approve", "request_changes"]
+          },
+          "checked": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^AC-[0-9]+$"
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["severity", "file", "rule", "message"],
+              "additionalProperties": false,
+              "properties": {
+                "severity": {
+                  "enum": ["blocking", "major", "minor"]
+                },
+                "file": {
+                  "type": "string"
+                },
+                "line": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "The line of the file after the change, as the task's diff shows it; leave it out only for a finding about the whole file"
+                },
+                "rule": {
+                  "type": "string",
+                  "description": "Convention id (FE-STRUCT-02) or domain rule (BKG-INV-004)"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "acId": {
+                  "type": "string",
+                  "pattern": "^AC-[0-9]+$"
+                },
+                "origin": {
+                  "enum": ["missed", "rework", "main"],
+                  "description": "Re-review only, for a blocking or major finding: missed = a previous finding still open (not fixed); rework = the fix, the change since your previous review, put it there; main = it came into the branch with main. A problem you did not report in the first round is not reported in a re-review. A round whose serious findings are all rework or main does not count against the executor's attempts (once per task)."
+                }
+              }
+            }
+          }
+        }
+      },
+      "acTrace": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["acId", "status", "code", "tests"],
+          "properties": {
+            "acId": {
+              "type": "string",
+              "pattern": "^AC-[0-9]+$"
+            },
+            "status": {
+              "enum": ["covered", "partial", "not_covered"]
+            },
+            "code": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "domainRules": {
+        "type": "array",
+        "description": "Domain invariant ids enforced on the server and where (code, migration and test paths).",
+        "items": {
+          "type": "object",
+          "required": ["ruleId", "where"],
+          "properties": {
+            "ruleId": {
+              "type": "string"
+            },
+            "where": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "skillsUsed": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "selfCheck": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["gate", "outcome"],
+          "properties": {
+            "gate": {
+              "type": "string",
+              "description": "gate id from validation.yaml"
+            },
+            "outcome": {
+              "enum": ["pass", "fail", "skipped"]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "handback": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["to", "reason", "refs"],
+          "properties": {
+            "to": {
+              "enum": ["solution-architect", "product-analyst", "designer"]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "AC ids, endpoint paths, schema names, rule ids"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "openQuestions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "questions": {
+        "type": "array",
+        "description": "Questions to the product owner instead of deciding a product question yourself. With status needs_input the run stops and waits for the answers; with completed they become part of the approval of the task.",
+        "items": {
+          "type": "object",
+          "required": ["id", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^Q-[0-9]+$"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 10
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Suggested answers; the person may answer in their own words"
+            }
+          }
+        }
+      },
+      "checkDefects": {
+        "type": "array",
+        "description": "A finding of a gate you are sure is wrong for your change (a defect of the check, not of your code), with evidence. A person decides: waive it, or send you back to fix the code.",
+        "items": {
+          "type": "object",
+          "required": ["gate", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "gate": {
+              "type": "string"
+            },
+            "rule": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        }
+      }
+    }
+  }
+}

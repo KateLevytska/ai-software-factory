@@ -1,0 +1,50 @@
+<div
+  class="flex flex-col overflow-hidden rounded-md border border-border bg-mock-surface font-mock-body text-body-sm text-mock-neutral"
+  data-mockup
+>
+  <header class="flex items-center justify-between gap-3 border-b border-border px-4 py-3">
+    @if (logoUrl(); as logo) {
+      <fc-image-preview class="h-8 w-40 bg-left" data-mock-logo [url]="logo" [label]="name()" />
+    } @else {
+      <span class="font-mock-heading font-medium text-mock-primary">{{ name() }}</span>
+    }
+    <nav class="flex gap-3">
+      @for (item of text.nav; track item) {
+        <span [class.text-mock-primary]="$last">{{ item }}</span>
+      }
+    </nav>
+  </header>
+  <section class="flex flex-col gap-3 px-4 py-5">
+    <h5 class="font-mock-heading text-lead font-medium text-mock-primary">{{ text.title }}</h5>
+    <p>{{ text.lead }}</p>
+    <div class="flex flex-wrap items-end gap-2">
+      <span class="flex flex-col gap-1">
+        <span class="text-text-tertiary">{{ text.checkIn }}</span>
+        <span class="rounded-md border-2 border-mock-primary px-3 py-1.5">{{
+          text.checkInValue
+        }}</span>
+      </span>
+      <span
+        class="rounded-md bg-mock-primary px-4 py-1.5 font-medium text-mock-on-primary"
+        data-mock-button
+        >{{ text.search }}</span
+      >
+      <span class="rounded-md border border-mock-accent px-4 py-1.5 text-mock-accent">{{
+        text.details
+      }}</span>
+    </div>
+    <article class="flex items-center justify-between gap-3 rounded-md border border-border p-3">
+      <span class="flex flex-col gap-1">
+        <span class="font-mock-heading font-medium">{{ text.room }}</span>
+        <span class="self-start rounded-full bg-mock-success px-2 py-0.5 text-mock-on-primary">{{
+          text.confirmed
+        }}</span>
+      </span>
+      <span class="flex flex-col items-end">
+        <span class="text-lead font-medium text-mock-accent">{{ text.price }}</span>
+        <span class="text-text-tertiary">{{ text.perStay }}</span>
+      </span>
+    </article>
+  </section>
+  <footer class="bg-mock-neutral px-4 py-2 text-mock-on-primary">{{ text.footer }}</footer>
+</div>

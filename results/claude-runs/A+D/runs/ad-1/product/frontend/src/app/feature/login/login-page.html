@@ -1,0 +1,39 @@
+<ht-auth-layout [eyebrow]="text.eyebrow" [heading]="text.title">
+  <form class="flex flex-col gap-4" novalidate (submit)="$event.preventDefault(); signIn()">
+    <ht-text-field
+      [formField]="loginForm.email"
+      [type]="fieldType.Email"
+      [label]="text.email"
+      [hint]="emailHint"
+      autocomplete="email"
+    />
+    <ht-password-field
+      [formField]="loginForm.password"
+      [label]="text.password"
+      autocomplete="current-password"
+    />
+    @if (request.message(); as message) {
+      <p class="text-danger" role="alert">{{ message }}</p>
+    }
+    <p-button
+      type="submit"
+      [label]="text.submit"
+      [loading]="request.busy()"
+      [disabled]="loginForm().invalid() || request.busy()"
+      styleClass="w-full"
+    />
+  </form>
+  <div class="flex flex-col gap-2">
+    <a class="underline" [routerLink]="['/', route.ForgotPassword]">{{ text.forgot }}</a>
+    <p>
+      {{ text.noAccount }}
+      <a
+        class="font-medium underline"
+        [routerLink]="['/', route.Register]"
+        [queryParams]="{ returnUrl: returnUrl() }"
+        >{{ text.register }}</a
+      >
+    </p>
+    <a class="underline" [routerLink]="['/', route.Invitation]">{{ text.invitation }}</a>
+  </div>
+</ht-auth-layout>

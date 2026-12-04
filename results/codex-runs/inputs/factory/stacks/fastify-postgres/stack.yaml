@@ -1,0 +1,70 @@
+# Stack Profile: reusable sub-level of the Project layer (C_project = C_stack ∪ C_local).
+# A project enables it in project.yaml; nothing here is product-specific.
+# Same language as the Factory itself (thesis 3.2: Node.js + TypeScript, shared contract types).
+id: fastify-postgres
+version: 0.1.0
+layer: backend
+description: Node.js 24 HTTP API in TypeScript (run natively with --experimental-transform-types, no build step) on Fastify 5 with TypeBox schemas, Kysely on PostgreSQL 17, Vitest.
+
+versions: # accepted lines; pinned when the stack sandbox is scaffolded
+  node: '^24.11'
+  typescript: '~6.0.0'
+  fastify: '^5.6'
+  '@fastify/swagger': '^9.5'
+  '@sinclair/typebox': '^0.34'
+  kysely: '^0.28'
+  pg: '^8.16'
+  postgresql: '17'
+  vitest: '^4.0'
+  '@vitest/coverage-v8': '^4.0'
+  eslint: '^9.39'
+  typescript-eslint: '^8.46'
+  prettier: '3.10.1'
+  yaml: '^2.8'
+
+paths:
+  root: backend # relative to the product repository; run commands from here
+  src: backend/src
+  tests: backend/test
+  migrations: backend/migrations
+  testFilePattern: '(^|/)test/.+\.test\.ts$' # matched against repository-relative paths
+  coverageInclude: '^src/.+\.ts$' # relative to paths.root; other changed files are not measured
+  coverageExclude: ['^src/server\.ts$'] # as vitest.config.ts coverage.exclude: the process entry point, not tested in-process
+
+scope:
+  # Root-relative files the agent must not change: the configuration it is judged by
+  # and the dependency set (project.yaml: agentsMayInstallPackages: false).
+  protected:
+    - package.json
+    - package-lock.json
+    - tsconfig.json
+    - eslint.config.js
+    - .prettierrc
+    - vitest.config.ts
+    - src/core/product.config.ts # generated from product.variables.yaml by the Factory
+
+commands: # run from paths.root; DATABASE_URL / TEST_DATABASE_URL come from the environment
+  install: npm ci
+  lint: npx eslint .
+  formatCheck: npx prettier --check --no-error-on-unmatched-pattern "src/**/*.ts" "test/**/*.ts" "migrations/**/*.ts" "scripts/**/*.ts"
+  typecheck: npx tsc --noEmit
+  migrate: node --experimental-transform-types scripts/migrate.ts check --test # on the test database: latest, down to zero, latest
+  test: npx vitest run --coverage --coverage.reporter=json --coverage.reporter=text-summary
+  checkConventions: node ${factory.root}/factory/stacks/fastify-postgres/checks/run.mjs
+  checkApiContract: node --experimental-transform-types ${factory.root}/factory/stacks/fastify-postgres/checks/api-contract.mjs --app src/app.ts --contract ${project.contract}
+  run: node --experimental-transform-types --watch src/server.ts
+
+qualityGates:
+  coverageNewFiles: 80 # % lines of files added/modified in a run (paths.coverageInclude)
+  coverageGlobal: 80
+  maxRouteHandlerLines: 25 # a handler reads the validated input, calls one service method and replies
+
+conventions: conventions/README.md # index; one file per section
+skillIndex: be-skill-index
+
+reference:
+  # Engineering reference the conventions were extracted from (documentation only;
+  # agents never read it at runtime).
+  repo: reference-backend
+  stack: FastAPI + MongoDB (motor), RabbitMQ
+  note: Restaurant table booking API. Its layering router → service → repository is kept; storage-level guarantees, error mapping, time zones and ownership checks are rewritten as rules. The rules are stated for this stack, not translated line by line.

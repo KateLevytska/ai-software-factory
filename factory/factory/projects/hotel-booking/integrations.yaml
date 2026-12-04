@@ -1,0 +1,27 @@
+# Add-on integrations of this project (apps/orchestrator/src/integrations). Settings only:
+# secrets come from the environment — RESEND_API_KEY, JIRA_EMAIL, JIRA_API_TOKEN, FIGMA_TOKEN.
+# Pull requests on GitHub are set in project.yaml → repository.remote.
+
+email:
+  enabled: true
+  from: AI Software Factory <factory@example.com>
+  to:
+    - owner@example.com
+  # Task states a person is told about; FactoryPaused is always sent.
+  states: [DONE, FAILED, BLOCKED, WAITING]
+
+jira:
+  enabled: true
+  site: https://your-site.atlassian.net
+  projectKey: HB
+  jql: project = HB AND statusCategory != Done ORDER BY rank
+  # Issue labels factory-role:<role> and factory-kind:<kind> override these.
+  defaultRole: frontend-agent
+  defaultKind: new-routed-screen
+  labelPrefix: factory-
+  # Comment on the issue when imported and when its task is done.
+  writeBack: true
+
+figma:
+  enabled: true
+  scale: 2

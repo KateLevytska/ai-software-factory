@@ -1,0 +1,26 @@
+{
+  "description": "HTTP interceptors: the standard auth/refresh/error set with AppError, or one custom interceptor.",
+  "variants": {
+    "standard": {
+      "dir": "core",
+      "files": "standard",
+      "nameRequired": false,
+      "requires": [
+        "core/auth/session-service/session-service.ts",
+        "core/auth/auth-endpoint.enum.ts",
+        "../environments/environment.ts"
+      ]
+    },
+    "custom": {
+      "dir": "core/http",
+      "files": "custom"
+    }
+  },
+  "defaultVariant": "standard",
+  "forbiddenNameSuffixes": [
+    "-interceptor"
+  ],
+  "next": [
+    "Register once in app.config.ts: provideHttpClient(withInterceptors([...APP_INTERCEPTORS])) from core/http/app-interceptors.ts; a custom interceptor goes into APP_INTERCEPTORS between errorInterceptor and refreshInterceptor (FE-HTTP-01)"
+  ]
+}

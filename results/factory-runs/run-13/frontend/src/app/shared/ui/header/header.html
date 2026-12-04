@@ -1,0 +1,18 @@
+<header class="sticky top-0 z-40 border-b border-border surface-header on-header">
+  <div class="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
+    <ht-brand-logo class="shrink-0" />
+    <nav [attr.aria-label]="text.mainNav" class="ml-4 hidden flex-1 items-center gap-1 nav:flex">
+      <ng-content select="[slot=nav]" />
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <ng-content select="[slot=actions]" />
+      <ht-button
+        [variant]="iconVariant"
+        class="nav:hidden"
+        [ariaLabel]="text.menu"
+        (click)="menuRequested.emit()"
+        ><ht-icon name="bars" slot="icon" class="size-5"
+      /></ht-button>
+    </div>
+  </div>
+</header>

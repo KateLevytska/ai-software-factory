@@ -1,0 +1,100 @@
+
+> hotel-booking-qa-sandbox@0.1.0 test:api
+> playwright test --project=api
+
+
+Running 92 tests using 7 workers
+
+[1/92] [api] › api/b-03-hotels-list.spec.ts:7:1 › B-03 AC-1: a hotel with a room is listed with its price from @BKG-RES-002
+[2/92] [api] › api/b-07-reviews.spec.ts:12:1 › B-07 AC-1: a stay not yet completed cannot be reviewed @BKG-REV-001
+[3/92] [api] › api/b-06-bookings.spec.ts:12:1 › B-06 AC-1: a booking of a free room waits for the hotel @BKG-LC-001
+[4/92] [api] › api/b-05-hotel-page.spec.ts:9:1 › B-05 AC-1: a hotel’s details are read by a visitor @BKG-RES-001
+[5/92] [api] › api/b-08-front-desk.spec.ts:10:1 › B-08 AC-1: a receptionist sees the bookings of their hotel @BKG-DESK-001
+[6/92] [api] › api/b-02-profile.spec.ts:6:1 › B-02 AC-1: the name and the phone change in one save
+[7/92] [api] › api/b-01-accounts.spec.ts:18:1 › B-01 AC-1: registration opens a customer session @BKG-AUTH-002
+[8/92] [api] › api/b-01-accounts.spec.ts:31:1 › B-01 AC-1: an e-mail that has an account is refused
+[9/92] [api] › api/b-02-profile.spec.ts:19:1 › B-02 AC-1: a phone of another format is refused at the field
+[10/92] [api] › api/b-03-hotels-list.spec.ts:21:1 › B-03 AC-1: a hotel without rooms is not listed @BKG-RES-002
+[11/92] [api] › api/b-02-profile.spec.ts:28:1 › B-02 AC-3: a new password needs the current one
+[12/92] [api] › api/b-05-hotel-page.spec.ts:15:1 › B-05 AC-1: an unknown hotel is 404 @BKG-RES-001
+[13/92] [api] › api/b-05-hotel-page.spec.ts:21:1 › B-05 AC-2: a free room is offered with its price per night and for the stay @BKG-RES-001
+[14/92] [api] › api/b-01-accounts.spec.ts:45:3 › B-01 AC-2: registration refuses the malformed e-mail "olena" @BKG-AUTH-002
+[15/92] [api] › api/b-07-reviews.spec.ts:29:1 › B-07 AC-3: stars outside the rating scale are refused @BKG-REV-001
+[16/92] [api] › api/b-01-accounts.spec.ts:56:3 › B-01 AC-2: sign-in refuses the malformed e-mail "olena" @BKG-AUTH-002
+[17/92] [api] › api/b-01-accounts.spec.ts:45:3 › B-01 AC-2: registration refuses the malformed e-mail "olena@" @BKG-AUTH-002
+[18/92] [api] › api/b-01-accounts.spec.ts:56:3 › B-01 AC-2: sign-in refuses the malformed e-mail "olena@" @BKG-AUTH-002
+[19/92] [api] › api/b-06-bookings.spec.ts:31:1 › B-06 AC-2: an overlapping stay of the same room is refused @BKG-INV-001
+[20/92] [api] › api/b-02-profile.spec.ts:38:1 › B-02 AC-3: with the current password the new one signs in
+[21/92] [api] › api/b-01-accounts.spec.ts:45:3 › B-01 AC-2: registration refuses the malformed e-mail "olena@mail" @BKG-AUTH-002
+[22/92] [api] › api/b-03-hotels-list.spec.ts:27:1 › B-03 AC-2: a hotel whose only room is taken for the stay is not listed @BKG-INV-001
+[23/92] [api] › api/b-01-accounts.spec.ts:56:3 › B-01 AC-2: sign-in refuses the malformed e-mail "olena@mail" @BKG-AUTH-002
+[24/92] [api] › api/b-01-accounts.spec.ts:45:3 › B-01 AC-2: registration refuses the malformed e-mail "olena mail@mail.com" @BKG-AUTH-002
+[25/92] [api] › api/b-01-accounts.spec.ts:56:3 › B-01 AC-2: sign-in refuses the malformed e-mail "olena mail@mail.com" @BKG-AUTH-002
+[26/92] [api] › api/b-08-front-desk.spec.ts:23:1 › B-08 AC-1: a booking of another hotel is not found at the desk @BKG-DESK-001 @BKG-AUTH-001
+[27/92] [api] › api/b-01-accounts.spec.ts:65:1 › B-01 AC-3: a password without a digit is refused at the field @BKG-AUTH-003
+[28/92] [api] › api/b-01-accounts.spec.ts:76:1 › B-01 AC-3: a password one past the longest is refused @BKG-AUTH-003
+[29/92] [api] › api/b-05-hotel-page.spec.ts:36:1 › B-05 AC-2: a room smaller than the party is not offered @BKG-INV-002
+[30/92] [api] › api/b-01-accounts.spec.ts:89:3 › B-01 AC-4: a CUSTOMER signs in at the one operation and gets the account's role
+[31/92] [api] › api/b-09-notifications.spec.ts:9:1 › B-09 AC-1: a new booking reaches the hotel’s receptionist in the app @BKG-NTF-001
+[32/92] [api] › api/b-05-hotel-page.spec.ts:49:1 › B-05 AC-4: a stay that starts before today is refused @BKG-INV-003
+[33/92] [api] › api/b-03-hotels-list.spec.ts:40:1 › B-03 AC-2: a party larger than every room lists nothing @BKG-INV-002
+[34/92] [api] › api/b-06-bookings.spec.ts:55:1 › B-06 AC-2: a stay starting on the other’s check-out day is taken @BKG-INV-001
+[35/92] [api] › api/b-01-accounts.spec.ts:89:3 › B-01 AC-4: a RECEPTIONIST signs in at the one operation and gets the account's role
+[36/92] [api] › api/b-10-admin-hotels.spec.ts:12:1 › B-10 AC-1: a hotel keeps its zone and the coordinates of its map link @BKG-RES-003
+[37/92] [api] › api/b-05-hotel-page.spec.ts:61:1 › B-05 AC-4: a stay one night longer than the longest is refused @BKG-INV-003
+[38/92] [api] › api/b-03-hotels-list.spec.ts:53:1 › B-03 AC-3: a price range above the room leaves the hotel out @BKG-RES-002
+[39/92] [api] › api/b-08-front-desk.spec.ts:39:1 › B-08 AC-1: a period keeps only the stays that overlap it @BKG-DESK-001
+[40/92] [api] › api/b-10-admin-hotels.spec.ts:31:1 › B-10 AC-1: an unknown time zone is refused at its field @BKG-RES-003
+[41/92] [api] › api/b-01-accounts.spec.ts:89:3 › B-01 AC-4: a ADMIN signs in at the one operation and gets the account's role
+[42/92] [api] › api/b-06-bookings.spec.ts:76:1 › B-06 AC-2: of five parallel bookings of the same nights exactly one is taken @BKG-INV-001
+[43/92] [api] › api/b-09-notifications.spec.ts:23:1 › B-09 AC-1: a new booking reaches the hotel’s receptionist by e-mail @BKG-NTF-001
+[44/92] [api] › api/b-11-staff.spec.ts:8:1 › B-11 AC-1: an invited receptionist sets a password with the code and signs in @BKG-STAFF-001
+[45/92] [api] › api/b-03-hotels-list.spec.ts:65:1 › B-03 AC-3: an amenity the hotel lacks leaves it out @BKG-RES-002
+[46/92] [api] › api/b-10-admin-hotels.spec.ts:43:1 › B-10 AC-1: a link without a place is refused at its field @BKG-RES-003
+[47/92] [api] › api/b-01-accounts.spec.ts:102:1 › B-01 AC-4: a role sent by the client changes nothing
+[48/92] [api] › api/b-03-hotels-list.spec.ts:76:1 › B-03 AC-7: the destinations name the hotel’s city once it has a room
+[49/92] [api] › api/b-10-admin-hotels.spec.ts:55:1 › B-10 AC-1: the hotel’s receptionist is saved with it @BKG-STAFF-001
+[50/92] [api] › api/b-11-staff.spec.ts:38:1 › B-11 AC-1: a receptionist is not invited without a hotel @BKG-STAFF-001
+[51/92] [api] › api/b-06-bookings.spec.ts:97:1 › B-06 AC-3: a party above the room’s capacity is refused @BKG-INV-002
+[52/92] [api] › api/b-08-front-desk.spec.ts:61:1 › B-08 AC-2: a receptionist confirms an awaiting booking @BKG-LC-001
+[53/92] [api] › api/b-01-accounts.spec.ts:110:1 › B-01 AC-4: a protected operation checks the account, not the client @BKG-AUTH-001
+[54/92] [api] › api/b-12-reports.spec.ts:9:1 › B-12 AC-1: a hotel’s report counts a booking made in the period @BKG-RPT-001
+[55/92] [api] › api/b-11-staff.spec.ts:50:1 › B-11 AC-2: a blocked receptionist is signed out at the next request @BKG-STAFF-001
+[56/92] [api] › api/b-01-accounts.spec.ts:119:1 › B-01 AC-5: a wrong password answers 401 with the attempts left @DEF-SEC-02
+[57/92] [api] › api/b-09-notifications.spec.ts:46:1 › B-09 AC-2: a rejection reaches the customer with its reason @BKG-NTF-001
+[58/92] [api] › api/b-10-admin-hotels.spec.ts:66:1 › B-10 AC-4: a room with a booking not yet over is not deleted @BKG-RES-003
+[59/92] [api] › api/b-06-bookings.spec.ts:115:1 › B-06 AC-4: a stay starting past the booking window is refused @BKG-INV-003
+[60/92] [api] › api/b-01-accounts.spec.ts:134:1 › B-01 AC-6: a refresh token gives a new session once
+[61/92] [api] › api/b-12-reports.spec.ts:33:1 › B-12 AC-1: a receptionist’s confirmation is counted in the staff report @BKG-RPT-001
+[62/92] [api] › api/b-08-front-desk.spec.ts:74:1 › B-08 AC-2: a rejection without a reason is refused @BKG-DESK-001
+[63/92] [api] › api/b-11-staff.spec.ts:65:1 › B-11 AC-2: an unblocked receptionist signs in again @BKG-STAFF-001
+[64/92] [api] › api/b-01-accounts.spec.ts:147:1 › B-01 AC-6: signing out ends the session
+[65/92] [api] › api/b-06-bookings.spec.ts:133:1 › B-06 AC-6: a changed booking waits for the hotel again @BKG-LC-002
+[66/92] [api] › api/b-10-admin-hotels.spec.ts:81:1 › B-10 AC-4: a hotel with a booking not yet over is not deleted @BKG-RES-003
+[67/92] [api] › api/b-01-accounts.spec.ts:154:1 › B-01 AC-7: a forgotten password is reset with the code from the e-mail
+[68/92] [api] › api/b-09-notifications.spec.ts:70:1 › B-09 AC-3: marking all read lowers the unread count to none @BKG-NTF-001
+[69/92] [api] › api/b-06-bookings.spec.ts:159:1 › B-06 AC-7: another customer’s booking is not found @BKG-AUTH-001
+[70/92] [api] › api/b-12-reports.spec.ts:63:1 › B-12 AC-2: a period with nothing in it is empty @BKG-RPT-001
+[71/92] [api] › api/b-08-front-desk.spec.ts:88:1 › B-08 AC-2: a confirmed booking cannot be rejected @BKG-LC-001
+[72/92] [api] › api/b-01-accounts.spec.ts:170:1 › B-01 AC-7: a reset for an unknown e-mail answers the same
+[73/92] [api] › api/b-10-admin-hotels.spec.ts:99:1 › B-10 AC-4: a room without bookings is deleted and offered no more @BKG-RES-003
+[74/92] [api] › api/b-01-accounts.spec.ts:175:1 › B-01 AC-7: a wrong reset code is refused at the field
+[75/92] [api] › api/b-11-staff.spec.ts:86:1 › B-11 AC-3: an archived account is listed in the archive only @BKG-STAFF-001
+[76/92] [api] › api/b-12-reports.spec.ts:77:1 › B-12 AC-3: a period ending after today is refused @BKG-RPT-001
+[77/92] [api] › api/b-09-notifications.spec.ts:96:1 › B-09 AC-3: another user’s notification cannot be marked @BKG-NTF-001 @BKG-AUTH-001
+[78/92] [api] › api/cors.spec.ts:14:3 › B-01 AC-4: the web client may send PUT to the profile
+[79/92] [api] › api/cors.spec.ts:14:3 › B-01 AC-4: the web client may send PUT to a booking
+[80/92] [api] › api/b-10-admin-hotels.spec.ts:113:1 › B-10 AC-5: a customer cannot add a hotel @BKG-AUTH-001
+[81/92] [api] › api/cors.spec.ts:14:3 › B-01 AC-4: the web client may send DELETE to a room
+[82/92] [api] › api/cors.spec.ts:14:3 › B-01 AC-4: the web client may send POST to the bookings
+[83/92] [api] › api/b-06-bookings.spec.ts:175:1 › B-06 AC-8: a cancelled booking keeps its record and frees its nights @BKG-LC-001
+[84/92] [api] › api/b-12-reports.spec.ts:87:1 › B-12 AC-3: a receptionist cannot build reports @BKG-RPT-001
+[85/92] [api] › api/b-11-staff.spec.ts:110:1 › B-11 AC-4: an admin cannot block themselves @BKG-STAFF-001
+[86/92] [api] › api/b-08-front-desk.spec.ts:103:1 › B-08 AC-3: a change by the desk keeps the booking confirmed @BKG-LC-002
+[87/92] [api] › api/b-11-staff.spec.ts:119:1 › B-11 AC-4: a batch with one broken rule changes nothing @BKG-STAFF-001
+[88/92] [api] › api/b-09-notifications.spec.ts:119:1 › B-09 AC-4: an admin has no notifications @BKG-NTF-001
+[89/92] [api] › api/b-08-front-desk.spec.ts:127:1 › B-08 AC-4: a booking for a visitor starts confirmed @BKG-DESK-001
+[90/92] [api] › api/b-11-staff.spec.ts:134:1 › B-11 AC-5: a receptionist cannot manage staff @BKG-STAFF-001
+[91/92] [api] › api/b-08-front-desk.spec.ts:148:1 › B-08 AC-4: a booking for a customer by e-mail is theirs @BKG-DESK-001 @BKG-AUTH-001
+[92/92] [api] › api/b-08-front-desk.spec.ts:171:1 › B-08 AC-4: the desk cannot book a room of another hotel @BKG-DESK-001
+  92 passed (2.2s)

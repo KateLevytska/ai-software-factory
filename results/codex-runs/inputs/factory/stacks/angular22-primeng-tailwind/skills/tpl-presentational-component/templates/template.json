@@ -1,0 +1,14 @@
+{
+  "description": "Presentational component: inputs in, outputs out, no data services.",
+  "variants": {
+    "feature": "feature/__feature__/components/__name__",
+    "shared": "shared/ui/__name__"
+  },
+  "defaultVariant": "feature",
+  "forbiddenNameSuffixes": ["-component", "-page"],
+  "checkReservedClassName": true,
+  "next": [
+    "Declare inputs with input()/input.required<T>() and outputs with output<T>() (FE-COMP-03)",
+    "Use it from the page as <__prefix__-__name__ /> and add AC tests to __name__.spec.ts"
+  ]
+}

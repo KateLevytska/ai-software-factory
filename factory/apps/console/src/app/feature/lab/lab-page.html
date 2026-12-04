@@ -1,0 +1,71 @@
+<header class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+  <div class="flex max-w-3xl flex-col gap-1">
+    <h1 class="text-title font-medium">{{ text.title }}</h1>
+    <p class="text-text-secondary">{{ text.lead }}</p>
+  </div>
+  <fc-mode-switch [mode]="mode()" (changed)="setMode($event)" />
+</header>
+
+@if (error()) {
+  <p class="rounded-lg bg-error-soft p-4" role="alert">{{ error() }}</p>
+}
+
+<p class="rounded-lg bg-warning-soft p-4 text-body-sm" role="status" [class.hidden]="!isAuto()">
+  {{ text.manualHint }}
+</p>
+
+@if (view(); as lab) {
+  <fc-lab-launcher
+    [agents]="lab.agents"
+    [tasks]="tasks()"
+    [experiments]="lab.experiments"
+    (launched)="launch($event)"
+  />
+
+  <section class="flex flex-col gap-4">
+    <h2 class="text-lead font-medium">{{ text.experiments }}</h2>
+    @for (group of groups(); track group.key) {
+      <section class="flex flex-col gap-3" [attr.data-lab-group]="group.key">
+        <h3 class="font-medium text-text-secondary">{{ group.title }}</h3>
+        @for (card of group.cards; track card.id) {
+          @if (planOf()[card.id]; as plan) {
+            <p class="flex flex-wrap items-center gap-2 text-body-sm" [attr.data-lab-plan-of]="card.id">
+              <span class="font-medium">{{ text.autopilot }}</span>
+              <span>{{ plan.review ? text.planReview : '' }} {{ plan.qa ? text.planQa : '' }}</span>
+              <span class="rounded-md border border-border px-2 py-0.5">{{ plan.stage }} · {{ plan.status }}</span>
+              @if (plan.note) {
+                <span class="text-text-secondary">{{ plan.note }}</span>
+              }
+              @if (plan.status === 'running') {
+                <button type="button" class="text-text-secondary underline" (click)="stopPlan(card.id)">{{ text.stopPlan }}</button>
+              }
+            </p>
+          }
+          <fc-experiment-card
+            [card]="card"
+            [draftPrompt]="drafts()[card.id] ?? null"
+            [version]="version()"
+            (next)="runNext(card.id, $event)"
+            (stopped)="stop(card.id)"
+            (promptRequested)="showPrompt(card.id, $event)"
+            (promptDismissed)="dismissPrompt(card.id)"
+            (incorrect)="judge($event.runId, $event)"
+            (served)="serve(card.id, $event)"
+            [baseOptions]="baseOptions()"
+            (adopted)="adopt(card.id, card.draft?.role ?? null, $event)"
+            (deleted)="remove(card.id)"
+          />
+        }
+      </section>
+    } @empty {
+      <p class="rounded-lg bg-canvas-muted p-4 text-text-secondary">{{ text.empty }}</p>
+    }
+  </section>
+
+  <fc-agent-analytics [agents]="lab.analytics.agents" [urls]="analyticsUrls" />
+  <fc-review-cases [entries]="lab.reviewCases" />
+} @else if (failed()) {
+  <p class="rounded-lg bg-error-soft p-4" role="alert">{{ text.unreachable }}</p>
+} @else {
+  <p class="text-text-secondary">{{ text.loading }}</p>
+}

@@ -1,0 +1,7 @@
+<div class="flex min-w-0 flex-col gap-1">
+  <p class="font-heading text-lead text-text"><ng-content select="[slot=title]" /></p>
+  <p class="flex items-center gap-1.5 text-body-sm text-text-secondary">
+    <ht-icon name="map-marker" class="size-4" /><ng-content select="[slot=place]" />
+  </p>
+  <ng-content />
+</div>

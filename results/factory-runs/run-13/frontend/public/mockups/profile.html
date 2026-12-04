@@ -1,0 +1,419 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Мій профіль</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <img slot="photo" src="/brand/profile-background.webp" alt="" />
+        <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. Loaded, a customer: the photo, the name with the role, the e-mail with its state, the data -->
+          <section id="loaded" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · завантажено, клієнт із фото (його бронювання — під карткою, макет my-bookings)
+            </p>
+            <ht-page-head>
+              <h1 slot="title" class="font-heading text-title text-text">Мій профіль</h1>
+            </ht-page-head>
+            <ht-profile-card>
+              <ht-avatar slot="photo" variant="photo"></ht-avatar>
+              <ht-account-row>
+                <span slot="label">Електронна пошта</span>
+                <data value="email">olena@mail.com</data>
+                <ht-badge slot="state" variant="success">Email підтверджено</ht-badge>
+                <ht-button slot="action" variant="secondary" aria-label="Змінити електронну пошту"
+                  >Змінити</ht-button
+                >
+              </ht-account-row>
+              <form novalidate class="flex flex-col gap-1">
+                <h3 class="font-heading text-lead text-text">Особисті дані</h3>
+                <ht-name-fields></ht-name-fields>
+                <div class="sm:max-w-sm">
+                  <ht-text-field type="tel">
+                    <span slot="label">Телефон</span>
+                    <span slot="hint">наприклад, +380501234567</span>
+                  </ht-text-field>
+                </div>
+                <ht-account-row>
+                  <span slot="label">Пароль</span>
+                  <span aria-label="Пароль приховано">••••••••</span>
+                  <ht-button slot="action" variant="secondary" aria-label="Змінити пароль"
+                    >Змінити</ht-button
+                  >
+                </ht-account-row>
+                <div class="flex justify-end">
+                  <ht-button variant="primary" type="submit">Зберегти</ht-button>
+                </div>
+              </form>
+            </ht-profile-card>
+          </section>
+
+          <!-- 2. A receptionist: the initials instead of a photo, no bookings below -->
+          <section id="staff" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · рецепціоніст (так само адміністратор): ініціали замість фото, без бронювань
+            </p>
+            <ht-profile-card>
+              <ht-avatar slot="photo"></ht-avatar>
+              <data slot="name" value="fullName">Марія Коваль</data>
+              <data slot="role" value="role">Рецепціоніст</data>
+              <ht-account-row>
+                <span slot="label">Електронна пошта</span>
+                <data value="email">maria@hotel.ua</data>
+                <ht-badge slot="state" variant="success">Email підтверджено</ht-badge>
+                <ht-button slot="action" variant="secondary" aria-label="Змінити електронну пошту"
+                  >Змінити</ht-button
+                >
+              </ht-account-row>
+              <form novalidate class="flex flex-col gap-1">
+                <h3 class="font-heading text-lead text-text">Особисті дані</h3>
+                <ht-name-fields></ht-name-fields>
+                <div class="sm:max-w-sm">
+                  <ht-text-field type="tel">
+                    <span slot="label">Телефон</span>
+                    <span slot="hint">наприклад, +380501234567</span>
+                  </ht-text-field>
+                </div>
+                <ht-account-row>
+                  <span slot="label">Пароль</span>
+                  <span aria-label="Пароль приховано">••••••••</span>
+                  <ht-button slot="action" variant="secondary" aria-label="Змінити пароль"
+                    >Змінити</ht-button
+                  >
+                </ht-account-row>
+                <div class="flex justify-end">
+                  <ht-button variant="primary" type="submit">Зберегти</ht-button>
+                </div>
+              </form>
+            </ht-profile-card>
+          </section>
+
+          <!-- 3. Field errors: nothing is sent, the action is off; an e-mail not yet confirmed -->
+          <section id="field-error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · помилки біля полів (запит не надсилається), e-mail ще не підтверджено; у
+              прототипі поле не показує введене значення
+            </p>
+            <ht-profile-card>
+              <ht-avatar slot="photo" variant="photo"></ht-avatar>
+              <ht-account-row>
+                <span slot="label">Електронна пошта</span>
+                <data value="email">olena@mail.com</data>
+                <ht-badge slot="state">Не підтверджено</ht-badge>
+                <ht-button slot="action" variant="secondary" aria-label="Змінити електронну пошту"
+                  >Змінити</ht-button
+                >
+              </ht-account-row>
+              <form novalidate class="flex flex-col gap-1">
+                <h3 class="font-heading text-lead text-text">Особисті дані</h3>
+                <ht-name-fields variant="first-invalid"></ht-name-fields>
+                <div class="sm:max-w-sm">
+                  <ht-text-field type="tel" aria-invalid="true">
+                    <span slot="label">Телефон</span>
+                    <span slot="error">Телефон у форматі +380XXXXXXXXX</span>
+                  </ht-text-field>
+                </div>
+                <ht-account-row>
+                  <span slot="label">Пароль</span>
+                  <span aria-label="Пароль приховано">••••••••</span>
+                  <ht-button slot="action" variant="secondary" aria-label="Змінити пароль"
+                    >Змінити</ht-button
+                  >
+                </ht-account-row>
+                <div class="flex justify-end">
+                  <ht-button variant="primary" type="submit" disabled>Зберегти</ht-button>
+                </div>
+              </form>
+            </ht-profile-card>
+          </section>
+
+          <!-- 4. Saving: the action is busy and disabled, a second press sends nothing -->
+          <section id="saving" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · дані зберігаються
+            </p>
+            <ht-profile-card>
+              <ht-avatar slot="photo" variant="photo"></ht-avatar>
+              <form novalidate class="flex flex-col gap-1">
+                <h3 class="font-heading text-lead text-text">Особисті дані</h3>
+                <ht-name-fields></ht-name-fields>
+                <div class="flex justify-end">
+                  <ht-button variant="primary" type="submit" aria-busy="true" disabled
+                    ><ht-icon name="spinner" slot="icon" class="size-4"></ht-icon
+                    >Зберегти</ht-button
+                  >
+                </div>
+              </form>
+            </ht-profile-card>
+          </section>
+
+          <!-- 5. Saved: a toast; the header already shows the new name -->
+          <section id="saved" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · збережено (тост; ім'я в шапці вже нове)
+            </p>
+            <ht-toast>
+              <span slot="title">Дані збережено</span>
+              Ім'я, прізвище й телефон оновлено.
+            </ht-toast>
+          </section>
+
+          <!-- 6. Photo errors: the reason at the photo, with the limit -->
+          <section id="photo-error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · фото завелике (причина біля фото, з обмеженням)
+            </p>
+            <ht-profile-card>
+              <ht-avatar slot="photo" variant="photo"></ht-avatar>
+              <p slot="photo-error" role="alert" class="text-body-sm text-danger">
+                Фото до <data value="photoLimit">2 МБ</data> — оберіть менше або зменште його
+              </p>
+              <ht-account-row>
+                <span slot="label">Електронна пошта</span>
+                <data value="email">olena@mail.com</data>
+                <ht-badge slot="state" variant="success">Email підтверджено</ht-badge>
+              </ht-account-row>
+            </ht-profile-card>
+          </section>
+
+          <section id="photo-error-type" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · фото іншого типу (причина біля фото)
+            </p>
+            <ht-profile-card>
+              <ht-avatar slot="photo"></ht-avatar>
+              <p slot="photo-error" role="alert" class="text-body-sm text-danger">
+                Фото має бути у форматі JPG, PNG або WebP — оберіть інший файл
+              </p>
+              <ht-account-row>
+                <span slot="label">Електронна пошта</span>
+                <data value="email">olena@mail.com</data>
+                <ht-badge slot="state" variant="success">Email підтверджено</ht-badge>
+              </ht-account-row>
+            </ht-profile-card>
+          </section>
+
+          <!-- 7. Loading and a failed read -->
+          <section id="loading" class="flex min-h-64 flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · завантаження (прелоадер сторінки)
+            </p>
+            <ht-preloader></ht-preloader>
+          </section>
+
+          <section id="error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · не вдалося завантажити профіль
+            </p>
+            <ht-error-state>
+              <span slot="title">Не вдалося завантажити профіль</span>
+              Перевірте з'єднання й повторіть спробу.
+            </ht-error-state>
+          </section>
+
+          <!-- 8. The change of e-mail: the new e-mail, then the code sent to it -->
+          <section id="dialog-email" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · зміна e-mail, крок 1: нова адреса
+            </p>
+            <ht-dialog>
+              <span slot="title">Змінити e-mail</span>
+              <p class="text-text-secondary">
+                Надішлемо код на нову адресу. Поки ви його не введете, e-mail не зміниться.
+              </p>
+              <ht-text-field>
+                <span slot="label">Нова електронна пошта</span>
+              </ht-text-field>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary">Надіслати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-email-error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · e-mail не у форматі (запит не надсилається)
+            </p>
+            <ht-dialog>
+              <span slot="title">Змінити e-mail</span>
+              <p class="text-text-secondary">
+                Надішлемо код на нову адресу. Поки ви його не введете, e-mail не зміниться.
+              </p>
+              <ht-text-field aria-invalid="true">
+                <span slot="label">Нова електронна пошта</span>
+                <span slot="error">Вкажіть e-mail у форматі username@domain.com</span>
+              </ht-text-field>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Надіслати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-email-taken" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · на цей e-mail уже є обліковий запис (409, причина біля поля)
+            </p>
+            <ht-dialog>
+              <span slot="title">Змінити e-mail</span>
+              <p class="text-text-secondary">
+                Надішлемо код на нову адресу. Поки ви його не введете, e-mail не зміниться.
+              </p>
+              <ht-text-field aria-invalid="true">
+                <span slot="label">Нова електронна пошта</span>
+                <span slot="error">На цю пошту вже є обліковий запис — вкажіть іншу</span>
+              </ht-text-field>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary">Надіслати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-email-code" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · зміна e-mail, крок 2: код (названо адресу, на яку його надіслано)
+            </p>
+            <ht-dialog>
+              <span slot="title">Введіть код</span>
+              <ht-code-step>
+                <span slot="hint"
+                  >Код з 6 цифр надіслано на <data value="newEmail">olena.new@mail.com</data></span
+                >
+              </ht-code-step>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Змінити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-email-code-new" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · запрошено новий код (попередній більше не діє)
+            </p>
+            <ht-dialog>
+              <span slot="title">Введіть код</span>
+              <ht-code-step>
+                <ht-alert slot="notice" variant="info">
+                  <span slot="title">Новий код надіслано</span>
+                  Лист із новим кодом надіслано на <data value="newEmail">olena.new@mail.com</data>.
+                  Попередній код більше не діє.
+                </ht-alert>
+                <span slot="hint"
+                  >Код з 6 цифр надіслано на <data value="newEmail">olena.new@mail.com</data></span
+                >
+              </ht-code-step>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Змінити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-email-code-wrong" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · невірний або застарілий код (причина біля коду)
+            </p>
+            <ht-dialog>
+              <span slot="title">Введіть код</span>
+              <ht-code-step aria-invalid="true">
+                <span slot="error">Код невірний або застарілий — запросіть новий</span>
+              </ht-code-step>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary">Змінити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="email-changed" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · e-mail змінено (тост; профіль і меню користувача показують нову адресу)
+            </p>
+            <ht-toast>
+              <span slot="title">E-mail змінено</span>
+              Тепер ви входите з адресою <data value="newEmail">olena.new@mail.com</data>.
+            </ht-toast>
+          </section>
+
+          <!-- 9. The change of password: the current one, the new one with its requirements, its confirmation -->
+          <section id="dialog-password" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · зміна пароля
+            </p>
+            <ht-dialog>
+              <span slot="title">Змінити пароль</span>
+              <ht-password-field>
+                <span slot="label">Поточний пароль</span>
+              </ht-password-field>
+              <ht-new-password>
+                <span slot="label">Новий пароль</span>
+              </ht-new-password>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Змінити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-password-wrong" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · поточний пароль невірний (422, причина біля поля)
+            </p>
+            <ht-dialog>
+              <span slot="title">Змінити пароль</span>
+              <ht-password-field aria-invalid="true">
+                <span slot="label">Поточний пароль</span>
+                <span slot="error"
+                  >Поточний пароль невірний — перевірте його й спробуйте ще раз</span
+                >
+              </ht-password-field>
+              <ht-new-password>
+                <span slot="label">Новий пароль</span>
+              </ht-new-password>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary">Змінити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-password-weak" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · новий пароль не відповідає вимогам
+            </p>
+            <ht-dialog>
+              <span slot="title">Змінити пароль</span>
+              <ht-password-field>
+                <span slot="label">Поточний пароль</span>
+              </ht-password-field>
+              <ht-new-password variant="weak">
+                <span slot="label">Новий пароль</span>
+              </ht-new-password>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Змінити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-password-mismatch" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · підтвердження не збігається з новим паролем
+            </p>
+            <ht-dialog>
+              <span slot="title">Змінити пароль</span>
+              <ht-password-field>
+                <span slot="label">Поточний пароль</span>
+              </ht-password-field>
+              <ht-new-password variant="mismatch">
+                <span slot="label">Новий пароль</span>
+              </ht-new-password>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Змінити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="password-changed" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · пароль змінено (тост)
+            </p>
+            <ht-toast>
+              <span slot="title">Пароль змінено</span>
+              Новий пароль уже діє.
+            </ht-toast>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

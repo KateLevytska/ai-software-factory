@@ -1,0 +1,58 @@
+@let figures = totals();
+<dl class="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
+  <div class="flex flex-col gap-1 rounded-lg border border-border bg-canvas p-4">
+    <dt class="text-body-sm text-text-secondary">{{ text.tasks }}</dt>
+    <dd class="text-subtitle font-medium" data-kpi="tasks">
+      {{ figures.done }} / {{ figures.tasks }}
+    </dd>
+    <progress
+      class="h-1.5 w-full accent-accent"
+      max="100"
+      [value]="progress()"
+      [attr.aria-label]="text.tasks"
+    ></progress>
+  </div>
+  <div class="flex flex-col gap-1 rounded-lg border border-border bg-canvas p-4">
+    <dt class="text-body-sm text-text-secondary">{{ text.runs }}</dt>
+    <dd class="text-subtitle font-medium" data-kpi="runs">{{ figures.runs }}</dd>
+  </div>
+  <div class="flex flex-col gap-1 rounded-lg border border-border bg-canvas p-4">
+    <dt class="text-body-sm text-text-secondary">{{ text.reworks }}</dt>
+    <dd class="text-subtitle font-medium" data-kpi="reworks">{{ figures.reworks }}</dd>
+  </div>
+  <div class="flex flex-col gap-1 rounded-lg border border-border bg-canvas p-4">
+    <dt class="text-body-sm text-text-secondary">{{ text.human }}</dt>
+    <dd class="text-subtitle font-medium" data-kpi="human">
+      {{ figures.approvals + figures.interventions }}
+    </dd>
+    <dd class="text-body-sm text-text-tertiary" data-kpi="human-split">
+      {{ figures.approvals }} {{ text.approvals }} · {{ figures.answers }} {{ text.answers }} ·
+      {{ figures.interventions }} {{ text.corrections }}
+    </dd>
+  </div>
+  <div class="flex flex-col gap-1 rounded-lg border border-border bg-canvas p-4">
+    <dt class="text-body-sm text-text-secondary">{{ text.tokens }}</dt>
+    <dd class="text-lead font-medium tabular-nums" data-kpi="tokens">
+      {{ figures.inputTokens | number }} / {{ figures.outputTokens | number }}
+    </dd>
+  </div>
+  <div class="flex flex-col gap-1 rounded-lg border border-border bg-canvas p-4">
+    <dt class="text-body-sm text-text-secondary">{{ text.cost }}</dt>
+    <dd class="text-subtitle font-medium tabular-nums" data-kpi="cost">
+      ${{ figures.costUsd | number: '1.2-3' }}
+    </dd>
+    <dd class="text-body-sm text-text-tertiary" data-kpi="billing">{{ billing() }}</dd>
+  </div>
+  <div class="flex flex-col gap-1 rounded-lg border border-border bg-canvas p-4">
+    <dt class="text-body-sm text-text-secondary">{{ text.time }}</dt>
+    @if (time(); as time) {
+      <dd class="text-subtitle font-medium tabular-nums" data-kpi="time">{{ time.work }}</dd>
+      <dd class="text-body-sm text-text-tertiary" data-kpi="time-split">
+        {{ text.sinceStart }} {{ time.elapsed }} · {{ text.agents }} {{ time.agents }} ·
+        {{ text.checks }} {{ time.checks }} · {{ text.waitingForYou }} {{ time.human }}
+      </dd>
+    } @else {
+      <dd class="text-subtitle font-medium" data-kpi="time">—</dd>
+    }
+  </div>
+</dl>

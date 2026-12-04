@@ -1,0 +1,58 @@
+# Gates the Quality Service runs before an analyst task may leave VALIDATING.
+# The analyst produces artifacts, not code: the gates are consistency checks of
+# its structured result against the domain package, the project's stack
+# profiles and the approved baseline (thesis 2.4.1: completeness, consistency).
+# `kinds` limits a gate to the kinds of task it applies to.
+version: 0.1.0
+role: product-analyst
+
+scope:
+  roots:
+    - docs/product
+
+gates:
+  - id: output-contract
+    kind: schema
+    description: Agent result is valid against io-contract.json#/output
+    blocking: true
+
+  - id: spec-completeness
+    kind: consistency
+    description: Every domain rule is relied on by a use case or excluded with a reason; use cases have actors and acceptance statements
+    kinds:
+      - Product specification
+      - Requirement clarification
+    blocking: true
+
+  - id: backlog-graph
+    kind: consistency
+    description: Proposed tasks use enabled roles, skill-index kinds and known rules, and form an acyclic dependency graph
+    kinds:
+      - Backlog decomposition
+      - Task brief
+    blocking: true
+
+  - id: backlog-coverage
+    kind: consistency
+    description: Every use case, contract operation and relied-on rule of the approved baseline is delivered by a task
+    kinds:
+      - Backlog decomposition
+    blocking: true
+
+  - id: ac-testability
+    kind: consistency
+    description: Acceptance statements name observable outcomes, not words a test cannot check
+    blocking: true
+
+  - id: question-scope
+    kind: consistency
+    description: Questions to the product owner are business questions; none asks about a decided factory default (skill factory-defaults)
+    blocking: true
+
+  - id: scope
+    kind: diff
+    description: Only docs/product/ changes
+    blocking: true
+
+onFailure:
+  maxAutoRework: 2

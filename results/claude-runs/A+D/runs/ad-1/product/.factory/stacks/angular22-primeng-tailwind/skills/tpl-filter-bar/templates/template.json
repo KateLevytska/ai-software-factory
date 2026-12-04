@@ -1,0 +1,25 @@
+{
+  "description": "A search of items on a photo page (pattern resource-details: the units of a resource, e.g. a hotel's rooms): a filter bar on a 70 % opaque card — its fields in one row with the search button at the end from lg, one column on phones — and the media card of each result, which opens the result's details.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "Lay out the search form: <form (submit)=\"…\"><__prefix__-filter-bar> one field per filter (the shared fields, a p-datepicker per date, a p-select per choice), the submit button marked filterAction </__prefix__-filter-bar></form>",
+    "One <__prefix__-media-card [heading]=\"…\" [photo]=\"…\" [openable]=\"true\" (opened)=\"…\"> per result; its facts as content, its price and action in an element marked cardAside",
+    "Results: a heading with the count, and loading, empty and failed states as for any list (fe-ui-patterns)"
+  ],
+  "keepExisting": [
+    "shared/ui/media-card/media-card.ts",
+    "shared/ui/media-card/media-card.html",
+    "shared/ui/media-card/media-card.spec.ts",
+    "shared/ui/cover-photo/cover-photo.ts",
+    "shared/ui/cover-photo/cover-photo.html",
+    "shared/ui/cover-photo/cover-photo.spec.ts",
+    "shared/ui/cover-photo/photo-focus.enum.ts"
+  ]
+}

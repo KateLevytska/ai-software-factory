@@ -1,0 +1,98 @@
+@let st = status();
+<header class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+  <div class="flex flex-col gap-1">
+    <h1 class="text-title font-medium">{{ text.title }}</h1>
+    <p class="text-text-secondary">{{ text.lead }}</p>
+    @if (st?.revision; as revision) {
+      <p class="text-body-sm text-text-tertiary">
+        {{ text.revision }} <code>{{ revision }}</code>
+      </p>
+    }
+  </div>
+  @if (st?.available && allStopped()) {
+    <p-button
+      type="button"
+      [label]="text.startAll"
+      [disabled]="busy()"
+      (onClick)="runCommand(action.Start)"
+    />
+  }
+</header>
+
+@if (error()) {
+  <p class="rounded-lg bg-error-soft p-4" role="alert">{{ error() }}</p>
+}
+
+<fc-brand-assets [assets]="assets()" [failed]="assetError()" (added)="upload($event)" />
+
+@if (st && !st.available) {
+  <p class="rounded-lg bg-info-soft p-4">{{ text.unavailable }}</p>
+} @else if (st) {
+  <section class="flex flex-col gap-3" [attr.aria-label]="text.site">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-lead font-medium">{{ text.site }}</h2>
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="flex rounded-md border border-border" role="group">
+          @for (viewportOption of viewportOptions; track viewportOption) {
+            <button
+              type="button"
+              class="px-3 py-1 text-body-sm"
+              [class.bg-canvas-muted]="viewport() === viewportOption"
+              [attr.aria-pressed]="viewport() === viewportOption"
+              (click)="viewport.set(viewportOption)"
+            >
+              {{ text.viewports[viewportOption] }}
+            </button>
+          }
+        </div>
+        <p-button
+          type="button"
+          severity="secondary"
+          [text]="true"
+          [label]="text.reload"
+          [disabled]="!frameUrl()"
+          (onClick)="reload()"
+        />
+        <a
+          class="text-body-sm text-link"
+          target="_blank"
+          rel="noopener"
+          [class.hidden]="!frontend()"
+          [href]="frontend()?.url ?? ''"
+          >{{ text.openTab }}</a
+        >
+      </div>
+    </div>
+    <div class="flex justify-center rounded-lg border border-border bg-canvas-muted p-2">
+      <fc-site-frame
+        [frameClass]="'h-160 rounded-md border border-border bg-canvas ' + viewports[viewport()]"
+        [url]="frameUrl()"
+        [title]="text.frameTitle"
+      >
+        <p class="flex h-64 items-center p-4 text-center text-text-secondary">
+          @switch (frontend()?.state) {
+            @case ('starting') {
+              {{ text.siteStarting }}
+            }
+            @case ('failed') {
+              {{ text.siteFailed }}
+            }
+            @default {
+              {{ text.siteIdle }}
+            }
+          }
+        </p>
+      </fc-site-frame>
+    </div>
+  </section>
+
+  <div class="grid grid-cols-1 gap-6 xl:grid-cols-2">
+    @for (card of cards(); track card.service.name) {
+      <fc-preview-server
+        [server]="card"
+        [busy]="busy()"
+        (commanded)="runCommand($event, card.service.name)"
+      />
+    }
+  </div>
+}

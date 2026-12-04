@@ -1,0 +1,12 @@
+<form
+  role="search"
+  class="flex flex-col gap-3 max-lg:bg-canvas max-lg:p-4 max-lg:on-canvas lg:flex-row lg:flex-wrap lg:items-start"
+  (submit)="submit($event)"
+>
+  <div class="min-w-0 lg:flex-2 lg:basis-56"><ng-content select="[slot=dates]" /></div>
+  <ng-content select="[slot=hotel]" />
+  <div class="min-w-0 lg:flex-1 lg:basis-40"><ng-content select="[slot=room]" /></div>
+  <div class="min-w-0 lg:flex-1 lg:basis-40"><ng-content select="[slot=states]" /></div>
+  <div class="min-w-0 lg:flex-2 lg:basis-48"><ng-content select="[slot=guest]" /></div>
+  <ng-content select="[slot=action]" />
+</form>

@@ -1,0 +1,63 @@
+# Stack Profile: reusable sub-level of the Project layer (C_project = C_stack ∪ C_local).
+# A project enables it in project.yaml; nothing here is product-specific.
+id: fastapi-postgres
+version: 0.1.0
+layer: backend
+description: Python 3.13 HTTP API on FastAPI with async SQLAlchemy 2 on PostgreSQL 17, Alembic migrations, Pydantic v2, pytest.
+
+versions: # accepted lines; pinned when the stack sandbox is scaffolded
+  python: '~3.13'
+  fastapi: '~0.120'
+  pydantic: '^2.12'
+  pydantic-settings: '^2.11'
+  sqlalchemy: '~2.0'
+  asyncpg: '~0.30'
+  alembic: '~1.17'
+  postgresql: '17'
+  pytest: '^8.4'
+  pytest-asyncio: '^1.2'
+  pytest-cov: '^7.0'
+  httpx: '~0.28'
+  ruff: '~0.14'
+  mypy: '~1.18'
+
+paths:
+  root: backend # relative to the product repository; run commands from here
+  app: backend/app
+  tests: backend/tests
+  migrations: backend/migrations/versions
+  testFilePattern: '(^|/)test_[^/]+\.py$' # matched against repository-relative paths
+  coverageInclude: '^app/.+\.py$' # relative to paths.root; other changed files are not measured
+
+scope:
+  # Root-relative files the agent must not change: the configuration it is judged by
+  # and the dependency set (project.yaml: agentsMayInstallPackages: false).
+  protected:
+    - pyproject.toml # created with the pytest marker `rule(id)` registered (BE-TEST-02); agents never edit it
+    - uv.lock
+    - requirements.txt
+    - requirements-dev.txt
+    - alembic.ini
+    - .coveragerc
+    - mypy.ini
+    - ruff.toml
+    - setup.cfg
+
+commands: # run from paths.root; DATABASE_URL / TEST_DATABASE_URL come from the environment
+  install: uv sync --frozen
+  lint: uv run ruff check .
+  formatCheck: uv run ruff format --check .
+  typecheck: uv run mypy app
+  migrate: uv run alembic upgrade head && uv run alembic check
+  test: uv run pytest -q --cov=app --cov-report=lcov:coverage/lcov.info --cov-report=term
+  checkConventions: node ${factory.root}/factory/stacks/fastapi-postgres/checks/run.mjs app
+  checkApiContract: uv run python ${factory.root}/factory/stacks/fastapi-postgres/checks/api_contract.py --app app.main:app --contract ${project.contract}
+  run: uv run uvicorn app.main:app --reload
+
+qualityGates:
+  coverageNewFiles: 80 # % lines of files added/modified in a run (paths.coverageInclude)
+  coverageGlobal: 80
+  maxRouteHandlerLines: 25 # a handler validates, calls one service method and returns
+
+conventions: conventions/README.md # index; one file per section
+skillIndex: be-skill-index

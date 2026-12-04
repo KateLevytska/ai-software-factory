@@ -1,0 +1,35 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names              |  Raw size | Estimated transfer size
+chunk-TUc-d2nQ.js   | -                  | 418.40 kB |               117.89 kB
+main-YSIJVQMR.js    | main               | 282.89 kB |                50.62 kB
+styles-PYXD3ECC.css | styles             |  52.57 kB |                 7.03 kB
+
+                    | Initial total      | 753.85 kB |               175.54 kB
+
+Lazy chunk files    | Names              |  Raw size | Estimated transfer size
+chunk-DADU9mWa.js   | -                  | 163.68 kB |                27.66 kB
+chunk-DUwSg1Rx.js   | -                  | 129.23 kB |                25.93 kB
+chunk-57ijL0pt.js   | -                  | 113.27 kB |                20.08 kB
+chunk-tNi6mZvL.js   | hotel-details-page |  90.14 kB |                19.53 kB
+chunk-CBLMSEwh.js   | -                  |  82.42 kB |                16.95 kB
+chunk-YDSPLTYt.js   | -                  |  77.08 kB |                18.68 kB
+chunk-DKWHWoDv.js   | reception-page     |  76.89 kB |                18.77 kB
+chunk-BSXPBBnX.js   | shell-layout       |  57.57 kB |                12.85 kB
+chunk-DBXCv365.js   | profile-page       |  56.58 kB |                13.99 kB
+chunk-3bv4lraI.js   | -                  |  48.54 kB |                 8.38 kB
+chunk-D1JpVW8R.js   | -                  |  41.11 kB |                 8.73 kB
+chunk-d9haAkKm.js   | -                  |  37.00 kB |                 8.60 kB
+chunk-CAyH3Z47.js   | admin-hotel-page   |  29.16 kB |                 8.34 kB
+chunk-D6LIK2Vy.js   | hotels-page        |  18.39 kB |                 5.79 kB
+chunk-BIpAsbFv.js   | admin-staff-page   |  13.14 kB |                 4.57 kB
+...and 54 more lazy chunks files. Use "--verbose" to show all the files.
+
+Prerendered 3 static routes.
+Application bundle generation complete. [4.307 seconds] - 2026-12-03T20:09:07.155Z
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mbundle initial exceeded maximum budget. Budget 750.00 kB was not met by 3.85 kB with a total of 753.85 kB.[0m
+
+
+Output location: /Users/Kateryna/experiment-runs-03/ssr-data-patch/AD3/frontend/dist/sandbox
+

@@ -1,0 +1,46 @@
+@if (chosen(); as mockup) {
+  <section class="flex flex-col gap-2" data-prototype>
+    <h4 class="text-body-sm font-medium">{{ text.heading }}</h4>
+    <p class="text-body-sm text-text-secondary">{{ text.hint }}</p>
+    <div class="flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="text.screens">
+      @for (item of live(); track item.name) {
+        <button
+          type="button"
+          class="rounded-md border border-border px-2 py-1 text-body-sm"
+          [class]="
+            item.name === mockup.name ? 'text-text-inverse bg-accent' : 'bg-canvas text-text'
+          "
+          [attr.aria-pressed]="item.name === mockup.name"
+          (click)="choose(item.name)"
+        >
+          {{ item.name }}
+        </button>
+      }
+    </div>
+    <div class="flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="text.widths">
+      @for (option of widths; track option) {
+        <button
+          type="button"
+          class="rounded-md border border-border px-2 py-1 text-body-sm"
+          [class]="option === width() ? 'text-text-inverse bg-accent' : 'bg-canvas text-text'"
+          [attr.aria-pressed]="option === width()"
+          (click)="chooseWidth(option)"
+        >
+          {{ text.width[option] }}
+        </button>
+      }
+      <a class="text-body-sm text-link" target="_blank" rel="noopener" [href]="mockup.url">{{
+        text.openInTab
+      }}</a>
+    </div>
+    <div class="overflow-auto rounded-md border border-border bg-canvas-muted">
+      <fc-site-frame
+        frameClass="block bg-canvas"
+        [url]="frameUrl()"
+        [title]="text.frameTitle(mockup.name)"
+        [width]="width()"
+        [height]="frameHeight"
+      />
+    </div>
+  </section>
+}

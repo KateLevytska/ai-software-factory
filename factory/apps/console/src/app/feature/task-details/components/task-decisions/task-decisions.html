@@ -1,0 +1,80 @@
+@let allowed = actions();
+@if (visible()) {
+  <section class="flex flex-col gap-2">
+    <label class="flex flex-col gap-1 text-body-sm" for="task-comment">
+      <span>{{ text.commentLabel }}</span>
+      <textarea
+        #comment
+        id="task-comment"
+        rows="3"
+        class="rounded-md border border-border bg-canvas p-2"
+        [value]="draft()"
+        (input)="draft.set(comment.value)"
+      ></textarea>
+    </label>
+    <label
+      class="flex items-center gap-2 text-body-sm"
+      [class.hidden]="options().length < 2"
+      data-recipient
+    >
+      <span>{{ text.sendTo }}</span>
+      <select
+        #recipientField
+        class="rounded-md border border-border bg-canvas px-2 py-1"
+        [value]="recipient()"
+        (change)="chooseRecipient(recipientField.value)"
+      >
+        @for (option of options(); track option.recipient) {
+          <option [value]="option.recipient">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+    <p class="text-body-sm text-text-secondary" [class.hidden]="!remarks()" data-remarks>
+      {{ text.remarksGo(remarks()) }}
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <p-button
+        [class.hidden]="!running()"
+        type="button"
+        severity="danger"
+        [label]="text.stop"
+        (onClick)="decide(Decision.Stop, comment)"
+      />
+      <p-button
+        [class.hidden]="!allowed.resume"
+        type="button"
+        [label]="text.resume"
+        (onClick)="decide(Decision.Resume, comment)"
+      />
+      <p-button
+        [class.hidden]="!canSendBack()"
+        type="button"
+        severity="secondary"
+        [label]="text.correct"
+        (onClick)="decide(Decision.Correct, comment)"
+      />
+      <p-button
+        [class.hidden]="!allowed.comment"
+        type="button"
+        severity="secondary"
+        [label]="text.comment"
+        (onClick)="decide(Decision.Comment, comment)"
+      />
+      <p-button
+        [class.hidden]="!allowed.accept"
+        type="button"
+        severity="success"
+        [label]="text.accept"
+        data-accept
+        (onClick)="decide(Decision.Accept, comment)"
+      />
+      <p-button
+        [class.hidden]="!allowed.reopen"
+        type="button"
+        severity="secondary"
+        [label]="text.reopen"
+        (onClick)="decide(Decision.Reopen, comment)"
+      />
+    </div>
+  </section>
+}

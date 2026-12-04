@@ -1,0 +1,20 @@
+<h2 class="font-medium">{{ text.runs }}</h2>
+<div class="flex flex-wrap gap-2" role="tablist">
+  @for (option of runs(); track option.run.id) {
+    <button
+      type="button"
+      role="tab"
+      class="rounded-md border border-border px-3 py-1 text-body-sm"
+      [class.border-accent]="option.run.id === selectedRunId()"
+      [attr.aria-selected]="option.run.id === selectedRunId()"
+      (click)="selectedRunId.set(option.run.id)"
+    >
+      {{ option.label }}
+    </button>
+  } @empty {
+    <p class="text-body-sm text-text-tertiary">{{ text.noRuns }}</p>
+  }
+</div>
+@if (selectedRun(); as run) {
+  <fc-run-inspector [run]="run" [events]="selectedEvents()" [now]="now()" />
+}

@@ -1,0 +1,11 @@
+{
+  "description": "A cascading form whose steps open one after another and whose choices depend on the steps before (e.g. a booking: location; party size and dates; resource; unit): a step group that appears when the steps before it are done and the util that counts the open steps.",
+  "nameRequired": false,
+  "variants": { "shared": { "dir": "shared", "files": "files" } },
+  "defaultVariant": "shared",
+  "next": [
+    "Keep one signal per step value; a later value is a linkedSignal of the earlier ones, so changing an earlier step resets it",
+    "Each step's choices are a resource whose params stay undefined until the steps before it are valid: nothing is requested early, and the choices come from the server",
+    "Wrap each step: <__prefix__-cascade-step [label]=\"text.resource\" [open]=\"openSteps() > 2\">its fields</__prefix__-cascade-step>, with openSteps = computed(() => countOpenSteps([locationDone(), stayDone(), resourceDone(), unitDone()]))"
+  ]
+}

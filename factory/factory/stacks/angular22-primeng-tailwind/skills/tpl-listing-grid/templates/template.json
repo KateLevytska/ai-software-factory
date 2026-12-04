@@ -1,0 +1,25 @@
+{
+  "description": "The results of a catalog search on a photo page (pattern resource-catalog): a toolbar with the count, the filters and the sort — the filters on their own row from lg, a Filters button and the sort side by side on phones —, listing cards in one column, two from lg, each one link to the item's page, and a pager of numbered pages with previous and next.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "<__prefix__-results-toolbar [heading]=\"foundText()\"> the filters marked toolbarFilters (chips from lg, a Filters button opening a bottom p-drawer on phones), the sort p-select marked toolbarSort </__prefix__-results-toolbar>",
+    "A grid of <__prefix__-listing-card [heading]=\"…\" [photo]=\"…\" [link]=\"…\" [linkQuery]=\"…\"> — one column, two from lg; the item's facts as content, its price and the View link marked cardFooter",
+    "<__prefix__-page-pager [(page)]=\"page\" [pageCount]=\"pageCount()\" [texts]=\"text.pager\" /> under the grid; the page is a parameter of the list's resource and lives in the URL",
+    "Loading, empty (what to change to find something) and failed states as for any list (fe-ui-patterns)"
+  ],
+  "keepExisting": [
+    "shared/ui/cover-photo/cover-photo.ts",
+    "shared/ui/cover-photo/cover-photo.html",
+    "shared/ui/cover-photo/cover-photo.spec.ts",
+    "shared/ui/cover-photo/photo-focus.enum.ts",
+    "shared/ui/icon/icon.ts",
+    "shared/ui/icon/icon.spec.ts"
+  ]
+}

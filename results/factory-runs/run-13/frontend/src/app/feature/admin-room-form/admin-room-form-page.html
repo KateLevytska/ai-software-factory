@@ -1,0 +1,32 @@
+<ht-form-page
+  [view]="view()"
+  [title]="title()"
+  [lead]="lead()"
+  [notFoundTitle]="notFoundTitle()"
+  [notFoundHint]="notFoundHint()"
+  [loadFailedTitle]="text.loadFailedTitle"
+  [listLink]="listLink()"
+  [leave]="form.leaving"
+  [leaveQuestion]="leaveQuestion()"
+  (retry)="retry()"
+>
+  @if (view() === views.Form) {
+    <ht-room-form
+      [(value)]="model"
+      [refusals]="form.refusals()"
+      [photosBusy]="form.photos.uploading()"
+      [saveStatus]="form.saveStatus()"
+      [backLink]="listLink()"
+      (submitted)="save($event)"
+    >
+      <ht-photos-queue
+        slot="photos"
+        [items]="form.photos.items()"
+        (filesChosen)="form.photos.add($event)"
+        (movedUp)="form.photos.moveUp($event)"
+        (movedDown)="form.photos.moveDown($event)"
+        (removed)="form.photos.remove($event)"
+      />
+    </ht-room-form>
+  }
+</ht-form-page>

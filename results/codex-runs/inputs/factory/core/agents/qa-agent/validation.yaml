@@ -1,0 +1,89 @@
+# Gates the Quality Service runs (independently of the agent's self-check)
+# before a QA task may leave VALIDATING. They judge the QA work itself: valid,
+# traceable, black-box tests that ran without errors. Failing assertions are not
+# a QA failure — they are defects, routed back to the verified tasks.
+# `needs` skips a gate when a gate it depends on did not pass.
+version: 0.1.0
+role: qa-agent
+
+gates:
+  - id: output-contract
+    kind: schema
+    description: Agent result is valid against io-contract.json#/output
+    blocking: true
+
+  - id: lint
+    kind: command
+    command: ${stack.commands.lint}
+    blocking: true
+
+  - id: format
+    kind: command
+    command: ${stack.commands.formatCheck}
+    blocking: true
+
+  - id: conventions
+    kind: command
+    command: ${stack.commands.checkConventions}
+    description: Deterministic convention checks of the QA stack profile (checks/run.mjs)
+    blocking: true
+
+  - id: api-suite
+    kind: suite
+    # A browser-only verification (a frontend task in TESTING) does not need API tests yet.
+    kinds: [Acceptance suite, API acceptance suite, Regression after a defect]
+    command: ${stack.commands.testApi}
+    report: reports/api-junit.xml
+    description: API tests ran; test errors fail the gate, assertion failures become findings
+    blocking: true
+
+  - id: e2e-suite
+    kind: suite
+    # A backend task in TESTING is verified through the API only.
+    kinds: [Acceptance suite, User journey, Regression after a defect]
+    command: ${stack.commands.testE2e}
+    report: reports/e2e-junit.xml
+    description: Browser tests ran; test errors fail the gate, assertion failures become findings
+    blocking: true
+
+  - id: sessions-suite
+    kind: suite
+    # The set-up of the design review (Role sessions): one user of each role signs in, .auth/ keeps them.
+    kinds: [Role sessions]
+    command: ${stack.commands.testSessions}
+    report: reports/sessions-junit.xml
+    description: The sessions project signed every role in; an error is the set-up's, a failure the product's sign-in
+    blocking: true
+
+  - id: verification-trace
+    kind: trace
+    # Role sessions verifies no other task: it is set-up, its own AC are traced by ac-trace.
+    kinds: [Acceptance suite, API acceptance suite, User journey, Regression after a defect]
+    description: Every AC of every verified task is in `verified` — passed or failed with existing black-box tests, internal with the verified task's own tests and a reason (never for an AC marked verifiedBy qa), or deferred with the task it waits for (until) and a reason
+    blocking: true
+
+  - id: ac-trace
+    kind: trace
+    description: Every AC of the QA task itself is in acTrace with status covered and an existing test file
+    blocking: true
+
+  - id: domain-trace
+    kind: trace
+    kinds: [Acceptance suite, API acceptance suite, User journey, Regression after a defect]
+    description: Every domain rule of the QA task is reported in domainRules and named by a test
+    blocking: true
+
+  - id: defect-evidence
+    kind: defects
+    kinds: [Acceptance suite, API acceptance suite, User journey, Regression after a defect]
+    description: Every failing test is reported as a defect of a verified task, and every defect points at a failing test
+    needs: [api-suite, e2e-suite]
+    blocking: true
+
+  - id: scope
+    kind: diff
+    description: Changed files stay inside the QA root; no edits to product code, dependencies or test configuration
+    blocking: true
+
+onFailure:
+  maxAutoRework: 2 # automatic reworks of the QA task itself, and the number of QA re-runs after defects

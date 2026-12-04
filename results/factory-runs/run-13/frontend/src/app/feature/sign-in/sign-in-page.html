@@ -1,0 +1,41 @@
+<ht-auth-page>
+  <section class="w-full max-w-md">
+    <ht-auth-form>
+      <span slot="eyebrow">{{ heading().eyebrow }}</span>
+      <h1 slot="title" class="font-heading text-title text-text">{{ heading().title }}</h1>
+      <span slot="lead">{{ heading().lead }}</span>
+      @if (unconfirmedEmail(); as email) {
+        <ht-email-code-form
+          [email]="email"
+          [pending]="codeState.confirmation.busy()"
+          [resending]="codeState.resending.busy()"
+          [refused]="codeState.refused()"
+          [notice]="codeNotice()"
+          (submitted)="codeState.confirm(email, $event, enter)"
+          (resendRequested)="codeState.sendNewCode(email)"
+        />
+        <div class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+          <ht-link [link]="signInLink" [queryParams]="linkQuery()" (click)="showSignIn()">{{
+            text.backToSignIn
+          }}</ht-link>
+        </div>
+      } @else {
+        <ht-sign-in-form
+          [pending]="request.busy()"
+          [failure]="failure()"
+          [fieldErrors]="request.fieldErrors()"
+          (submitted)="signIn($event)"
+        />
+        <div class="flex flex-col text-body text-text-secondary">
+          <p class="flex flex-wrap items-center gap-x-2">
+            {{ text.noAccount }}
+            <ht-link [link]="registerLink" [queryParams]="linkQuery()">{{ text.register }}</ht-link>
+          </p>
+          <p class="flex flex-wrap items-center gap-x-2">
+            {{ text.invited }} <ht-link [link]="invitationLink">{{ text.accept }}</ht-link>
+          </p>
+        </div>
+      }
+    </ht-auth-form>
+  </section>
+</ht-auth-page>

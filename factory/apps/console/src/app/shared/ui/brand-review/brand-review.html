@@ -1,0 +1,354 @@
+@let brandView = brand();
+<section class="grid grid-cols-1 gap-4 lg:grid-cols-2" data-brand>
+  <div class="flex flex-col gap-4">
+    <p class="text-body-sm text-text-secondary" data-ticks>{{ ticksText() }}</p>
+
+    <label class="flex flex-col gap-1 text-body-sm" for="brand-product-name" data-product-name>
+      <span class="font-medium">{{ text.productName }}</span>
+      <span class="text-text-secondary">{{ text.productNameHint }}</span>
+      <input
+        #productName
+        id="brand-product-name"
+        type="text"
+        class="rounded-md border border-border bg-canvas p-2"
+        [value]="shownName()"
+        (input)="rename(productName.value)"
+      />
+    </label>
+
+    <fieldset class="flex flex-col gap-2" data-logo-section>
+      <legend class="text-body-sm font-medium">{{ text.logo }}</legend>
+      <p class="text-body-sm text-text-secondary">{{ text.logoHint }}</p>
+      @let logo = logoRow();
+      <fc-brand-file-row
+        [row]="logo"
+        [tooLarge]="files.tooLarge() === logo.kind"
+        [hint]="limits().upload"
+        [fileUrl]="fileUrl()"
+        (chosen)="choose(logo.kind, $event)"
+        (removed)="remove(logo.kind)"
+        (ticked)="tick(logo.item ?? '', $event)"
+        (asked)="ask(logo.variantsKey ?? '', $event)"
+        (variantChosen)="variantChosen.emit($event)"
+      >
+        @let chosen = chosenLogo();
+        <!-- The original picture exists only when the logo was traced from it: no empty preview. -->
+        @if (chosen.traced) {
+          <div class="flex items-center gap-2 text-body-sm" data-logo-traced>
+            <fc-image-preview
+              class="h-12 w-28 bg-center"
+              [url]="chosen.originalUrl"
+              [label]="text.logoOriginal"
+            />
+            <span class="text-text-secondary">{{ text.logoTraced }}</span>
+          </div>
+        }
+        <span
+          class="text-body-sm text-text-secondary"
+          role="status"
+          [class.hidden]="!chosen.rough"
+          data-logo-rough
+          >{{ text.logoRough }}</span
+        >
+      </fc-brand-file-row>
+      @let fromLogo = logoColours();
+      <div
+        class="flex flex-wrap items-center gap-2 text-body-sm"
+        [class.hidden]="!fromLogo.colours.length"
+        data-logo-colours
+      >
+        <span>{{ text.logoColours }}</span>
+        @for (colour of fromLogo.colours; track colour) {
+          <input
+            type="color"
+            class="size-6 rounded border border-border p-0"
+            tabindex="-1"
+            aria-hidden="true"
+            disabled
+            [value]="colour"
+          />
+          <code>{{ colour }}</code>
+        }
+        <button
+          type="button"
+          class="text-link"
+          [class.hidden]="!fromLogo.roles.length"
+          (click)="useLogoColours()"
+        >
+          {{ text.useLogoColours }}
+        </button>
+        <span
+          class="text-text-secondary"
+          [class.hidden]="!fromLogo.oneColour"
+          data-logo-one-colour
+          >{{ text.logoOneColour }}</span
+        >
+      </div>
+    </fieldset>
+
+    <fieldset class="flex flex-col gap-2">
+      <legend class="text-body-sm font-medium">{{ text.colours }}</legend>
+      <p class="text-body-sm text-text-secondary">{{ text.coloursHint }}</p>
+      <label class="flex flex-col gap-1 text-body-sm" for="brand-scheme" data-scheme>
+        <span class="font-medium">{{ text.scheme }}</span>
+        <span class="text-text-secondary">{{ text.schemeHint }}</span>
+        <select
+          #schemePicker
+          id="brand-scheme"
+          class="rounded-md border border-border bg-canvas p-2"
+          (change)="chooseScheme(schemePicker.value)"
+        >
+          @for (option of schemes(); track option.scheme) {
+            <option [value]="option.scheme" [selected]="option.selected">{{ option.label }}</option>
+          }
+        </select>
+      </label>
+      <ul class="flex flex-col gap-1.5">
+        @for (colour of colourRows(); track colour.name) {
+          <li
+            class="flex flex-wrap items-center gap-3 text-body-sm"
+            [attr.data-colour]="colour.name"
+          >
+            <input
+              #picker
+              type="color"
+              class="size-9 cursor-pointer rounded-md border border-border bg-canvas p-0.5"
+              [id]="'colour-' + colour.name"
+              [value]="colour.value"
+              (input)="pick(colour.name, picker.value)"
+            />
+            <label class="flex min-w-24 flex-col" [for]="'colour-' + colour.name">
+              <span class="font-medium">{{ colour.label }}</span>
+              <span class="font-mono text-text-tertiary">{{ colour.value }}</span>
+            </label>
+            @if (colour.item; as item) {
+              <fc-approve-tick
+                [item]="item"
+                [checked]="colour.isTicked"
+                [label]="colour.label"
+                (toggled)="tick(item, $event)"
+              />
+            }
+            @if (colour.variantsKey; as key) {
+              <fc-brand-variants
+                [item]="key"
+                [label]="colour.label"
+                [drawn]="colour.drawn"
+                [fileUrl]="fileUrl()"
+                (asked)="ask(key, $event)"
+                (chosen)="variantChosen.emit($event)"
+              />
+            }
+            @if (colour.changed) {
+              <span class="rounded-full bg-warning-soft px-2 py-0.5">{{ text.changed }}</span>
+              <button type="button" class="text-link" (click)="undo(colour.name)">
+                {{ text.reset }}
+              </button>
+            }
+          </li>
+          @if (adviceByColour().get(colour.name); as advice) {
+            <li
+              class="ml-12 flex flex-col gap-1 rounded-md bg-warning-soft p-2 text-body-sm"
+              role="alert"
+              [attr.data-advice]="colour.name"
+            >
+              <span class="font-medium">{{ text.advice.title }}</span>
+              <span>{{ text.advice.why }}</span>
+              <ul class="list-disc pl-4">
+                @for (problem of advice.problems; track problem) {
+                  <li>{{ problem }}</li>
+                }
+              </ul>
+              @let suggestion = advice.suggestion ?? '';
+              <span class="flex items-center gap-2" [class.hidden]="!suggestion">
+                {{ text.advice.fits }}
+                <input
+                  type="color"
+                  class="size-5 rounded border border-border p-0"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  disabled
+                  [value]="suggestion"
+                />
+                <span class="font-mono">{{ suggestion }}</span>
+                <button type="button" class="text-link" (click)="pick(colour.name, suggestion)">
+                  {{ text.advice.use }}
+                </button>
+              </span>
+              <span [class.hidden]="suggestion">{{ text.advice.none }}</span>
+              <span
+                class="flex flex-wrap items-center gap-2"
+                [class.hidden]="!advice.schemes.length"
+              >
+                {{ text.advice.fitsScheme }}
+                @for (scheme of advice.schemes; track scheme) {
+                  <button type="button" class="text-link" (click)="chooseScheme(scheme)">
+                    {{ text.advice.useScheme(text.advice.schemes[scheme]) }}
+                  </button>
+                }
+              </span>
+            </li>
+          }
+        }
+      </ul>
+      @if (advice().length) {
+        <label class="flex items-start gap-2 text-body-sm" data-keep-colours>
+          <input
+            type="checkbox"
+            class="mt-0.5"
+            [checked]="keepsConflicts()"
+            (change)="keep(keepBox.checked)"
+            #keepBox
+          />
+          <span>{{ text.advice.keep }}</span>
+        </label>
+      }
+    </fieldset>
+
+    <fieldset class="flex flex-col gap-2" data-favicon-section>
+      <legend class="text-body-sm font-medium">{{ text.favicon }}</legend>
+      @let favicon = faviconRow();
+      <fc-brand-file-row
+        [row]="favicon"
+        [tooLarge]="files.tooLarge() === favicon.kind"
+        [hint]="limits().upload"
+        [fileUrl]="fileUrl()"
+        (chosen)="choose(favicon.kind, $event)"
+        (removed)="remove(favicon.kind)"
+        (ticked)="tick(favicon.item ?? '', $event)"
+        (asked)="ask(favicon.variantsKey ?? '', $event)"
+        (variantChosen)="variantChosen.emit($event)"
+      />
+    </fieldset>
+
+    <fieldset class="flex flex-col gap-2" [class.hidden]="!icons().length" data-icons>
+      <legend class="text-body-sm font-medium">{{ text.icons }}</legend>
+      <p class="text-body-sm text-text-secondary">{{ text.iconsHint }}</p>
+      <ul class="flex flex-wrap gap-2">
+        @for (icon of icons(); track icon.use) {
+          <li
+            class="flex flex-wrap items-center gap-2 rounded-md border border-border px-2 py-1 text-body-sm"
+          >
+            <fc-brand-icon [primeIcon]="icon.primeIcon" [url]="icon.url" [label]="icon.use" />
+            <span>{{ icon.use }}</span>
+            <code class="text-text-tertiary">{{ icon.name }}</code>
+            @if (icon.item; as item) {
+              <fc-approve-tick
+                [item]="item"
+                [checked]="icon.isTicked"
+                [label]="icon.use"
+                (toggled)="tick(item, $event)"
+              />
+            }
+            @if (icon.variantsKey; as key) {
+              <fc-brand-variants
+                [item]="key"
+                [label]="icon.use"
+                [drawn]="icon.drawn"
+                [fileUrl]="fileUrl()"
+                (asked)="ask(key, $event)"
+                (chosen)="variantChosen.emit($event)"
+              />
+            }
+          </li>
+        }
+      </ul>
+    </fieldset>
+
+    <fieldset class="flex flex-col gap-2" data-photos>
+      <legend class="text-body-sm font-medium">{{ text.photos }}</legend>
+      <p class="text-body-sm text-text-secondary">{{ limits().upload }}</p>
+      <p
+        class="text-body-sm text-text-secondary"
+        [class.hidden]="!limits().photos"
+        data-photo-rules
+      >
+        {{ limits().photos }}
+      </p>
+      <span
+        class="text-body-sm text-text-secondary"
+        role="status"
+        [class.hidden]="!files.busy()"
+        data-compressing
+        >{{ text.compressing }}</span
+      >
+      <ul class="flex flex-wrap gap-3">
+        @for (photo of photoRows(); track photo.kind) {
+          <li>
+            <fc-brand-file-row
+              [row]="photo"
+              [tooLarge]="files.tooLarge() === photo.kind"
+              [hint]="limits().upload"
+              [fileUrl]="fileUrl()"
+              (chosen)="choose(photo.kind, $event)"
+              (removed)="remove(photo.kind)"
+              (ticked)="tick(photo.item ?? '', $event)"
+            />
+          </li>
+        }
+      </ul>
+      <div class="flex flex-col gap-2" data-cards>
+        <h5 class="text-body-sm font-medium">{{ text.cardPhotos }}</h5>
+        <p class="text-body-sm text-text-secondary">{{ text.cardPhotosHint }}</p>
+        <ul class="flex flex-wrap gap-2" [class.hidden]="!files.cardPreviews().length">
+          @for (preview of files.cardPreviews(); track preview) {
+            <li>
+              <fc-image-preview
+                class="h-12 w-20 bg-center"
+                [url]="preview"
+                [label]="text.cardPhotos"
+              />
+            </li>
+          }
+        </ul>
+        <div class="flex gap-4 text-body-sm">
+          <label class="cursor-pointer text-link" for="brand-card-photos">{{
+            text.uploadCards
+          }}</label>
+          <input
+            type="file"
+            multiple
+            class="sr-only"
+            id="brand-card-photos"
+            [accept]="limits().photoTypes"
+            (change)="chooseCards($event)"
+          />
+          <button
+            type="button"
+            class="text-link"
+            [class.hidden]="!files.cardPreviews().length"
+            (click)="removeCards()"
+          >
+            {{ text.remove }}
+          </button>
+        </div>
+        <span
+          class="text-body-sm text-error"
+          role="alert"
+          [class.hidden]="!files.cardsTooLarge()"
+          >{{ limits().upload }}</span
+        >
+      </div>
+    </fieldset>
+
+    @if (fontChoice(); as choice) {
+      <fc-brand-fonts [fonts]="shownFonts()" [choice]="choice" (changed)="chooseFonts($event)" />
+    } @else {
+      <p class="text-body-sm">
+        <span class="font-medium">{{ text.fonts }}:</span>
+        {{ text.heading }} {{ brandView.fonts.heading }} · {{ text.body }}
+        {{ brandView.fonts.body }}
+      </p>
+    }
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <h4 class="text-body-sm font-medium">{{ text.mockup }}</h4>
+    <fc-brand-mockup
+      [name]="brandView.name"
+      [palette]="shownPalette()"
+      [fonts]="mockupFonts()"
+      [logoUrl]="logoUrl()"
+    />
+  </div>
+</section>

@@ -1,0 +1,14 @@
+{
+  "description": "One model, enum or UI-text constants file in the right place with the right name.",
+  "variants": {
+    "model": { "dir": "feature/__feature__/models", "files": "model" },
+    "enum": { "dir": "feature/__feature__/models", "files": "enum", "needsValues": true },
+    "text": { "dir": "feature/__feature__/models", "files": "text" },
+    "shared-model": { "dir": "shared/models", "files": "model" },
+    "shared-enum": { "dir": "shared/models", "files": "enum", "needsValues": true },
+    "shared-text": { "dir": "shared/models", "files": "text" }
+  },
+  "defaultVariant": "model",
+  "forbiddenNameSuffixes": ["-model", "-enum", "-constants"],
+  "next": ["Fill in the fields or texts; enum values must match the backend values exactly"]
+}

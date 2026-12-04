@@ -1,0 +1,29 @@
+<form novalidate class="flex flex-col gap-1" (submit)="$event.preventDefault(); onSubmit()">
+  <h3 class="font-heading text-lead text-text">{{ text.sectionTitle }}</h3>
+  <ht-name-fields [firstName]="profileForm.firstName" [lastName]="profileForm.lastName" />
+  <div class="sm:max-w-sm">
+    <ht-text-field
+      [formField]="profileForm.phone"
+      [type]="telType"
+      [label]="text.phone"
+      [hint]="text.phoneHint"
+      autocomplete="tel"
+    />
+  </div>
+  <ht-account-row>
+    <span slot="label">{{ text.password }}</span>
+    <span [attr.aria-label]="text.passwordHidden">{{ text.passwordMask }}</span>
+    <ht-button
+      slot="action"
+      [variant]="secondary"
+      [ariaLabel]="text.changePasswordAria"
+      (click)="passwordChangeRequested.emit()"
+      >{{ text.changePassword }}</ht-button
+    >
+  </ht-account-row>
+  <div class="flex justify-end">
+    <ht-button [type]="submitType" [disabled]="profileForm().invalid()" [busy]="pending()">{{
+      text.submit
+    }}</ht-button>
+  </div>
+</form>

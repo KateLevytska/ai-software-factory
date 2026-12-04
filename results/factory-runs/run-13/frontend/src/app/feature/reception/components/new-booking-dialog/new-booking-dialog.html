@@ -1,0 +1,106 @@
+<ht-dialog [open]="true" [dismissable]="!busy()" (openChange)="close($event)">
+  <span slot="title">{{ text.title }}</span>
+  <ht-new-booking-form>
+    <ht-segmented-field
+      slot="kind"
+      [formField]="newForm.kind"
+      [label]="text.kindLabel"
+      [firstValue]="kinds.Visitor"
+      [secondValue]="kinds.Customer"
+    >
+      <span slot="first">{{ text.visitor }}</span>
+      <span slot="second">{{ text.customer }}</span>
+    </ht-segmented-field>
+    @if (serveSeveral()) {
+      <ht-select-field
+        slot="hotel"
+        [formField]="newForm.hotelId"
+        [label]="text.hotel"
+        [options]="hotels()"
+      />
+    }
+    <div slot="guest">
+      @if (isVisitor()) {
+        <ht-name-fields [firstName]="newForm.firstName" [lastName]="newForm.lastName" />
+        <ht-text-field
+          [formField]="newForm.phone"
+          [type]="fieldTypes.Tel"
+          [label]="text.phone"
+          [hint]="text.phoneHint"
+          autocomplete="tel"
+        />
+      } @else {
+        <ht-text-field
+          [formField]="newForm.email"
+          [type]="fieldTypes.Email"
+          [label]="text.email"
+          [hint]="accountText.emailHint"
+          autocomplete="off"
+        />
+      }
+    </div>
+    <div slot="stay" class="contents">
+      <ht-date-range-field
+        [formField]="newForm.stay"
+        [label]="text.dates"
+        [minDate]="bounds().min"
+        [maxDate]="bounds().max"
+        [inFlow]="true"
+      />
+      <ht-stepper-field [formField]="newForm.guests" [label]="text.guests" [units]="guestWords" />
+    </div>
+    <ht-select-field
+      slot="room"
+      [formField]="newForm.roomId"
+      [label]="text.room"
+      [options]="roomOptions()"
+    />
+    @switch (noticeKind()) {
+      @case (notices.RoomTaken) {
+        <ht-alert slot="notice">
+          <span slot="title">{{ text.takenTitle(takenRoom() ?? '') }}</span>
+          {{ text.taken }}
+        </ht-alert>
+      }
+      @case (notices.Failed) {
+        <ht-alert slot="notice">
+          <span slot="title">{{ failure() }}</span>
+        </ht-alert>
+      }
+      @case (notices.NoRooms) {
+        <ht-alert slot="notice" [variant]="info">
+          <span slot="title">{{ text.noRoomsTitle }}</span>
+          {{ text.noRooms(hotelName()) }}
+        </ht-alert>
+      }
+      @case (notices.RoomsFailed) {
+        <ht-alert slot="notice">
+          <span slot="title">{{ text.roomsFailedTitle }}</span>
+          {{ text.roomsFailed }}
+        </ht-alert>
+      }
+    }
+    @if (summary(); as chosen) {
+      <ht-stay-summary
+        slot="summary"
+        [checkIn]="chosen.checkIn"
+        [checkOut]="chosen.checkOut"
+        [guests]="chosen.guests"
+        [pricePerNight]="chosen.pricePerNight"
+        [nights]="chosen.nights"
+        [priceForStay]="chosen.priceForStay"
+      />
+    }
+  </ht-new-booking-form>
+  <ht-button slot="footer" [variant]="secondary" [disabled]="busy()" (click)="close(false)">{{
+    text.cancel
+  }}</ht-button>
+  <ht-button
+    slot="footer"
+    [variant]="primary"
+    [disabled]="!canCreate()"
+    [busy]="busy()"
+    (click)="create()"
+    >{{ text.create }}</ht-button
+  >
+</ht-dialog>

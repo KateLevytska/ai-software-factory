@@ -1,0 +1,71 @@
+@let contract = view();
+<header class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+  <div class="flex flex-col gap-1">
+    <h1 class="text-title font-medium">{{ text.title }}</h1>
+    <p class="text-text-secondary">{{ text.lead }}</p>
+    <p class="text-body-sm text-text-tertiary" [class.hidden]="!summary()">{{ summary() }}</p>
+  </div>
+  <p-button type="button" severity="secondary" [label]="text.reload" (onClick)="load()" />
+</header>
+
+@if (failed(); as why) {
+  <p class="rounded-lg bg-error-soft p-4" role="alert">{{ why }}</p>
+} @else if (!contract) {
+  <p class="text-text-secondary">{{ text.loading }}</p>
+} @else if (!contract.available) {
+  <p class="rounded-lg bg-info-soft p-4">{{ contract.reason }}</p>
+} @else {
+  <div class="flex flex-col gap-3 rounded-lg border border-border p-3">
+    <p class="text-body-sm" [class.hidden]="!live()">
+      {{ text.backendRunning }} <code>{{ contract.backend?.url }}</code>
+    </p>
+    <p class="text-body-sm" [class.hidden]="live()">
+      {{ text.backendDown }}
+      <a class="text-link" [routerLink]="previewLink">{{ text.openPreview }}</a>
+    </p>
+    <label class="flex items-center gap-2 text-body-sm">
+      <input type="checkbox" [checked]="readyOnly()" (change)="readyOnly.set(!readyOnly())" />
+      {{ text.readyOnly }}
+    </label>
+    <div class="flex flex-col gap-3" [class.hidden]="!secured()">
+      <label class="flex flex-col gap-1 text-body-sm md:flex-row md:items-center md:gap-3">
+        <span class="md:w-56 md:shrink-0">{{ text.token }}</span>
+        <input
+          #tokenField
+          class="w-full rounded-md border border-border bg-canvas px-2 py-1 font-mono"
+          autocomplete="off"
+          [placeholder]="text.tokenPlaceholder"
+          [value]="token()"
+          (input)="token.set(tokenField.value)"
+        />
+      </label>
+      <p class="text-body-sm text-text-tertiary">{{ text.tokenHint }}</p>
+    </div>
+  </div>
+
+  @for (group of groups(); track group.tag) {
+    <section class="flex flex-col gap-2" [attr.aria-label]="group.tag">
+      <h2 class="text-lead font-medium">{{ group.tag }}</h2>
+      @for (item of group.operations; track item.operation.id) {
+        <fc-api-operation
+          [operation]="item.operation"
+          [readiness]="item.readiness"
+          [live]="live()"
+          [token]="token()"
+          [attempt]="attempts()[item.operation.id] ?? null"
+          (sent)="send(item.operation.id, $event)"
+        />
+      }
+    </section>
+  } @empty {
+    <p class="text-text-secondary">{{ text.empty }}</p>
+  }
+
+  <section class="flex flex-col gap-2" [attr.aria-label]="text.schemas" data-schemas>
+    <h2 class="text-lead font-medium">{{ text.schemas }}</h2>
+    <p class="text-body-sm text-text-secondary">{{ text.schemasLead }}</p>
+    @for (schema of schemas(); track schema.name) {
+      <fc-api-schema [schema]="schema" />
+    }
+  </section>
+}

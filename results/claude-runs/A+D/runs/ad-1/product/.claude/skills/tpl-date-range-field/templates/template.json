@@ -1,0 +1,19 @@
+{
+  "description": "A stay's dates as one form field (patterns resource-catalog and resource-details): check-in and check-out side by side, one range calendar under them — a panel over the page from lg, in the form's flow on phones — with the stay's summary (dates and nights), Clear and Apply; a Signal Forms value control of { checkIn, checkOut } as YYYY-MM-DD.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "Bind it to the search form's stay: <__prefix__-date-range-field [formField]=\"searchForm.stay\" [texts]=\"text.stay\" [minDate]=\"today\" [maxDate]=\"lastDay\" />; the stay's rules (BKG-INV-003) are validators of the form's schema, their messages shown under the field",
+    "Texts of the field (DateRangeTexts) in the page's constants (FE-TEXT-01): labels, the empty value, the summary with the nights in words, Clear, Apply"
+  ],
+  "keepExisting": [
+    "shared/ui/icon/icon.ts",
+    "shared/ui/icon/icon.spec.ts"
+  ]
+}

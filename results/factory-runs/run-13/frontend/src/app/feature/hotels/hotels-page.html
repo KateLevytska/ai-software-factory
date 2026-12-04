@@ -1,0 +1,126 @@
+<ht-photo-backdrop>
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-10 lg:px-8">
+    <header class="flex flex-col gap-2">
+      <p class="text-body text-text-secondary">{{ text.lead }}</p>
+      <h1 class="font-heading text-title text-text">{{ text.title }}</h1>
+    </header>
+    <ht-search-panel (searched)="search()">
+      <ht-select-field
+        slot="destination"
+        [formField]="searchForm.destination"
+        [label]="text.destination"
+        [options]="destinationOptions()"
+        [hint]="destinationHint()"
+        [filter]="true"
+      />
+      <ht-date-range-field
+        slot="dates"
+        [formField]="searchForm.stay"
+        [label]="text.dates"
+        [minDate]="bounds.min"
+        [maxDate]="bounds.max"
+      />
+      <ht-stepper-field
+        slot="guests"
+        [formField]="searchForm.guests"
+        [label]="text.guests"
+        [units]="guestWords"
+      />
+      <ht-button slot="action" [type]="submitType" [busy]="searching()" class="w-full lg:w-auto">
+        <ht-icon name="search" slot="icon" class="size-4" />{{ text.search }}
+      </ht-button>
+    </ht-search-panel>
+
+    @if (view() !== views.Idle) {
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <p role="status" class="min-h-control content-center text-lead text-text">
+          {{ foundText() }}
+        </p>
+        <div class="w-full sm:w-64">
+          <ht-select-field
+            [label]="text.sort"
+            [options]="sortOptions"
+            [value]="criteria().sort"
+            (valueChange)="applySort($event)"
+          />
+        </div>
+      </div>
+      <ht-hotels-filters
+        [price]="priceRange()"
+        [amenities]="criteria().amenities"
+        [priceRefused]="priceRefused()"
+        (priceApplied)="applyPrice($event)"
+        (amenitiesChanged)="applyAmenities($event)"
+        (resetRequested)="reset()"
+      />
+    }
+
+    @switch (view()) {
+      @case (views.Loading) {
+        <div role="status">
+          <span class="sr-only">{{ text.loading }}</span>
+          <ht-hotel-list>
+            @for (skeleton of skeletons; track skeleton) {
+              <li><ht-skeleton-card /></li>
+            }
+          </ht-hotel-list>
+        </div>
+      }
+      @case (views.Empty) {
+        <ht-empty-state>
+          <span slot="title">{{ text.emptyTitle }}</span>
+          {{ text.emptyHint }}
+          <ht-button slot="action" [variant]="secondary" (click)="reset()">{{
+            text.reset
+          }}</ht-button>
+        </ht-empty-state>
+      }
+      @case (views.Error) {
+        <ht-error-state>
+          <span slot="title">{{ text.errorTitle }}</span>
+          {{ text.errorHint }}
+          <ht-button slot="action" [variant]="secondary" (click)="retry()">{{
+            text.retry
+          }}</ht-button>
+        </ht-error-state>
+      }
+      @case (views.Loaded) {
+        <ht-hotel-list>
+          @for (hotel of list()?.items; track hotel.id) {
+            <li>
+              <ht-hotel-card [photo]="hotel.photo">
+                <span slot="title">{{ hotel.name }}</span>
+                <ht-stars slot="stars" [count]="hotel.stars" />
+                <span slot="place">{{ hotel.city }}, {{ hotel.country }}</span>
+                @if (hotel.score; as score) {
+                  <ht-score slot="score">
+                    <span slot="value">{{ score.valueText }}</span>
+                    <span slot="word">{{ score.word }}</span>
+                    <span slot="count">{{ score.countText }}</span>
+                  </ht-score>
+                }
+                <ht-amenity-list slot="amenities" [amenities]="hotel.amenities" />
+                <span slot="price" class="font-heading text-lead text-text">{{
+                  hotel.priceText
+                }}</span>
+                <ht-link-button
+                  slot="action"
+                  [variant]="secondary"
+                  [link]="hotel.link"
+                  [queryParams]="linkQuery()"
+                  [ariaLabel]="text.viewHotel(hotel.name)"
+                  >{{ text.view }}</ht-link-button
+                >
+              </ht-hotel-card>
+            </li>
+          }
+        </ht-hotel-list>
+        <ht-pager
+          [page]="criteria().page"
+          [pageCount]="list()?.pageCount ?? 1"
+          (pageChange)="openPage($event)"
+        />
+      }
+    }
+  </div>
+</ht-photo-backdrop>

@@ -1,0 +1,144 @@
+@let taskView = task();
+@let approval = view();
+<article
+  class="flex flex-col gap-4 rounded-lg border border-border bg-canvas p-4"
+  [attr.data-task]="taskView.id"
+>
+  <header class="flex flex-col gap-1">
+    <div class="flex items-start justify-between gap-2">
+      <h3 class="font-medium">{{ taskView.id }} · {{ title() }}</h3>
+      <fc-task-state-badge [state]="taskView.state" />
+    </div>
+    <p class="text-body-sm text-text-tertiary">
+      {{ taskView.title }}
+      @if (taskUrl(); as url) {
+        · <a class="text-link" [routerLink]="url">{{ text.open }}</a>
+      }
+      @if (pullRequest(); as pr) {
+        · <fc-maybe-link [url]="pr.url" [label]="pr.label" />
+      }
+    </p>
+  </header>
+
+  <section class="flex flex-col gap-1">
+    <h4 class="text-body-sm font-medium">{{ text.youDecide }}</h4>
+    <p class="text-body-sm text-text-secondary">{{ approval.decision }}</p>
+  </section>
+
+  @if (approval.summary) {
+    <section class="flex flex-col gap-1">
+      <h4 class="text-body-sm font-medium">{{ text.agentDid }}</h4>
+      <p class="text-body-sm text-text-secondary">{{ approval.summary }}</p>
+    </section>
+  }
+
+  @if (approval.brand; as brand) {
+    <fc-brand-review
+      [brand]="brand"
+      [fileUrl]="fileUrl()"
+      [ticksKey]="task().id"
+      [variants]="view().brandVariants ?? []"
+      [photoRules]="view().photoRules ?? null"
+      [fontChoice]="view().fontChoice ?? null"
+      (changed)="changeBrand($event)"
+      (variantsAsked)="variantsAsked.emit({ taskId: task().id, request: $event })"
+      (variantChosen)="variantChosen.emit({ taskId: task().id, choice: $event })"
+    />
+  }
+
+  @if (look(); as productLook) {
+    <fc-brand-look [look]="productLook" (changed)="changeLook($event)" />
+  }
+
+  @if (approval.mockups; as mockups) {
+    <fc-prototype-viewer [mockups]="mockups" />
+  }
+
+  <ul class="flex flex-wrap gap-3">
+    @for (image of images(); track image.path) {
+      <li
+        class="flex flex-col items-center gap-1 rounded-md border border-border bg-canvas-muted p-2"
+      >
+        @if (image.url; as url) {
+          <a
+            [href]="url"
+            target="_blank"
+            rel="noopener"
+            [attr.aria-label]="text.openFull + ' ' + image.path"
+          >
+            <img
+              class="h-16 w-40 object-contain"
+              width="160"
+              height="64"
+              [ngSrc]="url"
+              [alt]="image.path"
+              (error)="hideImage(url)"
+            />
+          </a>
+        }
+        <span class="text-body-sm text-text-tertiary">{{ image.path }}</span>
+      </li>
+    }
+  </ul>
+
+  <fc-approval-facts [facts]="approval.facts" />
+
+  @if (questions().length) {
+    <fc-approval-questions
+      [questions]="questions()"
+      [waiver]="waiver()"
+      [name]="taskView.id"
+      (answered)="answer($event.questionId, $event.value)"
+      (waived)="decideWaiver($event.questionId, $event.value)"
+    />
+  }
+
+  <label class="flex flex-col gap-1 text-body-sm" [for]="'approval-comment-' + taskView.id">
+    <span>{{ text.comment }}</span>
+    <textarea
+      #comment
+      rows="2"
+      class="rounded-md border border-border bg-canvas p-2"
+      [id]="'approval-comment-' + taskView.id"
+      [placeholder]="text.commentPlaceholder"
+      [value]="draft()"
+      (input)="draft.set(comment.value)"
+    ></textarea>
+  </label>
+  <div class="flex flex-wrap items-center gap-2">
+    @if (!waiver()) {
+      <p-button
+        type="button"
+        [label]="approveLabel()"
+        [disabled]="approveBlocked()"
+        (onClick)="approve()"
+      />
+    }
+    <p-button
+      type="button"
+      severity="secondary"
+      [label]="text.sendBack"
+      (onClick)="sendBack(comment)"
+    />
+    @if (brandUnticked()) {
+      <span class="text-body-sm text-text-secondary" data-brand-unticked>{{
+        brandText.allTicked
+      }}</span>
+    }
+    @if (brandCompressing()) {
+      <span class="text-body-sm text-text-secondary" role="status" data-brand-compressing>{{
+        brandText.compressing
+      }}</span>
+    }
+    @if (coloursUndecided()) {
+      <span class="text-body-sm text-text-secondary" data-colours-undecided>{{
+        brandText.advice.keepFirst
+      }}</span>
+    }
+    @if (missing() > 0) {
+      <span class="text-body-sm text-text-secondary" data-missing
+        >{{ missing() }} {{ text.unanswered }}</span
+      >
+    }
+  </div>
+</article>

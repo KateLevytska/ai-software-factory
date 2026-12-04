@@ -1,0 +1,24 @@
+<ht-dialog [open]="true" (openChange)="!$event && closed.emit()">
+  <span slot="title">{{ text.title }}</span>
+  <form novalidate (submit)="$event.preventDefault(); onSubmit()">
+    <ht-code-step
+      [formField]="codeForm.code"
+      [label]="text.codeLabel"
+      [hint]="hint()"
+      [resending]="resending()"
+      (resendRequested)="onResend()"
+    >
+      <ht-notice-alert slot="notice" [notice]="notice()" />
+    </ht-code-step>
+  </form>
+  <ht-button slot="footer" [variant]="secondary" (click)="closed.emit()">{{
+    text.cancel
+  }}</ht-button>
+  <ht-button
+    slot="footer"
+    [disabled]="codeForm().invalid()"
+    [busy]="pending()"
+    (click)="onSubmit()"
+    >{{ text.submit }}</ht-button
+  >
+</ht-dialog>

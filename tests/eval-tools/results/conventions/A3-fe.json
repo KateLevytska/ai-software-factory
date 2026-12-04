@@ -1,0 +1,2702 @@
+[
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "app.routes.ts",
+    "line": 75,
+    "message": "a literal or built path (redirectTo: 'admin/staff'); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "app.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "app.ts",
+    "line": 36,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "app.ts",
+    "line": 58,
+    "message": "routerLink with a literal or built path (routerLink=\"/profile\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "app.ts",
+    "line": 63,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "app.ts",
+    "line": 64,
+    "message": "an image that may be missing does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "app.ts",
+    "line": 70,
+    "message": "arbitrary value in \"text-muted block text-[11px]\"; add a token"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "app.ts",
+    "line": 77,
+    "message": "routerLink with a literal or built path (routerLink=\"/login\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "app.ts",
+    "line": 78,
+    "message": "routerLink with a literal or built path (routerLink=\"/register\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "app.ts",
+    "line": 99,
+    "message": "routerLink with a literal or built path (routerLink=\"/profile\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "app.ts",
+    "line": 102,
+    "message": "routerLink with a literal or built path (routerLink=\"/login\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "app.ts",
+    "line": 103,
+    "message": "routerLink with a literal or built path (routerLink=\"/register\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "app.ts",
+    "line": 109,
+    "message": "arbitrary value in \"min-h-[calc(100dvh-8rem)]\"; add a token"
+  },
+  {
+    "rule": "FE-TEXT-06",
+    "file": "app.ts",
+    "line": 116,
+    "message": "a currency written into the text; format the price with the shared price formatter in the product currency (DEF-PRC-01)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "core/api/admin.api.ts",
+    "line": 1,
+    "message": "\"admin.api\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/api/admin.api.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "core/api/admin.api.ts",
+    "line": 11,
+    "message": "receptionist | admin is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "core/api/admin.api.ts",
+    "line": 27,
+    "message": "lines 27-36 repeat core/api/models.ts:112-121 (44 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "core/api/admin.api.ts",
+    "line": 39,
+    "message": "hotels | receptionists is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-NAME-04",
+    "file": "core/api/admin.api.ts",
+    "line": 42,
+    "message": "service file must be <name>-service/<name>-service.ts"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/admin.api.ts",
+    "line": 46,
+    "message": "function \"staff\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "core/api/admin.api.ts",
+    "line": 54,
+    "message": "block | unblock | archive | invite is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/admin.api.ts",
+    "line": 54,
+    "message": "function \"staffAction\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/admin.api.ts",
+    "line": 58,
+    "message": "function \"hotels\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/admin.api.ts",
+    "line": 78,
+    "message": "function \"rooms\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/admin.api.ts",
+    "line": 94,
+    "message": "function \"hotelReport\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/admin.api.ts",
+    "line": 98,
+    "message": "function \"receptionistReport\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/admin.api.ts",
+    "line": 108,
+    "message": "function \"imageHeaders\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/api/api-error.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/api-error.ts",
+    "line": 27,
+    "message": "function \"fieldErrors\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/api/api.interceptor.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-DATA-04",
+    "file": "core/api/api.interceptor.ts",
+    "line": 16,
+    "message": "auth header set outside core/http interceptors"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "core/api/api.interceptor.ts",
+    "line": 23,
+    "message": "a literal or built path (navigate(['/login']); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/api.interceptor.ts",
+    "line": 31,
+    "message": "function \"apiFile\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "core/api/bookings.api.ts",
+    "line": 1,
+    "message": "\"bookings.api\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/api/bookings.api.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-NAME-04",
+    "file": "core/api/bookings.api.ts",
+    "line": 8,
+    "message": "service file must be <name>-service/<name>-service.ts"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/bookings.api.ts",
+    "line": 12,
+    "message": "function \"mine\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/bookings.api.ts",
+    "line": 50,
+    "message": "function \"hotel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/bookings.api.ts",
+    "line": 54,
+    "message": "function \"rooms\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/bookings.api.ts",
+    "line": 58,
+    "message": "function \"bookings\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/bookings.api.ts",
+    "line": 62,
+    "message": "function \"booking\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/bookings.api.ts",
+    "line": 74,
+    "message": "function \"requestCall\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "core/api/catalog.api.ts",
+    "line": 1,
+    "message": "\"catalog.api\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/api/catalog.api.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-NAME-04",
+    "file": "core/api/catalog.api.ts",
+    "line": 48,
+    "message": "service file must be <name>-service/<name>-service.ts"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/catalog.api.ts",
+    "line": 52,
+    "message": "function \"hotels\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/catalog.api.ts",
+    "line": 56,
+    "message": "function \"popular\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/catalog.api.ts",
+    "line": 60,
+    "message": "function \"hotelOptions\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/catalog.api.ts",
+    "line": 64,
+    "message": "function \"hotel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/catalog.api.ts",
+    "line": 68,
+    "message": "function \"rooms\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/api/models.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "core/api/models.ts",
+    "line": 3,
+    "message": "customer | receptionist | admin is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "core/api/models.ts",
+    "line": 4,
+    "message": "active | blocked | archived is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "core/api/models.ts",
+    "line": 5,
+    "message": "pending | confirmed | call_requested | rejected | cancelled is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "core/api/models.ts",
+    "line": 6,
+    "message": "upcoming | past | cancelled is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "core/api/models.ts",
+    "line": 7,
+    "message": "popularity | price_asc | price_desc is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "core/api/models.ts",
+    "line": 69,
+    "message": "HotelCard is also defined in shared/hotel-card.ts:64: define it once and import it — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "core/api/models.ts",
+    "line": 112,
+    "message": "lines 112-121 repeat core/api/admin.api.ts:27-36 (44 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "core/api/models.ts",
+    "line": 154,
+    "message": "customer | visitor is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "core/api/profile.api.ts",
+    "line": 1,
+    "message": "\"profile.api\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/api/profile.api.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-NAME-04",
+    "file": "core/api/profile.api.ts",
+    "line": 7,
+    "message": "service file must be <name>-service/<name>-service.ts"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/api/profile.api.ts",
+    "line": 15,
+    "message": "function \"requestEmailChange\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/auth/guards.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "core/auth/guards.ts",
+    "line": 12,
+    "message": "a literal or built path (createUrlTree(['/login']); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/auth/return-url.ts",
+    "line": 10,
+    "message": "function \"safeReturnUrl\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "core/auth/session.store.ts",
+    "line": 1,
+    "message": "\"session.store\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/auth/session.store.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-CQ-15",
+    "file": "core/auth/session.store.ts",
+    "line": 10,
+    "message": "HOME_OF is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (FE-CQ-15)"
+  },
+  {
+    "rule": "FE-NAME-04",
+    "file": "core/auth/session.store.ts",
+    "line": 17,
+    "message": "service file must be <name>-service/<name>-service.ts"
+  },
+  {
+    "rule": "FE-CQ-13",
+    "file": "core/auth/session.store.ts",
+    "line": 22,
+    "message": "token is a writable signal anyone may set; make it private or protected and readonly, or expose `.asReadonly()` or a computed (FE-CQ-13)"
+  },
+  {
+    "rule": "FE-CQ-13",
+    "file": "core/auth/session.store.ts",
+    "line": 23,
+    "message": "user is a writable signal anyone may set; make it private or protected and readonly, or expose `.asReadonly()` or a computed (FE-CQ-13)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "core/auth/session.store.ts",
+    "line": 59,
+    "message": "a literal or built path (navigateByUrl('/); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/auth/session.store.ts",
+    "line": 64,
+    "message": "function \"forget\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/auth/session.store.ts",
+    "line": 70,
+    "message": "function \"homeOf\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/config/product-config.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-NAME-04",
+    "file": "core/config/product-config.ts",
+    "line": 7,
+    "message": "service file must be <name>-service/<name>-service.ts"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/config/product-config.ts",
+    "line": 27,
+    "message": "function \"amenityLabel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/config/product-config.ts",
+    "line": 31,
+    "message": "function \"categoryLabel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/format/format.ts",
+    "line": 10,
+    "message": "function \"plural\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/format/format.ts",
+    "line": 16,
+    "message": "function \"guestsLabel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/format/format.ts",
+    "line": 17,
+    "message": "function \"nightsLabel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/format/format.ts",
+    "line": 18,
+    "message": "function \"roomsLabel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/format/format.ts",
+    "line": 19,
+    "message": "function \"reviewsLabel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/format/format.ts",
+    "line": 20,
+    "message": "function \"starsLabel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/format/format.ts",
+    "line": 23,
+    "message": "function \"money\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/format/format.ts",
+    "line": 27,
+    "message": "function \"perNight\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/format/format.ts",
+    "line": 77,
+    "message": "function \"daysBetween\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/format/format.ts",
+    "line": 82,
+    "message": "function \"localToday\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-15",
+    "file": "core/format/format.ts",
+    "line": 98,
+    "message": "ISO_DATE is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (FE-CQ-15)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "core/notifications/notification.store.ts",
+    "line": 1,
+    "message": "\"notification.store\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/notifications/notification.store.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-NAME-04",
+    "file": "core/notifications/notification.store.ts",
+    "line": 9,
+    "message": "service file must be <name>-service/<name>-service.ts"
+  },
+  {
+    "rule": "FE-CQ-13",
+    "file": "core/notifications/notification.store.ts",
+    "line": 15,
+    "message": "unread is a writable signal anyone may set; make it private or protected and readonly, or expose `.asReadonly()` or a computed (FE-CQ-13)"
+  },
+  {
+    "rule": "FE-CQ-13",
+    "file": "core/notifications/notification.store.ts",
+    "line": 16,
+    "message": "items is a writable signal anyone may set; make it private or protected and readonly, or expose `.asReadonly()` or a computed (FE-CQ-13)"
+  },
+  {
+    "rule": "FE-CQ-13",
+    "file": "core/notifications/notification.store.ts",
+    "line": 18,
+    "message": "version is a writable signal anyone may set; make it private or protected and readonly, or expose `.asReadonly()` or a computed (FE-CQ-13)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/ui/primeng-uk.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/ui/theme.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-STRUCT-11",
+    "file": "core/validation/email.ts",
+    "line": 9,
+    "message": "EMAIL_MAX_LENGTH is a setting; move it to a *.config.ts (the feature's, or shared/config/) and import it from there"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "core/validation/rules.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-CQ-15",
+    "file": "core/validation/rules.ts",
+    "line": 6,
+    "message": "EMAIL_FORMAT_MESSAGE is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (FE-CQ-15)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/validation/rules.ts",
+    "line": 9,
+    "message": "function \"emailRules\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/validation/rules.ts",
+    "line": 21,
+    "message": "function \"newPasswordRules\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/validation/rules.ts",
+    "line": 32,
+    "message": "function \"passwordConfirmationRules\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/validation/rules.ts",
+    "line": 41,
+    "message": "function \"nameRules\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-15",
+    "file": "core/validation/rules.ts",
+    "line": 46,
+    "message": "PHONE_MESSAGE is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (FE-CQ-15)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/validation/rules.ts",
+    "line": 48,
+    "message": "function \"phoneRules\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "core/validation/rules.ts",
+    "line": 53,
+    "message": "function \"codeRules\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/admin/admin-header.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/admin/admin-header.ts",
+    "line": 6,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/admin-header.ts",
+    "line": 11,
+    "message": "the text \"flex flex-wrap items-end justify-between gap-4\" is also written in features/desk/desk.page.ts:34: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-COMP-08",
+    "file": "features/admin/hotels.page.ts",
+    "line": 1,
+    "message": "component has 370 lines (max 250); split it"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/admin/hotels.page.ts",
+    "line": 1,
+    "message": "\"hotels.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/admin/hotels.page.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-PRIME-06",
+    "file": "features/admin/hotels.page.ts",
+    "line": 4,
+    "message": "MessageService / ConfirmationService imported from primeng/api; inject the ToastService or ConfirmService of shared/services (FE-PRIME-06)"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/admin/hotels.page.ts",
+    "line": 36,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "features/admin/hotels.page.ts",
+    "line": 42,
+    "message": "arbitrary value in \"yc-container grid gap-8 py-8 lg:grid-cols-[18rem_1fr]\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "features/admin/hotels.page.ts",
+    "line": 69,
+    "message": "one-letter name \"h\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/hotels.page.ts",
+    "line": 133,
+    "message": "the text \"flex items-center gap-2 text-sm\" is also written in features/admin/room-dialog.ts:124, features/admin/staff.page.ts:39, features/hotels/hotel.page.ts:62: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "features/admin/hotels.page.ts",
+    "line": 151,
+    "message": "one-letter name \"h\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "features/admin/hotels.page.ts",
+    "line": 162,
+    "message": "arbitrary value in \"bg-mist relative aspect-[4/3]\"; add a token"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "features/admin/hotels.page.ts",
+    "line": 163,
+    "message": "an image that may be missing does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/hotels.page.ts",
+    "line": 184,
+    "message": "the text \"border-line mt-4 overflow-x-auto border\" is also written in features/admin/reports.page.ts:74, features/admin/staff.page.ts:51: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/hotels.page.ts",
+    "line": 223,
+    "message": "the text \"text-muted px-3 py-6 text-center\" is also written in features/admin/reports.page.ts:105: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/admin/hotels.page.ts",
+    "line": 290,
+    "message": "function \"categoryLabel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-COMP-10",
+    "file": "features/admin/hotels.page.ts",
+    "line": 298,
+    "message": "toggleAmenity() computes (a loop, a pipeline over data or many branches); a component shows and delegates: move it to a service or a feature utils/*.util.ts; use shared/utils only for two or more feature consumers"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/admin/hotels.page.ts",
+    "line": 386,
+    "message": "function \"roomSaved\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/admin/reports.page.ts",
+    "line": 1,
+    "message": "\"reports.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/admin/reports.page.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-PRIME-06",
+    "file": "features/admin/reports.page.ts",
+    "line": 3,
+    "message": "MessageService / ConfirmationService imported from primeng/api; inject the ToastService or ConfirmService of shared/services (FE-PRIME-06)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/admin/reports.page.ts",
+    "line": 11,
+    "message": "function \"monthPeriod\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/admin/reports.page.ts",
+    "line": 19,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/reports.page.ts",
+    "line": 54,
+    "message": "the text \"-mb-px border-b-2 px-4 py-3 text-sm font-semibold\" is also written in features/profile/customer-bookings.ts:32, features/profile/profile.page.ts:68: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "features/admin/reports.page.ts",
+    "line": 67,
+    "message": "one-letter name \"p\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/reports.page.ts",
+    "line": 71,
+    "message": "the text \"border-danger text-danger mt-4 border p-4 text-sm\" is also written in features/admin/staff.page.ts:49, features/desk/desk.page.ts:89, features/hotels/hotel.page.ts:97: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/reports.page.ts",
+    "line": 74,
+    "message": "the text \"border-line mt-4 overflow-x-auto border\" is also written in features/admin/hotels.page.ts:184, features/admin/staff.page.ts:51: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/reports.page.ts",
+    "line": 105,
+    "message": "the text \"text-muted px-3 py-6 text-center\" is also written in features/admin/hotels.page.ts:223: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/admin/reports.page.ts",
+    "line": 109,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "features/admin/reports.page.ts",
+    "line": 109,
+    "message": "one-letter name \"t\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/admin/reports.page.ts",
+    "line": 218,
+    "message": "function \"download\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/admin/room-dialog.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/admin/room-dialog.ts",
+    "line": 29,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/room-dialog.ts",
+    "line": 36,
+    "message": "the text \"{ width: 'min(36rem, calc(100vw - 2rem))' }\" is also written in shared/booking-editor.ts:58: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "features/admin/room-dialog.ts",
+    "line": 40,
+    "message": "arbitrary value in \"grid gap-3 sm:grid-cols-[8rem_1fr]\"; add a token"
+  },
+  {
+    "rule": "FE-TEXT-06",
+    "file": "features/admin/room-dialog.ts",
+    "line": 81,
+    "message": "a currency written into the text; format the price with the shared price formatter in the product currency (DEF-PRC-01)"
+  },
+  {
+    "rule": "FE-TEXT-06",
+    "file": "features/admin/room-dialog.ts",
+    "line": 83,
+    "message": "a currency written into the text; format the price with the shared price formatter in the product currency (DEF-PRC-01)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/room-dialog.ts",
+    "line": 124,
+    "message": "the text \"flex items-center gap-2 text-sm\" is also written in features/admin/hotels.page.ts:133, features/admin/staff.page.ts:39, features/hotels/hotel.page.ts:62: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/admin/room-dialog.ts",
+    "line": 127,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/room-dialog.ts",
+    "line": 128,
+    "message": "the text \"border-danger text-danger border px-3 py-2 text-sm\" is also written in features/admin/staff.page.ts:176, features/auth/login.page.ts:39, features/auth/password.page.ts:96, features/auth/register.page.ts:86, features/desk/reject-dialog.ts:38, features/hotels/book-dialog.ts:74, shared/booking-editor.ts:210, shared/review-dialog.ts:59: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/admin/room-dialog.ts",
+    "line": 194,
+    "message": "lines 194-200 repeat features/auth/password.page.ts:128-134 (44 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/admin/room-dialog.ts",
+    "line": 194,
+    "message": "lines 194-201 repeat shared/booking-editor.ts:351-358 (45 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-COMP-10",
+    "file": "features/admin/room-dialog.ts",
+    "line": 197,
+    "message": "send() computes (a loop, a pipeline over data or many branches); a component shows and delegates: move it to a service or a feature utils/*.util.ts; use shared/utils only for two or more feature consumers"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/admin/room-dialog.ts",
+    "line": 197,
+    "message": "lines 197-201 repeat features/auth/login.page.ts:69-73 (42 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/admin/room-dialog.ts",
+    "line": 197,
+    "message": "lines 197-202 repeat features/auth/register.page.ts:116-121 (51 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-COMP-08",
+    "file": "features/admin/staff.page.ts",
+    "line": 1,
+    "message": "component has 258 lines (max 250); split it"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/admin/staff.page.ts",
+    "line": 1,
+    "message": "\"staff.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/admin/staff.page.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-PRIME-06",
+    "file": "features/admin/staff.page.ts",
+    "line": 3,
+    "message": "MessageService / ConfirmationService imported from primeng/api; inject the ToastService or ConfirmService of shared/services (FE-PRIME-06)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "features/admin/staff.page.ts",
+    "line": 19,
+    "message": "receptionist | admin is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/admin/staff.page.ts",
+    "line": 32,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/staff.page.ts",
+    "line": 39,
+    "message": "the text \"flex items-center gap-2 text-sm\" is also written in features/admin/hotels.page.ts:133, features/admin/room-dialog.ts:124, features/hotels/hotel.page.ts:62: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/staff.page.ts",
+    "line": 49,
+    "message": "the text \"border-danger text-danger mt-4 border p-4 text-sm\" is also written in features/admin/reports.page.ts:71, features/desk/desk.page.ts:89, features/hotels/hotel.page.ts:97: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/staff.page.ts",
+    "line": 51,
+    "message": "the text \"border-line mt-4 overflow-x-auto border\" is also written in features/admin/hotels.page.ts:184, features/admin/reports.page.ts:74: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/admin/staff.page.ts",
+    "line": 84,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/admin/staff.page.ts",
+    "line": 87,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/admin/staff.page.ts",
+    "line": 90,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/admin/staff.page.ts",
+    "line": 93,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/staff.page.ts",
+    "line": 119,
+    "message": "the text \"{ width: 'min(32rem, calc(100vw - 2rem))' }\" is also written in features/hotels/book-dialog.ts:30: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/admin/staff.page.ts",
+    "line": 176,
+    "message": "the text \"border-danger text-danger border px-3 py-2 text-sm\" is also written in features/admin/room-dialog.ts:128, features/auth/login.page.ts:39, features/auth/password.page.ts:96, features/auth/register.page.ts:86, features/desk/reject-dialog.ts:38, features/hotels/book-dialog.ts:74, shared/booking-editor.ts:210, shared/review-dialog.ts:59: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/admin/staff.page.ts",
+    "line": 202,
+    "message": "lines 202-206 repeat features/auth/register.page.ts:105-109 (50 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/admin/staff.page.ts",
+    "line": 223,
+    "message": "lines 223-227 repeat features/auth/login.page.ts:69-73 (40 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "features/admin/staff.page.ts",
+    "line": 254,
+    "message": "block | unblock | archive | invite is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/admin/staff.page.ts",
+    "line": 254,
+    "message": "function \"act\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/admin/staff.page.ts",
+    "line": 265,
+    "message": "function \"archive\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/auth/auth-layout.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/auth/auth-layout.ts",
+    "line": 6,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "features/auth/auth-layout.ts",
+    "line": 8,
+    "message": "arbitrary value in \"grid min-h-[calc(100dvh-8rem)] lg:grid-cols-2\"; add a token"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "features/auth/auth-layout.ts",
+    "line": 10,
+    "message": "an image that may be missing is not inside @if on its source and does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-TW-03",
+    "file": "features/auth/auth-layout.ts",
+    "line": 13,
+    "message": "raw palette colour in \"mt-2 text-sm text-neutral-200\"; use semantic tokens"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/auth/confirm-email.page.ts",
+    "line": 1,
+    "message": "\"confirm-email.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/auth/confirm-email.page.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/auth/confirm-email.page.ts",
+    "line": 19,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "features/auth/confirm-email.page.ts",
+    "line": 40,
+    "message": "arbitrary value in \"yc-input text-center text-lg tracking-[0.5em]\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/auth/confirm-email.page.ts",
+    "line": 43,
+    "message": "the text \"'Код з листа (' + digits + ' цифр)'\" is also written in features/auth/password.page.ts:74, features/profile/profile.page.ts:146: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/auth/confirm-email.page.ts",
+    "line": 83,
+    "message": "lines 83-87 repeat features/auth/login.page.ts:75-79 (50 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/auth/confirm-email.page.ts",
+    "line": 93,
+    "message": "function \"resend\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/auth/login.page.spec.ts",
+    "line": 1,
+    "message": "\"login.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/auth/login.page.ts",
+    "line": 1,
+    "message": "\"login.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/auth/login.page.ts",
+    "line": 16,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/auth/login.page.ts",
+    "line": 39,
+    "message": "the text \"border-danger text-danger border px-3 py-2 text-sm\" is also written in features/admin/room-dialog.ts:128, features/admin/staff.page.ts:176, features/auth/password.page.ts:96, features/auth/register.page.ts:86, features/desk/reject-dialog.ts:38, features/hotels/book-dialog.ts:74, shared/booking-editor.ts:210, shared/review-dialog.ts:59: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/auth/login.page.ts",
+    "line": 46,
+    "message": "routerLink with a literal or built path (routerLink=\"/password\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/auth/login.page.ts",
+    "line": 49,
+    "message": "the text \"{ returnUrl: returnUrl() }\" is also written in features/auth/register.page.ts:93: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/auth/login.page.ts",
+    "line": 49,
+    "message": "routerLink with a literal or built path (routerLink=\"/register\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/auth/login.page.ts",
+    "line": 64,
+    "message": "lines 64-72 repeat features/auth/register.page.ts:111-119 (59 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/auth/login.page.ts",
+    "line": 69,
+    "message": "lines 69-73 repeat features/admin/room-dialog.ts:197-201 (42 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/auth/login.page.ts",
+    "line": 69,
+    "message": "lines 69-73 repeat features/admin/staff.page.ts:223-227 (40 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/auth/login.page.ts",
+    "line": 75,
+    "message": "lines 75-79 repeat features/auth/confirm-email.page.ts:83-87 (50 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-AUTH-01",
+    "file": "features/auth/login.page.ts",
+    "line": 80,
+    "message": "string literal comparison === 'EMAIL_NOT_CONFIRMED'; compare against the enum"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/auth/login.page.ts",
+    "line": 81,
+    "message": "a literal or built path (navigate(['/confirm-email']); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/auth/password.page.ts",
+    "line": 1,
+    "message": "\"password.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/auth/password.page.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/auth/password.page.ts",
+    "line": 26,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/auth/password.page.ts",
+    "line": 54,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/auth/password.page.ts",
+    "line": 74,
+    "message": "the text \"'Код з листа (' + digits + ' цифр)'\" is also written in features/auth/confirm-email.page.ts:43, features/profile/profile.page.ts:146: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/auth/password.page.ts",
+    "line": 95,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/auth/password.page.ts",
+    "line": 96,
+    "message": "the text \"border-danger text-danger border px-3 py-2 text-sm\" is also written in features/admin/room-dialog.ts:128, features/admin/staff.page.ts:176, features/auth/login.page.ts:39, features/auth/register.page.ts:86, features/desk/reject-dialog.ts:38, features/hotels/book-dialog.ts:74, shared/booking-editor.ts:210, shared/review-dialog.ts:59: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "features/auth/password.page.ts",
+    "line": 112,
+    "message": "email | code is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/auth/password.page.ts",
+    "line": 123,
+    "message": "function \"requestCode\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/auth/password.page.ts",
+    "line": 128,
+    "message": "lines 128-134 repeat features/admin/room-dialog.ts:194-200 (44 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/auth/password.page.ts",
+    "line": 144,
+    "message": "lines 144-153 repeat features/auth/register.page.ts:131-140 (47 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/auth/register.page.spec.ts",
+    "line": 1,
+    "message": "\"register.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/auth/register.page.spec.ts",
+    "line": 5,
+    "message": "function \"fill\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/auth/register.page.ts",
+    "line": 1,
+    "message": "\"register.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/auth/register.page.ts",
+    "line": 25,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/auth/register.page.ts",
+    "line": 86,
+    "message": "the text \"border-danger text-danger border px-3 py-2 text-sm\" is also written in features/admin/room-dialog.ts:128, features/admin/staff.page.ts:176, features/auth/login.page.ts:39, features/auth/password.page.ts:96, features/desk/reject-dialog.ts:38, features/hotels/book-dialog.ts:74, shared/booking-editor.ts:210, shared/review-dialog.ts:59: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/auth/register.page.ts",
+    "line": 93,
+    "message": "the text \"{ returnUrl: returnUrl() }\" is also written in features/auth/login.page.ts:49: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/auth/register.page.ts",
+    "line": 93,
+    "message": "routerLink with a literal or built path (routerLink=\"/login\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/auth/register.page.ts",
+    "line": 105,
+    "message": "lines 105-109 repeat features/admin/staff.page.ts:202-206 (50 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/auth/register.page.ts",
+    "line": 111,
+    "message": "lines 111-119 repeat features/auth/login.page.ts:64-72 (59 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/auth/register.page.ts",
+    "line": 116,
+    "message": "lines 116-121 repeat features/admin/room-dialog.ts:197-202 (51 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/auth/register.page.ts",
+    "line": 124,
+    "message": "a literal or built path (navigate(['/confirm-email']); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/auth/register.page.ts",
+    "line": 131,
+    "message": "lines 131-140 repeat features/auth/password.page.ts:144-153 (47 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/desk/desk.page.ts",
+    "line": 1,
+    "message": "\"desk.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/desk/desk.page.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-PRIME-06",
+    "file": "features/desk/desk.page.ts",
+    "line": 3,
+    "message": "MessageService / ConfirmationService imported from primeng/api; inject the ToastService or ConfirmService of shared/services (FE-PRIME-06)"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/desk/desk.page.ts",
+    "line": 30,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/desk/desk.page.ts",
+    "line": 34,
+    "message": "the text \"flex flex-wrap items-end justify-between gap-4\" is also written in features/admin/admin-header.ts:11: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "features/desk/desk.page.ts",
+    "line": 42,
+    "message": "arbitrary value in \"mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr_auto_auto]\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/desk/desk.page.ts",
+    "line": 89,
+    "message": "the text \"border-danger text-danger mt-4 border p-4 text-sm\" is also written in features/admin/reports.page.ts:71, features/admin/staff.page.ts:49, features/hotels/hotel.page.ts:97: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/desk/desk.page.ts",
+    "line": 117,
+    "message": "the text \"border-line text-muted border p-8 text-center text-sm\" is also written in features/profile/customer-bookings.ts:65: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/desk/desk.page.ts",
+    "line": 201,
+    "message": "function \"goToPage\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/desk/desk.page.ts",
+    "line": 216,
+    "message": "function \"done\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/desk/desk.page.ts",
+    "line": 222,
+    "message": "function \"saved\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/desk/desk.page.ts",
+    "line": 240,
+    "message": "function \"requestCall\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/desk/reject-dialog.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/desk/reject-dialog.ts",
+    "line": 14,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/desk/reject-dialog.ts",
+    "line": 21,
+    "message": "the text \"{ width: 'min(30rem, calc(100vw - 2rem))' }\" is also written in shared/review-dialog.ts:23: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "features/desk/reject-dialog.ts",
+    "line": 23,
+    "message": "one-letter name \"b\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/desk/reject-dialog.ts",
+    "line": 37,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/desk/reject-dialog.ts",
+    "line": 38,
+    "message": "the text \"border-danger text-danger border px-3 py-2 text-sm\" is also written in features/admin/room-dialog.ts:128, features/admin/staff.page.ts:176, features/auth/login.page.ts:39, features/auth/password.page.ts:96, features/auth/register.page.ts:86, features/hotels/book-dialog.ts:74, shared/booking-editor.ts:210, shared/review-dialog.ts:59: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/desk/reject-dialog.ts",
+    "line": 61,
+    "message": "lines 61-68 repeat shared/review-dialog.ts:89-96 (40 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/desk/reject-dialog.ts",
+    "line": 72,
+    "message": "lines 72-80 repeat shared/review-dialog.ts:104-112 (53 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/home/home.page.ts",
+    "line": 1,
+    "message": "\"home.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/home/home.page.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/home/home.page.ts",
+    "line": 11,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "features/home/home.page.ts",
+    "line": 14,
+    "message": "an image that may be missing is not inside @if on its source and does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-TW-03",
+    "file": "features/home/home.page.ts",
+    "line": 18,
+    "message": "raw palette colour in \"mt-4 max-w-xl text-lg text-neutral-100\"; use semantic tokens"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/home/home.page.ts",
+    "line": 33,
+    "message": "routerLink with a literal or built path (routerLink=\"/hotels\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-CQ-12",
+    "file": "features/home/home.page.ts",
+    "line": 37,
+    "message": "the number 3 in a template; name it (an enum member, a constant of the component or PRODUCT_CONFIG) (FE-CQ-12)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "features/home/home.page.ts",
+    "line": 38,
+    "message": "arbitrary value in \"bg-mist aspect-[4/5] animate-pulse\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-12",
+    "file": "features/home/home.page.ts",
+    "line": 42,
+    "message": "the number 3 in a template; name it (an enum member, a constant of the component or PRODUCT_CONFIG) (FE-CQ-12)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/home/home.page.ts",
+    "line": 74,
+    "message": "a literal or built path (navigate(['/hotels']); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/hotels/book-dialog.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/hotels/book-dialog.ts",
+    "line": 23,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/hotels/book-dialog.ts",
+    "line": 30,
+    "message": "the text \"{ width: 'min(32rem, calc(100vw - 2rem))' }\" is also written in features/admin/staff.page.ts:119: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "features/hotels/book-dialog.ts",
+    "line": 32,
+    "message": "one-letter name \"r\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "features/hotels/book-dialog.ts",
+    "line": 34,
+    "message": "arbitrary value in \"grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/book-dialog.ts",
+    "line": 49,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/book-dialog.ts",
+    "line": 73,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/hotels/book-dialog.ts",
+    "line": 74,
+    "message": "the text \"border-danger text-danger border px-3 py-2 text-sm\" is also written in features/admin/room-dialog.ts:128, features/admin/staff.page.ts:176, features/auth/login.page.ts:39, features/auth/password.page.ts:96, features/auth/register.page.ts:86, features/desk/reject-dialog.ts:38, shared/booking-editor.ts:210, shared/review-dialog.ts:59: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-COMP-10",
+    "file": "features/hotels/book-dialog.ts",
+    "line": 122,
+    "message": "send() computes (a loop, a pipeline over data or many branches); a component shows and delegates: move it to a service or a feature utils/*.util.ts; use shared/utils only for two or more feature consumers"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 1,
+    "message": "\"hotel-list.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 20,
+    "message": "function \"optionalNumber\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 20,
+    "message": "lines 20-24 repeat features/hotels/hotel.page.ts:16-20 (44 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 26,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 37,
+    "message": "arbitrary value in \"yc-container grid gap-8 py-8 lg:grid-cols-[16rem_1fr]\"; add a token"
+  },
+  {
+    "rule": "FE-TEXT-06",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 46,
+    "message": "a currency written into the text; format the price with the shared price formatter in the product currency (DEF-PRC-01)"
+  },
+  {
+    "rule": "FE-TEXT-06",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 49,
+    "message": "a currency written into the text; format the price with the shared price formatter in the product currency (DEF-PRC-01)"
+  },
+  {
+    "rule": "FE-TEXT-06",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 60,
+    "message": "a currency written into the text; format the price with the shared price formatter in the product currency (DEF-PRC-01)"
+  },
+  {
+    "rule": "FE-TEXT-06",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 63,
+    "message": "a currency written into the text; format the price with the shared price formatter in the product currency (DEF-PRC-01)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 114,
+    "message": "the text \"border-danger text-danger mt-6 border p-4 text-sm\" is also written in features/profile/customer-bookings.ts:43: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-12",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 120,
+    "message": "the number 3 in a template; name it (an enum member, a constant of the component or PRODUCT_CONFIG) (FE-CQ-12)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 144,
+    "message": "lines 144-148 repeat features/hotels/hotel.page.ts:202-206 (49 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-COMP-10",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 221,
+    "message": "toggleAmenity() computes (a loop, a pipeline over data or many branches); a component shows and delegates: move it to a service or a feature utils/*.util.ts; use shared/utils only for two or more feature consumers"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/hotels/hotel-list.page.ts",
+    "line": 235,
+    "message": "function \"goToPage\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-COMP-08",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 1,
+    "message": "component has 306 lines (max 250); split it"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 1,
+    "message": "\"hotel.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-PRIME-06",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 3,
+    "message": "MessageService / ConfirmationService imported from primeng/api; inject the ToastService or ConfirmService of shared/services (FE-PRIME-06)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 16,
+    "message": "function \"optionalNumber\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 16,
+    "message": "lines 16-20 repeat features/hotels/hotel-list.page.ts:20-24 (44 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 22,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 27,
+    "message": "routerLink with a literal or built path (routerLink=\"/hotels\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 30,
+    "message": "one-letter name \"h\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 33,
+    "message": "routerLink with a literal or built path (routerLink=\"/hotels\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 42,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 55,
+    "message": "arbitrary value in \"mt-10 grid gap-10 lg:grid-cols-[2fr_1fr]\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 62,
+    "message": "the text \"flex items-center gap-2 text-sm\" is also written in features/admin/hotels.page.ts:133, features/admin/room-dialog.ts:124, features/admin/staff.page.ts:39: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 73,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 96,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 97,
+    "message": "the text \"border-danger text-danger mt-4 border p-4 text-sm\" is also written in features/admin/reports.page.ts:71, features/admin/staff.page.ts:49, features/desk/desk.page.ts:89: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 105,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 122,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 131,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 151,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 151,
+    "message": "one-letter name \"r\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 154,
+    "message": "arbitrary value in \"mt-4 grid gap-6 sm:grid-cols-[1fr_auto]\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 156,
+    "message": "the text \"text-muted text-xs font-semibold tracking-wide uppercase\" is also written in shared/room-card.ts:26: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 160,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 163,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 164,
+    "message": "the text \"mt-3 flex flex-wrap gap-1\" is also written in shared/hotel-card.ts:41: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 173,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 176,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 178,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 202,
+    "message": "lines 202-206 repeat features/hotels/hotel-list.page.ts:144-148 (49 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 251,
+    "message": "function \"amenityLabel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 254,
+    "message": "function \"categoryLabel\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 305,
+    "message": "a literal or built path (createUrlTree(['/hotels',); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 309,
+    "message": "a literal or built path (navigate(['/login']); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 316,
+    "message": "function \"booked\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/hotels/hotel.page.ts",
+    "line": 324,
+    "message": "a literal or built path (navigate(['/profile/bookings']); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/not-found.page.ts",
+    "line": 1,
+    "message": "\"not-found.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/not-found.page.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/not-found.page.ts",
+    "line": 7,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/not-found.page.ts",
+    "line": 13,
+    "message": "routerLink with a literal or built path (routerLink=\"/\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/profile/customer-bookings.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-PRIME-06",
+    "file": "features/profile/customer-bookings.ts",
+    "line": 4,
+    "message": "MessageService / ConfirmationService imported from primeng/api; inject the ToastService or ConfirmService of shared/services (FE-PRIME-06)"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/profile/customer-bookings.ts",
+    "line": 25,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/profile/customer-bookings.ts",
+    "line": 32,
+    "message": "the text \"-mb-px border-b-2 px-4 py-3 text-sm font-semibold\" is also written in features/admin/reports.page.ts:54, features/profile/profile.page.ts:68: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/profile/customer-bookings.ts",
+    "line": 43,
+    "message": "the text \"border-danger text-danger mt-6 border p-4 text-sm\" is also written in features/hotels/hotel-list.page.ts:114: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/profile/customer-bookings.ts",
+    "line": 65,
+    "message": "the text \"border-line text-muted border p-8 text-center text-sm\" is also written in features/desk/desk.page.ts:117: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/profile/customer-bookings.ts",
+    "line": 141,
+    "message": "function \"changed\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/profile/customer-bookings.ts",
+    "line": 147,
+    "message": "function \"reviewed\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-COMP-08",
+    "file": "features/profile/profile.page.ts",
+    "line": 1,
+    "message": "component has 360 lines (max 250); split it"
+  },
+  {
+    "rule": "FE-NAME-01",
+    "file": "features/profile/profile.page.ts",
+    "line": 1,
+    "message": "\"profile.page\" is not kebab-case"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "features/profile/profile.page.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-PRIME-06",
+    "file": "features/profile/profile.page.ts",
+    "line": 4,
+    "message": "MessageService / ConfirmationService imported from primeng/api; inject the ToastService or ConfirmService of shared/services (FE-PRIME-06)"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "features/profile/profile.page.ts",
+    "line": 20,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "features/profile/profile.page.ts",
+    "line": 24,
+    "message": "an image that may be missing does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/profile/profile.page.ts",
+    "line": 28,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "features/profile/profile.page.ts",
+    "line": 29,
+    "message": "an image that may be missing does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-TW-03",
+    "file": "features/profile/profile.page.ts",
+    "line": 43,
+    "message": "raw palette colour in \"mt-2 text-sm text-neutral-200\"; use semantic tokens"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/profile/profile.page.ts",
+    "line": 56,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/profile/profile.page.ts",
+    "line": 63,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/profile/profile.page.ts",
+    "line": 67,
+    "message": "routerLink with a literal or built path (routerLink=\"/profile\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/profile/profile.page.ts",
+    "line": 68,
+    "message": "the text \"-mb-px border-b-2 px-4 py-3 text-sm font-semibold\" is also written in features/admin/reports.page.ts:54, features/profile/customer-bookings.ts:32: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/profile/profile.page.ts",
+    "line": 73,
+    "message": "routerLink with a literal or built path (routerLink=\"/profile/bookings\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/profile/profile.page.ts",
+    "line": 83,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/profile/profile.page.ts",
+    "line": 135,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "features/profile/profile.page.ts",
+    "line": 146,
+    "message": "the text \"'Код з листа (' + digits + ' цифр)'\" is also written in features/auth/confirm-email.page.ts:43, features/auth/password.page.ts:74: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "features/profile/profile.page.ts",
+    "line": 212,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "features/profile/profile.page.ts",
+    "line": 216,
+    "message": "routerLink with a literal or built path (routerLink=\"/profile/bookings\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "features/profile/profile.page.ts",
+    "line": 232,
+    "message": "profile | bookings is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/profile/profile.page.ts",
+    "line": 272,
+    "message": "function \"done\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/profile/profile.page.ts",
+    "line": 289,
+    "message": "lines 289-297 repeat features/profile/profile.page.ts:350-358 (40 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "features/profile/profile.page.ts",
+    "line": 297,
+    "message": "function \"requestEmail\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "features/profile/profile.page.ts",
+    "line": 350,
+    "message": "lines 350-358 repeat features/profile/profile.page.ts:289-297 (40 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-COMP-10",
+    "file": "features/profile/profile.page.ts",
+    "line": 358,
+    "message": "uploadPhoto() computes (a loop, a pipeline over data or many branches); a component shows and delegates: move it to a service or a feature utils/*.util.ts; use shared/utils only for two or more feature consumers"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/booking-card.ts",
+    "line": 14,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "shared/booking-card.ts",
+    "line": 16,
+    "message": "one-letter name \"b\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/booking-card.ts",
+    "line": 26,
+    "message": "the text \"bg-mist block aspect-[4/3] overflow-hidden sm:aspect-auto\" is also written in shared/room-card.ts:16: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/booking-card.ts",
+    "line": 26,
+    "message": "arbitrary value in \"bg-mist block aspect-[4/3] overflow-hidden sm:aspect-auto\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "shared/booking-card.ts",
+    "line": 29,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "shared/booking-card.ts",
+    "line": 30,
+    "message": "an image that may be missing does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "shared/booking-card.ts",
+    "line": 83,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/booking-card.ts",
+    "line": 92,
+    "message": "arbitrary value in \"text-muted text-[11px]\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "shared/booking-card.ts",
+    "line": 102,
+    "message": "customer | desk is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-COMP-08",
+    "file": "shared/booking-editor.ts",
+    "line": 1,
+    "message": "component has 380 lines (max 250); split it"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/booking-editor.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "shared/booking-editor.ts",
+    "line": 20,
+    "message": "change | deskChange | deskNew is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "shared/booking-editor.ts",
+    "line": 28,
+    "message": "customer | visitor is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/booking-editor.ts",
+    "line": 51,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/booking-editor.ts",
+    "line": 58,
+    "message": "the text \"{ width: 'min(36rem, calc(100vw - 2rem))' }\" is also written in features/admin/room-dialog.ts:36: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "shared/booking-editor.ts",
+    "line": 62,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/booking-editor.ts",
+    "line": 86,
+    "message": "arbitrary value in \"grid gap-3 sm:grid-cols-[1.6fr_1fr]\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/booking-editor.ts",
+    "line": 94,
+    "message": "the text \"Дати проживання: заїзд і виїзд\" is also written in shared/stay-search.ts:55: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "shared/booking-editor.ts",
+    "line": 129,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "shared/booking-editor.ts",
+    "line": 152,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "shared/booking-editor.ts",
+    "line": 206,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "shared/booking-editor.ts",
+    "line": 209,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/booking-editor.ts",
+    "line": 210,
+    "message": "the text \"border-danger text-danger border px-3 py-2 text-sm\" is also written in features/admin/room-dialog.ts:128, features/admin/staff.page.ts:176, features/auth/login.page.ts:39, features/auth/password.page.ts:96, features/auth/register.page.ts:86, features/desk/reject-dialog.ts:38, features/hotels/book-dialog.ts:74, shared/review-dialog.ts:59: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "shared/booking-editor.ts",
+    "line": 243,
+    "message": "lines 243-247 repeat shared/stay-search.ts:112-116 (63 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/booking-editor.ts",
+    "line": 258,
+    "message": "the text \"Виберіть дату виїзду: другу дату в календарі\" is also written in shared/stay-search.ts:124: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/booking-editor.ts",
+    "line": 260,
+    "message": "the text \"Дата виїзду має бути пізніше дати заїзду\" is also written in shared/stay-search.ts:127: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "shared/booking-editor.ts",
+    "line": 334,
+    "message": "function \"roomText\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "shared/booking-editor.ts",
+    "line": 345,
+    "message": "function \"cityChanged\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "shared/booking-editor.ts",
+    "line": 350,
+    "message": "customer | visitor is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "shared/booking-editor.ts",
+    "line": 351,
+    "message": "lines 351-358 repeat features/admin/room-dialog.ts:194-201 (45 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "shared/booking-editor.ts",
+    "line": 388,
+    "message": "function \"serverErrors\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/field-error.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/field-error.ts",
+    "line": 10,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "shared/field-error.ts",
+    "line": 29,
+    "message": "function \"showsError\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/hotel-card.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/hotel-card.ts",
+    "line": 13,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "shared/hotel-card.ts",
+    "line": 15,
+    "message": "one-letter name \"h\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/hotel-card.ts",
+    "line": 17,
+    "message": "arbitrary value in \"bg-mist relative block aspect-[4/3] overflow-hidden\"; add a token"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "shared/hotel-card.ts",
+    "line": 19,
+    "message": "an image that may be missing does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/hotel-card.ts",
+    "line": 23,
+    "message": "arbitrary value in \"h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/hotel-card.ts",
+    "line": 41,
+    "message": "the text \"mt-3 flex flex-wrap gap-1\" is also written in features/hotels/hotel.page.ts:164: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/hotel-card.ts",
+    "line": 64,
+    "message": "HotelCard is also defined in core/api/models.ts:69: define it once and import it — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/icon.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "shared/icon.ts",
+    "line": 4,
+    "message": "arrow-right | bars | bell | calendar | check | chevron-down | chevron-left | chevron-right | eye | eye-slash | images | map-marker | sign-out | star-fill | times | user is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/icon.ts",
+    "line": 24,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/logo.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/logo.ts",
+    "line": 8,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "shared/logo.ts",
+    "line": 10,
+    "message": "routerLink with a literal or built path (routerLink=\"/\"); use a command array ['/', AppRoute.X]"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "shared/logo.ts",
+    "line": 11,
+    "message": "an image that may be missing is not inside @if on its source and does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/notification-bell.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/notification-bell.ts",
+    "line": 14,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/notification-bell.ts",
+    "line": 26,
+    "message": "arbitrary value in \"bg-ink text-paper absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center px-1 text-[10px] leading-none font-bold\"; add a token"
+  },
+  {
+    "rule": "FE-TW-08",
+    "file": "shared/notification-bell.ts",
+    "line": 26,
+    "message": "more than 12 utilities on one element; extract a component"
+  },
+  {
+    "rule": "FE-CQ-12",
+    "file": "shared/notification-bell.ts",
+    "line": 28,
+    "message": "the number 99 in a template; name it (an enum member, a constant of the component or PRODUCT_CONFIG) (FE-CQ-12)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/notification-bell.ts",
+    "line": 55,
+    "message": "arbitrary value in \"text-muted mt-1 block text-[11px] font-normal\"; add a token"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "shared/notification-bell.ts",
+    "line": 83,
+    "message": "a literal or built path (navigate(['/profile/bookings']); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-ROUTE-02",
+    "file": "shared/notification-bell.ts",
+    "line": 84,
+    "message": "a literal or built path (navigate(['/desk']); navigate with a command array ['/', AppRoute.X], and where a URL string is needed use buildRouteUrl(AppRoute.X) of core/routing"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/pager.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/pager.ts",
+    "line": 8,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/password-input.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/password-input.ts",
+    "line": 10,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-01",
+    "file": "shared/password-input.ts",
+    "line": 40,
+    "message": "current-password | new-password is a closed set of identifiers written as a union; make it a string enum and use its members (FE-CQ-01)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "shared/password-input.ts",
+    "line": 42,
+    "message": "function \"invalid\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/photo-gallery.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/photo-gallery.ts",
+    "line": 11,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/photo-gallery.ts",
+    "line": 14,
+    "message": "arbitrary value in \"grid gap-2 sm:h-[28rem]\"; add a token"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/photo-gallery.ts",
+    "line": 17,
+    "message": "arbitrary value in \"bg-mist relative block aspect-[16/10] overflow-hidden sm:aspect-auto sm:h-full\"; add a token"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "shared/photo-gallery.ts",
+    "line": 21,
+    "message": "an image that may be missing does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "shared/photo-gallery.ts",
+    "line": 26,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "shared/photo-gallery.ts",
+    "line": 35,
+    "message": "an image that may be missing does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/photo-gallery.ts",
+    "line": 42,
+    "message": "arbitrary value in \"bg-mist text-muted flex aspect-[16/10] items-center justify-center text-sm\"; add a token"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "shared/photo-gallery.ts",
+    "line": 55,
+    "message": "an image that may be missing does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/photo-gallery.ts",
+    "line": 55,
+    "message": "arbitrary value in \"max-h-[75vh] w-full object-contain\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "shared/photo-gallery.ts",
+    "line": 56,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-11",
+    "file": "shared/photo-gallery.ts",
+    "line": 89,
+    "message": "function \"step\" does not start with a verb; name what it does (findReviewer, buildCard, isReady) (FE-CQ-11)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/review-dialog.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/review-dialog.ts",
+    "line": 16,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/review-dialog.ts",
+    "line": 23,
+    "message": "the text \"{ width: 'min(30rem, calc(100vw - 2rem))' }\" is also written in features/desk/reject-dialog.ts:21: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "shared/review-dialog.ts",
+    "line": 25,
+    "message": "one-letter name \"b\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-CQ-03",
+    "file": "shared/review-dialog.ts",
+    "line": 58,
+    "message": "@if inside @if; read one computed view model with one @if, use @else if / @else or a child component (FE-CQ-03)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/review-dialog.ts",
+    "line": 59,
+    "message": "the text \"border-danger text-danger border px-3 py-2 text-sm\" is also written in features/admin/room-dialog.ts:128, features/admin/staff.page.ts:176, features/auth/login.page.ts:39, features/auth/password.page.ts:96, features/auth/register.page.ts:86, features/desk/reject-dialog.ts:38, features/hotels/book-dialog.ts:74, shared/booking-editor.ts:210: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "shared/review-dialog.ts",
+    "line": 89,
+    "message": "lines 89-96 repeat features/desk/reject-dialog.ts:61-68 (40 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "shared/review-dialog.ts",
+    "line": 104,
+    "message": "lines 104-112 repeat features/desk/reject-dialog.ts:72-80 (53 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/room-card.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/room-card.ts",
+    "line": 10,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-09",
+    "file": "shared/room-card.ts",
+    "line": 12,
+    "message": "one-letter name \"r\" in the template; name it after what it holds (@let card = card()) (FE-CQ-09)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/room-card.ts",
+    "line": 13,
+    "message": "arbitrary value in \"yc-card grid sm:grid-cols-[14rem_1fr]\"; add a token"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/room-card.ts",
+    "line": 16,
+    "message": "the text \"bg-mist block aspect-[4/3] overflow-hidden sm:aspect-auto\" is also written in shared/booking-card.ts:26: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-TW-07",
+    "file": "shared/room-card.ts",
+    "line": 16,
+    "message": "arbitrary value in \"bg-mist block aspect-[4/3] overflow-hidden sm:aspect-auto\"; add a token"
+  },
+  {
+    "rule": "FE-PERF-05",
+    "file": "shared/room-card.ts",
+    "line": 21,
+    "message": "an image that may be missing does not hide itself on (error); a missing logo must leave no empty frame (FE-PERF-05)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/room-card.ts",
+    "line": 26,
+    "message": "the text \"text-muted text-xs font-semibold tracking-wide uppercase\" is also written in features/hotels/hotel.page.ts:156: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/status-badge.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/status-badge.ts",
+    "line": 16,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-TEST-02",
+    "file": "shared/stay-search.ts",
+    "line": 1,
+    "message": "missing sibling .spec.ts"
+  },
+  {
+    "rule": "FE-COMP-02",
+    "file": "shared/stay-search.ts",
+    "line": 31,
+    "message": "OnPush is the Angular 22 default and the only strategy here; remove changeDetection"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/stay-search.ts",
+    "line": 55,
+    "message": "the text \"Дати проживання: заїзд і виїзд\" is also written in shared/booking-editor.ts:94: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-16",
+    "file": "shared/stay-search.ts",
+    "line": 112,
+    "message": "lines 112-116 repeat shared/booking-editor.ts:243-247 (63 tokens): keep one copy — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config — and use it in both places (FE-CQ-16)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/stay-search.ts",
+    "line": 124,
+    "message": "the text \"Виберіть дату виїзду: другу дату в календарі\" is also written in shared/booking-editor.ts:258: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-CQ-17",
+    "file": "shared/stay-search.ts",
+    "line": 127,
+    "message": "the text \"Дата виїзду має бути пізніше дати заїзду\" is also written in shared/booking-editor.ts:260: keep it in one constant — a presentational component in shared/ui, a pure util in shared/utils, a text in the feature constants or shared/config (FE-CQ-17)"
+  },
+  {
+    "rule": "FE-TW-01",
+    "file": "src/styles.css",
+    "line": 1,
+    "message": "@source '../public/mockups/*.html' is missing: the designer's mockups use the theme's classes, and Tailwind builds only the classes of its sources"
+  }
+]

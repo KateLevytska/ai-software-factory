@@ -1,0 +1,109 @@
+@import 'tailwindcss';
+@plugin 'tailwindcss-primeui';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif; /* project brand font */
+
+  /* Colours, light (reference body.light) */
+  --color-text: #232323;
+  --color-text-secondary: #575757;
+  --color-text-tertiary: #898989;
+  --color-accent: #00ad0c;
+  --color-accent-hover: #008209;
+  --color-border: #dadada;
+  --color-canvas: #ffffff; /* cards, dialogs */
+  --color-canvas-muted: #f7f7f7; /* page background */
+  --color-error: #b70b0b;
+  --color-error-soft: #fce9ed;
+  --color-success: #00ad0c;
+  --color-success-soft: #e9ffea;
+  --color-warning: #ffae00;
+  --color-warning-soft: #fff2d4;
+  --color-info-soft: #dee9ff;
+  --color-link: #0e53e9;
+
+  /* The console's brand: the logo (public/logo.svg, also the favicon) and its wordmark */
+  --color-brand: #1e3a8a;
+  --color-brand-accent: #7f1d3a;
+
+  /* Agent roles: avatar colours on the board, always shown with the role mark (FE-TEXT-02) */
+  --color-on-agent: #ffffff;
+  --color-agent-analyst: #7c3aed;
+  --color-agent-architect: #1d4ed8;
+  --color-agent-frontend: #0e7490;
+  --color-agent-backend: #c2410c;
+  --color-agent-qa: #be185d;
+  --color-agent-review: #4b5563;
+  --color-agent-frontend-reviewer: #155e75;
+  --color-agent-backend-reviewer: #9a3412;
+  --color-agent-qa-reviewer: #9d174d;
+  --color-agent-designer: #a16207;
+
+  /* Typography (reference .p-12 … .main-title) */
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.5rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 2rem;
+  --text-subtitle: 1.5rem;
+  --text-subtitle--line-height: 2rem;
+  --text-title: 1.5rem;
+  --text-title--line-height: 2.5rem;
+  --text-display: 3rem;
+  --text-display--line-height: 3rem;
+}
+
+/*
+ * Brand mock-up on the brand approval card (fc-brand-mockup): the designer's colours
+ * and fonts, which the person changes live. The component sets the --mock-* values
+ * on its host; these tokens make them utilities (bg-mock-primary, font-mock-heading).
+ */
+@theme inline {
+  --color-mock-primary: var(--mock-primary);
+  --color-mock-accent: var(--mock-accent);
+  --color-mock-neutral: var(--mock-neutral);
+  --color-mock-success: var(--mock-success);
+  --color-mock-surface: var(--mock-surface);
+  --color-mock-on-primary: var(--mock-on-primary);
+  --font-mock-heading: var(--mock-heading);
+  --font-mock-body: var(--mock-body);
+}
+
+/* A picture from a URL that changes (a file the person chose): fc-image-preview sets --preview-image. */
+@utility bg-preview-image {
+  background-image: var(--preview-image);
+}
+
+/* An own SVG icon of the brand in the colour of the text around it: fc-brand-icon sets --icon-mask. */
+@utility mask-icon {
+  mask: var(--icon-mask) center / contain no-repeat;
+}
+
+/* Colours, dark (reference body.dark) */
+.dark {
+  --color-text: #e5e5e5;
+  --color-text-secondary: #b8b8b8;
+  --color-text-tertiary: #8f8f8f;
+  --color-border: #404040;
+  --color-canvas: #2a2a2a;
+  --color-canvas-muted: #1a1a1a;
+  --color-error: #ff4444;
+  --color-error-soft: #3d1a1a;
+  --color-success: #00d615;
+  --color-success-soft: #1a3d1b;
+  --color-warning: #ffc107;
+  --color-warning-soft: #3d3520;
+  --color-info-soft: #1e2a3d;
+  --color-link: #4d9eff;
+}
+
+body {
+  background-color: var(--color-canvas-muted);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}

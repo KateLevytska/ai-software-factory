@@ -1,0 +1,80 @@
+[
+  {
+    "rule": "QA-CQ-14",
+    "file": "e2e/f-19-list.spec.ts",
+    "line": 7,
+    "message": "HOTELS_PAGE_SIZE is also defined in e2e/f-33-hotels-list.spec.ts:22: define it once in support/ and import it, or give it a name of its own if it means something else (QA-CQ-14, the checked part of QA-CQ-03)"
+  },
+  {
+    "rule": "QA-CQ-14",
+    "file": "e2e/f-24-email-change-dialog.spec.ts",
+    "line": 28,
+    "message": "CLOSINGS is also defined in e2e/f-36-staff-actions.spec.ts:184: define it once in support/ and import it, or give it a name of its own if it means something else (QA-CQ-14, the checked part of QA-CQ-03)"
+  },
+  {
+    "rule": "QA-CQ-14",
+    "file": "e2e/f-33-hotels-list.spec.ts",
+    "line": 22,
+    "message": "HOTELS_PAGE_SIZE is also defined in e2e/f-19-list.spec.ts:7: define it once in support/ and import it, or give it a name of its own if it means something else (QA-CQ-14, the checked part of QA-CQ-03)"
+  },
+  {
+    "rule": "QA-CQ-14",
+    "file": "e2e/f-36-staff-actions.spec.ts",
+    "line": 184,
+    "message": "CLOSINGS is also defined in e2e/f-24-email-change-dialog.spec.ts:28: define it once in support/ and import it, or give it a name of its own if it means something else (QA-CQ-14, the checked part of QA-CQ-03)"
+  },
+  {
+    "rule": "QA-CQ-14",
+    "file": "e2e/q-03-bell-roles.spec.ts",
+    "line": 15,
+    "message": "NOTIFICATIONS_PATH is also defined in support/notification-browser.ts:5: define it once in support/ and import it, or give it a name of its own if it means something else (QA-CQ-14, the checked part of QA-CQ-03)"
+  },
+  {
+    "rule": "QA-CQ-11",
+    "file": "support/admin-hotels-texts.ts",
+    "line": 15,
+    "message": "the text \"Не вдалося завантажити готелі\" is also written in support/hotels-list-texts.ts:29: keep it in one constant — a helper in support/ or a page object method; the same check over several inputs is one table-driven loop (QA-CQ-11)"
+  },
+  {
+    "rule": "QA-CQ-11",
+    "file": "support/booking-change-ui.ts",
+    "line": 27,
+    "message": "the text \"Бронювання вже не можна змінити\" is also written in support/desk-change-texts.ts:17: keep it in one constant — a helper in support/ or a page object method; the same check over several inputs is one table-driven loop (QA-CQ-11)"
+  },
+  {
+    "rule": "QA-CQ-11",
+    "file": "support/booking-change-ui.ts",
+    "line": 31,
+    "message": "the text \"Змінити гостей і дати\" is also written in support/desk-change-texts.ts:9: keep it in one constant — a helper in support/ or a page object method; the same check over several inputs is one table-driven loop (QA-CQ-11)"
+  },
+  {
+    "rule": "QA-CQ-11",
+    "file": "support/desk-change-texts.ts",
+    "line": 9,
+    "message": "the text \"Змінити гостей і дати\" is also written in support/booking-change-ui.ts:31: keep it in one constant — a helper in support/ or a page object method; the same check over several inputs is one table-driven loop (QA-CQ-11)"
+  },
+  {
+    "rule": "QA-CQ-11",
+    "file": "support/desk-change-texts.ts",
+    "line": 17,
+    "message": "the text \"Бронювання вже не можна змінити\" is also written in support/booking-change-ui.ts:27: keep it in one constant — a helper in support/ or a page object method; the same check over several inputs is one table-driven loop (QA-CQ-11)"
+  },
+  {
+    "rule": "QA-CQ-11",
+    "file": "support/desk-change-texts.ts",
+    "line": 23,
+    "message": "buildStayRange is also defined in support/notification-texts.ts:23: define it once and import it — a helper in support/ or a page object method; the same check over several inputs is one table-driven loop (QA-CQ-11)"
+  },
+  {
+    "rule": "QA-CQ-11",
+    "file": "support/hotels-list-texts.ts",
+    "line": 29,
+    "message": "the text \"Не вдалося завантажити готелі\" is also written in support/admin-hotels-texts.ts:15: keep it in one constant — a helper in support/ or a page object method; the same check over several inputs is one table-driven loop (QA-CQ-11)"
+  },
+  {
+    "rule": "QA-CQ-11",
+    "file": "support/notification-texts.ts",
+    "line": 23,
+    "message": "buildStayRange is also defined in support/desk-change-texts.ts:23: define it once and import it — a helper in support/ or a page object method; the same check over several inputs is one table-driven loop (QA-CQ-11)"
+  }
+]

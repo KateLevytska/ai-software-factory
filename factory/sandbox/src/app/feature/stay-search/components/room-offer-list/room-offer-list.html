@@ -1,0 +1,13 @@
+@if (loading()) {
+  <p class="text-text-secondary" aria-live="polite">{{ text.loading }}</p>
+} @else {
+  <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    @for (item of items(); track item.id) {
+      <li>
+        <acme-room-offer-card [item]="item" (selected)="selected.emit($event)" />
+      </li>
+    } @empty {
+      <li class="text-text-secondary">{{ text.empty }}</li>
+    }
+  </ul>
+}

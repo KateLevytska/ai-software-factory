@@ -1,0 +1,28 @@
+@if (isLoaderShown()) {
+  <div
+    class="absolute inset-x-0 top-0 flex h-80 animate-preloader-in flex-col transition-opacity motion-reduce:animate-none motion-reduce:transition-none"
+    [class.opacity-0]="isLeaving()"
+    [htMotionDuration]="config.fadeMs"
+  >
+    <div role="status" class="flex flex-1 items-center justify-center p-10">
+      <span class="relative block size-12">
+        <span
+          class="absolute inset-y-0 left-0 w-1/2 animate-preloader-pulse bg-primary [animation-delay:0s] [animation-duration:1.2s] motion-reduce:animate-none"
+        ></span>
+        <span
+          class="absolute inset-y-0 right-0 w-1/2 animate-preloader-pulse border-y border-r border-border bg-canvas [animation-delay:0.4s] [animation-duration:1.2s] motion-reduce:animate-none"
+        ></span>
+        <span class="absolute inset-0 border-2 border-border"></span>
+      </span>
+      <span class="sr-only">{{ label() }}</span>
+    </div>
+  </div>
+}
+<div
+  class="transition-opacity motion-reduce:transition-none"
+  [class.opacity-0]="!isContentShown()"
+  [htMotionDuration]="config.fadeMs"
+  [attr.inert]="isContentShown() ? null : ''"
+>
+  <ng-content />
+</div>

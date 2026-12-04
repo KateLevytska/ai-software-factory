@@ -1,0 +1,94 @@
+<ht-photo-backdrop>
+  @if (backdrop(); as src) {
+    <img slot="photo" [ngSrc]="src" fill alt="" (error)="hideBackdrop()" />
+  }
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-10 lg:px-8">
+    <ht-page-head>
+      <h1 slot="title" class="font-heading text-title text-text">{{ text.title }}</h1>
+      <span slot="lead">{{ text.lead }}</span>
+    </ht-page-head>
+    <ht-report-form (submitted)="build()">
+      <ht-select-field
+        slot="type"
+        [formField]="reportForm.type"
+        [label]="text.type"
+        [options]="typeOptions"
+      />
+      <ht-select-field
+        slot="hotel"
+        [formField]="reportForm.hotelId"
+        [label]="text.hotel"
+        [options]="hotelOptions()"
+        [hint]="hotelsHint()"
+        [filter]="true"
+      />
+      <ht-date-range-field
+        slot="period"
+        [formField]="reportForm.period"
+        [label]="text.period"
+        [placeholder]="text.periodPlaceholder"
+        [maxDate]="today"
+        [period]="true"
+      />
+      <ht-button
+        slot="action"
+        [type]="submitType"
+        [variant]="primary"
+        [busy]="building.busy()"
+        [disabled]="reportForm().invalid() || building.busy()"
+        class="w-full lg:w-auto"
+        >{{ building.busy() ? text.building : text.build }}</ht-button
+      >
+    </ht-report-form>
+
+    <ht-preloader [loading]="view() === views.Busy" [label]="text.buildingLabel">
+      @switch (view()) {
+        @case (views.Before) {
+          <ht-empty-state>
+            <span slot="title">{{ text.beforeTitle }}</span>
+            {{ text.beforeHint }}
+          </ht-empty-state>
+        }
+        @case (views.Error) {
+          <ht-error-state>
+            <span slot="title">{{ text.errorTitle }}</span>
+            {{ building.message() }}
+            <ht-button slot="action" [variant]="secondary" (click)="retry()">{{
+              text.retry
+            }}</ht-button>
+          </ht-error-state>
+        }
+        @case (views.Report) {
+          <ht-report-card>
+            <span slot="title">{{ title() }}</span>
+            <span slot="period">{{ scopeAndPeriod() }}</span>
+            <ht-button
+              slot="action"
+              [variant]="secondary"
+              [ariaLabel]="text.downloadLabel"
+              (click)="saveCsv()"
+            >
+              <ht-icon name="download" slot="icon" class="size-4" />{{ text.download }}
+            </ht-button>
+            <ht-report-table [variant]="report().type" [rows]="report().rows" />
+          </ht-report-card>
+        }
+        @case (views.NoData) {
+          <ht-report-card [variant]="emptyCard">
+            <span slot="title">{{ title() }}</span>
+            <span slot="period">{{ scopeAndPeriod() }}</span>
+            <ht-button
+              slot="action"
+              [variant]="secondary"
+              [ariaLabel]="text.downloadLabel"
+              [disabled]="true"
+            >
+              <ht-icon name="download" slot="icon" class="size-4" />{{ text.download }}
+            </ht-button>
+            {{ text.noDataHint }}
+          </ht-report-card>
+        }
+      }
+    </ht-preloader>
+  </div>
+</ht-photo-backdrop>

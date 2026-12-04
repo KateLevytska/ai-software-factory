@@ -1,0 +1,7 @@
+@let badge = presentation();
+<span
+  class="inline-flex shrink-0 rounded-full px-2.5 py-0.5 text-body-sm font-medium"
+  [class]="background()"
+  [attr.data-tone]="badge.tone"
+  >{{ badge.label }}</span
+>

@@ -1,0 +1,52 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [header]="offer().name"
+  [dismissableMask]="true"
+  styleClass="w-full max-w-3xl"
+  appendTo="body"
+>
+  <div class="flex flex-col gap-4 bg-canvas on-canvas">
+    <div class="grid grid-cols-2 gap-2">
+      @for (photo of offer().photos; track photo) {
+        <div class="relative h-40 overflow-hidden bg-scrim"><ht-cover-photo [photo]="photo" /></div>
+      } @empty {
+        <div class="relative col-span-2 h-48 overflow-hidden bg-scrim">
+          <ht-cover-photo [photo]="null" />
+        </div>
+      }
+    </div>
+    <p class="text-text-secondary">{{ offer().category }} · {{ offer().facts }}</p>
+    @if (offer().description) {
+      <p>{{ offer().description }}</p>
+    }
+    <ul class="flex flex-wrap gap-3 text-body-sm">
+      @for (feature of offer().featureLooks; track feature.label) {
+        <li class="flex items-center gap-1">
+          <ht-icon [name]="feature.icon" />{{ feature.label }}
+        </li>
+      }
+    </ul>
+    <div>
+      <p class="font-heading text-subtitle font-semibold">{{ offer().perNight }}</p>
+      <p class="text-text-secondary">{{ offer().forStay }}</p>
+    </div>
+    @if (done()) {
+      <p role="status" class="bg-success-soft p-3">{{ text.booked }}</p>
+      <a pButton [routerLink]="bookingsLink">{{ text.myBookings }}</a>
+    } @else if (!signedIn()) {
+      <button pButton type="button" class="self-start" (click)="signInRequested.emit()">
+        {{ text.book }}
+      </button>
+    } @else if (canBook()) {
+      <ht-room-booking-form
+        [needsPhone]="needsPhone()"
+        [busy]="busy()"
+        [message]="message()"
+        (booked)="booked.emit($event)"
+      />
+    } @else {
+      <p class="text-text-secondary">{{ text.onlyGuests }}</p>
+    }
+  </div>
+</p-dialog>

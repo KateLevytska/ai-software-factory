@@ -1,0 +1,94 @@
+<ht-photo-backdrop [photo]="backdrop">
+  <div class="flex flex-col gap-2 on-scrim">
+    <h1 class="font-heading text-title md:text-display">{{ text.title }}</h1>
+    <p class="text-lead text-text-secondary">{{ text.lead }}</p>
+  </div>
+  @if (me(); as user) {
+    <ht-profile-card
+      [firstName]="user.firstName ?? ''"
+      [lastName]="user.lastName ?? ''"
+      [roleLabel]="roleLabel()"
+      [email]="user.email"
+      [emailConfirmed]="user.emailConfirmed"
+      [photo]="user.photoUrl"
+      [texts]="text.card"
+      (photoChosen)="changePhoto($event)"
+    >
+      <ht-personal-form
+        [initial]="personal()"
+        [busy]="saveRequest.busy()"
+        (saved)="savePersonal($event)"
+      />
+      <ht-alert-message [text]="saveRequest.message()" />
+      <ht-account-actions
+        [emailConfirmed]="user.emailConfirmed"
+        (passwordRequested)="passwordOpen.set(true)"
+        (emailRequested)="emailOpen.set(true)"
+      />
+    </ht-profile-card>
+  }
+  @if (isCustomer()) {
+    <section class="flex flex-col gap-4" aria-labelledby="my-bookings">
+      <h2 id="my-bookings" class="font-heading text-title on-scrim">{{ bookingsText.title }}</h2>
+      <ht-segment-tabs
+        [tabs]="tabs"
+        [selected]="bookings.tab()"
+        (selectedChange)="selectTab($event)"
+        [label]="bookingsText.tabs"
+      />
+      <ht-my-bookings-list
+        [status]="listStatus()"
+        [items]="bookings.items()"
+        [message]="bookingRequest.message()"
+        (retried)="bookings.reload()"
+        (detailsRequested)="openDetails($event)"
+        (changeRequested)="openChange($event)"
+        (cancelRequested)="cancel($event)"
+        (reviewRequested)="openReview($event)"
+      />
+    </section>
+  }
+</ht-photo-backdrop>
+@if (selected(); as chosen) {
+  <ht-booking-details-dialog [(visible)]="detailsOpen" [booking]="chosen" />
+  <ht-review-dialog
+    [(visible)]="reviewOpen"
+    [subject]="reviewSubject()"
+    [texts]="reviewText"
+    [sending]="bookingRequest.busy()"
+    (submitted)="sendReview($event)"
+  />
+}
+@if (changeDialog(); as initial) {
+  <ht-stay-change-dialog
+    [(visible)]="changeOpen"
+    [heading]="bookingsText.changeTitle"
+    [initial]="initial"
+    [cities]="bookings.cityChoices()"
+    [hotels]="bookings.hotelChoices()"
+    [rooms]="bookings.roomChoices()"
+    [limits]="limits"
+    [busy]="bookingRequest.busy()"
+    [message]="bookingRequest.message()"
+    (queryChange)="askChoices($event)"
+    (submitted)="change($event)"
+  />
+}
+@if (passwordOpen()) {
+  <ht-password-dialog
+    [(visible)]="passwordOpen"
+    [busy]="accountRequest.busy()"
+    [message]="accountRequest.message()"
+    (saved)="changePassword($event)"
+  />
+}
+@if (emailOpen()) {
+  <ht-email-dialog
+    [(visible)]="emailOpen"
+    [sentTo]="emailSentTo()"
+    [busy]="accountRequest.busy()"
+    [message]="accountRequest.message()"
+    (codeRequested)="askForEmailCode($event)"
+    (codeEntered)="confirmEmailCode($event)"
+  />
+}

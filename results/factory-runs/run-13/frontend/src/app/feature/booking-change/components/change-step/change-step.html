@@ -1,0 +1,24 @@
+<ht-step [variant]="variant()">
+  <span slot="number">{{ number() }}</span>
+  <span slot="title">{{ words().title }}</span>
+  @switch (variant()) {
+    @case (variants.Open) {
+      <ng-content />
+    }
+    @case (variants.Done) {
+      {{ value() }}
+    }
+    @default {
+      {{ words().waits }}
+    }
+  }
+  @if (variant() === variants.Done) {
+    <ht-button
+      slot="action"
+      [variant]="textVariant"
+      [ariaLabel]="words().changeName"
+      (click)="reopened.emit()"
+      >{{ text.change }}</ht-button
+    >
+  }
+</ht-step>

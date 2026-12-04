@@ -1,0 +1,19 @@
+<form
+  role="search"
+  class="flex flex-col gap-3 max-lg:bg-canvas max-lg:p-4 max-lg:on-canvas lg:flex-row lg:items-start"
+  (submit)="submit($event)"
+>
+  @if (isRooms()) {
+    <div class="min-w-0 lg:flex-[2]"><ng-container [ngTemplateOutlet]="dates" /></div>
+    <div class="min-w-0 lg:flex-1"><ng-container [ngTemplateOutlet]="guests" /></div>
+    <div class="min-w-0 lg:flex-1"><ng-content select="[slot=rooms]" /></div>
+    <div class="min-w-0 lg:flex-1"><ng-content select="[slot=category]" /></div>
+  } @else {
+    <div class="min-w-0 lg:flex-[2]"><ng-content select="[slot=destination]" /></div>
+    <div class="min-w-0 lg:flex-[2]"><ng-container [ngTemplateOutlet]="dates" /></div>
+    <div class="min-w-0 lg:flex-1"><ng-container [ngTemplateOutlet]="guests" /></div>
+  }
+  <ng-content select="[slot=action]" />
+</form>
+<ng-template #dates><ng-content select="[slot=dates]" /></ng-template>
+<ng-template #guests><ng-content select="[slot=guests]" /></ng-template>

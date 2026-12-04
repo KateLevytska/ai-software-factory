@@ -1,0 +1,42 @@
+<section class="flex flex-col gap-3" [attr.aria-label]="text.title">
+  <h4 class="text-body-sm font-medium">{{ text.title }}</h4>
+  <p class="text-body-sm text-text-secondary">{{ text.hint }}</p>
+  <fieldset class="flex flex-wrap items-center gap-2">
+    <legend class="mb-1 text-body-sm">{{ text.cornersLabel }}</legend>
+    @for (option of corners(); track option.value) {
+      <button
+        type="button"
+        class="rounded-md border border-border px-3 py-1 text-body-sm aria-pressed:bg-canvas-muted aria-pressed:font-medium"
+        [attr.aria-pressed]="option.chosen"
+        (click)="chooseCorners(option.value)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </fieldset>
+  <fieldset class="flex flex-wrap items-center gap-2">
+    <legend class="mb-1 text-body-sm">{{ text.labelsLabel }}</legend>
+    @for (option of labels(); track option.value) {
+      <button
+        type="button"
+        class="rounded-md border border-border px-3 py-1 text-body-sm aria-pressed:bg-canvas-muted aria-pressed:font-medium"
+        [attr.aria-pressed]="option.chosen"
+        (click)="chooseLabels(option.value)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </fieldset>
+  <label class="flex items-center gap-3 text-body-sm">
+    <span>{{ text.blurLabel }}</span>
+    <input
+      type="range"
+      [min]="blur.min"
+      [max]="blur.max"
+      [step]="blur.step"
+      [value]="look().backdropBlurPx"
+      (change)="chooseBlur($event)"
+    />
+    <span>{{ text.blurValue(look().backdropBlurPx) }}</span>
+  </label>
+</section>

@@ -1,0 +1,58 @@
+# The brand's fonts (DEF-DS-08): the one list a brand chooses its heading and body font from
+# (product.variables.yaml → brand.fonts names a family of it). The designer picks from it, the owner
+# changes the pick on the brand card, and the Factory builds from it every font value a product has:
+# the CSS stack of each family (the family, then its category's fallback), the Google Fonts links of
+# the page's head (frontend/src/index.html) and of the prototype (product-values.json). Not a value
+# the product's code reads, so not in global.yaml: PRODUCT_CONFIG carries only the chosen families.
+#
+# Every family is on Google Fonts with the Cyrillic subset (the UI is Ukrainian) and every weight
+# below, checked against google/fonts METADATA.pb (1.12.2026): PT Sans, PT Serif and Ubuntu have no
+# 600, Poppins no Cyrillic, so none of them is here.
+version: 1
+
+# The Google Fonts CSS API (css2) the page loads its fonts from, and the origin of the font files.
+stylesheet: https://fonts.googleapis.com/css2
+files: https://fonts.gstatic.com
+# The weights every family is loaded in: the theme's font-normal, -medium, -semibold and -bold.
+weights: [400, 500, 600, 700]
+
+categories:
+  sans-serif:
+    fallback: 'ui-sans-serif, system-ui, sans-serif'
+    families:
+      - Inter
+      - Roboto
+      - Open Sans
+      - Montserrat
+      - Manrope
+      - Nunito
+      - Rubik
+      - Noto Sans
+      - Source Sans 3
+      - IBM Plex Sans
+      - Fira Sans
+      - Raleway
+      - Exo 2
+      - Jost
+      - Golos Text
+      - Onest
+      - Unbounded
+      - Oswald
+  serif:
+    fallback: 'ui-serif, Georgia, serif'
+    families:
+      - Playfair Display
+      - Lora
+      - Merriweather
+      - Noto Serif
+      - IBM Plex Serif
+      - Cormorant Garamond
+      - Alegreya
+      - EB Garamond
+      - Roboto Slab
+      - Literata
+      - Source Serif 4
+  display:
+    fallback: 'ui-sans-serif, system-ui, sans-serif'
+    families:
+      - Comfortaa

@@ -1,0 +1,46 @@
+<section class="flex flex-col gap-3 rounded-lg border border-border p-4" data-brand>
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="flex max-w-3xl flex-col gap-1">
+      <h2 class="font-medium">{{ text.title }}</h2>
+      <p class="text-body-sm text-text-secondary">{{ text.lead }}</p>
+    </div>
+    <label
+      class="cursor-pointer rounded-md border border-border px-3 py-1.5 text-body-sm"
+      for="brand-files"
+    >
+      {{ text.upload }}
+      <input
+        id="brand-files"
+        type="file"
+        class="sr-only"
+        multiple
+        accept=".svg,.png,.ico,.jpg,.jpeg,.webp"
+        (change)="add($event)"
+      />
+    </label>
+  </div>
+  @if (failed()) {
+    <p class="text-body-sm text-error" role="alert">{{ text.failed }}</p>
+  }
+  <ul class="flex flex-wrap gap-3">
+    @for (asset of items(); track asset.name) {
+      <li
+        class="flex flex-col items-center gap-1 rounded-md border border-border bg-canvas-muted p-2"
+      >
+        @if (asset.shown; as src) {
+          <img
+            class="h-16 w-40 object-contain"
+            width="160"
+            height="64"
+            [ngSrc]="src"
+            [alt]="asset.name"
+            (error)="hideImage(src)"
+          />
+        }
+        <span class="text-body-sm text-text-tertiary">{{ asset.name }}</span>
+      </li>
+    } @empty {
+      <li class="text-body-sm text-text-tertiary">{{ text.empty }}</li>
+    }
+  </ul>
+</section>

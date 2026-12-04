@@ -1,0 +1,233 @@
+{
+  "skeletonRoot": "9b67f5a03aafb7b0299a137a0f04bac0092da260",
+  "files": [
+    {
+      "path": ".claude/settings.json",
+      "sha256": "13e5fc33a40872a5bf575c6f11e9f580f1c0e1777485bb074dcdf39b985492ed"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "3e633f8ab544cbe14afe6a4a87ded397da5cc70d6a8003cccec0ac4371f9c992"
+    },
+    {
+      "path": "backend/.env.example",
+      "sha256": "838be9605fd1ba292be68568a288d1f0c3e8a739d6ae77a5e8678f28d1b3af62"
+    },
+    {
+      "path": "backend/.gitignore",
+      "sha256": "4aaf43114e8b365db0af8764f9524600963ed9814090828dc1d1c36120e895a6"
+    },
+    {
+      "path": "backend/docker-compose.yml",
+      "sha256": "ef6db1cf98f112215f794cda0c66da059427fc6ae6b6a9ed2cd5911e809d6103"
+    },
+    {
+      "path": "backend/docker/init.sql",
+      "sha256": "346c4d1e16334239d85a30936cc2ad3ed670b048543a7b8ddc72159ffb8777dc"
+    },
+    {
+      "path": "backend/package-lock.json",
+      "sha256": "8d03a2dce910ffa2161ddf498165b4d24a95fb46287c4940a7081cfda27acac2"
+    },
+    {
+      "path": "backend/package.json",
+      "sha256": "3a134cfbbf40e5f42655737064e0600463f409a244fd2e5e58100560b668cdde"
+    },
+    {
+      "path": "backend/tsconfig.json",
+      "sha256": "90d36697d9a6b440206984b5f55a9bcb286b63a32ea5ec829c5748beaba67d9a"
+    },
+    {
+      "path": "docs/owner/brief.md",
+      "sha256": "eb855b4adb7ed2777f0b2daae2a15597809a6f2f62c584905b5aaab6553f0486"
+    },
+    {
+      "path": "docs/owner/decision-sheet.md",
+      "sha256": "497008e9871431110436a26ec836a405fd664f33514b9616ddc151a22f7df91e"
+    },
+    {
+      "path": "docs/owner/environment.md",
+      "sha256": "e6b9f99f1c6f09de74470ef0d9279c8b815ec9f1fff98b3f9f0da499e62b23bf"
+    },
+    {
+      "path": "docs/owner/stack.md",
+      "sha256": "d07cc9793de3f4f64b579a112f7ad775dc90afe2f393e4d8f78453ba4c390048"
+    },
+    {
+      "path": "frontend/.editorconfig",
+      "sha256": "d62fd282eadb5b3ff888a23ba5968e490cc0a77dded2fbc4f704b7e6e247f4db"
+    },
+    {
+      "path": "frontend/.gitignore",
+      "sha256": "6faa24d286aa308f683225069e0cbabf9146bcb584e5ea06c812a5f7478b2abd"
+    },
+    {
+      "path": "frontend/.postcssrc.json",
+      "sha256": "6c96a7becce80948b52897a8968a815644d70dbe647227ae627a9cca0edcbabb"
+    },
+    {
+      "path": "frontend/angular.json",
+      "sha256": "f0b0f9029baf1efba1c0a51685a4e3d52a03ef81227e6a0bfcdbcb1987f228cc"
+    },
+    {
+      "path": "frontend/package-lock.json",
+      "sha256": "b8331a5b76dbc2bb18931ba4aa1885f69f2729fd0ea4ccfdc4f23b9406b5bcfd"
+    },
+    {
+      "path": "frontend/package.json",
+      "sha256": "50b8d3d62774ea070d6c74e6e36c6676dd5958fb015f06d622151e989ca1a88f"
+    },
+    {
+      "path": "frontend/public/brand/auth-background.webp",
+      "sha256": "dce020a1a6cae42f867b2476026ce725047d8d550712d9e6fdf1c390e2f39cc6"
+    },
+    {
+      "path": "frontend/public/brand/hero-background.webp",
+      "sha256": "53477b8811c640caa7449148a19ccd5d2a16801fbe35a460dd6348d71b5396a2"
+    },
+    {
+      "path": "frontend/public/brand/icons/arrow-right.svg",
+      "sha256": "1ed119303fa3742ef66a7ef0c154aa7a4d7998476473740e2f8178b56dea722c"
+    },
+    {
+      "path": "frontend/public/brand/icons/bars.svg",
+      "sha256": "0de07dfddad334605270858037674ee7b15f6f70519881587ac54b3e07bfa9f0"
+    },
+    {
+      "path": "frontend/public/brand/icons/bell.svg",
+      "sha256": "d30848f4a8f911718ae12fb490f56d63e1a17379ed6da975d941d2b5fa9115e8"
+    },
+    {
+      "path": "frontend/public/brand/icons/calendar.svg",
+      "sha256": "6871f896bd12c68a66fe9f219b1241b77dcaa95a562df4abf46ca7373a155de5"
+    },
+    {
+      "path": "frontend/public/brand/icons/check.svg",
+      "sha256": "1924ab4705f56a4726d2f475f2d5062303ee2394044437bf3cdee083985c57d9"
+    },
+    {
+      "path": "frontend/public/brand/icons/chevron-down.svg",
+      "sha256": "63be8374a1f2631cf2a3df02be7dbe085839dd7f3e4cb4d5f71663ff5e0fc53d"
+    },
+    {
+      "path": "frontend/public/brand/icons/chevron-left.svg",
+      "sha256": "7d4e4691e04abd09acb64196748c1a4355abe8f8b9e103e607930515e66860fc"
+    },
+    {
+      "path": "frontend/public/brand/icons/chevron-right.svg",
+      "sha256": "0676d098e2322f53c08875346fa62f9a09c4305dc017c5f218e865d7260ff686"
+    },
+    {
+      "path": "frontend/public/brand/icons/eye-slash.svg",
+      "sha256": "170dcfabaa79416819468261167829678a7088560705265220503d3459d33b0b"
+    },
+    {
+      "path": "frontend/public/brand/icons/eye.svg",
+      "sha256": "b9393d1060edf13afc5bab43c79cd6d30ee7414a0256426188a170d878641002"
+    },
+    {
+      "path": "frontend/public/brand/icons/images.svg",
+      "sha256": "42fd85bfc25a62b4585a215c763ae46fe1eac2c9b65bcfd79c962822aa127b46"
+    },
+    {
+      "path": "frontend/public/brand/icons/map-marker.svg",
+      "sha256": "cee2c96916945cc80ed2022e5b3509a80da52eeeec84f46bf75ae86b78b60c00"
+    },
+    {
+      "path": "frontend/public/brand/icons/sign-out.svg",
+      "sha256": "94751835beb22e9cf84b7b8130084fac216ff1930b4a8349d1772572b64af2ad"
+    },
+    {
+      "path": "frontend/public/brand/icons/star-fill.svg",
+      "sha256": "505073d2f5b7a038b8e4dc737475c93aeff48dc8c8f4ef69a4544c6dbb1566f3"
+    },
+    {
+      "path": "frontend/public/brand/icons/times.svg",
+      "sha256": "4d7888d92b36b019e423504cdf0839384369b81b938d4540816156745a0357d3"
+    },
+    {
+      "path": "frontend/public/brand/icons/user.svg",
+      "sha256": "50b67533527aec3b02e7d906182f17bd0532efd3e4fca222d7543bc00001d138"
+    },
+    {
+      "path": "frontend/public/brand/product-values.json",
+      "sha256": "4ec044626aaa0e49c8dd8a0be3c19041bd4c4cb2b3057452da9c2715525f61fd"
+    },
+    {
+      "path": "frontend/public/brand/profile-background.webp",
+      "sha256": "1fac61d5999349eb54a112ef88e6ca2901acefbb2496059c2383468bc8acf72b"
+    },
+    {
+      "path": "frontend/public/brand/resource-background.webp",
+      "sha256": "6c1581641fed7d947dc87a4669ce12df49d941ffacd023313272a84eb487fa36"
+    },
+    {
+      "path": "frontend/public/favicon.ico",
+      "sha256": "f9102be80297c0529207607be5277b4f90bca89d65988fa1771b91c7894e815f"
+    },
+    {
+      "path": "frontend/public/samples/cards/card-1.webp",
+      "sha256": "5ec1cd3e86d67bd1abc0a3a46d0cf025dd0fe28cb4390768623adefdee99c67b"
+    },
+    {
+      "path": "frontend/public/samples/cards/card-2.webp",
+      "sha256": "3f489c35548a7bf12e046807885a9a6e022daf82363bcd7e0a164105ceb64312"
+    },
+    {
+      "path": "frontend/public/samples/cards/card-3.webp",
+      "sha256": "c6422ff8b31346440376c48f328caeb61361c65f8afda36b617f056c222018f0"
+    },
+    {
+      "path": "frontend/public/samples/cards/card-4.webp",
+      "sha256": "762ef899893d545157b62fd99139a4a86b9092044ab9a1bb78610ee46e1e8c58"
+    },
+    {
+      "path": "frontend/src/app/app.ts",
+      "sha256": "809f78f55382f40d43104b4ff8ab067d12e2538df2f308debb41bd55fbe630ed"
+    },
+    {
+      "path": "frontend/src/environments/environment.prod.ts",
+      "sha256": "49920cd93bcba14c4c7785df73f51d1c0486d71e9d86775392bd96b65d9549e5"
+    },
+    {
+      "path": "frontend/src/environments/environment.ts",
+      "sha256": "26de76f7d69b20d01a87b700031ebb5055d7850e387e159e30af489ca7de12f5"
+    },
+    {
+      "path": "frontend/src/index.html",
+      "sha256": "cad8872fffe7353fa3027e7bfa0631571d474cfe02b9968c86de8034bd3d541e"
+    },
+    {
+      "path": "frontend/src/main.ts",
+      "sha256": "b03445cb701fbf5df6aca17802019954c8622ded7f30a971eeccb0f931d630ab"
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "sha256": "24d0202f29a001786e5d974f645e3a3086e3cbc1556fd31d07b8364056694f67"
+    },
+    {
+      "path": "frontend/tsconfig.app.json",
+      "sha256": "73644210146f8c2f7fac8504404fe21c36a9650df7587ba9e971fc36e5138f4f"
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "sha256": "c6396a2a3cb706869025b07198dfae7d98b9379d31a9fff33d61abb5b7cac713"
+    },
+    {
+      "path": "frontend/tsconfig.spec.json",
+      "sha256": "7aeb8799d7e1d086d16d7b238769f664cfa73b3d135318df5dcc441fdc6a7e87"
+    },
+    {
+      "path": "qa/.gitignore",
+      "sha256": "b1285ca76fcad9a4ed28c4483004d61436e97cccea9b213805ec1dd20ece3f94"
+    },
+    {
+      "path": "qa/package-lock.json",
+      "sha256": "e0874f4650ebe558f2261173f03c7ecce68a10786849fa998460eaa148c70807"
+    },
+    {
+      "path": "qa/package.json",
+      "sha256": "e2ebaa79192e8f9ffb0f7dde169bcc62ed6c02b7df00acdcdf962f0e5e5cd72f"
+    }
+  ]
+}

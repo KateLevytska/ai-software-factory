@@ -1,0 +1,38 @@
+<a class="text-body-sm text-link" [routerLink]="home">{{ text.back }}</a>
+<header class="flex flex-col gap-1">
+  <h1 class="text-title font-medium">{{ heading() }}</h1>
+  <p class="text-text-secondary">{{ text.lead }}</p>
+</header>
+
+@if (!loaded()) {
+  <p class="text-text-secondary">{{ text.loading }}</p>
+} @else {
+  <ol class="flex flex-col gap-2">
+    @for (item of items(); track item.card.id) {
+      <li class="flex flex-col gap-1" [attr.data-backlog]="item.card.id">
+        <fc-board-card
+          [card]="item.card"
+          [commenting]="commenting() === item.card.id"
+          (toggled)="toggleComment(item.card.id)"
+          (decided)="decide(item.card.id, $event)"
+          (prioritized)="prioritize(item.card.id, $event)"
+        />
+        <p
+          class="flex flex-wrap gap-x-2 px-3 text-body-sm text-text-secondary"
+          [class.hidden]="!item.waitsFor.length"
+        >
+          {{ text.waitsFor }}
+          @for (dep of item.waitsFor; track dep.id) {
+            <a class="text-link" [routerLink]="dep.url">{{ dep.id }}</a>
+            <span class="text-text-tertiary">({{ dep.state }})</span>
+          }
+        </p>
+        <p class="px-3 text-body-sm text-text-secondary" [class.hidden]="item.waitsFor.length">
+          {{ text.ready }}
+        </p>
+      </li>
+    } @empty {
+      <li class="rounded-lg bg-canvas-muted p-4 text-text-secondary">{{ text.empty }}</li>
+    }
+  </ol>
+}

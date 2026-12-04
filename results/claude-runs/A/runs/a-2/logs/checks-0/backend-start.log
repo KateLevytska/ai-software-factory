@@ -1,0 +1,9 @@
+
+> hotel-booking-backend-sandbox@0.1.0 start
+> node --experimental-transform-types src/server.ts
+
+(node:28234) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"level":30,"time":1796225545276,"pid":28234,"hostname":"Kates-magic-box.local","msg":"Server listening at http://127.0.0.1:3311"}
+{"level":30,"time":1796225545276,"pid":28234,"hostname":"Kates-magic-box.local","msg":"Server listening at http://192.168.1.179:3311"}
+{"level":30,"time":1796225545276,"pid":28234,"hostname":"Kates-magic-box.local","msg":"Server listening at http://100.64.126.186:3311"}

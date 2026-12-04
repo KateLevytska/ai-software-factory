@@ -1,0 +1,20 @@
+<div class="flex flex-col gap-2">
+  <ht-photo [photo]="main()" [priority]="true" />
+  <ul class="grid grid-cols-4 gap-2">
+    @for (photo of photos(); track photo.id; let index = $index) {
+      <li>
+        <button
+          type="button"
+          [attr.aria-label]="text.photo(index + 1)"
+          [attr.aria-current]="index === chosen() ? 'true' : null"
+          class="block w-full border-2 focus-visible:outline-2 focus-visible:outline-focus"
+          [class.border-primary]="index === chosen()"
+          [class.border-transparent]="index !== chosen()"
+          (click)="choose(index)"
+        >
+          <ht-photo [photo]="photo" [sizes]="thumbnailSizes" />
+        </button>
+      </li>
+    }
+  </ul>
+</div>

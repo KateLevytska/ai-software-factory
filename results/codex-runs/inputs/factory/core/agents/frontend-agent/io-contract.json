@@ -1,0 +1,419 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-software-factory:core:agents:frontend-agent:io-contract:0.1.0",
+  "title": "Frontend Agent I/O contract",
+  "version": "0.1.0",
+  "$defs": {
+    "artifactRef": {
+      "type": "object",
+      "required": ["type", "id", "version"],
+      "properties": {
+        "type": {
+          "enum": [
+            "TaskSpecification",
+            "AcceptanceCriteria",
+            "ApiContract",
+            "DomainPackage",
+            "StackProfile",
+            "ProjectConfig",
+            "ReworkFeedback"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "input": {
+    "type": "object",
+    "required": ["taskId", "runId", "artifacts"],
+    "properties": {
+      "taskId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "attempt": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "artifacts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "description": "Must include TaskSpecification, AcceptanceCriteria and ApiContract; ReworkFeedback when attempt > 1.",
+        "allOf": [
+          {
+            "contains": {
+              "properties": {
+                "type": {
+                  "const": "TaskSpecification"
+                }
+              },
+              "required": ["type"]
+            }
+          },
+          {
+            "contains": {
+              "properties": {
+                "type": {
+                  "const": "AcceptanceCriteria"
+                }
+              },
+              "required": ["type"]
+            }
+          },
+          {
+            "contains": {
+              "properties": {
+                "type": {
+                  "const": "ApiContract"
+                }
+              },
+              "required": ["type"]
+            }
+          }
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "required": ["taskId", "runId", "status", "changedFiles", "acTrace", "selfCheck"],
+    "additionalProperties": false,
+    "properties": {
+      "taskId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "status": {
+        "enum": ["completed", "needs_rework", "needs_input", "failed"],
+        "description": "completed = ready for VALIDATING; needs_rework = handback required; failed = could not proceed (technical); needs_input = questions for the product owner, the run waits for the answers."
+      },
+      "summary": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "changedFiles": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["path", "change"],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "change": {
+              "enum": ["added", "modified", "deleted"]
+            },
+            "scaffoldedBy": {
+              "type": "string",
+              "description": "tpl-* skill that generated the file, if any"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "acTrace": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["acId", "status", "code", "tests"],
+          "properties": {
+            "acId": {
+              "type": "string",
+              "pattern": "^AC-[0-9]+$"
+            },
+            "status": {
+              "enum": ["covered", "partial", "not_covered"]
+            },
+            "code": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "domainRules": {
+        "type": "array",
+        "description": "Domain invariant ids reflected in the UI and where.",
+        "items": {
+          "type": "object",
+          "required": ["ruleId", "where"],
+          "properties": {
+            "ruleId": {
+              "type": "string"
+            },
+            "where": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "skillsUsed": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "selfCheck": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["gate", "outcome"],
+          "properties": {
+            "gate": {
+              "type": "string",
+              "description": "gate id from validation.yaml"
+            },
+            "outcome": {
+              "enum": ["pass", "fail", "skipped"]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "description": "The gates of validation.yaml with their real outcome; and, when the run is completed, one row per review rule FE-UI-05, FE-CQ-05, FE-TEXT-02 and FE-TEST-03: what you checked in your own diff against the checklists of fe-code-quality and fe-design-system and fixed, or `skipped` with the reason the rule does not apply to this task (run-12: none of 63 frontend results named a review rule, and these four were the frontend reviewer's most frequent findings)."
+      },
+      "handback": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["to", "reason", "refs"],
+          "properties": {
+            "to": {
+              "enum": ["solution-architect", "product-analyst", "designer"]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "AC ids, endpoint paths, schema names, rule ids"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "openQuestions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "questions": {
+        "type": "array",
+        "description": "Questions to the product owner instead of deciding a product question yourself. With status needs_input the run stops and waits for the answers; with completed they become part of the approval of the task.",
+        "items": {
+          "type": "object",
+          "required": ["id", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^Q-[0-9]+$"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 10
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Suggested answers; the person may answer in their own words"
+            }
+          }
+        }
+      },
+      "checkDefects": {
+        "type": "array",
+        "description": "A finding of a gate you are sure is wrong for your change (a defect of the check, not of your code), with evidence. A person decides: waive it, or send you back to fix the code.",
+        "items": {
+          "type": "object",
+          "required": ["gate", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "gate": {
+              "type": "string"
+            },
+            "rule": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        }
+      },
+      "fixed": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Rework only: the ids in square brackets of the feedback items this run fixed ([review|BE-CQ-05|backend/src/…], [qa|B-04 AC-2: …]). Minor items you did not fix stay open; leave them out."
+      },
+      "screens": {
+        "type": "array",
+        "description": "The screens this run changed, as a person opens them on the running product: a name for the screenshots and the path (with a sample query when the screen needs one). The design review photographs them in each theme at 375 and 1280 px before QA.",
+        "items": {
+          "type": "object",
+          "required": ["name", "path"],
+          "additionalProperties": false,
+          "properties": {
+            "name": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            }
+          }
+        }
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "needs_rework"
+            }
+          }
+        },
+        "then": {
+          "required": ["handback"],
+          "properties": {
+            "handback": {
+              "minItems": 1
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": ["status"],
+          "properties": {
+            "status": {
+              "const": "completed"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "selfCheck": {
+              "allOf": [
+                {
+                  "contains": {
+                    "required": ["gate", "outcome", "detail"],
+                    "properties": {
+                      "gate": {
+                        "const": "FE-UI-05"
+                      },
+                      "outcome": {
+                        "enum": ["pass", "skipped"]
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 60
+                      }
+                    }
+                  }
+                },
+                {
+                  "contains": {
+                    "required": ["gate", "outcome", "detail"],
+                    "properties": {
+                      "gate": {
+                        "const": "FE-CQ-05"
+                      },
+                      "outcome": {
+                        "enum": ["pass", "skipped"]
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 60
+                      }
+                    }
+                  }
+                },
+                {
+                  "contains": {
+                    "required": ["gate", "outcome", "detail"],
+                    "properties": {
+                      "gate": {
+                        "const": "FE-TEXT-02"
+                      },
+                      "outcome": {
+                        "enum": ["pass", "skipped"]
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 60
+                      }
+                    }
+                  }
+                },
+                {
+                  "contains": {
+                    "required": ["gate", "outcome", "detail"],
+                    "properties": {
+                      "gate": {
+                        "const": "FE-TEST-03"
+                      },
+                      "outcome": {
+                        "enum": ["pass", "skipped"]
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 60
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

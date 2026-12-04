@@ -1,0 +1,15 @@
+@if (status().failure; as message) {
+  <ht-error-state>
+    <span slot="title">{{ errorTitle() }}</span>
+    {{ message }}
+    <ht-button slot="action" [variant]="secondary" (click)="retry.emit()">{{
+      text.retry
+    }}</ht-button>
+  </ht-error-state>
+}
+<ht-form-actions>
+  <ht-link-button [variant]="secondary" [link]="backLink()">{{ text.back }}</ht-link-button>
+  <ht-button [type]="submitType" [disabled]="disabled()" [busy]="status().pending">{{
+    text.save
+  }}</ht-button>
+</ht-form-actions>

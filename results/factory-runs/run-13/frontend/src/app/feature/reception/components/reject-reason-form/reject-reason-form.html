@@ -1,0 +1,16 @@
+<ht-dialog [open]="true" [dismissable]="!busy()" (openChange)="close($event)">
+  <span slot="title">{{ text.title }}</span>
+  <p>{{ text.question(booking().guestName, stay()) }}</p>
+  <ht-text-area [formField]="rejectForm.reason" [label]="text.reasonLabel" />
+  <ht-button slot="footer" [variant]="secondary" [disabled]="busy()" (click)="close(false)">{{
+    text.cancel
+  }}</ht-button>
+  <ht-button
+    slot="footer"
+    [variant]="danger"
+    [disabled]="rejectForm().invalid()"
+    [busy]="busy()"
+    (click)="send()"
+    >{{ text.submit }}</ht-button
+  >
+</ht-dialog>

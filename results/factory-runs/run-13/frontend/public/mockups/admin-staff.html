@@ -1,0 +1,288 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Співробітники</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <img slot="photo" src="/brand/profile-background.webp" alt="" />
+        <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. Staff tab, nothing chosen -->
+          <section id="staff" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · вкладка «Співробітники»: таблиця, пошук і фільтр за статусом, нічого не обрано
+            </p>
+            <ht-page-head>
+              <h1 slot="title" class="font-heading text-title text-text">Співробітники</h1>
+              <span slot="lead"
+                >Додавайте рецепціоністів і адміністраторів та керуйте їхніми акаунтами</span
+              >
+            </ht-page-head>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p role="status" class="min-h-control content-center text-lead text-text">
+                <data value="staffCount">12 співробітників</data>
+              </p>
+              <ht-link-button variant="primary" href="#dialog-add"
+                ><ht-icon name="plus" slot="icon" class="size-4"></ht-icon>Додати</ht-link-button
+              >
+            </div>
+            <ht-tabs variant="staff">
+              <div class="flex flex-col gap-3 pt-2">
+                <ht-list-filter></ht-list-filter>
+                <ht-data-table></ht-data-table>
+              </div>
+            </ht-tabs>
+          </section>
+
+          <!-- 2. Selection and its actions -->
+          <section id="selected" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · обрано два рядки: над таблицею з'являється рядок дій
+            </p>
+            <ht-tabs variant="staff">
+              <div class="flex flex-col gap-3 pt-2">
+                <ht-list-filter></ht-list-filter>
+                <ht-data-table variant="selected">
+                  <ht-selection-bar slot="bar"></ht-selection-bar>
+                </ht-data-table>
+              </div>
+            </ht-tabs>
+          </section>
+
+          <!-- 3. Archive tab -->
+          <section id="archive" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · вкладка «Архів»: без вибору і без дій, акаунт з архіву не повертається
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p role="status" class="min-h-control content-center text-lead text-text">
+                <data value="archiveCount">2 акаунти в архіві</data>
+              </p>
+            </div>
+            <ht-tabs variant="archive">
+              <div class="flex flex-col gap-3 pt-2">
+                <ht-list-filter variant="search"></ht-list-filter>
+                <ht-data-table variant="archive"></ht-data-table>
+              </div>
+            </ht-tabs>
+          </section>
+
+          <!-- 4. Loading -->
+          <section id="loading" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · завантаження: рядки-заглушки на місці таблиці
+            </p>
+            <ht-tabs variant="staff">
+              <div class="flex flex-col gap-3 pt-2">
+                <ht-list-filter></ht-list-filter>
+                <ht-data-table variant="loading"></ht-data-table>
+              </div>
+            </ht-tabs>
+          </section>
+
+          <!-- 5. Empty -->
+          <section id="empty" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · нікого не знайдено: слова на місці таблиці, умови пошуку збережено
+            </p>
+            <ht-tabs variant="staff">
+              <div class="flex flex-col gap-3 pt-2">
+                <ht-list-filter>
+                  <ht-text-field slot="search" variant="filled" type="text"
+                    ><span slot="label">Пошук за ім'ям або e-mail</span
+                    ><data slot="value" value="searchText">Петренко</data><span slot="hint"></span
+                  ></ht-text-field>
+                  <ht-select-field slot="status" variant="filled"
+                    ><span slot="label">Заблоковані</span></ht-select-field
+                  >
+                </ht-list-filter>
+                <ht-empty-state>
+                  <span slot="title">Нікого не знайдено</span>
+                  За цими умовами немає співробітників. Змініть пошук або статус.
+                  <ht-button slot="action" variant="secondary">Скинути</ht-button>
+                </ht-empty-state>
+              </div>
+            </ht-tabs>
+            <ht-tabs variant="archive">
+              <div class="flex flex-col gap-3 pt-2">
+                <ht-empty-state>
+                  <span slot="title">Архів порожній</span>
+                  Сюди потрапляють акаунти, які ви архівували.
+                </ht-empty-state>
+              </div>
+            </ht-tabs>
+          </section>
+
+          <!-- 6. Error -->
+          <section id="error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · запит не виконано: повідомлення і «Повторити»
+            </p>
+            <ht-error-state>
+              <span slot="title">Не вдалося завантажити співробітників</span>
+              Перевірте з'єднання й повторіть спробу.
+              <ht-button slot="action" variant="secondary">Повторити</ht-button>
+            </ht-error-state>
+          </section>
+
+          <!-- 7. The question of each action -->
+          <section id="dialog-block" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед блокуванням (× , Escape і клік поза діалогом нічого не
+              змінюють)
+            </p>
+            <ht-confirm-dialog>
+              <span slot="title">Заблокувати акаунти?</span>
+              Обрано <data value="selectedCount">2</data> акаунти. Їхні сесії завершаться, і вони не
+              зможуть увійти, доки ви їх не розблокуєте.
+              <span slot="cancel">Скасувати</span>
+              <span slot="confirm">Заблокувати</span>
+            </ht-confirm-dialog>
+          </section>
+          <section id="dialog-unblock" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед розблокуванням
+            </p>
+            <ht-confirm-dialog>
+              <span slot="title">Розблокувати акаунт?</span>
+              <data value="staffName">Андрій Бойко</data> зможе знову увійти в продукт.
+              <span slot="cancel">Скасувати</span>
+              <span slot="confirm">Розблокувати</span>
+            </ht-confirm-dialog>
+          </section>
+          <section id="dialog-archive" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед архівуванням (небезпечна дія, повернути акаунт не можна)
+            </p>
+            <ht-confirm-dialog variant="danger">
+              <span slot="title">Архівувати акаунти?</span>
+              Обрано <data value="selectedCount">2</data> акаунти. Вони не зможуть увійти, а з
+              архіву акаунт не повертається. Цю дію не можна відмінити.
+              <span slot="cancel">Скасувати</span>
+              <span slot="confirm">Архівувати</span>
+            </ht-confirm-dialog>
+          </section>
+
+          <!-- 8. Done -->
+          <section id="done" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · дію виконано: тост, статуси в таблиці змінилися, вибір знято; архівований
+              акаунт лишається лише в архіві
+            </p>
+            <ht-toast>
+              <span slot="title">Акаунти заблоковано</span>
+              Заблоковано акаунтів: <data value="selectedCount">2</data>.
+            </ht-toast>
+            <ht-toast>
+              <span slot="title">Акаунти архівовано</span>
+              Архівовано акаунтів: <data value="selectedCount">2</data>. Вони тепер у вкладці
+              «Архів».
+            </ht-toast>
+          </section>
+
+          <!-- 9. Refused actions -->
+          <section id="refused" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · дію відхилено (409): причина словами, нічого не змінилося
+            </p>
+            <ht-toast variant="error">
+              <span slot="title">Не можна заблокувати себе</span>
+              Ви не можете заблокувати або архівувати власний акаунт —
+              <data value="staffName">Олена Мельник</data>.
+            </ht-toast>
+            <ht-toast variant="error">
+              <span slot="title">Це останній активний адміністратор</span>
+              <data value="staffName">Олена Мельник</data> — єдиний активний адміністратор. Спершу
+              додайте іншого адміністратора.
+            </ht-toast>
+          </section>
+
+          <!-- 10. Add dialog -->
+          <section id="dialog-add" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · додати співробітника: адреса і роль; готель з'являється, коли обрано
+              рецепціоніста; «Додати» вимкнено, доки поле неправильне
+            </p>
+            <ht-dialog>
+              <span slot="title">Додати співробітника</span>
+              <form novalidate class="flex flex-col gap-1">
+                <ht-text-field type="email"></ht-text-field>
+                <ht-select-field><span slot="label">Роль</span></ht-select-field>
+              </form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Додати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-add-errors" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · помилки біля полів: неправильна адреса (запиту не надіслано) і не обрано
+              готель
+            </p>
+            <ht-dialog>
+              <span slot="title">Додати співробітника</span>
+              <form novalidate class="flex flex-col gap-1">
+                <ht-text-field variant="filled" type="email" aria-invalid="true"
+                  ><span slot="label">Електронна пошта</span
+                  ><data slot="value" value="email">guest@hotel</data
+                  ><span slot="error"
+                    >Вкажіть e-mail у форматі username@domain.com</span
+                  ></ht-text-field
+                >
+                <ht-select-field variant="filled"
+                  ><span slot="label">Рецепціоніст</span></ht-select-field
+                >
+                <ht-select-field aria-invalid="true"
+                  ><span slot="label">Готель</span
+                  ><span slot="error">Оберіть готель для рецепціоніста</span></ht-select-field
+                >
+              </form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Додати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-add-exists" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · відповідь 409: для адреси вже є акаунт — причина біля поля, введене збережено
+            </p>
+            <ht-dialog>
+              <span slot="title">Додати співробітника</span>
+              <form novalidate class="flex flex-col gap-1">
+                <ht-text-field variant="filled" type="email" aria-invalid="true"
+                  ><span slot="label">Електронна пошта</span
+                  ><data slot="value" value="email">maria@mail.com</data
+                  ><span slot="error">Для цієї адреси вже є акаунт</span></ht-text-field
+                >
+                <ht-select-field variant="filled"
+                  ><span slot="label">Рецепціоніст</span></ht-select-field
+                >
+                <ht-select-field variant="filled"
+                  ><span slot="label">Forest Lodge</span></ht-select-field
+                >
+              </form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary">Додати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <!-- 11. Added -->
+          <section id="added" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · додано: тост, новий акаунт у списку зі статусом «Запрошений»
+            </p>
+            <ht-toast>
+              <span slot="title">Запрошення надіслано</span>
+              Код для входу надіслано на <data value="email">new.staff@mail.com</data>.
+            </ht-toast>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

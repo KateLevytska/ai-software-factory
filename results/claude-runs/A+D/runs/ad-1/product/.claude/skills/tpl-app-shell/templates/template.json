@@ -1,0 +1,27 @@
+{
+  "description": "The shell layout of the product's screens: a fixed header (logo, menu with the active item, sign-in or the signed-in user's menu, a full-screen mobile menu) and a footer (logo, copyright), with the product's name and logo in one brand config.",
+  "nameRequired": false,
+  "variants": {
+    "app": {
+      "dir": "",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "app",
+  "keepExisting": [
+    "core/config/brand.config.ts",
+    "shared/ui/icon/icon.ts",
+    "shared/ui/icon/icon.spec.ts"
+  ],
+  "requires": [
+    "core/routing/app-route.enum.ts"
+  ],
+  "next": [
+    "Leave core/config/brand.config.ts as it is: every value reads PRODUCT_CONFIG (identity.name, brand.logo and logoSize, brand.photos — product.variables.yaml, read by the Factory from the approved files): never type a name, a path, a size or a focus",
+    "Add Login and Profile to AppRoute (core/routing/app-route.enum.ts) when they are missing",
+    "Make ShellLayout the parent route of the product's screens; full-screen pages (auth-split) stay routes beside it (FE-UI-04)",
+    "Translate LAYOUT_TEXT and the labels of NAV_ITEMS in core/layout/layout.constants.ts to the product's language; a new screen in the menu is one more NAV_ITEMS entry",
+    "The first page of one role in the menu: type NavItem.roles and HeaderUser.role as UserRole (core/auth/user-role.enum.ts, tpl-role-guard) and name roles as [UserRole.Receptionist], never as strings",
+    "Add the icons bars, user and sign-out to the brand's icon set when they are missing"
+  ]
+}

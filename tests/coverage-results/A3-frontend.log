@@ -1,0 +1,28 @@
+❯ Building...
+✔ Building...
+Application bundle generation complete. [0.825 seconds] - 2026-12-03T18:02:24.290Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/Users/Kateryna/experiment-runs-03/a-2/product/frontend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/format/format.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/return-url.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/validation/email.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/booking-card.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/features/auth/login.page.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/features/auth/register.page.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 74[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 20:02:24
+[2m   Duration [22m 992ms[2m (environment 64%, setup 19%, transform 6%, tests 5%, import 4%, worker 3%)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+
+=============================== Coverage summary ===============================
+Statements   : 25.7% ( 446/1735 )
+Branches     : 27.46% ( 181/659 )
+Functions    : 15.67% ( 71/453 )
+Lines        : 22.77% ( 322/1414 )
+================================================================================

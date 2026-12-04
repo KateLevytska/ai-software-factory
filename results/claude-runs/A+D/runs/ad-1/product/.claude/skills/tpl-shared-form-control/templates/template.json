@@ -1,0 +1,21 @@
+{
+  "description": "Reusable form fields for Signal Forms: a field frame (label, hint, errors), a text field (text, e-mail) and a password field with a show/hide toggle, on one base class; plus the shared e-mail and password rules of the domain.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "Translate the texts in ui/base-text-control/base-text-control.constants.ts and ui/password-field/password-field.constants.ts to the product's language",
+    "Bind the fields in a form: <__prefix__-text-field [formField]=\"form.email\" [type]=\"fieldType.Email\" [label]=\"text.email\" [hint]=\"text.emailHint\" autocomplete=\"email\" /> and <__prefix__-password-field [formField]=\"form.password\" [label]=\"text.password\" autocomplete=\"current-password\" />; where a password is set add [showRequirements]=\"true\" (and [showStrength]=\"true\" on registration) with autocomplete=\"new-password\", and the confirm field with [showMatch]=\"true\"",
+    "Apply the domain rules in the form's schema: applyEmailRules, applyPasswordRules, applyPasswordMatchRules and applyNameRules from validators/credentials.validator.ts",
+    "Add the icons eye and eye-slash (show / hide password) to the brand's icon set when they are missing"
+  ],
+  "keepExisting": [
+    "shared/ui/icon/icon.ts",
+    "shared/ui/icon/icon.spec.ts"
+  ]
+}

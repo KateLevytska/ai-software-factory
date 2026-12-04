@@ -1,0 +1,20 @@
+<p-toast [key]="key()" [unstyled]="true" [pt]="passThrough">
+  <ng-template #headless let-message let-close="closeFn">
+    @let tone = message.severity | toastTone;
+    <ht-icon [name]="tone.icon" [class]="tone.iconClass" />
+    <div [class]="parts.messageText">
+      <p [class]="parts.summary">{{ message.summary }}</p>
+      @if (message.detail) {
+        <p [class]="parts.detail">{{ message.detail }}</p>
+      }
+    </div>
+    <button
+      type="button"
+      [attr.aria-label]="text.close"
+      [class]="parts.closeButton"
+      (click)="close($event)"
+    >
+      <ht-icon name="times" class="size-4" />
+    </button>
+  </ng-template>
+</p-toast>

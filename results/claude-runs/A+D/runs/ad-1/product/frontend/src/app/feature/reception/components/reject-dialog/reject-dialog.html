@@ -1,0 +1,40 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [header]="action.header"
+  [dismissableMask]="true"
+  styleClass="w-full max-w-lg"
+  appendTo="body"
+>
+  <form
+    class="flex flex-col gap-4 bg-canvas on-canvas"
+    novalidate
+    (submit)="$event.preventDefault(); send()"
+  >
+    <p>{{ action.message }}</p>
+    <div class="flex flex-col gap-1">
+      <label for="reject-reason" class="font-medium">{{ text.reason }}</label>
+      <textarea
+        pTextarea
+        id="reject-reason"
+        rows="4"
+        class="w-full"
+        [formField]="rejectForm.reason"
+        [attr.aria-describedby]="error() ? 'reject-reason-error' : null"
+      ></textarea>
+      <div class="flex justify-between gap-3 text-body-sm">
+        <p id="reject-reason-error" class="text-danger">{{ error() }}</p>
+        <p class="text-text-secondary">{{ length() }}/{{ mostLength }}</p>
+      </div>
+    </div>
+    <ht-dialog-footer
+      [submitLabel]="action.label"
+      [closeLabel]="text.close"
+      [ready]="rejectForm().valid()"
+      [busy]="busy()"
+      [danger]="true"
+      [message]="message()"
+      (closed)="visible.set(false)"
+    />
+  </form>
+</p-dialog>

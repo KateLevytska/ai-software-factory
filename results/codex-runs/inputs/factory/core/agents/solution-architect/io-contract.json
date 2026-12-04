@@ -1,0 +1,505 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-software-factory:core:agents:solution-architect:io-contract:0.1.0",
+  "title": "Solution Architect I/O contract",
+  "version": "0.1.0",
+  "description": "`contract` is always the complete operation list; `backlog` only for the tasks an amendment needs (impact analysis).",
+  "$defs": {
+    "artifactRef": {
+      "type": "object",
+      "required": ["type", "id", "version"],
+      "properties": {
+        "type": {
+          "enum": [
+            "ProductSpecification",
+            "DomainPackage",
+            "StackProfile",
+            "ProjectConfig",
+            "TaskSpecification",
+            "AcceptanceCriteria",
+            "ApiContract",
+            "DataModel",
+            "Architecture",
+            "ReworkFeedback"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "input": {
+    "type": "object",
+    "required": ["taskId", "runId", "artifacts"],
+    "properties": {
+      "taskId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "attempt": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "artifacts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "description": "The approved ProductSpecification, DomainPackage and the project's StackProfiles always; for an amendment also the current ApiContract, DataModel and the TaskSpecification of the handback."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "required": ["taskId", "runId", "status", "changedFiles", "acTrace", "selfCheck", "contract"],
+    "additionalProperties": false,
+    "properties": {
+      "taskId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "status": {
+        "enum": ["completed", "needs_rework", "needs_input", "failed"],
+        "description": "completed = ready for VALIDATING; needs_rework = handback required; failed = could not proceed (technical); needs_input = questions for the product owner, the run waits for the answers."
+      },
+      "summary": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "changedFiles": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["path", "change"],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "change": {
+              "enum": ["added", "modified", "deleted"]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "artifacts": {
+        "type": "array",
+        "description": "Artifacts written by the run; versioned by the Factory when the task is DONE.",
+        "items": {
+          "type": "object",
+          "required": ["type", "path"],
+          "properties": {
+            "type": {
+              "enum": [
+                "product-spec",
+                "architecture",
+                "data-model",
+                "api-contract",
+                "backlog",
+                "review-report"
+              ]
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "contract": {
+        "type": "object",
+        "required": ["version", "operations"],
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "type": "string"
+          },
+          "operations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["method", "path", "useCases", "rules", "errors"],
+              "additionalProperties": false,
+              "properties": {
+                "method": {
+                  "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"]
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "useCases": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^UC-[0-9]+$"
+                  }
+                },
+                "rules": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}-[A-Z]+-[0-9]{3}$"
+                  }
+                },
+                "errors": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 400
+                  }
+                },
+                "support": {
+                  "type": "string",
+                  "description": "Purpose of an operation that serves the process (test data, health) instead of a use case"
+                }
+              }
+            }
+          },
+          "clientOnly": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["useCase", "reason"],
+              "additionalProperties": false,
+              "properties": {
+                "useCase": {
+                  "type": "string"
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "dataModel": {
+        "type": "object",
+        "required": ["entities", "constraints"],
+        "additionalProperties": false,
+        "properties": {
+          "entities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "fields"],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "kind", "rules"],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "exclusion, unique, check, foreign-key …"
+                },
+                "rules": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}-[A-Z]+-[0-9]{3}$"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "backlog": {
+        "type": "array",
+        "description": "Tasks to add to the backlog once the task is approved.",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "title",
+            "description",
+            "role",
+            "kind",
+            "dependsOn",
+            "acceptanceCriteria",
+            "domainRules",
+            "gate",
+            "covers"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Z]-[0-9]{2,}$"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 40,
+              "description": "What to build and why, in 1–3 plain sentences: what the user or the system gets, which use case it serves, what is out of the task. A person reads it when approving the backlog; the agent reads it first."
+            },
+            "role": {
+              "enum": [
+                "product-analyst",
+                "solution-architect",
+                "frontend-agent",
+                "backend-agent",
+                "qa-agent",
+                "designer"
+              ]
+            },
+            "kind": {
+              "type": "string",
+              "description": "A row of the role's stack skill index"
+            },
+            "dependsOn": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "acceptanceCriteria": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "text"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^AC-[0-9]+$"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            },
+            "domainRules": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Z]{3}-[A-Z]+-[0-9]{3}$"
+              }
+            },
+            "gate": {
+              "enum": ["product-spec", "api-contract", "backlog", "theme", "screen-design", null]
+            },
+            "covers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^UC-[0-9]+$"
+              }
+            },
+            "operations": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(GET|POST|PUT|PATCH|DELETE) /"
+              }
+            },
+            "verifies": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "review": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "acTrace": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["acId", "status", "code", "tests"],
+          "properties": {
+            "acId": {
+              "type": "string",
+              "pattern": "^AC-[0-9]+$"
+            },
+            "status": {
+              "enum": ["covered", "partial", "not_covered"]
+            },
+            "code": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "domainRules": {
+        "type": "array",
+        "description": "Domain invariant ids enforced on the server and where (code, migration and test paths).",
+        "items": {
+          "type": "object",
+          "required": ["ruleId", "where"],
+          "properties": {
+            "ruleId": {
+              "type": "string"
+            },
+            "where": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "skillsUsed": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "selfCheck": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["gate", "outcome"],
+          "properties": {
+            "gate": {
+              "type": "string",
+              "description": "gate id from validation.yaml"
+            },
+            "outcome": {
+              "enum": ["pass", "fail", "skipped"]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "handback": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["to", "reason", "refs"],
+          "properties": {
+            "to": {
+              "enum": ["solution-architect", "product-analyst", "designer"]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "AC ids, endpoint paths, schema names, rule ids"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "openQuestions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "questions": {
+        "type": "array",
+        "description": "Questions to the product owner instead of deciding a product question yourself. With status needs_input the run stops and waits for the answers; with completed they become part of the approval of the task.",
+        "items": {
+          "type": "object",
+          "required": ["id", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^Q-[0-9]+$"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 10
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Suggested answers; the person may answer in their own words"
+            }
+          }
+        }
+      },
+      "checkDefects": {
+        "type": "array",
+        "description": "A finding of a gate you are sure is wrong for your change (a defect of the check, not of your code), with evidence. A person decides: waive it, or send you back to fix the code.",
+        "items": {
+          "type": "object",
+          "required": ["gate", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "gate": {
+              "type": "string"
+            },
+            "rule": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        }
+      }
+    }
+  }
+}

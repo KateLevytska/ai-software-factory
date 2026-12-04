@@ -1,0 +1,31 @@
+---
+name: be-skill-index
+description: Maps each kind of backend work on the fastapi-postgres stack to the skills that must be in context. Used by the Context Builder to preload skills and by the Backend Agent to confirm nothing is missing. Use at the start of every backend task.
+---
+
+# Backend skill index — `fastapi-postgres`
+
+Rules live in `conventions/` of this stack (ids like `BE-DATA-04`). Skills explain how to apply them; when a skill and a rule disagree, the rule wins and the skill is a defect to report.
+
+All paths are relative to the backend root (`stack.yaml → paths.root`, e.g. `backend/`). Feature packages are `snake_case`.
+
+## Always in context
+
+`be-project-structure`, `be-errors-problem-details`, `be-testing-pytest` — plus the core skills `result-format` and `ac-traceability`.
+
+## By kind of work
+
+| Kind of work (from the task) | Add these skills                                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Read endpoint                | `be-api-endpoints`, `be-db-models-repositories`                                                                                                         |
+| Write endpoint               | `be-api-endpoints`, `be-db-models-repositories`, `be-transactions-constraints`, `be-migrations-alembic`                                                 |
+| Schema change                | `be-db-models-repositories`, `be-migrations-alembic`, `be-transactions-constraints`                                                                     |
+| Owned resources and roles    | `be-auth-ownership`, `be-db-models-repositories`                                                                                                        |
+| Error handling               | `be-errors-problem-details`, `be-api-endpoints`                                                                                                         |
+| Bug fix                      | `be-testing-pytest` for the regression test, which comes first; name the code in the kind — `Bug fix (Write endpoint)` — and that row's skills come too |
+
+A task usually spans several rows; take the union. Server-side domain skills (`booking-*` and others) come from the active domain package, not from this index: they say **what** must hold, these skills say **how** on this stack.
+
+## Status of this index
+
+There are no template skills (`tpl-*`) for this stack yet, and no stack sandbox: code examples in the skills follow the conventions but are not yet compiled against a reference app. A mismatch found in a run is reported in `openQuestions`, not worked around.

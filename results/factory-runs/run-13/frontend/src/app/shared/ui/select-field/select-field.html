@@ -1,0 +1,46 @@
+<div
+  [class]="parts.root"
+  [attr.aria-invalid]="isInvalid() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+>
+  <p-select
+    [unstyled]="true"
+    [formField]="innerForm"
+    [options]="items()"
+    optionLabel="label"
+    optionValue="value"
+    [group]="hasGroups()"
+    optionGroupLabel="label"
+    optionGroupChildren="items"
+    [filter]="filter()"
+    [filterPlaceholder]="text.search"
+    [ariaFilterLabel]="searchLabel() ?? text.search"
+    [emptyFilterMessage]="text.nothingFound"
+    [emptyMessage]="text.nothingFound"
+    [resetFilterOnHide]="true"
+    [autofocusFilter]="!startOpen()"
+    [placeholder]="label()"
+    [ariaLabel]="label()"
+    [scrollHeight]="listHeight"
+    [appendTo]="appendTarget()"
+    [overlayOptions]="overlayOptions()"
+    [pt]="pt()"
+    (onShow)="onShow()"
+    (onBlur)="onBlur()"
+    (onHide)="onHide()"
+  >
+    <ng-template #dropdownicon>
+      <ht-icon [name]="open() ? 'chevron-up' : 'chevron-down'" class="size-4" />
+    </ng-template>
+    <ng-template #filtericon><ht-icon name="search" class="size-4" /></ng-template>
+    <ng-template #item let-option>
+      @if (option.icon) {
+        <ht-icon [name]="option.icon" [class]="parts.optionIcon" />
+      }
+      {{ option.label }}
+    </ng-template>
+  </p-select>
+  <div #panelHost></div>
+  <p [class]="parts.hint" [id]="ids.hint">{{ hint() }}</p>
+  <p [class]="parts.error" role="alert" [id]="ids.error">{{ errorText() }}</p>
+</div>

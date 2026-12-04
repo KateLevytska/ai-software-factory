@@ -1,0 +1,139 @@
+<ht-account-frame>
+  <section class="flex flex-col gap-6">
+    <ht-page-head>
+      <h1 slot="title" class="font-heading text-title text-text">{{ text.title }}</h1>
+      <span slot="lead">{{ start().lead }}</span>
+    </ht-page-head>
+    <ht-preloader [loading]="view() === views.Loading">
+      @switch (view()) {
+        @case (views.Form) {
+          @let variants = stepVariants();
+          <ht-cascade-form>
+            @if (chooses) {
+              <ht-change-step
+                [number]="steps.City + 1"
+                [words]="stepText[steps.City]"
+                [variant]="variants[steps.City]"
+                [value]="city() ?? ''"
+                (reopened)="openStep(steps.City)"
+              >
+                <ht-change-choice
+                  [view]="citiesView()"
+                  [label]="text.cities"
+                  [options]="cityOptions()"
+                  [value]="city()"
+                  [filter]="true"
+                  (picked)="pickCity($event)"
+                  (retried)="cities.reload()"
+                />
+              </ht-change-step>
+            } @else {
+              <ht-pinned-step [title]="text.hotel" [value]="hotel()?.name ?? ''" />
+            }
+            <ht-change-step
+              [number]="steps.Stay + 1"
+              [words]="stayWords"
+              [variant]="variants[steps.Stay]"
+              [value]="stayText()"
+              (reopened)="openStep(steps.Stay)"
+            >
+              <div class="grid items-start gap-x-3 sm:grid-cols-[1fr_14rem]">
+                <ht-date-range-field
+                  [formField]="stayForm.stay"
+                  [label]="text.dates"
+                  [minDate]="bounds().min"
+                  [maxDate]="bounds().max"
+                />
+                <ht-stepper-field
+                  [formField]="stayForm.guests"
+                  [label]="text.guests"
+                  [units]="guestWords"
+                />
+              </div>
+            </ht-change-step>
+            @if (chooses) {
+              <ht-change-step
+                [number]="steps.Hotel + 1"
+                [words]="stepText[steps.Hotel]"
+                [variant]="variants[steps.Hotel]"
+                [value]="hotel()?.name ?? ''"
+                (reopened)="openStep(steps.Hotel)"
+              >
+                <ht-change-choice
+                  [view]="hotelsView()"
+                  [label]="text.hotel"
+                  [options]="hotelOptions()"
+                  [value]="hotel()?.id ?? null"
+                  [emptyTitle]="text.noHotelsTitle"
+                  [emptyHint]="text.noHotels(city() ?? '')"
+                  (picked)="pickHotel($event)"
+                  (retried)="hotelChoices.reload()"
+                />
+              </ht-change-step>
+            }
+            <ht-change-step
+              [number]="roomNumber"
+              [words]="roomWords"
+              [variant]="variants[steps.Room]"
+              [value]="room()?.name ?? ''"
+              (reopened)="openStep(steps.Room)"
+            >
+              <ht-change-rooms
+                [view]="roomsView()"
+                [offers]="roomOffers()"
+                [chosenId]="room()?.id ?? null"
+                [takenRoom]="taken()"
+                [takenHint]="flowText.takenHint"
+                (picked)="pickRoom($event)"
+                (retried)="offers.reload()"
+              />
+            </ht-change-step>
+            @if (summary(); as new) {
+              <ht-stay-summary
+                slot="summary"
+                [checkIn]="new.checkIn"
+                [checkOut]="new.checkOut"
+                [guests]="new.guests"
+                [pricePerNight]="new.pricePerNight"
+                [nights]="new.nights"
+                [priceForStay]="new.priceForStay"
+              />
+            }
+            <ht-alert slot="notice" [variant]="info">
+              <span slot="title">{{
+                summary() ? flowText.noticeTitle : text.pricePendingTitle
+              }}</span>
+              {{ flowText.notice }}
+            </ht-alert>
+            @if (failureMessage(); as message) {
+              <ht-alert slot="notice">
+                <span slot="title">{{ message }}</span>
+              </ht-alert>
+            }
+            <ht-link-button slot="back" [variant]="secondary" [link]="backLink">{{
+              text.back
+            }}</ht-link-button>
+            <ht-button slot="actions" [disabled]="!canChange()" (click)="askChange()">{{
+              text.change
+            }}</ht-button>
+          </ht-cascade-form>
+          <ht-confirm-dialog [(open)]="confirmOpen" [busy]="changing.busy()" (confirmed)="change()">
+            <span slot="title">{{ text.confirmTitle }}</span>
+            {{ flowText.confirmQuestion(summary()?.priceForStay ?? '') }}
+            <span slot="cancel">{{ text.cancel }}</span>
+            <span slot="confirm">{{ text.change }}</span>
+          </ht-confirm-dialog>
+        }
+        @default {
+          <ht-change-unavailable
+            [view]="view()"
+            [backLink]="backLink"
+            [notFoundHint]="flowText.notFoundHint"
+            [windowClosedHint]="flowText.windowClosedHint"
+            (retried)="booking.reload()"
+          />
+        }
+      }
+    </ht-preloader>
+  </section>
+</ht-account-frame>

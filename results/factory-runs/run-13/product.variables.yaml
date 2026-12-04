@@ -1,0 +1,199 @@
+# The product's own variables (level 3 of 3, over the domain's defaults). Written by the Factory
+# at a gate (brand, specification) or by a fix agreed with the owner — never by an agent.
+version: 1
+identity:
+  prefix: ht
+  name: YourChoice
+  locale: uk-UA
+  currency: UAH
+brand:
+  corners: square
+  backdropBlurPx: 1
+  fieldLabels: hidden
+  fonts:
+    heading: Unbounded
+    body: Open Sans
+  scheme: monochromatic
+  logo: frontend/public/brand/logo.svg
+  favicon: frontend/public/brand/favicon.svg
+  colors:
+    text: '#1a1a1a'
+    text-secondary: '#555555'
+    link: '#111111'
+    danger: '#8f1a10'
+    border: '#878787'
+    primary: '#111111'
+    text-inverse: '#ffffff'
+    focus: '#111111'
+    outlined-action: '#111111'
+    accent: '#3d3d3d'
+    neutral: '#1a1a1a'
+    neutral-600: '#555555'
+    neutral-300: '#878787'
+    success: '#1b6e34'
+    warning: '#9a5b00'
+    background: '#f5f5f5'
+    scrim: '#0d0d0d'
+  logoSize:
+    width: 180
+    height: 48
+  icons:
+    search:
+      primeIcon: search
+    calendar-and-dates:
+      primeIcon: calendar
+    my-profile:
+      primeIcon: user
+    guests:
+      primeIcon: users
+    notifications:
+      primeIcon: bell
+    sign-in:
+      primeIcon: sign-in
+    sign-out:
+      primeIcon: sign-out
+    show-password:
+      primeIcon: eye
+    hide-password:
+      primeIcon: eye-slash
+    requirement-met:
+      primeIcon: check
+    requirement-not-met-and-close:
+      primeIcon: times
+    place-on-the-map:
+      primeIcon: map-marker
+    stars-and-score:
+      primeIcon: star-fill
+    home:
+      primeIcon: home
+    hotels:
+      primeIcon: building
+    menu:
+      primeIcon: bars
+    next-and-link-to-more:
+      primeIcon: arrow-right
+    photos:
+      primeIcon: images
+    filters:
+      primeIcon: filter
+    change-a-booking:
+      primeIcon: pencil
+    more-actions:
+      primeIcon: ellipsis-h
+    download-report:
+      primeIcon: download
+    reports:
+      primeIcon: chart-bar
+    phone-call:
+      primeIcon: phone
+    amenity-wifi:
+      primeIcon: wifi
+    amenity-parking:
+      primeIcon: car
+    amenity-pool:
+      file: frontend/public/brand/icons/amenity-pool.svg
+    room-feature-breakfast:
+      file: frontend/public/brand/icons/room-feature-breakfast.svg
+    room-feature-balcony:
+      file: frontend/public/brand/icons/room-feature-balcony.svg
+    room-feature-air-conditioning:
+      file: frontend/public/brand/icons/room-feature-air-conditioning.svg
+    room-feature-tv:
+      primeIcon: desktop
+    room-feature-minibar:
+      file: frontend/public/brand/icons/room-feature-minibar.svg
+    room-feature-kettle:
+      file: frontend/public/brand/icons/room-feature-kettle.svg
+    room-feature-safe:
+      primeIcon: lock
+    room-feature-bath:
+      file: frontend/public/brand/icons/room-feature-bath.svg
+    room-feature-shower:
+      file: frontend/public/brand/icons/room-feature-shower.svg
+    room-feature-sea-view:
+      file: frontend/public/brand/icons/room-feature-sea-view.svg
+    room-feature-city-view:
+      primeIcon: building
+    room-feature-mountain-view:
+      file: frontend/public/brand/icons/room-feature-mountain-view.svg
+  photos:
+    auth-background:
+      file: frontend/public/brand/auth-background.webp
+      focus: left
+      contentSide: right
+    hero-background:
+      file: frontend/public/brand/hero-background.webp
+      focus: right
+      contentSide: left
+    profile-background:
+      file: frontend/public/brand/profile-background.webp
+      focus: left
+      contentSide: right
+    resource-background:
+      file: frontend/public/brand/resource-background.webp
+      focus: left
+      contentSide: right
+  surfaces:
+    canvas:
+      background: '#ffffff'
+      text: '#1a1a1a'
+      text-secondary: '#555555'
+      link: '#111111'
+      danger: '#8f1a10'
+      border: '#878787'
+      primary: '#111111'
+      text-inverse: '#ffffff'
+      focus: '#111111'
+      outlined-action: '#111111'
+    glass-on-photo-dark:
+      background: '#b6b6b6'
+      text: '#1a1a1a'
+      text-secondary: '#404040'
+      danger: '#7a140c'
+      border: '#5e5e5e'
+      primary: '#111111'
+      text-inverse: '#ffffff'
+      focus: '#111111'
+      outlined-action: '#111111'
+    glass-on-photo-light:
+      background: '#fafafa'
+      text: '#1a1a1a'
+      text-secondary: '#555555'
+      danger: '#7a140c'
+      border: '#878787'
+      primary: '#111111'
+      text-inverse: '#ffffff'
+      focus: '#111111'
+      outlined-action: '#111111'
+    scrim:
+      background: '#0d0d0d'
+      text: '#ffffff'
+      text-secondary: '#c8c8c8'
+      link: '#ffffff'
+      danger: '#ff9b9b'
+      border: '#8a8a8a'
+      primary: '#ffffff'
+      text-inverse: '#0d0d0d'
+      focus: '#ffffff'
+      outlined-action: '#ffffff'
+    header:
+      background: '#ffffff'
+      text: '#1a1a1a'
+      text-secondary: '#555555'
+      link: '#111111'
+      border: '#878787'
+      primary: '#111111'
+      text-inverse: '#ffffff'
+      focus: '#111111'
+      outlined-action: '#111111'
+    footer:
+      background: '#ffffff'
+      text: '#1a1a1a'
+      text-secondary: '#555555'
+      link: '#111111'
+      border: '#878787'
+      focus: '#111111'
+overrides:
+  domain:
+    staff:
+      hotelsPerReceptionist: one

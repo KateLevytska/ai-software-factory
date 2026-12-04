@@ -1,0 +1,20 @@
+<div class="flex flex-col gap-4">
+  <div class="grid gap-4 sm:photo-side-grid">
+    <ht-photo [photo]="photo()" [alt]="photoAlt()" [origin]="origin()" />
+    <ht-hotel-glance>
+      <ng-content select="[slot=title]" ngProjectAs="[slot=title]" />
+      <ng-content select="[slot=place]" ngProjectAs="[slot=place]" />
+      <p class="text-body text-text">
+        <span class="text-text-secondary">{{ text.room }}</span>{{ ' ' }}
+        <ng-content select="[slot=room]" />
+      </p>
+      <div class="pt-1"><ng-content select="[slot=state]" /></div>
+    </ht-hotel-glance>
+  </div>
+  <ng-content select="[slot=reason]" />
+  <ng-content select="[slot=summary]" />
+  <p class="text-body-sm text-text-secondary">{{ text.created(createdAt(), timeZone()) }}</p>
+  @if (hotelLink(); as link) {
+    <ht-link [link]="link">{{ text.hotelPage }}</ht-link>
+  }
+</div>

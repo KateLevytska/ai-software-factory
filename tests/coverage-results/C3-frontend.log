@@ -1,0 +1,607 @@
+❯ Building...
+✔ Building...
+Application bundle generation complete. [5.975 seconds] - 2026-12-03T18:05:35.910Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/Users/Kateryna/Local Sites/thesis/ai-software-factory/workspace/hotel-booking-app/frontend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-1: shows the chosen stay in one read-only field named by its label, with the calendar icon
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-1: shows its placeholder while no stay is chosen
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-3: opens one panel with the summary on a line of its own above Clear and Apply
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-3: shows the product's number of months
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-3: strikes through only the days that can never be chosen: before the first and past the last day
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-2: a stay is chosen by the keyboard alone: open the field, Tab past the month buttons to a day, Enter, the arrow, Enter, Apply
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-2: a stay is chosen by the keyboard alone in the next month: press the next month, Tab to a day, Enter, the arrow, Enter, Apply
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-2: a day takes the keyboard: the chosen check-in is the one day in the tab order, the rest are reached by the arrows
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-2: with nothing chosen the Tab key enters at the first day that can be chosen, never a struck-through one
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-2: the Tab key walks the panel in this order: the month buttons, a day, then Clear (Apply waits for a stay)
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-2: a stay is chosen with the keyboard alone: Enter on the day the Tab key reached, the arrow, Enter on the next
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-2: the arrow keys move the focus from day to day
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-2: Enter and Space choose a start and an end, so a stay is chosen without a mouse
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-1: the days are square, whatever the brand’s corners: no library circle on any day
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-3: draws the two ends selected and the days between in the range
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-3: after a check-in an earlier free day becomes the new check-in
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-3: clears the choice when the chosen check-in is pressed again
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-3: a check-out past the longest stay starts the choice over from that day
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-3: Apply takes the stay, closes the panel and shows it in the field
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-2: operates by the keyboard: Enter opens it, Esc closes it and keeps the value
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-room-form/admin-room-form-page.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1077[2mms[22m[39m
+   [32m✓[39m AdminRoomFormPage [2m(10)[22m
+     [33m[2m✓[22m[39m F-35 AC-2: a new room opens empty under its hotel’s name and «Зберегти» is off[33m 308[2mms[22m[39m
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-1: closing the panel with Esc or a click outside touches the field, so its error can show; a click elsewhere with the panel shut does not
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/hotels-page.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 1150[2mms[22m[39m
+   [32m✓[39m HotelsPage [2m(13)[22m
+     [33m[2m✓[22m[39m F-19 AC-1: a visitor sees the hotels of the first page, the total in words and the pager @BKG-RES-002[33m 311[2mms[22m[39m
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-1: tabbing past the input touches the field, but moving the focus into the open panel does not
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-1: the month and the year of the title only read: pressing them keeps the day table
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel-form/admin-hotel-form-page.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1291[2mms[22m[39m
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-4: the panel is as wide as its field and lies over the page from lg; in a dialog it stays in the flow
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field.spec.ts[2m > [22m[2mDateRangeField[2m > [22m[2mF-04 AC-1: an error shows once touched, linked to the field
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/date-range-field/date-range-field.spec.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 2152[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/reception-page.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 1294[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/hotel-page.spec.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 1519[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/my-bookings-page.spec.ts [2m([22m[2m26 tests[22m[2m)[22m[33m 2076[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/hotel-page-booking.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1640[2mms[22m[39m
+   [32m✓[39m HotelPage booking [2m(9)[22m
+     [33m[2m✓[22m[39m F-22 AC-1: a room’s card opens its dialog with the room, the stay and its price, and «Забронювати» @BKG-RES-001[33m 372[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/password-reset/password-reset-page.spec.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 838[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/admin-staff-page.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 2185[2mms[22m[39m
+   [32m✓[39m AdminStaffPage [2m(15)[22m
+     [33m[2m✓[22m[39m F-36 AC-1: the search asks the server for the typed text[33m 467[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/choices-gallery/choices-gallery.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2466[2mms[22m[39m
+   [32m✓[39m ChoicesGallery [2m(11)[22m
+     [33m[2m✓[22m[39m F-04 AC-1: has a section headed by each tag: select, multiselect and date range[33m 512[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/booking-change-page.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 808[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/reception-page-create.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1818[2mms[22m[39m
+   [32m✓[39m ReceptionPage new booking [2m(11)[22m
+     [33m[2m✓[22m[39m F-32 AC-1: «Створити» opens the dialog, «Скасувати» closes it and sends nothing @BKG-DESK-001[33m 334[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/reception-page-answers.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 672[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/admin-reports-page.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 583[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/mobile-menu/mobile-menu.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 597[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/tables-gallery/tables-gallery.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 458[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/dialogs-gallery/dialogs-gallery.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 416[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotels/admin-hotels-page.spec.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 334[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/invitation/invitation-page.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 534[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/sign-in/sign-in-page.spec.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 699[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/confirm-dialog/confirm-dialog.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 286[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/desk-change-route.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 494[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/app.routes.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[33m 377[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/review-dialog/review-dialog.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 445[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/menus-gallery/menus-gallery.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 211[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/shell-layout/shell-layout.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 444[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/multiselect-field/multiselect-field.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 298[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/password-change-form/password-change-form.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 232[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/components/new-booking-dialog/new-booking-dialog.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 235[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/components/reject-reason-form/reject-reason-form.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 210[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-room-form/components/room-form/room-form.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 272[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/design-system-page.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 2278[2mms[22m[39m
+   [32m✓[39m DesignSystemPage [2m(2)[22m
+     [33m[2m✓[22m[39m F-03 AC-4: the gallery lies in the page gutter, like every page: a centred section with side and vertical padding[33m 1411[2mms[22m[39m
+     [33m[2m✓[22m[39m F-03 AC-1: has the one h1, then a section of each of the seventy-one components in order[33m 865[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/profile-page.spec.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 3105[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/popover/popover.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 227[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/components/room-dialog/room-dialog.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 390[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-rooms/admin-rooms-page.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 345[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/sign-in/components/sign-in-form/sign-in-form.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 210[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/register/components/register-form/register-form.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 334[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/select-field/select-field.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 298[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/app-header/app-header.spec.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 402[2mms[22m[39m
+[90mstderr[2m | src/app/shared/ui/data-table/data-table.spec.ts[2m > [22m[2mDataTable[2m > [22m[2mF-09 AC-2: sorts by a column with its button, turning the sorted one round
+[22m[39mNG0956: The configured tracking expression (track by identity) caused re-creation of the entire collection of size 1. This is an expensive operation requiring destruction and subsequent creation of DOM nodes, directives, components etc. Please review the "track expression" and make sure that it uniquely identifies items in a collection. Find more at https://v22.angular.dev/errors/NG0956
+
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/reception-page-change.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 442[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/dialog/dialog.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 232[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/invitation/components/invitation-form/invitation-form.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 210[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/header-notifications/header-notifications.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 236[2mms[22m[39m
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field-period.spec.ts[2m > [22m[2mDateRangeField as a report period[2m > [22m[2mF-37 AC-1: chooses a period longer than the longest stay and says it without nights @BKG-RPT-001
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/new-password/new-password.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 64[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/email-change-code-form/email-change-code-form.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 191[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/atoms-gallery/atoms-gallery.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 217[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/photo-upload-service/photo-upload-service.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 280[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/data-table/data-table.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 239[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/price-filter/price-filter.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 249[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/home/home-page.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 204[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/user-menu/user-menu.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 275[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel-form/components/hotel-form/hotel-form.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 231[2mms[22m[39m
+[90mstderr[2m | src/app/shared/ui/date-range-field/date-range-field-period.spec.ts[2m > [22m[2mDateRangeField as a report period[2m > [22m[2mF-37 AC-1: chooses one day, from = to, by pressing it twice @BKG-RPT-001
+[22m[39m[PrimeUI] PrimeUI license is not configured.
+
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/tabs/tabs.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/register/register-page.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 404[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/search-panel/search-panel.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/date-range-field/date-range-field-period.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 194[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/form-page/form-page.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 81[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/fields-gallery/fields-gallery.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/button/button.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/photo-viewer/photo-viewer.spec.ts [2m([22m[2m12 tests[22m[2m)[22m[32m 210[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/email-code-form/email-code-form.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 100[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/photos-queue/photos-queue.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 158[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/number-field/number-field.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 84[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/password-reset/components/reset-form/reset-form.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 157[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/booking-details-dialog/booking-details-dialog.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 114[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/search-gallery/search-gallery.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 212[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/email-change-form/email-change-form.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 126[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/password-field/password-field.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 73[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/profile-form/profile-form.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 101[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/components/reception-card/reception-card.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 93[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/menu/menu.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 91[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/toast/toast.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 70[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/components/answer-dialog/answer-dialog.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 83[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/popovers-gallery/popovers-gallery.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 147[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/rating-field/rating-field.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 103[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/frame-gallery/frame-gallery.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/password-reset/components/email-step-form/email-step-form.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/offers-gallery/offers-gallery.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 111[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/profile-service/profile-service.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 129[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/refresh.interceptor.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 133[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/admin-gallery/admin-gallery.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/photo-gallery/photo-gallery.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 138[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/media-gallery/media-gallery.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 139[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/stepper-field/stepper-field.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 96[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/desk-gallery/desk-gallery.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 147[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/text-field/text-field.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/hotel-page-gallery/hotel-page-gallery.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 153[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/components/hotel-overview/hotel-overview.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 160[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/account-gallery/account-gallery.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 172[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/inputs-gallery/inputs-gallery.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 142[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/pager/pager.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/services/desk-service/desk-service.spec.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/photo/photo.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/components/hotels-filters/hotels-filters.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/badge/badge.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/code-field/code-field.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/components/change-rooms/change-rooms.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/base-code-form/base-code-form.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 48[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/my-booking-card/my-booking-card.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 78[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/form-footer/form-footer.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/photo-backdrop/photo-backdrop.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/app.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 52[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/avatar/avatar.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 33[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/admin-list-states/admin-list-states.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/breadcrumbs/breadcrumbs.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/session-service/session-service.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 82[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/hotel-info/hotel-info.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/filter-bar/filter-bar.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/text-area/text-area.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/hotel-card/hotel-card.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/skeleton-card/skeleton-card.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/cards-gallery/cards-gallery.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 41[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/checks-gallery/checks-gallery.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/services/room-booking-service/room-booking-service.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/notification-bell/notification-bell.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/modal-hold-service/modal-hold-service.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/components/room-results/room-results.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 39[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/preloader/preloader.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/profile-gallery/profile-gallery.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 42[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/components/staff-table/staff-table.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/components/add-staff-dialog/add-staff-dialog.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 51[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/booking-card/booking-card.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/password-strength/password-strength.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/components/change-choice/change-choice.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/link-button/link-button.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/states-gallery/states-gallery.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/password-requirements/password-requirements.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/checkbox/checkbox.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/services/new-booking-state/new-booking-state.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/app.config.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/nav-link/nav-link.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/notifications/notifications-service/notifications-service.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/amenity-list/amenity-list.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/name-fields/name-fields.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/code-step/code-step.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 32[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/room-card/room-card.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 27[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/room-photos/room-photos.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/user-menu-panel/user-menu-panel.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/services/email-change-state/email-change-state.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/auth-form/auth-form.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/base-choice-field/base-choice-field.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/header/header.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/components/change-unavailable/change-unavailable.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/brand-logo/brand-logo.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/desk-filter/desk-filter.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/notice-alert/notice-alert.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/alert/alert.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/step/step.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/hero-banner/hero-banner.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/report-table/report-table.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/components/change-step/change-step.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/services/my-bookings-service/my-bookings-service.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/auth-page/auth-page.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/not-found/not-found-page.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/code-resend/code-resend.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/empty-state/empty-state.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/auth-gallery/auth-gallery.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/segmented-field/segmented-field.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/media/encode-photo-for-upload.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/base-text-control/base-text-control.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/page/page.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/card/card.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/notification-item/notification-item.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/booking-details/booking-details.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/room-details/room-details.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/services/reports-service/reports-service.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/list-filter/list-filter.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/stars/stars.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/link/link.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/report-card/report-card.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/form-section/form-section.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-room-form/services/room-forms-service/room-forms-service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/services/booking-change-service/booking-change-service.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/services/staff-service/staff-service.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/footer/footer.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/admin-page/admin-page.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/error-state/error-state.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+[90mstderr[2m | src/app/shared/services/code-step-state/code-step-state.spec.ts
+[22m[39mNG0912: Component ID generation collision detected. Components '_Page' and '_CustomPage' with selector 'ng-component' generated the same component ID. To fix this, you can change the selector of one of those components or add an extra host attribute to force a different ID. Find more at https://v22.angular.dev/errors/NG0912
+
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/brand-logo-image/brand-logo-image.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/score/score.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/role.guard.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/services/rooms-service/rooms-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/room-offer-card/room-offer-card.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/rejection-reason/rejection-reason.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-room-form/validators/validate-room-form.validator.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/stay-summary/stay-summary.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/app-interceptors.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/code-step-state/code-step-state.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-rooms/services/admin-rooms-service/admin-rooms-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/icon/icon.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/popular-hotels/popular-hotels.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel-form/validators/validate-hotel-form.validator.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/booking-grid/booking-grid.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/errors/request-state.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/removal-question/removal-question.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel-form/services/hotel-forms-service/hotel-forms-service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/new-booking-form/new-booking-form.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/search-rules.validator.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/report-form/report-form.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/services/answer-state/answer-state.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotels/services/admin-hotels-service/admin-hotels-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/page-head/page-head.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/hotel-header/hotel-header.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/photo-queue-state/photo-queue-state.spec.ts [2m([22m[2m8 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/review-form/review-form.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/preloader-phase-service/preloader-phase-service.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/review-left/review-left.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/password.validator.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel-form/utils/build-hotel-form-options.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/admin-row/admin-row.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/profile-card/profile-card.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/person-name.validator.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/home/services/popular-hotels-service/popular-hotels-service.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/hotel-name-service/hotel-name-service.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/services/hotels-service/hotels-service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/gallery-section/gallery-section.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/apply-guest-rules.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/services/staff-action-state/staff-action-state.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/rooms-section/rooms-section.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/form-actions/form-actions.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/account-row/account-row.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/invitation/services/invitation-service/invitation-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/selection-bar/selection-bar.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/hotel-mosaic/hotel-mosaic.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/account-frame/account-frame.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/phone.validator.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/notification-panel/notification-panel.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/base-field-control/base-field-control.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/local-image/local-image.directive.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/percent-width/percent-width.directive.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/record-form-state/record-form-state.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/hotel-list/hotel-list.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/toast-service/toast-service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/services/hotel-details-service/hotel-details-service.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/password-confirmation.validator.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-trigger-element.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/motion-duration/motion-duration.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/room-list/room-list.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/landing-service/landing-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/auth.interceptor.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/cascade-form/cascade-form.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/validate-server-refusal.validator.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/admin-list/admin-list.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-zone-today.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/testing/make-window-scrollable.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/mock.interceptor.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/hotel-glance/hotel-glance.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/components/gallery-cell/gallery-cell.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/components/pinned-step/pinned-step.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/to-my-booking-details.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/email.validator.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/home/components/rise-delay/rise-delay.directive.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/validate-field-refusals.validator.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/password-reset/services/password-resets-service/password-resets-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/services/customer-change-service/customer-change-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/services/desk-change-service/desk-change-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/to-my-bookings-list.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/api-base-url.interceptor.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/services/destinations-service/destinations-service.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/code.validator.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/services/csv-download-service/csv-download-service.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/submit-valid-form.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/code-step-service/code-step-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-photo-formats.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/errors/to-app-error.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/services/bookings-service/bookings-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/describe-staff-refusal.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/mocks/auth.mocks.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/utils/create-names-sample-form.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/build-profile-view.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/to-desk-hotels.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/notifications/utils/to-notification-view.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/build-desk-create-request.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/utils/create-passwords-sample-form.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-choice-pt.util.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/to-my-booking-card.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-photo-type.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/to-desk-change-start.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-photo-queue-rows.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-rooms/utils/to-admin-room-list.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/validate-stay.util.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/check-password-requirements.util.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/build-applied-search.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/mark-reviewed.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/register/services/register-service/register-service.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotels/utils/to-admin-hotel-list.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/sign-in/services/sign-in-service/sign-in-service.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-room-form/utils/build-room-form-options.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/to-desk-list.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/error.interceptor.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/read-search-criteria.util.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/to-desk-card.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/testing/install-photo-encoder.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/count-stay-nights.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-shown-date.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/utils/find-period-error.util.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/testing/set-fake-browser-apis.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/build-desk-filter-model.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/describe-new-booking-refusals.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/to-staff-list.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/utils/read-room-search.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/utils/to-staff-report-view.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/utils/build-report-csv.util.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-entry-day.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/photo/photo-image-state.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/read-my-bookings-params.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/utils/to-city-options.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/describe-score.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/format-staff-date.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/media/plan-next-step.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-amenity-entries.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-breadcrumbs-pt.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/to-staff-params.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-count.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/group-select-options.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/home/utils/to-popular-hotels.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/describe-email-refusal.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-score.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/to-change-start.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/home/utils/split-title-letters.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/describe-time-zone.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/pick-toast-tone.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/build-search-query.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/list-visible-nav-items.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/list-allowed-staff-actions.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/to-hotel-list.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/show-search.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-photo-gallery-variant.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/build-new-booking-submit.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-change-summary.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/find-account-cell-tone.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/build-api-path.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/to-room-offers.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-range.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/notifications/utils/build-notification-target.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/to-staff-invite.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-room-form/utils/describe-room-refusals.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/describe-code-step-notice.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-list-view.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/summarize-booking.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/routing/build-route-url.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/utils/parse-rooms-buckets.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-password-lines.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/notifications/utils/format-time-ago.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/testing/clear-stored-session.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/leave-question/leave-question.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/build-search-form-model.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/pick-landing-url.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-cell-classes.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-photo-index.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel-form/utils/read-sent-value.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/media/plan-first-step.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/is-answer-action.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel-form/utils/to-hotel-save.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/utils/to-stay-summary.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/choose-draft-after-pick.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/utils/to-hotel-details.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/testing/build-hotel-details.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/utils/format-report-period.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/sign-in/utils/describe-sign-in-failure.util.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-pager-pages.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/describe-calendar-day.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-photo-image.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-form-view.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/list-room-options.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/build-desk-query.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/format-hotel-moment.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-password-strength.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/utils/list-step-variants.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/utils/find-change-view.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/models/desk-defaults.constants.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/testing/build-session.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-rating-after-key.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/home/utils/format-free-rooms.util.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel-form/utils/to-hotel-form-model.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/read-desk-criteria.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-failed-fields.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/parse-stored-session.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-file-size.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/count-open-steps.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-price.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/build-header-user.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/utils/to-hotels-report-view.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/mocks/hotels.mocks.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/find-server-refusal.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/build-hotel-link-query.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/describe-staff-invite-refusals.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/calculate-password-score.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-stay-range.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/to-staff-hotel-options.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/format-field-value.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/register/utils/describe-register-refusals.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/find-new-booking-notice.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-room-form/utils/read-sent-room-value.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/move-list-entry.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/to-iso-date.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/utils/build-room-params.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/build-search-params.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/split-desk-actions.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/format-stay-day.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/describe-field-refusals.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/describe-form-refusals.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/testing/build-desk-booking.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/replace-desk-card.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/design-system/utils/find-staff-cell-tone.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel-form/utils/describe-hotel-refusals.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/find-booking-details-view.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/build-review-request.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-tab-after-key.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/utils/build-report-query.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-room-form/utils/to-room-save.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-currency-symbol.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/testing/build-booking.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-score-word.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/build-free-room-params.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/build-desk-criteria.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/utils/pick-step-value.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/drop-empty-params.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-plural-noun.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/change-selection.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/utils/find-change-refusal.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/build-desk-params.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/utils/build-room-query.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/build-account-error.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-save-failure.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/build-return-query.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-choices-view.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/routing/build-route-link.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/testing/build-hotel-card.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/home/testing/build-popular-hotel.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/is-same-room-params.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/is-same-query.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/describe-sort.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-nights.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-calendar-translation.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-guests.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/routing/build-booking-link.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/testing/build-room-offer.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/is-same-profile-form.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/build-login-query.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/build-sent-review.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/mocks/bookings.mocks.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/theme/read-field-labels.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/find-photo-refusal.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/build-my-bookings-query.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/to-destination-options.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-photo-queue-status.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/read-destination-value.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-room-form/utils/is-same-room-form.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-stay-bounds.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/list-desk-rooms.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-map-embed-url.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-next-sort.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/calculate-refresh-delay.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-photo-srcset.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/list-amenities.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/notifications/testing/build-notification.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/config/to-public-url.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/routing/unsaved-changes.guard.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/mocks/mock-response.model.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotels/utils/read-page-number.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/toast/toast-tone-pipe.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/utils/to-room-category.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel-form/utils/is-same-hotel-form.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/errors/describe-request-failure.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/read-stay-range.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-room-form/utils/to-room-form-model.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/utils/build-report-cell.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/list-known-statuses.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/testing/build-new-booking-model.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/has-failed-field.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/read-query-text.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/is-api-url.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/utils/build-change-request.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/booking-change/utils/to-available-hotel-options.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/utils/build-report-file-name.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/from-iso-date.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/build-destination-value.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-full-name.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/read-hotel-sort.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel/utils/format-rooms-bucket.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-choice-params.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m483 passed[39m[22m[90m (483)[39m
+[2m      Tests [22m [1m[32m1799 passed[39m[22m[90m (1799)[39m
+[2m   Start at [22m 20:05:36
+[2m   Duration [22m 8.81s[2m (environment 81%, tests 11%, transform 4%, import 3%, setup 1%)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+
+=============================== Coverage summary ===============================
+Statements   : 94.19% ( 6787/7205 )
+Branches     : 96.52% ( 4139/4288 )
+Functions    : 93.8% ( 1953/2082 )
+Lines        : 93.57% ( 5332/5698 )
+================================================================================

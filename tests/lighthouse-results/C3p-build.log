@@ -1,0 +1,41 @@
+❯ Building...
+(node:70425) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:70425) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+✔ Building...
+Initial chunk files | Names              |  Raw size | Estimated transfer size
+main-O7SZQNAW.js    | main               | 285.36 kB |                51.02 kB
+chunk-qcPkYF6F.js   | -                  | 250.32 kB |                73.70 kB
+chunk-CIV9NNIq.js   | -                  | 159.93 kB |                44.37 kB
+styles-Q4NFZNC2.css | styles             |  69.24 kB |                 8.93 kB
+chunk-2w4kg1EY.js   | -                  | 832 bytes |               832 bytes
+
+                    | Initial total      | 765.69 kB |               178.85 kB
+
+Lazy chunk files    | Names              |  Raw size | Estimated transfer size
+chunk-CWFtrBUY.js   | -                  | 135.64 kB |                27.88 kB
+chunk-C5IoeLX6.js   | -                  | 119.82 kB |                21.94 kB
+chunk-QujmN_Yw.js   | -                  |  85.33 kB |                17.66 kB
+chunk-C76B5Zbe.js   | design-system-page |  80.23 kB |                17.55 kB
+chunk-DtQDGpFc.js   | -                  |  77.97 kB |                18.98 kB
+chunk-B9EJNpxf.js   | profile-page       |  51.36 kB |                12.51 kB
+chunk-CJv_-V9M.js   | -                  |  46.99 kB |                 7.78 kB
+chunk-CGpZhArs.js   | -                  |  43.64 kB |                 9.56 kB
+chunk-CPbdmwM2.js   | -                  |  38.39 kB |                 9.34 kB
+chunk-B1tg3-jp.js   | reception-page     |  38.10 kB |                10.50 kB
+chunk-CsoPLTUY.js   | -                  |  37.66 kB |                 9.41 kB
+chunk-limDcNQg.js   | hotel-page         |  33.92 kB |                 9.42 kB
+chunk-BEAk-nsC.js   | -                  |  32.04 kB |                 8.26 kB
+chunk-B5nfFS2d.js   | -                  |  31.29 kB |                 7.71 kB
+chunk-Csu953kp.js   | admin-staff-page   |  28.93 kB |                 8.27 kB
+...and 126 more lazy chunks files. Use "--verbose" to show all the files.
+
+Prerendered 3 static routes.
+Application bundle generation complete. [5.726 seconds] - 2026-12-03T20:11:56.191Z
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mbundle initial exceeded maximum budget. Budget 750.00 kB was not met by 15.69 kB with a total of 765.69 kB.[0m
+
+
+Output location: /Users/Kateryna/experiment-runs-03/ssr-data-patch/C3/frontend/dist/sandbox
+

@@ -1,0 +1,111 @@
+@if (details(); as hotel) {
+  <ht-photo-backdrop [photo]="backdrop">
+    <div class="flex flex-col gap-8">
+      <ht-detail-header
+        [crumbs]="crumbs()"
+        [heading]="hotel.name"
+        [stars]="hotel.stars"
+        [starsLabel]="text.stars(hotel.stars)"
+        [place]="hotel.city + ', ' + hotel.country"
+        [texts]="text.header"
+      />
+      <ht-photo-gallery [photos]="hotel.photos" [texts]="text.gallery" />
+      <div class="grid gap-4 lg:grid-cols-3">
+        <section class="flex flex-col gap-4 glass-card p-6 on-glass lg:col-span-2">
+          <h2 class="font-heading text-title">{{ text.about }}</h2>
+          <p class="whitespace-pre-line">{{ hotel.description }}</p>
+          <h3 class="font-medium">{{ text.amenities }}</h3>
+          <ul class="grid grid-cols-2 gap-3 md:grid-cols-3">
+            @for (amenity of amenities(); track amenity.label) {
+              <li>
+                <ht-feature-tile [label]="amenity.label"
+                  ><ht-icon [name]="amenity.icon"
+                /></ht-feature-tile>
+              </li>
+            }
+          </ul>
+        </section>
+        <ht-hotel-place-card [score]="hotel.score" [place]="place()" [mapLink]="hotel.mapLink" />
+      </div>
+      <section class="flex flex-col gap-4" aria-labelledby="rooms-heading">
+        <h2 id="rooms-heading" class="font-heading text-title">{{ text.rooms }}</h2>
+        <ht-room-search
+          [initial]="query()"
+          [categories]="categories()"
+          [limits]="limits"
+          [busy]="offers.isLoading()"
+          (searched)="searchRooms($event)"
+        />
+        @if (!query().checkIn) {
+          <p class="bg-canvas p-4 on-canvas">{{ text.chooseStay }}</p>
+        } @else {
+          @switch (offersStatus()) {
+            @case (loadStatus.Loading) {
+              <div
+                class="h-48 animate-pulse bg-border motion-reduce:animate-none"
+                role="status"
+              ></div>
+            }
+            @case (loadStatus.Failed) {
+              <div class="flex items-center gap-4 bg-canvas p-4 on-canvas" role="alert">
+                <p>{{ text.failed }}</p>
+                <button pButton type="button" [outlined]="true" (click)="reloadOffers()">
+                  {{ text.retry }}
+                </button>
+              </div>
+            }
+            @case (loadStatus.Empty) {
+              <p class="bg-canvas p-4 on-canvas">{{ text.none }}</p>
+            }
+            @default {
+              <p class="font-medium">{{ text.found(offerViews().length) }}</p>
+              <div class="grid gap-4 lg:grid-cols-2">
+                @for (offer of offerViews(); track offer.roomId) {
+                  <ht-room-offer-card [offer]="offer" (opened)="openOffer(offer)" />
+                }
+              </div>
+            }
+          }
+        }
+      </section>
+    </div>
+  </ht-photo-backdrop>
+} @else if (hotel.error()) {
+  <ht-photo-backdrop [photo]="backdrop">
+    <p class="bg-canvas p-6 on-canvas" role="alert">{{ text.missing }}</p>
+  </ht-photo-backdrop>
+} @else {
+  <ht-photo-backdrop [photo]="backdrop"><ht-preloader [loading]="true" /></ht-photo-backdrop>
+}
+@if (chosen(); as offer) {
+  <ht-room-dialog
+    [(visible)]="dialogOpen"
+    [offer]="offer"
+    [needsPhone]="needsPhone()"
+    [canBook]="canBook()"
+    [signedIn]="signedIn()"
+    [busy]="request.busy()"
+    [message]="request.message()"
+    [done]="booked()"
+    (booked)="book($event)"
+    (signInRequested)="askToSignIn()"
+  />
+}
+<p-dialog
+  [(visible)]="signInOpen"
+  [modal]="true"
+  [header]="text.signInTitle"
+  [dismissableMask]="true"
+  appendTo="body"
+>
+  <div class="flex flex-col gap-4 bg-canvas on-canvas">
+    <p>{{ text.signInLead }}</p>
+    <div class="flex flex-wrap gap-3">
+      <a pButton [routerLink]="loginLink" [queryParams]="returnQuery()">{{ text.signIn }}</a>
+      <a pButton [outlined]="true" [routerLink]="registerLink" [queryParams]="returnQuery()">{{
+        text.register
+      }}</a>
+      <a pButton [text]="true" [routerLink]="homeLink">{{ text.home }}</a>
+    </div>
+  </div>
+</p-dialog>

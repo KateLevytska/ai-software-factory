@@ -1,0 +1,22 @@
+<label
+  class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-body-sm"
+  [class]="background()"
+  [attr.data-priority]="current()"
+  [attr.title]="text.hint"
+  [for]="'priority-' + taskId()"
+>
+  <span class="text-text-secondary">{{ text.label }}</span>
+  <select
+    #select
+    class="bg-transparent font-medium"
+    [id]="'priority-' + taskId()"
+    [value]="current()"
+    (change)="choose(select.value)"
+  >
+    @for (option of options; track option.value) {
+      <option [value]="option.value" [selected]="option.value === current()">
+        {{ option.label }}
+      </option>
+    }
+  </select>
+</label>

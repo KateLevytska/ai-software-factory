@@ -1,0 +1,49 @@
+<ht-booking-card [variant]="variant">
+  <ht-badge slot="state" [variant]="booking().badge">{{ booking().stateText }}</ht-badge>
+  <span slot="dates">{{ booking().dates }}</span>
+  <span slot="nights">{{ booking().nights }}</span>
+  @if (showHotel()) {
+    <li slot="hotel" class="flex items-center gap-2">
+      <ht-icon name="map-marker" class="size-4" />{{ booking().hotelName }}
+    </li>
+  }
+  <span slot="room">{{ booking().room }}</span>
+  <span slot="guests">{{ booking().guests }}</span>
+  <li slot="guest" class="flex items-center gap-2">
+    <ht-icon name="user" class="size-4" />{{ booking().guestKind }} {{ booking().guestName }}
+  </li>
+  @if (booking().phone; as phone) {
+    <li slot="phone" class="flex items-center gap-2">
+      <ht-icon name="phone" class="size-4" />{{ phone }}
+    </li>
+  }
+  <div slot="actions" class="contents">
+    @for (button of buttons(); track button.action) {
+      <ht-button
+        [variant]="button.variant"
+        [ariaLabel]="button.name"
+        (click)="emitAction(button.action)"
+        >{{ button.label }}</ht-button
+      >
+    }
+    @if (menuActions().length > 0) {
+      <ht-button
+        [variant]="secondary"
+        [ariaLabel]="menuButtonName()"
+        haspopup="menu"
+        [expanded]="menuOpen()"
+        (click)="menu.toggle($event)"
+        ><ht-icon name="ellipsis-h" slot="icon" class="size-4" />{{ text.more }}</ht-button
+      >
+      <ht-menu
+        #menu
+        [items]="menuActions()"
+        [popup]="true"
+        [ariaLabel]="text.menuName"
+        (selected)="emitAction($event)"
+        (shown)="menuOpen.set(true)"
+        (hidden)="menuOpen.set(false)"
+      />
+    }
+  </div>
+</ht-booking-card>

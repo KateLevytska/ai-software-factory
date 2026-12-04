@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash",
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "TodoWrite"
+    ],
+    "deny": [
+      "Task",
+      "Agent",
+      "WebFetch",
+      "WebSearch",
+      "Bash(npm install:*)",
+      "Bash(npm i :*)",
+      "Bash(npm add:*)",
+      "Bash(yarn add:*)",
+      "Bash(pnpm add:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(git push:*)",
+      "Edit(frontend/package-lock.json)",
+      "Write(frontend/package-lock.json)",
+      "Edit(backend/package-lock.json)",
+      "Write(backend/package-lock.json)",
+      "Edit(qa/package-lock.json)",
+      "Write(qa/package-lock.json)",
+      "Edit(docs/owner/**)",
+      "Write(docs/owner/**)"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+<ht-hotel-header [crumbs]="crumbs()">
+  <h1 slot="title" class="font-heading text-title text-text">{{ hotel().name }}</h1>
+  <ht-stars slot="stars" [count]="hotel().stars" />
+  <span slot="place">{{ hotel().city }}, {{ hotel().country }}</span>
+</ht-hotel-header>
+<ht-photo-gallery [photos]="hotel().photos" />
+<ht-hotel-info [mapLink]="hotel().mapLink" [location]="hotel().location">
+  <span slot="description">{{ hotel().description }}</span>
+  <ht-amenity-list slot="amenities" [variant]="tiles" [amenities]="hotel().amenities" />
+  @if (hotel().score; as score) {
+    <ht-score slot="score">
+      <span slot="value">{{ score.valueText }}</span>
+      <span slot="word">{{ score.word }}</span>
+      <span slot="count">{{ score.countText }}</span>
+    </ht-score>
+  }
+</ht-hotel-info>

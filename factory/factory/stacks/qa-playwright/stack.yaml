@@ -1,0 +1,54 @@
+# Stack Profile: reusable sub-level of the Project layer (C_project = C_stack ∪ C_local).
+# Black-box acceptance testing of a running product with Playwright only: API tests
+# through its request context, browser tests through its pages, one language (TypeScript)
+# like the rest of the Factory. Nothing here is product-specific.
+id: qa-playwright
+version: 0.1.0
+layer: qa
+description: Black-box acceptance tests in TypeScript with Playwright - API tests against the HTTP API, browser tests against the web UI, JUnit reports for the Factory.
+
+versions: # accepted lines; pinned when the QA sandbox is scaffolded
+  node: '^24.11'
+  '@playwright/test': '^1.56'
+  typescript: '~6.0.0'
+  eslint: '^9.39'
+  typescript-eslint: '^8.46'
+  prettier: '3.10.1'
+
+paths:
+  root: qa # relative to the product repository; run commands from here
+  api: qa/api
+  e2e: qa/e2e
+  support: qa/support
+  reports: qa/reports
+  testFilePattern: '\.(spec|setup)\.ts$' # matched against repository-relative paths; a role session (sessions/*.setup.ts) is a test too
+
+scope:
+  # Root-relative files the agent must not change: dependencies and test runner configuration.
+  protected:
+    - package.json
+    - package-lock.json
+    - playwright.config.ts
+    - teardown/global-teardown.ts # QA-DATA-07: the sweep after every run
+    - tsconfig.json
+    - eslint.config.js
+    - .prettierrc
+    - support/product.ts # generated from product.variables.yaml by the Factory
+
+requires:
+  # The product under test runs outside the QA root; its addresses come from the environment.
+  # ADMIN_EMAIL / ADMIN_PASSWORD: the admin the installation created (the Factory reads them from
+  # the backend's .env), so a test signs in as that admin without writing credentials in.
+  env: [API_URL, BASE_URL, ADMIN_EMAIL, ADMIN_PASSWORD]
+
+commands: # run from paths.root
+  install: npm ci && npx playwright install chromium
+  lint: npx eslint . && npx tsc --noEmit
+  formatCheck: npx prettier --check --no-error-on-unmatched-pattern "api/**/*.ts" "e2e/**/*.ts" "sessions/**/*.ts" "support/**/*.ts"
+  testApi: PLAYWRIGHT_JUNIT_OUTPUT_NAME=reports/api-junit.xml npx playwright test --project=api --reporter=junit,line
+  testE2e: PLAYWRIGHT_JUNIT_OUTPUT_NAME=reports/e2e-junit.xml npx playwright test --project=e2e --reporter=junit,line
+  testSessions: PLAYWRIGHT_JUNIT_OUTPUT_NAME=reports/sessions-junit.xml npx playwright test --project=sessions --reporter=junit,line
+  checkConventions: node ${factory.root}/factory/stacks/qa-playwright/checks/run.mjs
+
+conventions: conventions/README.md # index; one file per section
+skillIndex: qa-skill-index

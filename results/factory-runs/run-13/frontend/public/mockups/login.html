@@ -1,0 +1,241 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Вхід</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-auth-page>
+      <!-- 1. Empty: the action is disabled until every field is valid -->
+      <section id="empty" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · порожня форма
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Вхід</span>
+          <h1 slot="title" class="font-heading text-title text-text">З поверненням</h1>
+          <span slot="lead">Увійдіть електронною поштою та паролем.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <div class="flex flex-col">
+              <ht-text-field></ht-text-field>
+              <ht-password-field><span slot="label">Пароль</span></ht-password-field>
+            </div>
+            <div class="flex justify-end">
+              <ht-link href="/mockups/password-reset.html">Забули пароль?</ht-link>
+            </div>
+            <ht-button variant="primary" type="submit" disabled class="w-full">Увійти</ht-button>
+          </form>
+          <div class="flex flex-col text-body text-text-secondary">
+            <p class="flex flex-wrap items-center gap-x-2">
+              Немає облікового запису?
+              <ht-link href="/mockups/register.html">Зареєструватися</ht-link>
+            </p>
+            <p class="flex flex-wrap items-center gap-x-2">
+              Отримали запрошення? <ht-link href="/mockups/invitation.html">Прийняти</ht-link>
+            </p>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 2. Field errors: shown once a field is touched, under it; the action stays disabled -->
+      <section id="field-errors" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · помилки в полях
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Вхід</span>
+          <h2 slot="title" class="font-heading text-title text-text">З поверненням</h2>
+          <span slot="lead">Увійдіть електронною поштою та паролем.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <div class="flex flex-col">
+              <ht-text-field aria-invalid="true"></ht-text-field>
+              <ht-password-field aria-invalid="true"
+                ><span slot="label">Пароль</span></ht-password-field
+              >
+            </div>
+            <div class="flex justify-end">
+              <ht-link href="/mockups/password-reset.html">Забули пароль?</ht-link>
+            </div>
+            <ht-button variant="primary" type="submit" disabled class="w-full">Увійти</ht-button>
+          </form>
+          <div class="flex flex-col text-body text-text-secondary">
+            <p class="flex flex-wrap items-center gap-x-2">
+              Немає облікового запису?
+              <ht-link href="/mockups/register.html">Зареєструватися</ht-link>
+            </p>
+            <p class="flex flex-wrap items-center gap-x-2">
+              Отримали запрошення? <ht-link href="/mockups/invitation.html">Прийняти</ht-link>
+            </p>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 3. Busy: the request runs, a second press sends nothing -->
+      <section id="busy" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · запит виконується
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Вхід</span>
+          <h2 slot="title" class="font-heading text-title text-text">З поверненням</h2>
+          <span slot="lead">Увійдіть електронною поштою та паролем.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <div class="flex flex-col">
+              <ht-text-field></ht-text-field>
+              <ht-password-field><span slot="label">Пароль</span></ht-password-field>
+            </div>
+            <div class="flex justify-end">
+              <ht-link href="/mockups/password-reset.html">Забули пароль?</ht-link>
+            </div>
+            <ht-button variant="primary" type="submit" disabled aria-busy="true" class="w-full"
+              >Увійти</ht-button
+            >
+          </form>
+          <div class="flex flex-col text-body text-text-secondary">
+            <p class="flex flex-wrap items-center gap-x-2">
+              Немає облікового запису?
+              <ht-link href="/mockups/register.html">Зареєструватися</ht-link>
+            </p>
+            <p class="flex flex-wrap items-center gap-x-2">
+              Отримали запрошення? <ht-link href="/mockups/invitation.html">Прийняти</ht-link>
+            </p>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 4. Wrong credentials: one message that does not say which was wrong, with the attempts left -->
+      <section id="wrong-credentials" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · невірні дані (401)
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Вхід</span>
+          <h2 slot="title" class="font-heading text-title text-text">З поверненням</h2>
+          <span slot="lead">Увійдіть електронною поштою та паролем.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <ht-alert>
+              <span slot="title">Невірна пошта або пароль</span>
+              Залишилось спроб: <data value="attemptsLeft">3</data>
+            </ht-alert>
+            <div class="flex flex-col">
+              <ht-text-field></ht-text-field>
+              <ht-password-field><span slot="label">Пароль</span></ht-password-field>
+            </div>
+            <div class="flex justify-end">
+              <ht-link href="/mockups/password-reset.html">Забули пароль?</ht-link>
+            </div>
+            <ht-button variant="primary" type="submit" class="w-full">Увійти</ht-button>
+          </form>
+          <div class="flex flex-col text-body text-text-secondary">
+            <p class="flex flex-wrap items-center gap-x-2">
+              Немає облікового запису?
+              <ht-link href="/mockups/register.html">Зареєструватися</ht-link>
+            </p>
+            <p class="flex flex-wrap items-center gap-x-2">
+              Отримали запрошення? <ht-link href="/mockups/invitation.html">Прийняти</ht-link>
+            </p>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 5. Locked: how many minutes to wait (429) -->
+      <section id="locked" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · вхід заблоковано (429)
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Вхід</span>
+          <h2 slot="title" class="font-heading text-title text-text">З поверненням</h2>
+          <span slot="lead">Увійдіть електронною поштою та паролем.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <ht-alert>
+              <span slot="title">Вхід тимчасово заблоковано</span>
+              Забагато невдалих спроб. Спробуйте знову через <data value="minutes">10</data> хв.
+            </ht-alert>
+            <div class="flex flex-col">
+              <ht-text-field></ht-text-field>
+              <ht-password-field><span slot="label">Пароль</span></ht-password-field>
+            </div>
+            <div class="flex justify-end">
+              <ht-link href="/mockups/password-reset.html">Забули пароль?</ht-link>
+            </div>
+            <ht-button variant="primary" type="submit" class="w-full">Увійти</ht-button>
+          </form>
+          <div class="flex flex-col text-body text-text-secondary">
+            <p class="flex flex-wrap items-center gap-x-2">
+              Немає облікового запису?
+              <ht-link href="/mockups/register.html">Зареєструватися</ht-link>
+            </p>
+            <p class="flex flex-wrap items-center gap-x-2">
+              Отримали запрошення? <ht-link href="/mockups/invitation.html">Прийняти</ht-link>
+            </p>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 6. Failed request: a message, the form and its values are kept -->
+      <section id="failed" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · запит не виконано
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Вхід</span>
+          <h2 slot="title" class="font-heading text-title text-text">З поверненням</h2>
+          <span slot="lead">Увійдіть електронною поштою та паролем.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <ht-alert>
+              <span slot="title">Не вдалося увійти</span>
+              Запит не виконано. Перевірте з'єднання й спробуйте ще раз — введені дані збережено.
+            </ht-alert>
+            <div class="flex flex-col">
+              <ht-text-field></ht-text-field>
+              <ht-password-field><span slot="label">Пароль</span></ht-password-field>
+            </div>
+            <div class="flex justify-end">
+              <ht-link href="/mockups/password-reset.html">Забули пароль?</ht-link>
+            </div>
+            <ht-button variant="primary" type="submit" class="w-full">Увійти</ht-button>
+          </form>
+          <div class="flex flex-col text-body text-text-secondary">
+            <p class="flex flex-wrap items-center gap-x-2">
+              Немає облікового запису?
+              <ht-link href="/mockups/register.html">Зареєструватися</ht-link>
+            </p>
+            <p class="flex flex-wrap items-center gap-x-2">
+              Отримали запрошення? <ht-link href="/mockups/invitation.html">Прийняти</ht-link>
+            </p>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 7. Unconfirmed e-mail (403): the code step of the registration, reused -->
+      <section id="unconfirmed" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · пошту не підтверджено (403): крок із кодом
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Вхід</span>
+          <h2 slot="title" class="font-heading text-title text-text">Підтвердіть пошту</h2>
+          <span slot="lead">Щоб увійти, введіть код із листа.</span>
+          <form novalidate>
+            <ht-code-step>
+              <ht-alert slot="notice" variant="info">
+                <span slot="title">Пошту ще не підтверджено</span>
+                Ми надіслали код, щойно ви зареєструвалися.
+              </ht-alert>
+              <ht-button slot="action" variant="primary" type="submit" disabled class="w-full"
+                >Підтвердити</ht-button
+              >
+            </ht-code-step>
+          </form>
+          <div class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+            <ht-link href="#empty">Назад до входу</ht-link>
+          </div>
+        </ht-auth-form>
+      </section>
+    </ht-auth-page>
+  </body>
+</html>

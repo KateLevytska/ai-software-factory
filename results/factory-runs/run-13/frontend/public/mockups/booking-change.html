@@ -1,0 +1,410 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Зміна бронювання</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <img slot="photo" src="/brand/profile-background.webp" alt="" />
+        <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. Filled with the booking's values: every step closed over its value -->
+          <section id="filled" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · форма відкрита зі значеннями бронювання (кроки заповнені й згорнуті)
+            </p>
+            <ht-page-head>
+              <h1 slot="title" class="font-heading text-title text-text">Зміна бронювання</h1>
+              <span slot="lead"
+                >Бронювання в «<data value="hotelName">Forest Lodge</data>»,
+                <data value="stayRange">10 гру – 13 гру</data></span
+              >
+            </ht-page-head>
+            <ht-cascade-form>
+              <ht-step variant="done">
+                <span slot="title">Місто</span>
+                <data value="city">Яремче</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити місто"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step variant="done">
+                <span slot="title">Гості та дати</span>
+                <data value="guests">2 гості</data> · <data value="stayRange">10 гру – 13 гру</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити гостей і дати"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step variant="done">
+                <span slot="title">Готель</span>
+                <data value="hotelName">Forest Lodge</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити готель"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step variant="done">
+                <span slot="title">Номер</span>
+                <data value="roomName">Стандарт з видом на ліс</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити номер"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+            </ht-cascade-form>
+          </section>
+
+          <!-- 2. A step opened: its fields, the steps after it still filled -->
+          <section id="step-open" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · відкрито крок «Гості та дати» (у прототипі поле не показує введене значення)
+            </p>
+            <ht-cascade-form>
+              <ht-step variant="done">
+                <span slot="title">Місто</span>
+                <data value="city">Яремче</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити місто"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step>
+                <span slot="number">2</span>
+                <span slot="title">Гості та дати</span>
+                <div class="grid items-start gap-x-3 sm:grid-cols-[1fr_14rem]">
+                  <ht-date-range-field>
+                    <span slot="label">Дати</span>
+                  </ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+              </ht-step>
+              <ht-step variant="done">
+                <span slot="title">Готель</span>
+                <data value="hotelName">Forest Lodge</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити готель"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step variant="done">
+                <span slot="title">Номер</span>
+                <data value="roomName">Стандарт з видом на ліс</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити номер"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+            </ht-cascade-form>
+          </section>
+
+          <!-- 3. An earlier step changed: the later ones are cleared and wait in turn -->
+          <section id="cleared" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · змінено місто: наступні кроки очищено й відкриваються по черзі
+            </p>
+            <ht-cascade-form>
+              <ht-step variant="done">
+                <span slot="title">Місто</span>
+                <data value="city">Львів</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити місто"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step>
+                <span slot="number">2</span>
+                <span slot="title">Гості та дати</span>
+                <div class="grid items-start gap-x-3 sm:grid-cols-[1fr_14rem]">
+                  <ht-date-range-field>
+                    <span slot="label">Дати</span>
+                  </ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+              </ht-step>
+              <ht-step variant="closed">
+                <span slot="number">3</span>
+                <span slot="title">Готель</span>
+                Відкриється, коли ви оберете гостей і дати
+              </ht-step>
+              <ht-step variant="closed">
+                <span slot="number">4</span>
+                <span slot="title">Номер</span>
+                Відкриється, коли ви оберете готель
+              </ht-step>
+              <ht-alert slot="notice" variant="info">
+                <span slot="title">Нову вартість покажемо після вибору номера</span>
+                Готель відповість на бронювання знову.
+              </ht-alert>
+              <ht-button slot="actions" variant="primary" disabled>Змінити</ht-button>
+            </ht-cascade-form>
+          </section>
+
+          <!-- 4. A step with nothing available says so -->
+          <section id="nothing" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · на кроці «Готель» нічого немає для цих дат
+            </p>
+            <ht-cascade-form>
+              <ht-step variant="done">
+                <span slot="title">Місто</span>
+                <data value="city">Львів</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити місто"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step variant="done">
+                <span slot="title">Гості та дати</span>
+                <data value="guests">6 гостей</data> ·
+                <data value="stayRange">10 гру – 13 гру</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити гостей і дати"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step>
+                <span slot="number">3</span>
+                <span slot="title">Готель</span>
+                <ht-empty-state>
+                  <span slot="title">Немає вільних готелів</span>
+                  У місті <data value="city">Львів</data> немає готелів із вільними номерами на ці
+                  дати й для цієї кількості гостей. Змініть дати, гостей або місто.
+                </ht-empty-state>
+              </ht-step>
+              <ht-step variant="closed">
+                <span slot="number">4</span>
+                <span slot="title">Номер</span>
+                Відкриється, коли ви оберете готель
+              </ht-step>
+              <ht-button slot="actions" variant="primary" disabled>Змінити</ht-button>
+            </ht-cascade-form>
+          </section>
+
+          <!-- 5. Field errors: a stay outside the booking window or too many guests; nothing is sent -->
+          <section id="field-error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · помилка біля полів: дати поза вікном бронювання, запит не надсилається
+            </p>
+            <ht-cascade-form>
+              <ht-step variant="done">
+                <span slot="title">Місто</span>
+                <data value="city">Яремче</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити місто"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step>
+                <span slot="number">2</span>
+                <span slot="title">Гості та дати</span>
+                <div class="grid items-start gap-x-3 sm:grid-cols-[1fr_14rem]">
+                  <ht-date-range-field aria-invalid="true">
+                    <span slot="label">Дати</span>
+                    <span slot="error"
+                      >Заїзд — не пізніше ніж за <data value="windowDays">365</data> днів, до
+                      <data value="maxNights">30</data> ночей</span
+                    >
+                  </ht-date-range-field>
+                  <ht-stepper-field aria-invalid="true">
+                    <span slot="error">Гостей: від 1 до 4 у цьому номері</span>
+                  </ht-stepper-field>
+                </div>
+              </ht-step>
+              <ht-step variant="closed">
+                <span slot="number">3</span>
+                <span slot="title">Готель</span>
+                Відкриється, коли ви оберете гостей і дати
+              </ht-step>
+              <ht-step variant="closed">
+                <span slot="number">4</span>
+                <span slot="title">Номер</span>
+                Відкриється, коли ви оберете готель
+              </ht-step>
+              <ht-button slot="actions" variant="primary" disabled>Змінити</ht-button>
+            </ht-cascade-form>
+          </section>
+
+          <!-- 6. The room step with the new price; the question asks before saving -->
+          <section id="room" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · крок «Номер»: обрано номер, нова вартість поруч
+            </p>
+            <ht-cascade-form>
+              <ht-step variant="done">
+                <span slot="title">Гості та дати</span>
+                <data value="guests">2 гості</data> · <data value="stayRange">10 гру – 13 гру</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити гостей і дати"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step variant="done">
+                <span slot="title">Готель</span>
+                <data value="hotelName">Forest Lodge</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити готель"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step>
+                <span slot="number">4</span>
+                <span slot="title">Номер</span>
+                <ht-room-list>
+                  <li>
+                    <ht-room-card>
+                      <img
+                        slot="photo"
+                        src="/samples/cards/card-2.webp"
+                        alt=""
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                      />
+                      <data slot="title" value="roomName">Стандарт з видом на ліс</data>
+                      <data slot="category" value="category">Двомісний</data>
+                      <span slot="facts"
+                        ><data value="rooms">1 кімната</data> ·
+                        <data value="guests">2 гості</data> · <data value="area">22 м²</data></span
+                      >
+                      <data slot="night" value="pricePerNight" class="font-heading text-lead"
+                        >3 200 ₴</data
+                      >
+                      <data slot="stay" value="priceForStay">9 600 ₴</data>
+                      <data slot="nights" value="nights">3 ночі</data>
+                      <ht-button slot="action" variant="secondary" aria-pressed="true"
+                        ><ht-icon name="check" slot="icon" class="size-4"></ht-icon
+                        >Обрано</ht-button
+                      >
+                    </ht-room-card>
+                  </li>
+                  <li>
+                    <ht-room-card>
+                      <img
+                        slot="photo"
+                        src="/samples/cards/card-3.webp"
+                        alt=""
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                      />
+                      <data slot="title" value="roomName">Комфорт із балконом</data>
+                      <data slot="category" value="category">Двомісний</data>
+                      <span slot="facts"
+                        ><data value="rooms">1 кімната</data> ·
+                        <data value="guests">3 гості</data> · <data value="area">28 м²</data></span
+                      >
+                      <data slot="night" value="pricePerNight" class="font-heading text-lead"
+                        >3 900 ₴</data
+                      >
+                      <data slot="stay" value="priceForStay">11 700 ₴</data>
+                      <data slot="nights" value="nights">3 ночі</data>
+                      <ht-button slot="action" variant="secondary">Обрати</ht-button>
+                    </ht-room-card>
+                  </li>
+                </ht-room-list>
+              </ht-step>
+            </ht-cascade-form>
+          </section>
+
+          <section id="dialog-confirm" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед збереженням (закриття нічого не надсилає)
+            </p>
+            <ht-confirm-dialog>
+              <span slot="title">Змінити бронювання?</span>
+              Нові значення замінять поточні, а готель відповість на бронювання знову. Нова вартість
+              —
+              <data value="priceForStay">9 600 ₴</data>.
+              <span slot="cancel">Скасувати</span>
+              <span slot="confirm">Змінити</span>
+            </ht-confirm-dialog>
+          </section>
+
+          <!-- 7. The room was taken meanwhile: a message and the choice of rooms again -->
+          <section id="taken" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · номер зайняли, поки ви змінювали (409): повідомлення й вибір номерів знову
+            </p>
+            <ht-cascade-form>
+              <ht-step>
+                <span slot="number">4</span>
+                <span slot="title">Номер</span>
+                <ht-alert>
+                  <span slot="title"
+                    >Номер «<data value="roomName">Стандарт з видом на ліс</data>» щойно
+                    зайняли</span
+                  >
+                  Оберіть інший із вільних на ваші дати.
+                </ht-alert>
+                <ht-room-list>
+                  <li>
+                    <ht-room-card>
+                      <img
+                        slot="photo"
+                        src="/samples/cards/card-3.webp"
+                        alt=""
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                      />
+                      <data slot="title" value="roomName">Комфорт із балконом</data>
+                      <data slot="category" value="category">Двомісний</data>
+                      <span slot="facts"
+                        ><data value="rooms">1 кімната</data> ·
+                        <data value="guests">3 гості</data> · <data value="area">28 м²</data></span
+                      >
+                      <data slot="night" value="pricePerNight" class="font-heading text-lead"
+                        >3 900 ₴</data
+                      >
+                      <data slot="stay" value="priceForStay">11 700 ₴</data>
+                      <data slot="nights" value="nights">3 ночі</data>
+                      <ht-button slot="action" variant="secondary">Обрати</ht-button>
+                    </ht-room-card>
+                  </li>
+                </ht-room-list>
+              </ht-step>
+              <ht-button slot="actions" variant="primary" disabled>Змінити</ht-button>
+            </ht-cascade-form>
+          </section>
+
+          <!-- 8. The change window closed: nothing is sent -->
+          <section id="window-closed" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · вікно зміни закрито (409, BKG-LC-002): бронювання читається знову
+            </p>
+            <ht-error-state>
+              <span slot="title">Бронювання вже не можна змінити</span>
+              До заїзду менше <data value="changeWindowHours">2</data> год або стан бронювання
+              змінився. Зверніться до готелю.
+              <ht-link-button slot="action" variant="secondary" href="/mockups/my-bookings.html"
+                >Назад</ht-link-button
+              >
+            </ht-error-state>
+          </section>
+
+          <!-- 9. Saved, loading, a failed read, another customer's booking -->
+          <section id="saved" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · збережено (тост; картка показує нові значення, нову вартість і «Очікує
+              підтвердження»)
+            </p>
+            <ht-toast>
+              <span slot="title">Бронювання змінено</span>
+              Готель відповість на нього знову — ми повідомимо вас.
+            </ht-toast>
+          </section>
+
+          <section id="loading" class="flex min-h-64 flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · завантаження бронювання
+            </p>
+            <ht-preloader></ht-preloader>
+          </section>
+
+          <section id="error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · не вдалося завантажити (або бронювання не знайдено, 404)
+            </p>
+            <ht-error-state>
+              <span slot="title">Не вдалося завантажити бронювання</span>
+              Перевірте з'єднання й повторіть спробу.
+            </ht-error-state>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

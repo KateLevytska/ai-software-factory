@@ -1,0 +1,36 @@
+<form
+  class="flex flex-col gap-4 md:flex-row md:items-start"
+  novalidate
+  (submit)="$event.preventDefault(); apply()"
+>
+  <label class="flex flex-col gap-1" for="room-offer-check-in">
+    <span>{{ text.checkInLabel }}</span>
+    <input
+      id="room-offer-check-in"
+      type="date"
+      pInputText
+      [formField]="filterForm.checkIn"
+      [min]="today()"
+      (change)="onCheckInChange()"
+    />
+  </label>
+  <label class="flex flex-col gap-1" for="room-offer-check-out">
+    <span>{{ text.checkOutLabel }}</span>
+    <input id="room-offer-check-out" type="date" pInputText [formField]="filterForm.checkOut" />
+    @if (filterForm.checkOut().touched()) {
+      @for (error of filterForm.checkOut().errors(); track error.kind) {
+        <small class="text-danger" role="alert">{{ error.message }}</small>
+      }
+    }
+  </label>
+  <label class="flex flex-col gap-1" for="room-offer-guests">
+    <span>{{ text.guestsLabel }}</span>
+    <input id="room-offer-guests" type="number" pInputText [formField]="filterForm.guests" />
+    @if (filterForm.guests().touched()) {
+      @for (error of filterForm.guests().errors(); track error.kind) {
+        <small class="text-danger" role="alert">{{ error.message }}</small>
+      }
+    }
+  </label>
+  <p-button class="md:mt-7" type="submit" [label]="text.apply" />
+</form>

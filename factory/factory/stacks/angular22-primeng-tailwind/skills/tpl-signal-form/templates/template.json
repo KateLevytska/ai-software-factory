@@ -1,0 +1,12 @@
+{
+  "description": "Presentational Signal Forms form: typed model, schema validators, submit output.",
+  "variants": { "feature": "feature/__feature__" },
+  "forbiddenNameSuffixes": ["-form"],
+  "checkReservedClassName": true,
+  "requires": ["shared/ui/text-field/text-field.ts"],
+  "next": [
+    "Replace the example field `title` in models/__name__-form.model.ts with the task's fields and add their validators to the schema",
+    "Use it from the page: <__prefix__-__name__-form (submitted)=\"save($event)\" />; the page performs the request (FE-SPLIT-01)",
+    "Show server fieldErrors on the matching fields (FE-ERR-03)"
+  ]
+}

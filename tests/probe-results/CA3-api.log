@@ -1,0 +1,778 @@
+(node:93645) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+[INSTALLATION ADMIN] admin@yourchoice.ua (пароль із ADMIN_PASSWORD)
+{"level":30,"time":1796334058509,"pid":93645,"hostname":"Kates-magic-box.local","msg":"Server listening at http://127.0.0.1:3374"}
+{"level":30,"time":1796334064276,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1","req":{"method":"POST","url":"/api/auth/register","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334064312,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1","res":{"statusCode":200},"responseTime":36.31354099999953,"msg":"request completed"}
+[MAIL STUB] {"to":"probe1796334064068@example.com","subject":"YourChoice · Код підтвердження","body":"Ваш код: 719062. Діє 10 хвилин."}
+{"level":30,"time":1796334065322,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2","req":{"method":"POST","url":"/api/auth/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065340,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2","res":{"statusCode":200},"responseTime":18.170916000000034,"msg":"request completed"}
+{"level":30,"time":1796334065348,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3","req":{"method":"GET","url":"/api/health","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065349,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3","res":{"statusCode":200},"responseTime":0.8440829999999551,"msg":"request completed"}
+{"level":30,"time":1796334065351,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4","req":{"method":"GET","url":"/api/health","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065352,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4","res":{"statusCode":200},"responseTime":0.4610840000004828,"msg":"request completed"}
+{"level":30,"time":1796334065355,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5","req":{"method":"GET","url":"/api/config","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065356,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5","res":{"statusCode":200},"responseTime":0.8071249999993597,"msg":"request completed"}
+{"level":30,"time":1796334065358,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6","req":{"method":"GET","url":"/api/config","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065358,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6","res":{"statusCode":200},"responseTime":0.4319580000001224,"msg":"request completed"}
+{"level":30,"time":1796334065360,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-7","req":{"method":"GET","url":"/api/catalog","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065367,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-7","res":{"statusCode":200},"responseTime":6.7540420000004815,"msg":"request completed"}
+{"level":30,"time":1796334065370,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-8","req":{"method":"GET","url":"/api/catalog","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065374,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-8","res":{"statusCode":200},"responseTime":4.579083000000537,"msg":"request completed"}
+{"level":30,"time":1796334065376,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-9","req":{"method":"GET","url":"/api/hotels","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065381,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-9","res":{"statusCode":200},"responseTime":4.9421250000004875,"msg":"request completed"}
+{"level":30,"time":1796334065382,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-a","req":{"method":"GET","url":"/api/hotels","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065384,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-a","res":{"statusCode":200},"responseTime":2.093582999999853,"msg":"request completed"}
+{"level":30,"time":1796334065385,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-b","req":{"method":"GET","url":"/api/hotels/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065387,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-b","res":{"statusCode":404},"responseTime":1.3609999999998763,"msg":"request completed"}
+{"level":30,"time":1796334065387,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-c","req":{"method":"GET","url":"/api/hotels/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065388,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-c","res":{"statusCode":404},"responseTime":0.889458000000559,"msg":"request completed"}
+{"level":30,"time":1796334065389,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-d","req":{"method":"GET","url":"/api/hotels/999999/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065390,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-d","res":{"statusCode":404},"responseTime":0.9818750000004002,"msg":"request completed"}
+{"level":30,"time":1796334065390,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-e","req":{"method":"GET","url":"/api/hotels/999999/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065391,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-e","res":{"statusCode":404},"responseTime":0.9879590000000462,"msg":"request completed"}
+{"level":30,"time":1796334065392,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-f","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065393,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-f","res":{"statusCode":422},"responseTime":0.45308399999976245,"msg":"request completed"}
+{"level":30,"time":1796334065393,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-g","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065393,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-g","res":{"statusCode":422},"responseTime":0.181416999999783,"msg":"request completed"}
+{"level":30,"time":1796334065394,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-h","req":{"method":"POST","url":"/api/auth/register","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065394,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-h","res":{"statusCode":422},"responseTime":0.2218750000001819,"msg":"request completed"}
+{"level":30,"time":1796334065395,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-i","req":{"method":"POST","url":"/api/auth/register","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065395,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-i","res":{"statusCode":422},"responseTime":0.1830840000002354,"msg":"request completed"}
+{"level":30,"time":1796334065396,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-j","req":{"method":"POST","url":"/api/auth/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065396,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-j","res":{"statusCode":422},"responseTime":0.16733399999975518,"msg":"request completed"}
+{"level":30,"time":1796334065396,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-k","req":{"method":"POST","url":"/api/auth/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065397,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-k","res":{"statusCode":422},"responseTime":0.1557089999996606,"msg":"request completed"}
+{"level":30,"time":1796334065397,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-l","req":{"method":"POST","url":"/api/auth/logout","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065398,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-l","res":{"statusCode":401},"responseTime":1.3739999999997963,"msg":"request completed"}
+{"level":30,"time":1796334065399,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-m","req":{"method":"POST","url":"/api/auth/logout","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065401,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-m","res":{"statusCode":200},"responseTime":2.5007089999999152,"msg":"request completed"}
+{"level":30,"time":1796334065402,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-n","req":{"method":"GET","url":"/api/me","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065403,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-n","res":{"statusCode":401},"responseTime":0.8445419999998194,"msg":"request completed"}
+{"level":30,"time":1796334065403,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-o","req":{"method":"GET","url":"/api/me","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065404,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-o","res":{"statusCode":401},"responseTime":1.0164169999998194,"msg":"request completed"}
+{"level":30,"time":1796334065404,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-p","req":{"method":"PATCH","url":"/api/me","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065405,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-p","res":{"statusCode":422},"responseTime":0.24991700000009587,"msg":"request completed"}
+{"level":30,"time":1796334065405,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-q","req":{"method":"PATCH","url":"/api/me","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065405,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-q","res":{"statusCode":422},"responseTime":0.160874999999578,"msg":"request completed"}
+{"level":30,"time":1796334065406,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-r","req":{"method":"POST","url":"/api/me/password","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065406,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-r","res":{"statusCode":422},"responseTime":0.24337500000001455,"msg":"request completed"}
+{"level":30,"time":1796334065407,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-s","req":{"method":"POST","url":"/api/me/password","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065407,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-s","res":{"statusCode":422},"responseTime":0.1708330000001297,"msg":"request completed"}
+{"level":30,"time":1796334065407,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-t","req":{"method":"POST","url":"/api/me/email","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065407,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-t","res":{"statusCode":422},"responseTime":0.2329170000002705,"msg":"request completed"}
+{"level":30,"time":1796334065408,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-u","req":{"method":"POST","url":"/api/me/email","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065408,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-u","res":{"statusCode":422},"responseTime":0.11420899999939138,"msg":"request completed"}
+{"level":30,"time":1796334065408,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-v","req":{"method":"POST","url":"/api/me/email/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065409,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-v","res":{"statusCode":422},"responseTime":0.1986670000005688,"msg":"request completed"}
+{"level":30,"time":1796334065409,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-w","req":{"method":"POST","url":"/api/me/email/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065409,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-w","res":{"statusCode":422},"responseTime":0.09633299999950395,"msg":"request completed"}
+{"level":30,"time":1796334065410,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-x","req":{"method":"POST","url":"/api/auth/activation-code","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065410,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-x","res":{"statusCode":422},"responseTime":0.22399999999925058,"msg":"request completed"}
+{"level":30,"time":1796334065410,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-y","req":{"method":"POST","url":"/api/auth/activation-code","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065410,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-y","res":{"statusCode":422},"responseTime":0.09945799999968585,"msg":"request completed"}
+{"level":30,"time":1796334065411,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-z","req":{"method":"POST","url":"/api/auth/activate","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065411,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-z","res":{"statusCode":422},"responseTime":0.20895799999925657,"msg":"request completed"}
+{"level":30,"time":1796334065412,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-10","req":{"method":"POST","url":"/api/auth/activate","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065412,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-10","res":{"statusCode":422},"responseTime":0.12891700000000128,"msg":"request completed"}
+{"level":30,"time":1796334065412,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-11","req":{"method":"POST","url":"/api/photos","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065413,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-11","res":{"statusCode":422},"responseTime":0.2607080000007045,"msg":"request completed"}
+{"level":30,"time":1796334065413,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-12","req":{"method":"POST","url":"/api/photos","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065413,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-12","res":{"statusCode":422},"responseTime":0.10304199999973207,"msg":"request completed"}
+{"level":30,"time":1796334065414,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-13","req":{"method":"GET","url":"/api/photos/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065414,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-13","res":{"statusCode":404},"responseTime":0.2558339999995951,"msg":"request completed"}
+{"level":30,"time":1796334065414,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-14","req":{"method":"GET","url":"/api/photos/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065415,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-14","res":{"statusCode":404},"responseTime":0.144083999999566,"msg":"request completed"}
+{"level":30,"time":1796334065415,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-15","req":{"method":"GET","url":"/api/notifications","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065416,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-15","res":{"statusCode":401},"responseTime":1.4892500000005384,"msg":"request completed"}
+{"level":30,"time":1796334065417,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-16","req":{"method":"GET","url":"/api/notifications","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065418,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-16","res":{"statusCode":401},"responseTime":1.090874999999869,"msg":"request completed"}
+{"level":30,"time":1796334065418,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-17","req":{"method":"POST","url":"/api/notifications/read","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065419,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-17","res":{"statusCode":401},"responseTime":1.0003749999996217,"msg":"request completed"}
+{"level":30,"time":1796334065420,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-18","req":{"method":"POST","url":"/api/notifications/read","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065421,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-18","res":{"statusCode":401},"responseTime":1.0066249999999854,"msg":"request completed"}
+{"level":30,"time":1796334065421,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-19","req":{"method":"GET","url":"/api/reception/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065422,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-19","res":{"statusCode":401},"responseTime":0.9481659999992189,"msg":"request completed"}
+{"level":30,"time":1796334065422,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1a","req":{"method":"GET","url":"/api/reception/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065424,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1a","res":{"statusCode":401},"responseTime":1.4612919999999576,"msg":"request completed"}
+{"level":30,"time":1796334065424,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1b","req":{"method":"GET","url":"/api/bookings","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065426,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1b","res":{"statusCode":401},"responseTime":1.4956670000001395,"msg":"request completed"}
+{"level":30,"time":1796334065426,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1c","req":{"method":"GET","url":"/api/bookings","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065427,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1c","res":{"statusCode":401},"responseTime":1.2894169999999576,"msg":"request completed"}
+{"level":30,"time":1796334065428,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1d","req":{"method":"POST","url":"/api/bookings","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065428,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1d","res":{"statusCode":422},"responseTime":0.38791700000001583,"msg":"request completed"}
+{"level":30,"time":1796334065429,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1e","req":{"method":"POST","url":"/api/bookings","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065429,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1e","res":{"statusCode":422},"responseTime":0.10462499999994179,"msg":"request completed"}
+{"level":30,"time":1796334065429,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1f","req":{"method":"PUT","url":"/api/bookings/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065429,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1f","res":{"statusCode":422},"responseTime":0.3226670000003651,"msg":"request completed"}
+{"level":30,"time":1796334065430,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1g","req":{"method":"PUT","url":"/api/bookings/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065430,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1g","res":{"statusCode":422},"responseTime":0.11129100000016479,"msg":"request completed"}
+{"level":30,"time":1796334065430,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1h","req":{"method":"POST","url":"/api/bookings/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065431,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1h","res":{"statusCode":422},"responseTime":0.24041699999997945,"msg":"request completed"}
+{"level":30,"time":1796334065431,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1i","req":{"method":"POST","url":"/api/bookings/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065431,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1i","res":{"statusCode":422},"responseTime":0.21674999999959255,"msg":"request completed"}
+{"level":30,"time":1796334065432,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1j","req":{"method":"POST","url":"/api/bookings/999999/review","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065433,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1j","res":{"statusCode":401},"responseTime":1.6520839999993768,"msg":"request completed"}
+{"level":30,"time":1796334065434,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1k","req":{"method":"POST","url":"/api/bookings/999999/review","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065436,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1k","res":{"statusCode":401},"responseTime":1.6260419999998703,"msg":"request completed"}
+{"level":30,"time":1796334065436,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1l","req":{"method":"GET","url":"/api/admin/hotels","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065437,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1l","res":{"statusCode":401},"responseTime":1.3514169999998558,"msg":"request completed"}
+{"level":30,"time":1796334065438,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1m","req":{"method":"GET","url":"/api/admin/hotels","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065439,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1m","res":{"statusCode":401},"responseTime":1.3392080000003261,"msg":"request completed"}
+{"level":30,"time":1796334065440,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1n","req":{"method":"POST","url":"/api/admin/hotels","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065440,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1n","res":{"statusCode":422},"responseTime":0.43654199999946286,"msg":"request completed"}
+{"level":30,"time":1796334065440,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1o","req":{"method":"POST","url":"/api/admin/hotels","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065441,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1o","res":{"statusCode":422},"responseTime":0.12104199999976117,"msg":"request completed"}
+{"level":30,"time":1796334065441,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1p","req":{"method":"PUT","url":"/api/admin/hotels/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065441,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1p","res":{"statusCode":422},"responseTime":0.3147079999998823,"msg":"request completed"}
+{"level":30,"time":1796334065442,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1q","req":{"method":"PUT","url":"/api/admin/hotels/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065442,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1q","res":{"statusCode":422},"responseTime":0.11370799999986048,"msg":"request completed"}
+{"level":30,"time":1796334065442,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1r","req":{"method":"GET","url":"/api/admin/hotels/999999/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065444,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1r","res":{"statusCode":401},"responseTime":1.318583999999646,"msg":"request completed"}
+{"level":30,"time":1796334065444,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1s","req":{"method":"GET","url":"/api/admin/hotels/999999/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065446,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1s","res":{"statusCode":401},"responseTime":1.771125000000211,"msg":"request completed"}
+{"level":30,"time":1796334065446,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1t","req":{"method":"POST","url":"/api/admin/hotels/999999/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065447,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1t","res":{"statusCode":422},"responseTime":0.4138329999996131,"msg":"request completed"}
+{"level":30,"time":1796334065447,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1u","req":{"method":"POST","url":"/api/admin/hotels/999999/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065447,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1u","res":{"statusCode":422},"responseTime":0.09100000000034925,"msg":"request completed"}
+{"level":30,"time":1796334065448,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1v","req":{"method":"PUT","url":"/api/admin/rooms/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065448,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1v","res":{"statusCode":422},"responseTime":0.3203750000002401,"msg":"request completed"}
+{"level":30,"time":1796334065449,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1w","req":{"method":"PUT","url":"/api/admin/rooms/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065449,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1w","res":{"statusCode":422},"responseTime":0.08595799999966403,"msg":"request completed"}
+{"level":30,"time":1796334065449,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1x","req":{"method":"GET","url":"/api/admin/staff","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065451,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1x","res":{"statusCode":401},"responseTime":1.8163750000003347,"msg":"request completed"}
+{"level":30,"time":1796334065451,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1y","req":{"method":"GET","url":"/api/admin/staff","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065453,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1y","res":{"statusCode":401},"responseTime":1.6947079999999914,"msg":"request completed"}
+{"level":30,"time":1796334065453,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1z","req":{"method":"POST","url":"/api/admin/staff","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065454,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-1z","res":{"statusCode":422},"responseTime":0.3336669999998776,"msg":"request completed"}
+{"level":30,"time":1796334065454,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-20","req":{"method":"POST","url":"/api/admin/staff","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065454,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-20","res":{"statusCode":422},"responseTime":0.10158400000000256,"msg":"request completed"}
+{"level":30,"time":1796334065455,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-21","req":{"method":"POST","url":"/api/admin/staff/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065455,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-21","res":{"statusCode":422},"responseTime":0.15733300000010786,"msg":"request completed"}
+{"level":30,"time":1796334065455,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-22","req":{"method":"POST","url":"/api/admin/staff/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065455,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-22","res":{"statusCode":422},"responseTime":0.099250000000211,"msg":"request completed"}
+{"level":30,"time":1796334065456,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-23","req":{"method":"GET","url":"/api/admin/reports","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065457,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-23","res":{"statusCode":401},"responseTime":1.329874999999447,"msg":"request completed"}
+{"level":30,"time":1796334065457,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-24","req":{"method":"GET","url":"/api/admin/reports","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065459,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-24","res":{"statusCode":401},"responseTime":1.222208000000137,"msg":"request completed"}
+{"level":30,"time":1796334065459,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-25","req":{"method":"GET","url":"/api/health?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065459,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-25","res":{"statusCode":200},"responseTime":0.08166699999947014,"msg":"request completed"}
+{"level":30,"time":1796334065460,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-26","req":{"method":"GET","url":"/api/config?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065460,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-26","res":{"statusCode":200},"responseTime":0.08187499999985448,"msg":"request completed"}
+{"level":30,"time":1796334065460,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-27","req":{"method":"GET","url":"/api/catalog?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065462,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-27","res":{"statusCode":200},"responseTime":2.0559170000005906,"msg":"request completed"}
+{"level":30,"time":1796334065463,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-28","req":{"method":"GET","url":"/api/hotels?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065463,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-28","res":{"statusCode":422},"responseTime":0.11204199999974662,"msg":"request completed"}
+{"level":30,"time":1796334065463,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-29","req":{"method":"GET","url":"/api/hotels/999999?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065465,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-29","res":{"statusCode":404},"responseTime":1.3977909999994154,"msg":"request completed"}
+{"level":30,"time":1796334065465,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2a","req":{"method":"GET","url":"/api/hotels/999999/rooms?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065465,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2a","res":{"statusCode":422},"responseTime":0.08195799999975861,"msg":"request completed"}
+{"level":30,"time":1796334065466,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2b","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065466,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2b","res":{"statusCode":422},"responseTime":0.0990830000000642,"msg":"request completed"}
+{"level":30,"time":1796334065466,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2c","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":30,"time":1796334065466,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2c","res":{"statusCode":422},"responseTime":0.10416600000007747,"msg":"request completed"}
+{"level":30,"time":1796334065467,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2d","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065467,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2d","res":{"statusCode":422},"responseTime":0.10179100000004837,"msg":"request completed"}
+{"level":30,"time":1796334065467,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2e","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65183},"msg":"incoming request"}
+{"level":50,"time":1796334065467,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2e","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065468,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2e","res":{"statusCode":500},"responseTime":0.9514579999995476,"msg":"request completed"}
+{"level":30,"time":1796334065470,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2f","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065470,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2f","res":{"statusCode":422},"responseTime":0.18724999999994907,"msg":"request completed"}
+{"level":30,"time":1796334065472,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2g","req":{"method":"POST","url":"/api/auth/register","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65193},"msg":"incoming request"}
+{"level":30,"time":1796334065472,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2g","res":{"statusCode":422},"responseTime":0.1549169999998412,"msg":"request completed"}
+{"level":30,"time":1796334065473,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2h","req":{"method":"POST","url":"/api/auth/register","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":30,"time":1796334065473,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2h","res":{"statusCode":422},"responseTime":0.11024999999972351,"msg":"request completed"}
+{"level":30,"time":1796334065473,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2i","req":{"method":"POST","url":"/api/auth/register","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65193},"msg":"incoming request"}
+{"level":30,"time":1796334065473,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2i","res":{"statusCode":422},"responseTime":0.08349999999973079,"msg":"request completed"}
+{"level":30,"time":1796334065474,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2j","req":{"method":"POST","url":"/api/auth/register","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65191},"msg":"incoming request"}
+{"level":50,"time":1796334065474,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2j","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065474,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2j","res":{"statusCode":500},"responseTime":0.29458299999987503,"msg":"request completed"}
+{"level":30,"time":1796334065474,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2k","req":{"method":"POST","url":"/api/auth/register","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65193},"msg":"incoming request"}
+{"level":30,"time":1796334065475,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2k","res":{"statusCode":422},"responseTime":0.10970799999995506,"msg":"request completed"}
+{"level":30,"time":1796334065476,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2l","req":{"method":"POST","url":"/api/auth/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65195},"msg":"incoming request"}
+{"level":30,"time":1796334065476,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2l","res":{"statusCode":422},"responseTime":0.09941599999910977,"msg":"request completed"}
+{"level":30,"time":1796334065476,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2m","req":{"method":"POST","url":"/api/auth/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65193},"msg":"incoming request"}
+{"level":30,"time":1796334065477,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2m","res":{"statusCode":422},"responseTime":0.09825000000000728,"msg":"request completed"}
+{"level":30,"time":1796334065477,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2n","req":{"method":"POST","url":"/api/auth/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65195},"msg":"incoming request"}
+{"level":30,"time":1796334065477,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2n","res":{"statusCode":422},"responseTime":0.08291600000029575,"msg":"request completed"}
+{"level":30,"time":1796334065477,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2o","req":{"method":"POST","url":"/api/auth/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65193},"msg":"incoming request"}
+{"level":50,"time":1796334065477,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2o","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065478,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2o","res":{"statusCode":500},"responseTime":0.1758749999999054,"msg":"request completed"}
+{"level":30,"time":1796334065478,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2p","req":{"method":"POST","url":"/api/auth/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65195},"msg":"incoming request"}
+{"level":30,"time":1796334065478,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2p","res":{"statusCode":422},"responseTime":0.12783399999989342,"msg":"request completed"}
+{"level":30,"time":1796334065479,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2q","req":{"method":"POST","url":"/api/auth/logout","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65197},"msg":"incoming request"}
+{"level":30,"time":1796334065482,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2q","res":{"statusCode":401},"responseTime":2.1167500000001382,"msg":"request completed"}
+{"level":30,"time":1796334065482,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2r","req":{"method":"POST","url":"/api/auth/logout","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65195},"msg":"incoming request"}
+{"level":30,"time":1796334065482,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2r","res":{"statusCode":422},"responseTime":0.08179199999995035,"msg":"request completed"}
+{"level":30,"time":1796334065482,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2s","req":{"method":"POST","url":"/api/auth/logout","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65197},"msg":"incoming request"}
+{"level":30,"time":1796334065482,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2s","res":{"statusCode":422},"responseTime":0.07449999999971624,"msg":"request completed"}
+{"level":30,"time":1796334065483,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2t","req":{"method":"POST","url":"/api/auth/logout","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65195},"msg":"incoming request"}
+{"level":50,"time":1796334065483,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2t","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065483,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2t","res":{"statusCode":500},"responseTime":0.1564170000001468,"msg":"request completed"}
+{"level":30,"time":1796334065484,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2u","req":{"method":"POST","url":"/api/auth/logout","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65197},"msg":"incoming request"}
+{"level":30,"time":1796334065486,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2u","res":{"statusCode":401},"responseTime":2.1142500000005384,"msg":"request completed"}
+{"level":30,"time":1796334065487,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2v","req":{"method":"GET","url":"/api/me?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65199},"msg":"incoming request"}
+{"level":30,"time":1796334065489,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2v","res":{"statusCode":401},"responseTime":1.8537909999995463,"msg":"request completed"}
+{"level":30,"time":1796334065490,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2w","req":{"method":"PATCH","url":"/api/me","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65197},"msg":"incoming request"}
+{"level":30,"time":1796334065490,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2w","res":{"statusCode":422},"responseTime":0.11462500000016007,"msg":"request completed"}
+{"level":30,"time":1796334065490,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2x","req":{"method":"PATCH","url":"/api/me","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65199},"msg":"incoming request"}
+{"level":30,"time":1796334065490,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2x","res":{"statusCode":422},"responseTime":0.10320899999987887,"msg":"request completed"}
+{"level":30,"time":1796334065490,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2y","req":{"method":"PATCH","url":"/api/me","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65197},"msg":"incoming request"}
+{"level":30,"time":1796334065491,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2y","res":{"statusCode":422},"responseTime":0.08504200000061246,"msg":"request completed"}
+{"level":30,"time":1796334065491,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2z","req":{"method":"PATCH","url":"/api/me","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65199},"msg":"incoming request"}
+{"level":50,"time":1796334065491,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2z","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065491,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-2z","res":{"statusCode":500},"responseTime":0.1601250000003347,"msg":"request completed"}
+{"level":30,"time":1796334065491,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-30","req":{"method":"PATCH","url":"/api/me","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65197},"msg":"incoming request"}
+{"level":30,"time":1796334065492,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-30","res":{"statusCode":422},"responseTime":0.08616600000004837,"msg":"request completed"}
+{"level":30,"time":1796334065493,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-31","req":{"method":"POST","url":"/api/me/password","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65201},"msg":"incoming request"}
+{"level":30,"time":1796334065493,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-31","res":{"statusCode":422},"responseTime":0.08620799999971496,"msg":"request completed"}
+{"level":30,"time":1796334065493,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-32","req":{"method":"POST","url":"/api/me/password","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65197},"msg":"incoming request"}
+{"level":30,"time":1796334065493,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-32","res":{"statusCode":422},"responseTime":0.07370900000023539,"msg":"request completed"}
+{"level":30,"time":1796334065494,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-33","req":{"method":"POST","url":"/api/me/password","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65201},"msg":"incoming request"}
+{"level":30,"time":1796334065494,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-33","res":{"statusCode":422},"responseTime":0.08862500000032014,"msg":"request completed"}
+{"level":30,"time":1796334065494,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-34","req":{"method":"POST","url":"/api/me/password","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65197},"msg":"incoming request"}
+{"level":50,"time":1796334065495,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-34","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065495,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-34","res":{"statusCode":500},"responseTime":0.17470799999955489,"msg":"request completed"}
+{"level":30,"time":1796334065495,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-35","req":{"method":"POST","url":"/api/me/password","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65201},"msg":"incoming request"}
+{"level":30,"time":1796334065495,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-35","res":{"statusCode":422},"responseTime":0.10562500000014552,"msg":"request completed"}
+{"level":30,"time":1796334065496,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-36","req":{"method":"POST","url":"/api/me/email","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65203},"msg":"incoming request"}
+{"level":30,"time":1796334065496,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-36","res":{"statusCode":422},"responseTime":0.08700000000044383,"msg":"request completed"}
+{"level":30,"time":1796334065497,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-37","req":{"method":"POST","url":"/api/me/email","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65201},"msg":"incoming request"}
+{"level":30,"time":1796334065497,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-37","res":{"statusCode":422},"responseTime":0.07966699999997218,"msg":"request completed"}
+{"level":30,"time":1796334065497,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-38","req":{"method":"POST","url":"/api/me/email","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65203},"msg":"incoming request"}
+{"level":30,"time":1796334065497,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-38","res":{"statusCode":422},"responseTime":0.07708300000012969,"msg":"request completed"}
+{"level":30,"time":1796334065498,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-39","req":{"method":"POST","url":"/api/me/email","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65201},"msg":"incoming request"}
+{"level":50,"time":1796334065498,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-39","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065498,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-39","res":{"statusCode":500},"responseTime":0.14941599999929167,"msg":"request completed"}
+{"level":30,"time":1796334065498,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3a","req":{"method":"POST","url":"/api/me/email","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65203},"msg":"incoming request"}
+{"level":30,"time":1796334065498,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3a","res":{"statusCode":422},"responseTime":0.08800000000064756,"msg":"request completed"}
+{"level":30,"time":1796334065500,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3b","req":{"method":"POST","url":"/api/me/email/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65205},"msg":"incoming request"}
+{"level":30,"time":1796334065500,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3b","res":{"statusCode":422},"responseTime":0.301499999999578,"msg":"request completed"}
+{"level":30,"time":1796334065500,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3c","req":{"method":"POST","url":"/api/me/email/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65203},"msg":"incoming request"}
+{"level":30,"time":1796334065501,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3c","res":{"statusCode":422},"responseTime":0.1294579999994312,"msg":"request completed"}
+{"level":30,"time":1796334065501,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3d","req":{"method":"POST","url":"/api/me/email/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65205},"msg":"incoming request"}
+{"level":30,"time":1796334065501,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3d","res":{"statusCode":422},"responseTime":0.0711250000003929,"msg":"request completed"}
+{"level":30,"time":1796334065501,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3e","req":{"method":"POST","url":"/api/me/email/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65203},"msg":"incoming request"}
+{"level":50,"time":1796334065501,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3e","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065501,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3e","res":{"statusCode":500},"responseTime":0.1250419999996666,"msg":"request completed"}
+{"level":30,"time":1796334065502,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3f","req":{"method":"POST","url":"/api/me/email/verify","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65205},"msg":"incoming request"}
+{"level":30,"time":1796334065502,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3f","res":{"statusCode":422},"responseTime":0.07608299999992596,"msg":"request completed"}
+{"level":30,"time":1796334065503,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3g","req":{"method":"POST","url":"/api/auth/activation-code","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65207},"msg":"incoming request"}
+{"level":30,"time":1796334065503,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3g","res":{"statusCode":422},"responseTime":0.13029199999982666,"msg":"request completed"}
+{"level":30,"time":1796334065503,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3h","req":{"method":"POST","url":"/api/auth/activation-code","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65205},"msg":"incoming request"}
+{"level":30,"time":1796334065503,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3h","res":{"statusCode":422},"responseTime":0.08799999999973807,"msg":"request completed"}
+{"level":30,"time":1796334065504,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3i","req":{"method":"POST","url":"/api/auth/activation-code","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65207},"msg":"incoming request"}
+{"level":30,"time":1796334065504,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3i","res":{"statusCode":422},"responseTime":0.07400000000052387,"msg":"request completed"}
+{"level":30,"time":1796334065504,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3j","req":{"method":"POST","url":"/api/auth/activation-code","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65205},"msg":"incoming request"}
+{"level":50,"time":1796334065504,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3j","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065504,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3j","res":{"statusCode":500},"responseTime":0.17608300000028976,"msg":"request completed"}
+{"level":30,"time":1796334065505,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3k","req":{"method":"POST","url":"/api/auth/activation-code","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65207},"msg":"incoming request"}
+{"level":30,"time":1796334065505,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3k","res":{"statusCode":422},"responseTime":0.08329199999934644,"msg":"request completed"}
+{"level":30,"time":1796334065506,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3l","req":{"method":"POST","url":"/api/auth/activate","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65209},"msg":"incoming request"}
+{"level":30,"time":1796334065506,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3l","res":{"statusCode":422},"responseTime":0.08254200000010314,"msg":"request completed"}
+{"level":30,"time":1796334065506,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3m","req":{"method":"POST","url":"/api/auth/activate","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65207},"msg":"incoming request"}
+{"level":30,"time":1796334065506,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3m","res":{"statusCode":422},"responseTime":0.07250000000021828,"msg":"request completed"}
+{"level":30,"time":1796334065507,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3n","req":{"method":"POST","url":"/api/auth/activate","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65209},"msg":"incoming request"}
+{"level":30,"time":1796334065507,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3n","res":{"statusCode":422},"responseTime":0.1245840000001408,"msg":"request completed"}
+{"level":30,"time":1796334065508,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3o","req":{"method":"POST","url":"/api/auth/activate","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65207},"msg":"incoming request"}
+{"level":50,"time":1796334065508,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3o","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065508,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3o","res":{"statusCode":500},"responseTime":0.2188750000004802,"msg":"request completed"}
+{"level":30,"time":1796334065508,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3p","req":{"method":"POST","url":"/api/auth/activate","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65209},"msg":"incoming request"}
+{"level":30,"time":1796334065509,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3p","res":{"statusCode":422},"responseTime":0.12954100000024482,"msg":"request completed"}
+{"level":30,"time":1796334065510,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3q","req":{"method":"POST","url":"/api/photos","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65211},"msg":"incoming request"}
+{"level":30,"time":1796334065510,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3q","res":{"statusCode":422},"responseTime":0.1389580000004571,"msg":"request completed"}
+{"level":30,"time":1796334065511,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3r","req":{"method":"POST","url":"/api/photos","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65209},"msg":"incoming request"}
+{"level":30,"time":1796334065511,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3r","res":{"statusCode":422},"responseTime":0.0834580000000642,"msg":"request completed"}
+{"level":30,"time":1796334065511,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3s","req":{"method":"POST","url":"/api/photos","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65211},"msg":"incoming request"}
+{"level":30,"time":1796334065511,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3s","res":{"statusCode":422},"responseTime":0.0727919999999358,"msg":"request completed"}
+{"level":30,"time":1796334065512,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3t","req":{"method":"POST","url":"/api/photos","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65209},"msg":"incoming request"}
+{"level":50,"time":1796334065512,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3t","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065512,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3t","res":{"statusCode":500},"responseTime":0.1693329999998241,"msg":"request completed"}
+{"level":30,"time":1796334065512,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3u","req":{"method":"POST","url":"/api/photos","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65211},"msg":"incoming request"}
+{"level":30,"time":1796334065512,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3u","res":{"statusCode":422},"responseTime":0.0906249999998181,"msg":"request completed"}
+{"level":30,"time":1796334065513,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3v","req":{"method":"GET","url":"/api/photos/999999?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65213},"msg":"incoming request"}
+{"level":30,"time":1796334065514,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3v","res":{"statusCode":404},"responseTime":0.10291700000016135,"msg":"request completed"}
+{"level":30,"time":1796334065514,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3w","req":{"method":"GET","url":"/api/notifications?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65211},"msg":"incoming request"}
+{"level":30,"time":1796334065516,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3w","res":{"statusCode":401},"responseTime":2.1890000000003056,"msg":"request completed"}
+{"level":30,"time":1796334065517,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3x","req":{"method":"POST","url":"/api/notifications/read","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65213},"msg":"incoming request"}
+{"level":30,"time":1796334065518,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3x","res":{"statusCode":401},"responseTime":1.329834000000119,"msg":"request completed"}
+{"level":30,"time":1796334065518,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3y","req":{"method":"POST","url":"/api/notifications/read","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65211},"msg":"incoming request"}
+{"level":30,"time":1796334065518,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3y","res":{"statusCode":422},"responseTime":0.10391600000002654,"msg":"request completed"}
+{"level":30,"time":1796334065519,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3z","req":{"method":"POST","url":"/api/notifications/read","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65213},"msg":"incoming request"}
+{"level":30,"time":1796334065519,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-3z","res":{"statusCode":422},"responseTime":0.10520799999994779,"msg":"request completed"}
+{"level":30,"time":1796334065519,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-40","req":{"method":"POST","url":"/api/notifications/read","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65211},"msg":"incoming request"}
+{"level":50,"time":1796334065519,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-40","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065519,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-40","res":{"statusCode":500},"responseTime":0.23262499999964348,"msg":"request completed"}
+{"level":30,"time":1796334065520,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-41","req":{"method":"POST","url":"/api/notifications/read","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65213},"msg":"incoming request"}
+{"level":30,"time":1796334065522,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-41","res":{"statusCode":401},"responseTime":1.5378329999994094,"msg":"request completed"}
+{"level":30,"time":1796334065524,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-42","req":{"method":"GET","url":"/api/reception/rooms?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65215},"msg":"incoming request"}
+{"level":30,"time":1796334065525,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-42","res":{"statusCode":401},"responseTime":1.1865419999994629,"msg":"request completed"}
+{"level":30,"time":1796334065526,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-43","req":{"method":"GET","url":"/api/bookings?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65213},"msg":"incoming request"}
+{"level":30,"time":1796334065528,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-43","res":{"statusCode":401},"responseTime":1.7300420000001395,"msg":"request completed"}
+{"level":30,"time":1796334065529,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-44","req":{"method":"POST","url":"/api/bookings","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65215},"msg":"incoming request"}
+{"level":30,"time":1796334065529,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-44","res":{"statusCode":422},"responseTime":0.1290420000004815,"msg":"request completed"}
+{"level":30,"time":1796334065529,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-45","req":{"method":"POST","url":"/api/bookings","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65213},"msg":"incoming request"}
+{"level":30,"time":1796334065530,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-45","res":{"statusCode":422},"responseTime":0.09216699999979028,"msg":"request completed"}
+{"level":30,"time":1796334065530,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-46","req":{"method":"POST","url":"/api/bookings","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65215},"msg":"incoming request"}
+{"level":30,"time":1796334065530,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-46","res":{"statusCode":422},"responseTime":0.0657919999994192,"msg":"request completed"}
+{"level":30,"time":1796334065532,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-47","req":{"method":"POST","url":"/api/bookings","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65213},"msg":"incoming request"}
+{"level":50,"time":1796334065532,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-47","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065532,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-47","res":{"statusCode":500},"responseTime":0.3491250000006403,"msg":"request completed"}
+{"level":30,"time":1796334065533,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-48","req":{"method":"POST","url":"/api/bookings","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65215},"msg":"incoming request"}
+{"level":30,"time":1796334065533,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-48","res":{"statusCode":422},"responseTime":0.13833299999987503,"msg":"request completed"}
+{"level":30,"time":1796334065535,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-49","req":{"method":"PUT","url":"/api/bookings/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65217},"msg":"incoming request"}
+{"level":30,"time":1796334065535,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-49","res":{"statusCode":422},"responseTime":0.09870799999953306,"msg":"request completed"}
+{"level":30,"time":1796334065535,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4a","req":{"method":"PUT","url":"/api/bookings/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65215},"msg":"incoming request"}
+{"level":30,"time":1796334065535,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4a","res":{"statusCode":422},"responseTime":0.09320800000023155,"msg":"request completed"}
+{"level":30,"time":1796334065536,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4b","req":{"method":"PUT","url":"/api/bookings/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65217},"msg":"incoming request"}
+{"level":30,"time":1796334065536,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4b","res":{"statusCode":422},"responseTime":0.08574999999927968,"msg":"request completed"}
+{"level":30,"time":1796334065536,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4c","req":{"method":"PUT","url":"/api/bookings/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65215},"msg":"incoming request"}
+{"level":50,"time":1796334065536,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4c","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065536,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4c","res":{"statusCode":500},"responseTime":0.13720800000010058,"msg":"request completed"}
+{"level":30,"time":1796334065537,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4d","req":{"method":"PUT","url":"/api/bookings/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65217},"msg":"incoming request"}
+{"level":30,"time":1796334065537,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4d","res":{"statusCode":422},"responseTime":0.10674999999991996,"msg":"request completed"}
+{"level":30,"time":1796334065538,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4e","req":{"method":"POST","url":"/api/bookings/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65219},"msg":"incoming request"}
+{"level":30,"time":1796334065538,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4e","res":{"statusCode":422},"responseTime":0.08433400000012625,"msg":"request completed"}
+{"level":30,"time":1796334065538,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4f","req":{"method":"POST","url":"/api/bookings/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65217},"msg":"incoming request"}
+{"level":30,"time":1796334065538,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4f","res":{"statusCode":422},"responseTime":0.0709580000002461,"msg":"request completed"}
+{"level":30,"time":1796334065539,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4g","req":{"method":"POST","url":"/api/bookings/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65219},"msg":"incoming request"}
+{"level":30,"time":1796334065539,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4g","res":{"statusCode":422},"responseTime":0.056999999999789,"msg":"request completed"}
+{"level":30,"time":1796334065539,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4h","req":{"method":"POST","url":"/api/bookings/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65217},"msg":"incoming request"}
+{"level":50,"time":1796334065539,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4h","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065539,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4h","res":{"statusCode":500},"responseTime":0.11254099999950995,"msg":"request completed"}
+{"level":30,"time":1796334065539,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4i","req":{"method":"POST","url":"/api/bookings/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65219},"msg":"incoming request"}
+{"level":30,"time":1796334065540,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4i","res":{"statusCode":422},"responseTime":0.06733299999996234,"msg":"request completed"}
+{"level":30,"time":1796334065541,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4j","req":{"method":"POST","url":"/api/bookings/999999/review","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65221},"msg":"incoming request"}
+{"level":30,"time":1796334065542,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4j","res":{"statusCode":401},"responseTime":1.515667000000576,"msg":"request completed"}
+{"level":30,"time":1796334065542,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4k","req":{"method":"POST","url":"/api/bookings/999999/review","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65219},"msg":"incoming request"}
+{"level":30,"time":1796334065543,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4k","res":{"statusCode":422},"responseTime":0.07045800000014424,"msg":"request completed"}
+{"level":30,"time":1796334065543,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4l","req":{"method":"POST","url":"/api/bookings/999999/review","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65221},"msg":"incoming request"}
+{"level":30,"time":1796334065543,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4l","res":{"statusCode":422},"responseTime":0.07395900000028632,"msg":"request completed"}
+{"level":30,"time":1796334065543,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4m","req":{"method":"POST","url":"/api/bookings/999999/review","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65219},"msg":"incoming request"}
+{"level":50,"time":1796334065543,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4m","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065543,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4m","res":{"statusCode":500},"responseTime":0.1040419999999358,"msg":"request completed"}
+{"level":30,"time":1796334065544,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4n","req":{"method":"POST","url":"/api/bookings/999999/review","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65221},"msg":"incoming request"}
+{"level":30,"time":1796334065544,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4n","res":{"statusCode":422},"responseTime":0.07258400000046095,"msg":"request completed"}
+{"level":30,"time":1796334065545,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4o","req":{"method":"GET","url":"/api/admin/hotels?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65223},"msg":"incoming request"}
+{"level":30,"time":1796334065546,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4o","res":{"statusCode":401},"responseTime":1.1895830000003116,"msg":"request completed"}
+{"level":30,"time":1796334065546,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4p","req":{"method":"POST","url":"/api/admin/hotels","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65221},"msg":"incoming request"}
+{"level":30,"time":1796334065546,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4p","res":{"statusCode":422},"responseTime":0.07337499999994179,"msg":"request completed"}
+{"level":30,"time":1796334065547,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4q","req":{"method":"POST","url":"/api/admin/hotels","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65223},"msg":"incoming request"}
+{"level":30,"time":1796334065547,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4q","res":{"statusCode":422},"responseTime":0.06479200000012497,"msg":"request completed"}
+{"level":30,"time":1796334065547,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4r","req":{"method":"POST","url":"/api/admin/hotels","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65221},"msg":"incoming request"}
+{"level":30,"time":1796334065547,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4r","res":{"statusCode":422},"responseTime":0.0652090000003227,"msg":"request completed"}
+{"level":30,"time":1796334065547,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4s","req":{"method":"POST","url":"/api/admin/hotels","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65223},"msg":"incoming request"}
+{"level":50,"time":1796334065547,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4s","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065547,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4s","res":{"statusCode":500},"responseTime":0.11316700000043056,"msg":"request completed"}
+{"level":30,"time":1796334065548,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4t","req":{"method":"POST","url":"/api/admin/hotels","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65221},"msg":"incoming request"}
+{"level":30,"time":1796334065548,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4t","res":{"statusCode":422},"responseTime":0.08145799999965675,"msg":"request completed"}
+{"level":30,"time":1796334065549,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4u","req":{"method":"PUT","url":"/api/admin/hotels/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65225},"msg":"incoming request"}
+{"level":30,"time":1796334065549,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4u","res":{"statusCode":422},"responseTime":0.06300000000010186,"msg":"request completed"}
+{"level":30,"time":1796334065550,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4v","req":{"method":"PUT","url":"/api/admin/hotels/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65221},"msg":"incoming request"}
+{"level":30,"time":1796334065550,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4v","res":{"statusCode":422},"responseTime":0.061417000000801636,"msg":"request completed"}
+{"level":30,"time":1796334065550,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4w","req":{"method":"PUT","url":"/api/admin/hotels/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65225},"msg":"incoming request"}
+{"level":30,"time":1796334065550,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4w","res":{"statusCode":422},"responseTime":0.06658299999980954,"msg":"request completed"}
+{"level":30,"time":1796334065550,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4x","req":{"method":"PUT","url":"/api/admin/hotels/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65221},"msg":"incoming request"}
+{"level":50,"time":1796334065550,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4x","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065550,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4x","res":{"statusCode":500},"responseTime":0.0858749999997599,"msg":"request completed"}
+{"level":30,"time":1796334065551,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4y","req":{"method":"PUT","url":"/api/admin/hotels/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65225},"msg":"incoming request"}
+{"level":30,"time":1796334065551,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4y","res":{"statusCode":422},"responseTime":0.06300000000010186,"msg":"request completed"}
+{"level":30,"time":1796334065555,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4z","req":{"method":"GET","url":"/api/admin/hotels/999999/rooms?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65227},"msg":"incoming request"}
+{"level":30,"time":1796334065556,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-4z","res":{"statusCode":401},"responseTime":1.7150000000001455,"msg":"request completed"}
+{"level":30,"time":1796334065557,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-50","req":{"method":"POST","url":"/api/admin/hotels/999999/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65225},"msg":"incoming request"}
+{"level":30,"time":1796334065557,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-50","res":{"statusCode":422},"responseTime":0.12079199999971024,"msg":"request completed"}
+{"level":30,"time":1796334065557,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-51","req":{"method":"POST","url":"/api/admin/hotels/999999/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65227},"msg":"incoming request"}
+{"level":30,"time":1796334065557,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-51","res":{"statusCode":422},"responseTime":0.07079099999918981,"msg":"request completed"}
+{"level":30,"time":1796334065558,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-52","req":{"method":"POST","url":"/api/admin/hotels/999999/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65225},"msg":"incoming request"}
+{"level":30,"time":1796334065558,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-52","res":{"statusCode":422},"responseTime":0.06124999999974534,"msg":"request completed"}
+{"level":30,"time":1796334065558,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-53","req":{"method":"POST","url":"/api/admin/hotels/999999/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65227},"msg":"incoming request"}
+{"level":50,"time":1796334065558,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-53","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065558,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-53","res":{"statusCode":500},"responseTime":0.13795800000025338,"msg":"request completed"}
+{"level":30,"time":1796334065559,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-54","req":{"method":"POST","url":"/api/admin/hotels/999999/rooms","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65225},"msg":"incoming request"}
+{"level":30,"time":1796334065559,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-54","res":{"statusCode":422},"responseTime":0.10058399999979883,"msg":"request completed"}
+{"level":30,"time":1796334065560,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-55","req":{"method":"PUT","url":"/api/admin/rooms/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65229},"msg":"incoming request"}
+{"level":30,"time":1796334065560,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-55","res":{"statusCode":422},"responseTime":0.07416599999942264,"msg":"request completed"}
+{"level":30,"time":1796334065560,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-56","req":{"method":"PUT","url":"/api/admin/rooms/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65225},"msg":"incoming request"}
+{"level":30,"time":1796334065560,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-56","res":{"statusCode":422},"responseTime":0.05920900000000984,"msg":"request completed"}
+{"level":30,"time":1796334065561,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-57","req":{"method":"PUT","url":"/api/admin/rooms/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65229},"msg":"incoming request"}
+{"level":30,"time":1796334065561,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-57","res":{"statusCode":422},"responseTime":0.06775000000016007,"msg":"request completed"}
+{"level":30,"time":1796334065561,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-58","req":{"method":"PUT","url":"/api/admin/rooms/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65225},"msg":"incoming request"}
+{"level":50,"time":1796334065561,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-58","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065561,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-58","res":{"statusCode":500},"responseTime":0.12049999999999272,"msg":"request completed"}
+{"level":30,"time":1796334065561,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-59","req":{"method":"PUT","url":"/api/admin/rooms/999999","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65229},"msg":"incoming request"}
+{"level":30,"time":1796334065561,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-59","res":{"statusCode":422},"responseTime":0.06908299999940937,"msg":"request completed"}
+{"level":30,"time":1796334065562,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5a","req":{"method":"GET","url":"/api/admin/staff?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65231},"msg":"incoming request"}
+{"level":30,"time":1796334065564,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5a","res":{"statusCode":401},"responseTime":1.3314590000009048,"msg":"request completed"}
+{"level":30,"time":1796334065564,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5b","req":{"method":"POST","url":"/api/admin/staff","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65229},"msg":"incoming request"}
+{"level":30,"time":1796334065564,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5b","res":{"statusCode":422},"responseTime":0.09570800000074087,"msg":"request completed"}
+{"level":30,"time":1796334065565,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5c","req":{"method":"POST","url":"/api/admin/staff","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65231},"msg":"incoming request"}
+{"level":30,"time":1796334065565,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5c","res":{"statusCode":422},"responseTime":0.06420800000068994,"msg":"request completed"}
+{"level":30,"time":1796334065565,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5d","req":{"method":"POST","url":"/api/admin/staff","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65229},"msg":"incoming request"}
+{"level":30,"time":1796334065565,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5d","res":{"statusCode":422},"responseTime":0.08162499999980355,"msg":"request completed"}
+{"level":30,"time":1796334065565,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5e","req":{"method":"POST","url":"/api/admin/staff","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65231},"msg":"incoming request"}
+{"level":50,"time":1796334065565,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5e","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065565,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5e","res":{"statusCode":500},"responseTime":0.10620799999924202,"msg":"request completed"}
+{"level":30,"time":1796334065566,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5f","req":{"method":"POST","url":"/api/admin/staff","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65229},"msg":"incoming request"}
+{"level":30,"time":1796334065566,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5f","res":{"statusCode":422},"responseTime":0.08570899999995163,"msg":"request completed"}
+{"level":30,"time":1796334065567,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5g","req":{"method":"POST","url":"/api/admin/staff/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065567,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5g","res":{"statusCode":422},"responseTime":0.07554200000049605,"msg":"request completed"}
+{"level":30,"time":1796334065567,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5h","req":{"method":"POST","url":"/api/admin/staff/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65229},"msg":"incoming request"}
+{"level":30,"time":1796334065567,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5h","res":{"statusCode":422},"responseTime":0.08374999999978172,"msg":"request completed"}
+{"level":30,"time":1796334065567,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5i","req":{"method":"POST","url":"/api/admin/staff/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065568,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5i","res":{"statusCode":422},"responseTime":0.06029099999977916,"msg":"request completed"}
+{"level":30,"time":1796334065568,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5j","req":{"method":"POST","url":"/api/admin/staff/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65229},"msg":"incoming request"}
+{"level":50,"time":1796334065568,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5j","err":{"type":"FastifyError","message":"Body is not valid JSON but content-type is set to 'application/json'","stack":"FastifyError: Body is not valid JSON but content-type is set to 'application/json'\n    at Parser.defaultJsonParser [as fn] (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:352:12)\n    at IncomingMessage.onEnd (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/fastify/lib/content-type-parser.js:328:23)\n    at IncomingMessage.emit (node:events:514:28)\n    at endReadableNT (node:internal/streams/readable:1783:12)\n    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)","code":"FST_ERR_CTP_INVALID_JSON_BODY","name":"FastifyError","statusCode":400},"msg":"Body is not valid JSON but content-type is set to 'application/json'"}
+{"level":30,"time":1796334065568,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5j","res":{"statusCode":500},"responseTime":0.09483300000010786,"msg":"request completed"}
+{"level":30,"time":1796334065568,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5k","req":{"method":"POST","url":"/api/admin/staff/999999/action","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065568,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5k","res":{"statusCode":422},"responseTime":0.08179099999961181,"msg":"request completed"}
+{"level":30,"time":1796334065569,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5l","req":{"method":"GET","url":"/api/admin/reports?page=abc&limit=-1&from=x&to=%00&sort=;drop&hotelId=abc&date=31-31-2026","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065570,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5l","res":{"statusCode":401},"responseTime":1.016791000000012,"msg":"request completed"}
+{"level":30,"time":1796334065571,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5m","req":{"method":"GET","url":"/api/health","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065571,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5m","res":{"statusCode":200},"responseTime":0.12283300000035524,"msg":"request completed"}
+{"level":30,"time":1796334065571,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5n","req":{"method":"GET","url":"/api/health","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065571,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5n","res":{"statusCode":200},"responseTime":0.03454099999999016,"msg":"request completed"}
+{"level":30,"time":1796334065571,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5o","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065592,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5o","res":{"statusCode":401},"responseTime":21.103625000000648,"msg":"request completed"}
+{"level":30,"time":1796334065593,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5p","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065614,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5p","res":{"statusCode":401},"responseTime":21.51141700000062,"msg":"request completed"}
+{"level":30,"time":1796334065615,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5q","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065636,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5q","res":{"statusCode":401},"responseTime":20.86712499999976,"msg":"request completed"}
+{"level":30,"time":1796334065636,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5r","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065658,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5r","res":{"statusCode":401},"responseTime":21.29120800000055,"msg":"request completed"}
+{"level":30,"time":1796334065658,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5s","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065679,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5s","res":{"statusCode":401},"responseTime":20.795375000000604,"msg":"request completed"}
+{"level":30,"time":1796334065679,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5t","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065700,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5t","res":{"statusCode":401},"responseTime":21.01808400000027,"msg":"request completed"}
+{"level":30,"time":1796334065701,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5u","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065722,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5u","res":{"statusCode":401},"responseTime":21.409208000000035,"msg":"request completed"}
+{"level":30,"time":1796334065723,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5v","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065743,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5v","res":{"statusCode":401},"responseTime":20.467916999999943,"msg":"request completed"}
+{"level":30,"time":1796334065744,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5w","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065765,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5w","res":{"statusCode":401},"responseTime":20.941249999999854,"msg":"request completed"}
+{"level":30,"time":1796334065765,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5x","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065786,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5x","res":{"statusCode":401},"responseTime":21.44512500000019,"msg":"request completed"}
+{"level":30,"time":1796334065787,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5y","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065808,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5y","res":{"statusCode":401},"responseTime":20.661417000000256,"msg":"request completed"}
+{"level":30,"time":1796334065808,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5z","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065828,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-5z","res":{"statusCode":401},"responseTime":20.19641700000011,"msg":"request completed"}
+{"level":30,"time":1796334065829,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-60","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065850,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-60","res":{"statusCode":401},"responseTime":21.473041999999623,"msg":"request completed"}
+{"level":30,"time":1796334065851,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-61","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065871,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-61","res":{"statusCode":401},"responseTime":20.713416999999936,"msg":"request completed"}
+{"level":30,"time":1796334065872,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-62","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065893,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-62","res":{"statusCode":401},"responseTime":20.716833000000406,"msg":"request completed"}
+{"level":30,"time":1796334065893,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-63","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065893,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-63","res":{"statusCode":429},"responseTime":0.10245900000063557,"msg":"request completed"}
+{"level":30,"time":1796334065893,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-64","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065894,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-64","res":{"statusCode":429},"responseTime":0.08004199999959383,"msg":"request completed"}
+{"level":30,"time":1796334065894,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-65","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065894,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-65","res":{"statusCode":429},"responseTime":0.0712919999996302,"msg":"request completed"}
+{"level":30,"time":1796334065894,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-66","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065894,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-66","res":{"statusCode":429},"responseTime":0.08654200000000856,"msg":"request completed"}
+{"level":30,"time":1796334065894,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-67","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065895,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-67","res":{"statusCode":429},"responseTime":0.07116700000005949,"msg":"request completed"}
+{"level":30,"time":1796334065895,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-68","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065895,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-68","res":{"statusCode":429},"responseTime":0.06404100000054314,"msg":"request completed"}
+{"level":30,"time":1796334065895,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-69","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065895,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-69","res":{"statusCode":429},"responseTime":0.06345899999996618,"msg":"request completed"}
+{"level":30,"time":1796334065895,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6a","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065896,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6a","res":{"statusCode":429},"responseTime":0.07079199999952834,"msg":"request completed"}
+{"level":30,"time":1796334065896,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6b","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065896,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6b","res":{"statusCode":429},"responseTime":0.07179200000064156,"msg":"request completed"}
+{"level":30,"time":1796334065896,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6c","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065896,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6c","res":{"statusCode":429},"responseTime":0.07337499999994179,"msg":"request completed"}
+{"level":30,"time":1796334065897,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6d","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065897,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6d","res":{"statusCode":429},"responseTime":0.1104589999995369,"msg":"request completed"}
+{"level":30,"time":1796334065897,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6e","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065897,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6e","res":{"statusCode":429},"responseTime":0.06974999999965803,"msg":"request completed"}
+{"level":30,"time":1796334065897,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6f","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065897,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6f","res":{"statusCode":429},"responseTime":0.05599999999958527,"msg":"request completed"}
+{"level":30,"time":1796334065898,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6g","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65233},"msg":"incoming request"}
+{"level":30,"time":1796334065898,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6g","res":{"statusCode":429},"responseTime":0.06320899999991525,"msg":"request completed"}
+{"level":30,"time":1796334065898,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6h","req":{"method":"POST","url":"/api/auth/login","host":"localhost:3374","remoteAddress":"127.0.0.1","remotePort":65235},"msg":"incoming request"}
+{"level":30,"time":1796334065898,"pid":93645,"hostname":"Kates-magic-box.local","reqId":"req-6h","res":{"statusCode":429},"responseTime":0.06362500000068394,"msg":"request completed"}
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+error: terminating connection due to unexpected postmaster exit
+    at parseErrorMessage (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/pg-protocol/src/parser.ts:395:9)
+    at Parser.handlePacket (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/pg-protocol/src/parser.ts:212:19)
+    at Parser.parse (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/pg-protocol/src/parser.ts:105:30)
+    at Socket.<anonymous> (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/pg-protocol/src/index.ts:7:48)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:520:3)
+    at Readable.push (node:internal/streams/readable:400:5)
+    at TCP.onStreamRead (node:internal/stream_base_commons:194:23)
+Emitted 'error' event on BoundPool instance at:
+    at Client.idleListener (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/pg-pool/index.js:62:10)
+    at Client.emit (node:events:514:28)
+    at Client._handleErrorEvent (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/pg/lib/client.js:422:10)
+    at Client._handleErrorMessage (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/pg/lib/client.js:433:12)
+    at Connection.emit (node:events:514:28)
+    at /Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/pg/lib/connection.js:143:12
+    at Parser.parse (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/pg-protocol/src/parser.ts:106:9)
+    at Socket.<anonymous> (/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend/node_modules/pg-protocol/src/index.ts:7:48)
+    at Socket.emit (node:events:514:28)
+    at addChunk (node:internal/streams/readable:569:12) {
+  length: 115,
+  severity: 'FATAL',
+  code: '57P01',
+  detail: undefined,
+  hint: undefined,
+  position: undefined,
+  internalPosition: undefined,
+  internalQuery: undefined,
+  where: undefined,
+  schema: undefined,
+  table: undefined,
+  column: undefined,
+  dataType: undefined,
+  constraint: undefined,
+  file: 'be-secure.c',
+  line: '235',
+  routine: 'secure_read',
+  client: Client {
+    _events: [Object: null prototype] { error: [Function (anonymous)] },
+    _eventsCount: 1,
+    _maxListeners: undefined,
+    connectionParameters: ConnectionParameters {
+      user: 'postgres',
+      database: 'hotel',
+      port: 65130,
+      host: 'localhost',
+      binary: false,
+      options: '-c search_path=yourchoice,public',
+      ssl: false,
+      sslnegotiation: undefined,
+      client_encoding: '',
+      replication: undefined,
+      isDomainSocket: false,
+      application_name: undefined,
+      fallback_application_name: undefined,
+      statement_timeout: false,
+      lock_timeout: false,
+      idle_in_transaction_session_timeout: false,
+      query_timeout: false,
+      connect_timeout: 0
+    },
+    user: 'postgres',
+    database: 'hotel',
+    port: 65130,
+    host: 'localhost',
+    replication: undefined,
+    _Promise: [Function: Promise],
+    _types: TypeOverrides {
+      _types: {
+        getTypeParser: [Function: getTypeParser],
+        setTypeParser: [Function: setTypeParser],
+        arrayParser: { create: [Function: create] },
+        builtins: {
+          BOOL: 16,
+          BYTEA: 17,
+          CHAR: 18,
+          INT8: 20,
+          INT2: 21,
+          INT4: 23,
+          REGPROC: 24,
+          TEXT: 25,
+          OID: 26,
+          TID: 27,
+          XID: 28,
+          CID: 29,
+          JSON: 114,
+          XML: 142,
+          PG_NODE_TREE: 194,
+          SMGR: 210,
+          PATH: 602,
+          POLYGON: 604,
+          CIDR: 650,
+          FLOAT4: 700,
+          FLOAT8: 701,
+          ABSTIME: 702,
+          RELTIME: 703,
+          TINTERVAL: 704,
+          CIRCLE: 718,
+          MACADDR8: 774,
+          MONEY: 790,
+          MACADDR: 829,
+          INET: 869,
+          ACLITEM: 1033,
+          BPCHAR: 1042,
+          VARCHAR: 1043,
+          DATE: 1082,
+          TIME: 1083,
+          TIMESTAMP: 1114,
+          TIMESTAMPTZ: 1184,
+          INTERVAL: 1186,
+          TIMETZ: 1266,
+          BIT: 1560,
+          VARBIT: 1562,
+          NUMERIC: 1700,
+          REFCURSOR: 1790,
+          REGPROCEDURE: 2202,
+          REGOPER: 2203,
+          REGOPERATOR: 2204,
+          REGCLASS: 2205,
+          REGTYPE: 2206,
+          UUID: 2950,
+          TXID_SNAPSHOT: 2970,
+          PG_LSN: 3220,
+          PG_NDISTINCT: 3361,
+          PG_DEPENDENCIES: 3402,
+          TSVECTOR: 3614,
+          TSQUERY: 3615,
+          GTSVECTOR: 3642,
+          REGCONFIG: 3734,
+          REGDICTIONARY: 3769,
+          JSONB: 3802,
+          REGNAMESPACE: 4089,
+          REGROLE: 4096
+        }
+      },
+      text: {},
+      binary: {}
+    },
+    _ending: true,
+    _ended: false,
+    _connecting: false,
+    _connected: true,
+    _connectionError: false,
+    _queryable: false,
+    _activeQuery: null,
+    _txStatus: 'I',
+    enableChannelBinding: false,
+    scramMaxIterations: 100000,
+    connection: Connection {
+      _events: [Object: null prototype] {
+        newListener: [Function (anonymous)],
+        connect: [Function (anonymous)],
+        sslconnect: [Function (anonymous)],
+        authenticationCleartextPassword: [Function: bound _handleAuthCleartextPassword],
+        authenticationMD5Password: [Function: bound _handleAuthMD5Password],
+        authenticationSASL: [Function: bound _handleAuthSASL],
+        authenticationSASLContinue: [Function: bound _handleAuthSASLContinue] AsyncFunction,
+        authenticationSASLFinal: [Function: bound _handleAuthSASLFinal],
+        backendKeyData: [Function: bound _handleBackendKeyData],
+        error: [Function: bound _handleErrorEvent],
+        errorMessage: [Function: bound _handleErrorMessage],
+        readyForQuery: [Function: bound _handleReadyForQuery],
+        notice: [Function: bound _handleNotice],
+        rowDescription: [Function: bound _handleRowDescription],
+        dataRow: [Function: bound _handleDataRow],
+        portalSuspended: [Function: bound _handlePortalSuspended],
+        emptyQuery: [Function: bound _handleEmptyQuery],
+        commandComplete: [Function: bound _handleCommandComplete],
+        parseComplete: [Function: bound _handleParseComplete],
+        copyInResponse: [Function: bound _handleCopyInResponse],
+        copyData: [Function: bound _handleCopyData],
+        notification: [Function: bound _handleNotification],
+        end: [
+          [Function: wrapper] { listener: [Function (anonymous)] },
+          [Function: wrapper] { listener: [Function (anonymous)] },
+          Symbol(events.emitting): 0
+        ]
+      },
+      _eventsCount: 23,
+      _maxListeners: undefined,
+      stream: Socket {
+        connecting: false,
+        _hadError: false,
+        _parent: null,
+        _host: 'localhost',
+        _closeAfterHandlingError: false,
+        _events: {
+          close: [Function (anonymous)],
+          error: [Function: reportStreamError],
+          prefinish: undefined,
+          finish: undefined,
+          drain: undefined,
+          data: [Function (anonymous)],
+          end: [
+            [Function: onReadableStreamEnd],
+            [Function (anonymous)],
+            Symbol(events.emitting): 0
+          ],
+          readable: undefined,
+          connect: undefined
+        },
+        _readableState: ReadableState {
+          highWaterMark: 65536,
+          buffer: [],
+          bufferIndex: 0,
+          length: 0,
+          pipes: [],
+          awaitDrainWriters: null,
+          Symbol(kState): 194519348
+        },
+        _writableState: WritableState {
+          highWaterMark: 65536,
+          length: 0,
+          corked: 0,
+          onwrite: [Function (anonymous)],
+          writelen: 0,
+          bufferedIndex: 0,
+          pendingcb: 0,
+          Symbol(kState): 17563956,
+          Symbol(kBufferedValue): null,
+          Symbol(kWriteCbValue): null
+        },
+        allowHalfOpen: false,
+        _maxListeners: undefined,
+        _eventsCount: 4,
+        _sockname: null,
+        _pendingData: null,
+        _pendingEncoding: '',
+        server: null,
+        _server: null,
+        autoSelectFamilyAttemptedAddresses: [ '::1:65130', '127.0.0.1:65130' ],
+        Symbol(async_id_symbol): 19,
+        Symbol(kHandle): null,
+        Symbol(lastWriteQueueSize): 0,
+        Symbol(timeout): null,
+        Symbol(kBuffer): null,
+        Symbol(kBufferCb): null,
+        Symbol(kBufferGen): null,
+        Symbol(shapeMode): true,
+        Symbol(kCapture): false,
+        Symbol(kSetNoDelay): true,
+        Symbol(kSetKeepAlive): false,
+        Symbol(kSetKeepAliveInitialDelay): 0,
+        Symbol(kSetTOS): undefined,
+        Symbol(kBytesRead): 37989,
+        Symbol(kBytesWritten): 48904
+      },
+      _keepAlive: false,
+      _keepAliveInitialDelayMillis: 0,
+      parsedStatements: {},
+      submittedNamedStatements: {},
+      ssl: false,
+      sslNegotiation: 'postgres',
+      _ending: false,
+      _emitMessage: false,
+      _connecting: true,
+      Symbol(shapeMode): false,
+      Symbol(kCapture): false
+    },
+    _queryQueue: [],
+    _sentQueryQueue: [],
+    pipeline: false,
+    binary: false,
+    processID: 82,
+    secretKey: -1143285870,
+    ssl: false,
+    sslNegotiation: 'postgres',
+    _connectionTimeoutMillis: 0,
+    _connectionCallback: null,
+    saslSession: null,
+    release: [Function (anonymous)],
+    readyForQuery: true,
+    hasExecuted: true,
+    _poolUseCount: 77,
+    Symbol(shapeMode): false,
+    Symbol(kCapture): false
+  }
+}
+
+Node.js v24.22.3

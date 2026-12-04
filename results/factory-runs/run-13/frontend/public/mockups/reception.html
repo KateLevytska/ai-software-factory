@@ -1,0 +1,728 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Бронювання готелю</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <img slot="photo" src="/brand/profile-background.webp" alt="" />
+        <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. Loaded, a receptionist of one hotel: nothing chosen, the cards that still wait for an answer -->
+          <section id="loaded" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · бронювання завантажено, один готель: клієнт і відвідувач у кожному стані, що
+              чекає відповіді або діє
+            </p>
+            <ht-page-head>
+              <h1 slot="title" class="font-heading text-title text-text">
+                Вітаємо, <data value="fullName">Олена Іваненко</data> (<data value="role"
+                  >Рецепціоніст</data
+                >)
+              </h1>
+              <span slot="lead">Бронювання вашого готелю</span>
+            </ht-page-head>
+            <ht-desk-filter></ht-desk-filter>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p role="status" class="min-h-control content-center text-lead text-text">
+                <data value="bookingsCount">14 бронювань</data>
+              </p>
+              <ht-link-button
+                variant="primary"
+                href="/mockups/reception-booking.html#dialog-new-visitor"
+                ><ht-icon name="plus" slot="icon" class="size-4"></ht-icon>Створити</ht-link-button
+              >
+            </div>
+            <ht-booking-grid>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="warning"
+                    ><data value="state">Очікує підтвердження</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">4 гру – 6 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 101</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Олена Іваненко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671234567</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button
+                      variant="primary"
+                      href="/mockups/reception-booking.html#dialog-confirm"
+                      >Підтвердити</ht-link-button
+                    >
+                    <ht-button
+                      variant="secondary"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-label="Інші дії"
+                      ><ht-icon name="ellipsis-h" slot="icon" class="size-4"></ht-icon>Ще</ht-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="warning"
+                    ><data value="state">Очікує підтвердження</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">5 гру – 8 гру</data>
+                  <data slot="nights" value="nights">3 ночі</data>
+                  <data slot="room" value="roomName">Люкс 204</data>
+                  <data slot="guests" value="guests">3 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Відвідувач
+                    <data value="guestName">Марія Шевченко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380501112233</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button
+                      variant="primary"
+                      href="/mockups/reception-booking.html#dialog-confirm"
+                      >Підтвердити</ht-link-button
+                    >
+                    <ht-button
+                      variant="secondary"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-label="Інші дії"
+                      ><ht-icon name="ellipsis-h" slot="icon" class="size-4"></ht-icon>Ще</ht-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="warning"
+                    ><data value="state">Потрібен дзвінок</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">7 гру – 9 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <data slot="room" value="roomName">Комфорт 112</data>
+                  <data slot="guests" value="guests">1 гість</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Андрій Мельник</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380931234567</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button
+                      variant="primary"
+                      href="/mockups/reception-booking.html#dialog-confirm"
+                      >Підтвердити</ht-link-button
+                    >
+                    <ht-link-button
+                      variant="secondary"
+                      href="/mockups/reception-booking.html#change"
+                      >Змінити</ht-link-button
+                    >
+                    <ht-button
+                      variant="secondary"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-label="Інші дії"
+                      ><ht-icon name="ellipsis-h" slot="icon" class="size-4"></ht-icon>Ще</ht-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="warning"
+                    ><data value="state">Потрібен дзвінок</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">8 гру – 12 гру</data>
+                  <data slot="nights" value="nights">4 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 103</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Відвідувач
+                    <data value="guestName">Петро Гнатюк</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380502223344</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button
+                      variant="primary"
+                      href="/mockups/reception-booking.html#dialog-confirm"
+                      >Підтвердити</ht-link-button
+                    >
+                    <ht-link-button
+                      variant="secondary"
+                      href="/mockups/reception-booking.html#change"
+                      >Змінити</ht-link-button
+                    >
+                    <ht-button
+                      variant="secondary"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-label="Інші дії"
+                      ><ht-icon name="ellipsis-h" slot="icon" class="size-4"></ht-icon>Ще</ht-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="success"
+                    ><data value="state">Підтверджено</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">10 гру – 13 гру</data>
+                  <data slot="nights" value="nights">3 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 101</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Ірина Коваль</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671234568</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button
+                      variant="secondary"
+                      href="/mockups/reception-booking.html#change"
+                      >Змінити</ht-link-button
+                    >
+                    <ht-link-button
+                      variant="danger"
+                      href="/mockups/reception-booking.html#dialog-cancel"
+                      >Скасувати</ht-link-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="success"
+                    ><data value="state">Підтверджено</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">12 гру – 15 гру</data>
+                  <data slot="nights" value="nights">3 ночі</data>
+                  <data slot="room" value="roomName">Люкс 204</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Відвідувач
+                    <data value="guestName">Тарас Бойко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380631112200</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button
+                      variant="secondary"
+                      href="/mockups/reception-booking.html#change"
+                      >Змінити</ht-link-button
+                    >
+                    <ht-link-button
+                      variant="danger"
+                      href="/mockups/reception-booking.html#dialog-cancel"
+                      >Скасувати</ht-link-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+            </ht-booking-grid>
+            <ht-pager></ht-pager>
+          </section>
+
+          <!-- 2. The other states of a booking: no action of the front desk -->
+          <section id="inactive" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · картки без дій: проживання триває, завершено, скасовано, відхилено — для
+              клієнта й відвідувача
+            </p>
+            <ht-booking-grid>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="info"
+                    ><data value="state">Триває проживання</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">1 гру – 4 гру</data>
+                  <data slot="nights" value="nights">3 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 102</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Богдан Савчук</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671110011</data>
+                  </li>
+                  <div slot="actions" class="contents"></div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="info"
+                    ><data value="state">Триває проживання</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">2 гру – 5 гру</data>
+                  <data slot="nights" value="nights">3 ночі</data>
+                  <data slot="room" value="roomName">Люкс 201</data>
+                  <data slot="guests" value="guests">1 гість</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Відвідувач
+                    <data value="guestName">Леся Кравчук</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380991234500</data>
+                  </li>
+                  <div slot="actions" class="contents"></div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state"><data value="state">Завершено</data></ht-badge>
+                  <data slot="dates" value="stayRange">20 лис – 23 лис</data>
+                  <data slot="nights" value="nights">3 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 101</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Оксана Гринів</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671119900</data>
+                  </li>
+                  <div slot="actions" class="contents"></div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state"><data value="state">Завершено</data></ht-badge>
+                  <data slot="dates" value="stayRange">25 лис – 28 лис</data>
+                  <data slot="nights" value="nights">3 ночі</data>
+                  <data slot="room" value="roomName">Комфорт 112</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Відвідувач
+                    <data value="guestName">Ярослав Ткач</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380508887766</data>
+                  </li>
+                  <div slot="actions" class="contents"></div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state"><data value="state">Скасовано</data></ht-badge>
+                  <data slot="dates" value="stayRange">14 гру – 16 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 103</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Софія Мороз</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671234000</data>
+                  </li>
+                  <div slot="actions" class="contents"></div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state"><data value="state">Скасовано</data></ht-badge>
+                  <data slot="dates" value="stayRange">16 гру – 19 гру</data>
+                  <data slot="nights" value="nights">3 ночі</data>
+                  <data slot="room" value="roomName">Люкс 204</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Відвідувач
+                    <data value="guestName">Василь Дяченко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380632223311</data>
+                  </li>
+                  <div slot="actions" class="contents"></div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="danger"
+                    ><data value="state">Відхилено</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">18 гру – 20 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <data slot="room" value="roomName">Комфорт 112</data>
+                  <data slot="guests" value="guests">3 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Максим Левченко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671119911</data>
+                  </li>
+                  <div slot="actions" class="contents"></div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="danger"
+                    ><data value="state">Відхилено</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">21 гру – 23 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 101</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Відвідувач
+                    <data value="guestName">Галина Пилипчук</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380509998877</data>
+                  </li>
+                  <div slot="actions" class="contents"></div>
+                </ht-booking-card>
+              </li>
+            </ht-booking-grid>
+          </section>
+
+          <!-- 3. A receptionist of several hotels: the hotel filter and the hotel on each card -->
+          <section id="several" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · рецепціоніст кількох готелів: фільтр за готелем і готель на картці; обрано
+              період
+            </p>
+            <ht-page-head>
+              <h2 slot="title" class="font-heading text-title text-text">
+                Вітаємо, <data value="fullName">Олена Іваненко</data> (<data value="role"
+                  >Рецепціоніст</data
+                >)
+              </h2>
+              <span slot="lead">Бронювання ваших готелів</span>
+            </ht-page-head>
+            <ht-desk-filter>
+              <div slot="hotel" class="min-w-0 lg:flex-1 lg:basis-40">
+                <ht-select-field><span slot="label">Готель</span></ht-select-field>
+              </div>
+            </ht-desk-filter>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p role="status" class="min-h-control content-center text-lead text-text">
+                <data value="bookingsCount">3 бронювання</data> на
+                <data value="periodRange">10 гру – 13 гру</data>
+              </p>
+              <ht-link-button
+                variant="primary"
+                href="/mockups/reception-booking.html#dialog-new-hotel"
+                ><ht-icon name="plus" slot="icon" class="size-4"></ht-icon>Створити</ht-link-button
+              >
+            </div>
+            <ht-booking-grid>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="warning"
+                    ><data value="state">Очікує підтвердження</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">10 гру – 13 гру</data>
+                  <data slot="nights" value="nights">3 ночі</data>
+                  <li slot="hotel" class="flex items-center gap-2">
+                    <ht-icon name="map-marker" class="size-4"></ht-icon
+                    ><data value="hotelName">Forest Lodge</data>
+                  </li>
+                  <data slot="room" value="roomName">Стандарт 101</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Олена Іваненко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671234567</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button
+                      variant="primary"
+                      href="/mockups/reception-booking.html#dialog-confirm"
+                      >Підтвердити</ht-link-button
+                    >
+                    <ht-button
+                      variant="secondary"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-label="Інші дії"
+                      ><ht-icon name="ellipsis-h" slot="icon" class="size-4"></ht-icon>Ще</ht-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="success"
+                    ><data value="state">Підтверджено</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">10 гру – 12 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <li slot="hotel" class="flex items-center gap-2">
+                    <ht-icon name="map-marker" class="size-4"></ht-icon
+                    ><data value="hotelName">City Garden</data>
+                  </li>
+                  <data slot="room" value="roomName">Комфорт 12</data>
+                  <data slot="guests" value="guests">1 гість</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Відвідувач
+                    <data value="guestName">Марія Шевченко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380501112233</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button
+                      variant="secondary"
+                      href="/mockups/reception-booking.html#change"
+                      >Змінити</ht-link-button
+                    >
+                    <ht-link-button
+                      variant="danger"
+                      href="/mockups/reception-booking.html#dialog-cancel"
+                      >Скасувати</ht-link-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="warning"
+                    ><data value="state">Потрібен дзвінок</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">11 гру – 13 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <li slot="hotel" class="flex items-center gap-2">
+                    <ht-icon name="map-marker" class="size-4"></ht-icon
+                    ><data value="hotelName">Black Sea Pearl</data>
+                  </li>
+                  <data slot="room" value="roomName">Люкс 7</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Андрій Мельник</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380931234567</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button
+                      variant="primary"
+                      href="/mockups/reception-booking.html#dialog-confirm"
+                      >Підтвердити</ht-link-button
+                    >
+                    <ht-link-button
+                      variant="secondary"
+                      href="/mockups/reception-booking.html#change"
+                      >Змінити</ht-link-button
+                    >
+                    <ht-button
+                      variant="secondary"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-label="Інші дії"
+                      ><ht-icon name="ellipsis-h" slot="icon" class="size-4"></ht-icon>Ще</ht-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+            </ht-booking-grid>
+          </section>
+
+          <!-- 4. The menu «Ще» of a card, open -->
+          <section id="menu" class="flex flex-col gap-6 pb-40">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · меню «Ще» відкрито на картці бронювання, що чекає відповіді
+            </p>
+            <ht-booking-grid>
+              <li class="relative">
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="warning"
+                    ><data value="state">Очікує підтвердження</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">4 гру – 6 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 101</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Олена Іваненко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671234567</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button
+                      variant="primary"
+                      href="/mockups/reception-booking.html#dialog-confirm"
+                      >Підтвердити</ht-link-button
+                    >
+                    <ht-button
+                      variant="secondary"
+                      aria-haspopup="menu"
+                      aria-expanded="true"
+                      aria-label="Інші дії"
+                      ><ht-icon name="ellipsis-h" slot="icon" class="size-4"></ht-icon>Ще</ht-button
+                    >
+                  </div>
+                </ht-booking-card>
+                <ht-menu class="absolute top-[calc(100%-1rem)] right-4 z-10"></ht-menu>
+              </li>
+            </ht-booking-grid>
+          </section>
+
+          <!-- 5. The filter's calendar open -->
+          <section id="calendar" class="flex min-h-[28rem] flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · фільтр: відкрито календар періоду (до вибору періоду показано всі бронювання; у
+              прототипі поле не показує порожнє значення)
+            </p>
+            <ht-desk-filter>
+              <ht-date-range-field slot="dates" variant="open"></ht-date-range-field>
+            </ht-desk-filter>
+          </section>
+
+          <!-- 6. A booking opened from a notification -->
+          <section id="opened" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · бронювання відкрито зі сповіщення: список показує саме його
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p role="status" class="min-h-control content-center text-lead text-text">
+                Бронювання зі сповіщення
+              </p>
+              <ht-link-button variant="secondary" href="/mockups/reception.html#loaded"
+                >Усі</ht-link-button
+              >
+            </div>
+            <ht-booking-grid>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="warning"
+                    ><data value="state">Очікує підтвердження</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">4 гру – 6 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 101</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Олена Іваненко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671234567</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button
+                      variant="primary"
+                      href="/mockups/reception-booking.html#dialog-confirm"
+                      >Підтвердити</ht-link-button
+                    >
+                    <ht-button
+                      variant="secondary"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-label="Інші дії"
+                      ><ht-icon name="ellipsis-h" slot="icon" class="size-4"></ht-icon>Ще</ht-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+            </ht-booking-grid>
+          </section>
+
+          <!-- 7. Empty -->
+          <section id="empty" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · жодного бронювання не знайдено
+            </p>
+            <ht-desk-filter></ht-desk-filter>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p role="status" class="min-h-control content-center text-lead text-text">
+                <data value="bookingsCount">0 бронювань</data>
+              </p>
+              <ht-link-button
+                variant="primary"
+                href="/mockups/reception-booking.html#dialog-new-visitor"
+                ><ht-icon name="plus" slot="icon" class="size-4"></ht-icon>Створити</ht-link-button
+              >
+            </div>
+            <ht-empty-state>
+              <span slot="title">Бронювань не знайдено</span>
+              Змініть період, номер, стан або ім'я гостя — і спробуйте ще раз.
+              <ht-link-button
+                slot="action"
+                variant="secondary"
+                href="/mockups/reception.html#loaded"
+                >Скинути</ht-link-button
+              >
+            </ht-empty-state>
+          </section>
+
+          <!-- 8. Loading -->
+          <section id="loading" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · завантаження: «Знайти» зайнято, замість карток — скелети
+            </p>
+            <ht-desk-filter>
+              <ht-button
+                slot="action"
+                variant="secondary"
+                aria-busy="true"
+                disabled
+                class="w-full lg:w-auto"
+                ><ht-icon name="search" slot="icon" class="size-4"></ht-icon>Знайти</ht-button
+              >
+            </ht-desk-filter>
+            <ht-booking-grid aria-busy="true">
+              <li><ht-skeleton-card variant="desk"></ht-skeleton-card></li>
+              <li><ht-skeleton-card variant="desk"></ht-skeleton-card></li>
+              <li><ht-skeleton-card variant="desk"></ht-skeleton-card></li>
+            </ht-booking-grid>
+          </section>
+
+          <!-- 9. A failed request -->
+          <section id="error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · запит не виконано: повідомлення й «Повторити»
+            </p>
+            <ht-desk-filter></ht-desk-filter>
+            <ht-error-state>
+              <span slot="title">Не вдалося завантажити бронювання</span>
+              Перевірте з'єднання й повторіть спробу.
+            </ht-error-state>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

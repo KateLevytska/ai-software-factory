@@ -1,0 +1,156 @@
+<section
+  class="flex flex-col gap-4 rounded-lg border border-border bg-canvas p-4"
+  data-lab-launcher
+>
+  <h2 class="text-lead font-medium">{{ text.heading }}</h2>
+  <div class="grid grid-cols-1 items-end gap-4 md:grid-cols-3">
+    <label class="flex flex-col gap-1 text-body-sm" for="lab-agent">
+      <span class="font-medium">{{ text.agent }}</span>
+      <select
+        #agentSelect
+        id="lab-agent"
+        class="rounded-md border border-border bg-canvas p-2"
+        (change)="chooseRole(agentSelect.value)"
+      >
+        @for (option of agentOptions(); track option.role) {
+          <option [value]="option.role" [selected]="option.role === role() && !fullstack()">
+            {{ option.label }}
+          </option>
+        }
+        @if (fullstackAvailable()) {
+          <option [value]="fullstackOption" [selected]="fullstack()">{{ text.fullstack }}</option>
+        }
+      </select>
+    </label>
+    <label class="flex flex-col gap-1 text-body-sm" for="lab-model">
+      <span class="font-medium">{{ text.model }}</span>
+      <select
+        #modelSelect
+        id="lab-model"
+        class="rounded-md border border-border bg-canvas p-2"
+        (change)="model.set(modelSelect.value)"
+      >
+        <option value="" [selected]="model() === ''">{{ text.modelDefault }}</option>
+        @for (option of modelOptions(); track option) {
+          <option [value]="option" [selected]="option === model()">{{ option }}</option>
+        }
+      </select>
+    </label>
+    <label class="flex flex-col gap-1 text-body-sm" for="lab-effort">
+      <span class="font-medium">{{ text.effort }}</span>
+      <select
+        #effortSelect
+        id="lab-effort"
+        class="rounded-md border border-border bg-canvas p-2"
+        [attr.title]="text.effortHint"
+        [disabled]="isReviewer()"
+        (change)="chooseEffort(effortSelect.value)"
+      >
+        <option value="" [selected]="effort() === null">{{ text.effortAuto }}</option>
+        @for (level of efforts; track level) {
+          <option [value]="level" [selected]="level === effort()">{{ level }}</option>
+        }
+      </select>
+    </label>
+  </div>
+  <div
+    class="flex flex-wrap items-center gap-4 text-body-sm"
+    [class.hidden]="isReviewer()"
+    data-lab-plan
+  >
+    <span class="font-medium">{{ text.plan }}</span>
+    <label class="flex items-center gap-2" [attr.title]="text.planReviewHint">
+      <input
+        #reviewBox
+        type="checkbox"
+        [checked]="withReview()"
+        (change)="withReview.set(reviewBox.checked)"
+      />
+      {{ text.planReview }}
+    </label>
+    <label class="flex items-center gap-2" [attr.title]="text.planQaHint">
+      <input #qaBox type="checkbox" [checked]="withQa()" (change)="withQa.set(qaBox.checked)" />
+      {{ text.planQa }}
+    </label>
+    <span class="text-text-secondary">{{ fullstack() ? text.fullstackHint : text.planHint }}</span>
+  </div>
+  @if (fullstack()) {
+    <label class="flex flex-col gap-1 text-body-sm md:max-w-md" for="lab-frontend-kind">
+      <span class="font-medium">{{ text.frontendKind }}</span>
+      <select
+        #kindSelect
+        id="lab-frontend-kind"
+        class="rounded-md border border-border bg-canvas p-2"
+        (change)="frontendKind.set(kindSelect.value)"
+      >
+        @for (kind of frontendKinds(); track kind) {
+          <option [value]="kind" [selected]="kind === (frontendKind() || frontendKinds()[0])">{{ kind }}</option>
+        }
+      </select>
+    </label>
+  }
+  <div class="grid grid-cols-1 items-end gap-4 md:grid-cols-[1fr_auto]">
+    <label class="flex flex-col gap-1 text-body-sm" for="lab-task">
+      <span class="font-medium">{{ text.task }}</span>
+      <select
+        #taskSelect
+        id="lab-task"
+        class="rounded-md border border-border bg-canvas p-2"
+        [disabled]="fullstack()"
+        (change)="taskId.set(taskSelect.value)"
+      >
+        @for (option of taskOptions(); track option.id) {
+          <option [value]="option.id" [selected]="option.id === taskId()">
+            {{ option.label }}
+          </option>
+        }
+        <option
+          [value]="newTaskOption"
+          [selected]="writing()"
+          [disabled]="isReviewer()"
+          [hidden]="isReviewer()"
+        >
+          {{ text.newTask }}
+        </option>
+      </select>
+    </label>
+    <p-button
+      type="button"
+      [label]="text.run"
+      [disabled]="writing() || !taskId()"
+      (onClick)="run()"
+    />
+  </div>
+  <p class="text-body-sm text-text-secondary" [class.hidden]="!isReviewer()">
+    {{ text.reviewerHint }}
+  </p>
+  <p class="text-body-sm text-text-secondary" [class.hidden]="taskOptions().length || isReviewer()">
+    {{ text.noTasks }}
+  </p>
+  @if (writing()) {
+    <label class="flex flex-col gap-1 text-body-sm md:max-w-md" for="lab-base">
+      <span class="font-medium">{{ text.base }}</span>
+      <select
+        #baseSelect
+        id="lab-base"
+        class="rounded-md border border-border bg-canvas p-2"
+        (change)="base.set(baseSelect.value)"
+      >
+        @for (option of baseOptions(); track option.value) {
+          <option [value]="option.value" [selected]="option.value === base()">
+            {{ option.label }}
+          </option>
+        }
+      </select>
+      <span class="text-text-secondary">{{ text.baseHint }}</span>
+    </label>
+    <fc-new-task-form
+      [roles]="formRoles()"
+      [heading]="formHeading()"
+      [intro]="text.newTaskIntro"
+      [submitLabel]="text.createAndRun"
+      (created)="createAndRun($event)"
+      (cancelled)="taskId.set(taskOptions()[0]?.id ?? '')"
+    />
+  }
+</section>

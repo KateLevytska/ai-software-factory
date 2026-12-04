@@ -1,0 +1,15 @@
+{
+  "description": "The top of a search page on a brand photo (pattern resource-catalog): the page's lead and heading — the lead above from md, below on phones — and a search panel whose fields share one row with the search button from lg, in a white card on phones; each field a frame with its icon, a small label and its control.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "<__prefix__-page-intro [heading]=\"text.heading\" [lead]=\"text.lead\" /> at the top of the photo backdrop",
+    "Lay out the search form: <form (submit)=\"…\"><__prefix__-search-panel> one <__prefix__-search-field [label]=\"…\" [fieldId]=\"…\"> per field (its icon marked fieldIcon, a borderless PrimeNG control with that id), the stay's <__prefix__-date-range-field>, the submit button marked searchAction </__prefix__-search-panel></form>"
+  ]
+}

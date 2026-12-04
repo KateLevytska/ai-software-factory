@@ -1,0 +1,13 @@
+<label [class]="parts.label" [for]="inputId">
+  <p-checkbox
+    [inputId]="inputId"
+    [unstyled]="true"
+    [binary]="true"
+    [formField]="innerForm"
+    [pt]="pt"
+    (onBlur)="touch.emit()"
+  >
+    <ng-template #icon><ht-icon name="check" class="size-4" /></ng-template>
+  </p-checkbox>
+  <ng-content />
+</label>

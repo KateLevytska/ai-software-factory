@@ -1,0 +1,42 @@
+<ht-gallery-section tag="ht-card">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+    <ht-gallery-cell [name]="defaultVariant">
+      <ht-card
+        ><p class="text-body">{{ text.cardContent }}</p></ht-card
+      >
+    </ht-gallery-cell>
+    <ht-gallery-cell [name]="glass">
+      <ht-photo-backdrop>
+        <div class="p-4">
+          <ht-card [variant]="glass"
+            ><p class="text-body">{{ text.cardContent }}</p></ht-card
+          >
+        </div>
+      </ht-photo-backdrop>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-score">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+    @for (variant of scoreVariants; track variant) {
+      <ht-gallery-cell [name]="variant">
+        <ht-score [variant]="variant">
+          <span slot="value">{{ text.score }}</span>
+          <span slot="word">{{ text.scoreWord }}</span>
+          <span slot="count">{{ text.reviews }}</span>
+        </ht-score>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-amenity-list">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+    @for (variant of amenityVariants; track variant) {
+      <ht-gallery-cell [name]="variant">
+        <ht-amenity-list [variant]="variant" [amenities]="amenities" [features]="roomFeatures" />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>

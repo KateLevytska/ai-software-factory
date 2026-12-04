@@ -1,0 +1,20 @@
+{
+  "description": "The bell of a signed-in user's notifications in the header: the unread count as a badge, a list that opens under it — newest first, the type in words, the item, the time, an unread mark —, a one-word mark-all-read («Прочитано»), More and the empty state; presentational, the shell's notifications service feeds it.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "Project it into the header for a signed-in user, in core/layout/shell-layout/shell-layout.html: <__prefix__-app-header …> @if (user()) { <__prefix__-notification-bell headerActions [unreadCount]=\"…\" [items]=\"…\" [hasMore]=\"…\" [texts]=\"text.notifications\" (opened)=\"…\" (selected)=\"…\" (readAll)=\"…\" (moreRequested)=\"…\" /> } </__prefix__-app-header>",
+    "A notifications service (tpl-feature-service) reads the unread count on every navigation and every 60 seconds and the list when the bell opens; it maps each notification's type to its words once (text constants, never compared as a string in a template)",
+    "Add the icon bell to the brand's icon set when it is missing"
+  ],
+  "keepExisting": [
+    "shared/ui/icon/icon.ts",
+    "shared/ui/icon/icon.spec.ts"
+  ]
+}

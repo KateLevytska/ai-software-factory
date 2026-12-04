@@ -1,0 +1,54 @@
+<h2 class="font-medium">{{ text.title }}</h2>
+<p class="text-body-sm text-text-tertiary">{{ text.hint }}</p>
+<ul class="flex flex-col gap-3">
+  @for (bug of rows(); track bug.id) {
+    <li
+      class="flex flex-col gap-2 rounded-md border border-border p-3 text-body-sm"
+      [class.opacity-70]="!bug.isOpen"
+      [attr.data-bug]="bug.id"
+      [attr.data-status]="bug.status"
+    >
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <p class="flex flex-wrap items-center gap-2">
+          <span
+            class="rounded-full px-2.5 py-0.5"
+            [class.bg-error-soft]="bug.isOpen"
+            [class.bg-canvas-muted]="!bug.isOpen"
+            >{{ bug.statusLabel }}</span
+          >
+          <span class="font-medium">{{ bug.title }}</span>
+          <span [class.hidden]="!bug.acId">{{ bug.acId }}</span>
+          <span class="font-medium" [class.hidden]="!bug.ruleId"
+            ><fc-doc-link [id]="bug.ruleId ?? ''"
+          /></span>
+        </p>
+        <p-button
+          type="button"
+          severity="secondary"
+          size="small"
+          [class.hidden]="!bug.isOpen"
+          [label]="text.skip"
+          (onClick)="skipped.emit(bug.id)"
+        />
+      </div>
+      <p class="text-text-tertiary">{{ text.test }}: {{ bug.test }}</p>
+      <div [class.hidden]="!bug.steps.length">
+        <p class="font-medium">{{ text.steps }}</p>
+        <ol class="list-decimal pl-5">
+          @for (step of bug.steps; track $index) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+      </div>
+      <p>
+        <span class="font-medium">{{ text.expected }}:</span> {{ bug.expected }}
+      </p>
+      <p>
+        <span class="font-medium">{{ text.actual }}:</span> {{ bug.actual }}
+      </p>
+      <p class="text-text-tertiary">{{ text.reportedIn }}: {{ bug.reportedIn }}</p>
+    </li>
+  } @empty {
+    <li class="text-body-sm text-text-secondary">{{ text.empty }}</li>
+  }
+</ul>

@@ -1,0 +1,55 @@
+<ht-auth-layout [eyebrow]="text.eyebrow" [heading]="text.title">
+  <form class="flex flex-col gap-4" novalidate (submit)="$event.preventDefault(); register()">
+    <div class="grid gap-4 md:grid-cols-2 md:items-start">
+      <ht-text-field
+        [formField]="registerForm.firstName"
+        [label]="text.firstName"
+        [hint]="text.firstNameHint"
+        autocomplete="given-name"
+      />
+      <ht-text-field
+        [formField]="registerForm.lastName"
+        [label]="text.lastName"
+        [hint]="text.lastNameHint"
+        autocomplete="family-name"
+      />
+    </div>
+    <ht-text-field
+      [formField]="registerForm.email"
+      [type]="fieldType.Email"
+      [label]="text.email"
+      [hint]="emailHint"
+      autocomplete="email"
+    />
+    <ht-password-field
+      [formField]="registerForm.password"
+      [label]="text.password"
+      [showRequirements]="true"
+      [showStrength]="true"
+      autocomplete="new-password"
+    />
+    <ht-password-field
+      [formField]="registerForm.confirmPassword"
+      [label]="text.confirmPassword"
+      [showMatch]="true"
+      autocomplete="new-password"
+    />
+    <ht-form-alert [request]="request" />
+    <p-button
+      type="submit"
+      [label]="text.submit"
+      [loading]="request.busy()"
+      [disabled]="registerForm().invalid() || request.busy()"
+      styleClass="w-full"
+    />
+  </form>
+  <p>
+    {{ text.haveAccount }}
+    <a
+      class="font-medium underline"
+      [routerLink]="['/', route.Login]"
+      [queryParams]="{ returnUrl: returnUrl() }"
+      >{{ text.signIn }}</a
+    >
+  </p>
+</ht-auth-layout>

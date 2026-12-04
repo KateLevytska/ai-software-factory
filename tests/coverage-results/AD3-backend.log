@@ -1,0 +1,51 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/Users/Kateryna/experiment-runs-03/ad-1/product/backend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m test/features/bookings/booking.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 4973[2mms[22m[39m
+     [33m[2m✓[22m[39m B-06 AC-1: a booking waits for the hotel and is in My bookings @BKG-LC-001 [33m 482[2mms[22m[39m
+     [33m[2m✓[22m[39m B-06 AC-2: an overlapping stay is refused, a touching one is taken @BKG-INV-001 [33m 304[2mms[22m[39m
+     [33m[2m✓[22m[39m B-06 AC-2: two bookings of the same free stay at once: exactly one is taken @BKG-INV-001 [33m 1296[2mms[22m[39m
+ [32m✓[39m test/features/catalog/hotels-list.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1967[2mms[22m[39m
+     [33m[2m✓[22m[39m B-03 AC-1: only hotels that can be booked are listed, each from its cheapest room @BKG-RES-002 [33m 333[2mms[22m[39m
+ [32m✓[39m test/features/account/sign-in.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 2005[2mms[22m[39m
+ [32m✓[39m test/features/staff/staff.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1766[2mms[22m[39m
+     [33m[2m✓[22m[39m B-11 AC-1: an admin invites a receptionist of a hotel; the code sets the password @BKG-STAFF-001 [33m 328[2mms[22m[39m
+ [32m✓[39m test/features/admin-hotels/admin-hotels.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1944[2mms[22m[39m
+     [33m[2m✓[22m[39m B-10 AC-1: a hotel saves its zone, map link, receptionists and photos in order @BKG-RES-003 [33m 369[2mms[22m[39m
+ [32m✓[39m test/features/bookings/review.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 2001[2mms[22m[39m
+     [33m[2m✓[22m[39m B-07 AC-1: a stay is reviewed only once it is completed @BKG-REV-001 [33m 391[2mms[22m[39m
+ [32m✓[39m test/features/catalog/hotel-page.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1601[2mms[22m[39m
+     [33m[2m✓[22m[39m B-04 AC-1: hotels are ranked by their bookings of the last 30 days, cancelled ones not counted @BKG-HOME-001 [33m 384[2mms[22m[39m
+ [32m✓[39m test/features/desk/desk.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2266[2mms[22m[39m
+     [33m[2m✓[22m[39m B-08 AC-1: a receptionist sees every booking of their hotel only, nearest check-in first @BKG-DESK-001 [33m 508[2mms[22m[39m
+     [33m[2m✓[22m[39m B-08 AC-1: the filter keeps the stays overlapping a period, a room, states and a guest @BKG-DESK-001 [33m 331[2mms[22m[39m
+     [33m[2m✓[22m[39m B-08 AC-3: the desk's change keeps the state and the hotel @BKG-DESK-001 @BKG-LC-002 [33m 444[2mms[22m[39m
+     [33m[2m✓[22m[39m B-08 AC-4: a booking for a visitor or a customer by e-mail starts confirmed @BKG-DESK-001 @BKG-AUTH-001 [33m 301[2mms[22m[39m
+     [33m[2m✓[22m[39m B-08 AC-4: the desk cannot book at a hotel that is not theirs @BKG-DESK-001 [33m 380[2mms[22m[39m
+ [32m✓[39m test/features/account/profile.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 900[2mms[22m[39m
+ [32m✓[39m test/features/notifications/notifications.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1366[2mms[22m[39m
+     [33m[2m✓[22m[39m B-09 AC-1: the customer's booking notifies the hotel's receptionists, never the customer @BKG-NTF-001 @BKG-EVT-001 [33m 679[2mms[22m[39m
+ [32m✓[39m test/features/reports/reports.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 970[2mms[22m[39m
+     [33m[2m✓[22m[39m B-12 AC-1: a receptionist's confirmations, rejections, calls and bookings for guests in the period @BKG-RPT-001 [33m 471[2mms[22m[39m
+ [32m✓[39m test/features/uploads/uploads.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 540[2mms[22m[39m
+ [32m✓[39m test/features/test-support/test-support.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 689[2mms[22m[39m
+     [33m[2m✓[22m[39m B-14 AC-1: the cleanup removes the hotels and users it names with their bookings [33m 435[2mms[22m[39m
+ [32m✓[39m test/core/outbox.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 477[2mms[22m[39m
+     [33m[2m✓[22m[39m B-09 AC-5: a consumer that fails leaves the event for the next round and the booking untouched @BKG-EVT-001 [33m 425[2mms[22m[39m
+ [32m✓[39m test/core/building-blocks.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m test/core/security-config.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m121 passed[39m[22m[90m (121)[39m
+[2m   Start at [22m 20:02:29
+[2m   Duration [22m 27.44s[2m (transform 181ms, setup 0ms, import 2.00s, tests 23.52s, environment 1ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+
+=============================== Coverage summary ===============================
+Statements   : 96.41% ( 1668/1730 )
+Branches     : 84.52% ( 568/672 )
+Functions    : 97.66% ( 544/557 )
+Lines        : 98.22% ( 1548/1576 )
+================================================================================

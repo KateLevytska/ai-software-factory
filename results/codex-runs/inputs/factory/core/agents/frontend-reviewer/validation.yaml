@@ -1,0 +1,27 @@
+# Gates of the frontend reviewer's own output. A review that does not pass them can
+# neither accept nor reject work: the reviewed task becomes BLOCKED.
+version: 0.1.0
+role: frontend-reviewer
+
+# Read-only role: no file may change.
+scope:
+  roots: []
+
+gates:
+  - id: output-contract
+    kind: schema
+    description: Agent result is valid against io-contract.json#/output
+    blocking: true
+
+  - id: review-evidence
+    kind: consistency
+    description: checked lists any subset of the AC (the reviewer reads code, QA verifies behaviour); every finding cites a changed file and an existing convention or domain rule; the verdict follows the severities
+    blocking: true
+
+  - id: scope
+    kind: diff
+    description: The reviewer changes no file
+    blocking: true
+
+onFailure:
+  maxAutoRework: 0

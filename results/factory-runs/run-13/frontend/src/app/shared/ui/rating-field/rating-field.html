@@ -1,0 +1,35 @@
+<div [class]="parts.root">
+  <div
+    role="radiogroup"
+    [class]="parts.group"
+    [attr.aria-label]="label()"
+    [attr.aria-invalid]="isInvalid() ? 'true' : null"
+    [attr.aria-describedby]="hint() || isInvalid() ? ids.hint : null"
+  >
+    @for (rating of stars(); track rating) {
+      <button
+        #star
+        type="button"
+        role="radio"
+        [class]="parts.star"
+        [class.text-text]="rating <= (value() ?? 0)"
+        [class.text-text-secondary]="rating > (value() ?? 0)"
+        [attr.aria-checked]="rating === value()"
+        [attr.aria-label]="text.star(rating, top())"
+        [attr.tabindex]="rating === tabStop() ? 0 : -1"
+        [disabled]="disabled()"
+        (click)="choose(rating)"
+        (keydown)="onKeydown($event)"
+        (blur)="touch.emit()"
+      >
+        <ht-icon [name]="rating <= (value() ?? 0) ? 'star-fill' : 'star'" [class]="parts.icon" />
+      </button>
+    }
+    @if (value() !== null) {
+      <span [class]="parts.score">{{ value() }}/{{ top() }}</span>
+    }
+  </div>
+  <p [class]="parts.hint" [id]="ids.hint" [attr.role]="isInvalid() ? 'alert' : null">
+    {{ errorText() ?? hint() }}
+  </p>
+</div>

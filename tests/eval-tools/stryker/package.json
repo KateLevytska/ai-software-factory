@@ -1,0 +1,2 @@
+{ "name": "eval-stryker", "private": true, "type": "module",
+  "dependencies": { "@stryker-mutator/core": "10.1.1", "@stryker-mutator/vitest-runner": "10.1.1", "vitest": "^4.0.8", "typescript": "^5.9.0" } }

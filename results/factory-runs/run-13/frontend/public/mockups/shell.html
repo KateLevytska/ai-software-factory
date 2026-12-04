@@ -1,0 +1,219 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Шапка й меню</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <main class="flex flex-col gap-12 pb-16">
+      <h1 data-showcase class="px-4 pt-8 font-heading text-title text-text">
+        Шапка й меню кожної ролі
+      </h1>
+
+      <!-- 1. A visitor: the menu of everyone and «Увійти» -->
+      <section id="visitor" aria-label="Шапка відвідувача" class="flex flex-col gap-3">
+        <p data-showcase class="px-4 text-body-sm font-semibold text-text-secondary">
+          Відвідувач · без сповіщень
+        </p>
+        <div class="relative [&>header]:static">
+          <ht-header>
+            <ht-nav-link slot="nav" href="/mockups/home.html" aria-current="page"
+              >Головна</ht-nav-link
+            >
+            <ht-nav-link slot="nav" href="#">Готелі</ht-nav-link>
+          </ht-header>
+        </div>
+      </section>
+
+      <!-- 2. A customer: the menu of everyone, the bell and the user icon -->
+      <section id="customer" aria-label="Шапка клієнта" class="flex flex-col gap-3">
+        <p data-showcase class="px-4 text-body-sm font-semibold text-text-secondary">
+          Клієнт · дзвінок зі сповіщеннями
+        </p>
+        <div class="relative [&>header]:static">
+          <ht-header>
+            <ht-nav-link slot="nav" href="/mockups/home.html" aria-current="page"
+              >Головна</ht-nav-link
+            >
+            <ht-nav-link slot="nav" href="#">Готелі</ht-nav-link>
+            <div slot="actions" class="flex items-center gap-2">
+              <ht-notification-bell></ht-notification-bell>
+              <div class="max-nav:hidden"><ht-user-menu></ht-user-menu></div>
+            </div>
+          </ht-header>
+        </div>
+      </section>
+
+      <!-- 3. A receptionist: the front desk's page, the bell and the user icon -->
+      <section id="receptionist" aria-label="Шапка рецепціоніста" class="flex flex-col gap-3">
+        <p data-showcase class="px-4 text-body-sm font-semibold text-text-secondary">
+          Рецепціоніст · сторінка бронювань готелю, дзвінок зі сповіщеннями
+        </p>
+        <div class="relative [&>header]:static">
+          <ht-header>
+            <ht-nav-link slot="nav" href="/mockups/home.html">Головна</ht-nav-link>
+            <ht-nav-link slot="nav" href="#">Готелі</ht-nav-link>
+            <ht-nav-link slot="nav" href="#" aria-current="page">Бронювання</ht-nav-link>
+            <div slot="actions" class="flex items-center gap-2">
+              <ht-notification-bell>
+                <span slot="count" class="sr-only">Сповіщення, непрочитаних:</span>
+                <ht-badge slot="count" variant="count" class="absolute -top-0.5 -right-0.5"
+                  ><data value="unreadCount">12</data></ht-badge
+                >
+              </ht-notification-bell>
+              <div class="max-nav:hidden"><ht-user-menu></ht-user-menu></div>
+            </div>
+          </ht-header>
+        </div>
+      </section>
+
+      <!-- 4. An admin: the pages of the admin, no bookings and no bell (the admin is never notified) -->
+      <section id="admin" aria-label="Шапка адміністратора" class="flex flex-col gap-3">
+        <p data-showcase class="px-4 text-body-sm font-semibold text-text-secondary">
+          Адміністратор · без бронювань і без дзвінка
+        </p>
+        <div class="relative [&>header]:static">
+          <ht-header>
+            <ht-nav-link slot="nav" href="/mockups/home.html">Головна</ht-nav-link>
+            <ht-nav-link slot="nav" href="#">Готелі</ht-nav-link>
+            <ht-nav-link slot="nav" href="#" aria-current="page">Готелі й номери</ht-nav-link>
+            <ht-nav-link slot="nav" href="#">Співробітники</ht-nav-link>
+            <ht-nav-link slot="nav" href="#">Звіти</ht-nav-link>
+            <div slot="actions" class="flex items-center gap-2">
+              <div class="max-nav:hidden"><ht-user-menu></ht-user-menu></div>
+            </div>
+          </ht-header>
+        </div>
+      </section>
+
+      <!-- 5. The user icon's menu, open (from 992 px; below it the same content is in the menu button's panel) -->
+      <section id="user-menu" aria-label="Меню користувача" class="flex flex-col gap-3">
+        <p data-showcase class="px-4 text-body-sm font-semibold text-text-secondary">
+          Меню користувача відкрите (від 992 px; на вужчих екранах воно в меню)
+        </p>
+        <div class="relative min-h-60 [&>header]:static">
+          <ht-header>
+            <ht-nav-link slot="nav" href="/mockups/home.html" aria-current="page"
+              >Головна</ht-nav-link
+            >
+            <ht-nav-link slot="nav" href="#">Готелі</ht-nav-link>
+            <div slot="actions" class="flex items-center gap-2">
+              <ht-notification-bell></ht-notification-bell>
+              <div class="max-nav:hidden">
+                <ht-user-menu aria-expanded="true"></ht-user-menu>
+              </div>
+            </div>
+          </ht-header>
+          <div class="absolute top-[4.25rem] right-4 z-50 max-nav:hidden">
+            <ht-user-menu-panel></ht-user-menu-panel>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. The bell's list, open under the header -->
+      <section id="bell-open" aria-label="Сповіщення в шапці" class="flex flex-col gap-3">
+        <p data-showcase class="px-4 text-body-sm font-semibold text-text-secondary">
+          Дзвінок відкрито: на телефоні список на всю ширину
+        </p>
+        <div class="relative min-h-96 [&>header]:static">
+          <ht-header>
+            <ht-nav-link slot="nav" href="/mockups/home.html" aria-current="page"
+              >Головна</ht-nav-link
+            >
+            <ht-nav-link slot="nav" href="#">Готелі</ht-nav-link>
+            <div slot="actions" class="flex items-center gap-2">
+              <ht-notification-bell aria-expanded="true"></ht-notification-bell>
+              <div class="max-nav:hidden"><ht-user-menu></ht-user-menu></div>
+            </div>
+          </ht-header>
+          <div class="absolute top-[4.25rem] z-50 max-sm:inset-x-4 sm:right-[4.25rem]">
+            <ht-notification-panel class="max-sm:w-full">
+              <ul slot="body">
+                <ht-notification-item variant="unread">
+                  <span slot="title">Бронювання підтверджено</span>
+                  <data value="hotelName">Forest Lodge</data> ·
+                  <data value="stayRange">10 гру – 13 гру</data>
+                  <data slot="time" value="timeAgo">5 хв тому</data>
+                </ht-notification-item>
+                <ht-notification-item>
+                  <span slot="title">Бронювання змінено рецепцією</span>
+                  <data value="hotelName">City Garden</data> ·
+                  <data value="stayRange">2 січ – 5 січ</data>
+                  <data slot="time" value="timeAgo">вчора</data>
+                </ht-notification-item>
+              </ul>
+            </ht-notification-panel>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Up to 768 px: the menu button opens a full-screen menu (a visitor's) -->
+      <section id="menu-full-screen" aria-label="Повноекранне меню" class="flex flex-col gap-3">
+        <p data-showcase class="px-4 text-body-sm font-semibold text-text-secondary">
+          До 768 px · меню на весь екран · відвідувач
+        </p>
+        <div class="max-w-sm px-4">
+          <ht-mobile-menu>
+            <a href="/mockups/home.html" aria-current="page">Головна</a>
+            <a href="#">Готелі</a>
+            <ht-link-button
+              slot="actions"
+              variant="primary"
+              href="/mockups/login.html"
+              class="w-full"
+              >Увійти</ht-link-button
+            >
+          </ht-mobile-menu>
+        </div>
+      </section>
+
+      <!-- 8. The same for a customer: the user menu's content moves into the menu -->
+      <section
+        id="menu-full-screen-customer"
+        aria-label="Повноекранне меню клієнта"
+        class="flex flex-col gap-3"
+      >
+        <p data-showcase class="px-4 text-body-sm font-semibold text-text-secondary">
+          До 768 px · меню на весь екран · клієнт (дзвінок лишається в шапці)
+        </p>
+        <div class="max-w-sm px-4">
+          <ht-mobile-menu>
+            <a href="/mockups/home.html" aria-current="page">Головна</a>
+            <a href="#">Готелі</a>
+            <ht-user-menu-panel slot="actions" variant="inline"></ht-user-menu-panel>
+          </ht-mobile-menu>
+        </div>
+      </section>
+
+      <!-- 9. From 769 to 991 px: a panel of half the width slides in from the right over a dimming mask (an admin's) -->
+      <section id="menu-drawer" aria-label="Бокове меню" class="flex flex-col gap-3">
+        <p data-showcase class="px-4 text-body-sm font-semibold text-text-secondary">
+          Від 769 до 991 px · панель з правого краю · адміністратор
+        </p>
+        <div class="flex max-w-3xl bg-scrim/70 px-4">
+          <ht-mobile-menu variant="drawer">
+            <a href="/mockups/home.html">Головна</a>
+            <a href="#">Готелі</a>
+            <a href="#" aria-current="page">Готелі й номери</a>
+            <a href="#">Співробітники</a>
+            <a href="#">Звіти</a>
+            <ht-user-menu-panel slot="actions" variant="inline">
+              <data slot="name" value="fullName">Марія Коваль</data>
+              <data slot="role" value="role">Адміністратор</data>
+              <data slot="email" value="email">maria.koval@mail.com</data>
+            </ht-user-menu-panel>
+          </ht-mobile-menu>
+        </div>
+      </section>
+
+      <!-- 10. The footer: the logo and the rights line -->
+      <section id="footer" aria-label="Підвал" class="flex flex-col gap-3">
+        <p data-showcase class="px-4 text-body-sm font-semibold text-text-secondary">Підвал</p>
+        <ht-footer></ht-footer>
+      </section>
+    </main>
+  </body>
+</html>

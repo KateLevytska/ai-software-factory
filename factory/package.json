@@ -1,0 +1,25 @@
+{
+  "name": "ai-software-factory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Domain-oriented AI Software Factory for web application development (master's thesis prototype)",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check:skills": "node tools/check-skills.mjs",
+    "workspace:init": "node tools/init-workspace.mjs",
+    "workspace:archive": "node tools/archive-run.mjs",
+    "test": "node --test \"tools/**/*.test.mjs\" \"factory/**/*.test.mjs\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify:sandbox": "node factory/stacks/angular22-primeng-tailwind/scaffold/verify-sandbox.mjs",
+    "validate:frontend": "node --experimental-transform-types --experimental-sqlite apps/orchestrator/src/validate.ts",
+    "validate:backend": "node --experimental-transform-types --experimental-sqlite apps/orchestrator/src/validate.ts --no-frontend --backend sandbox-backend --contract contracts/openapi.yaml",
+    "validate:qa": "node --experimental-transform-types --experimental-sqlite apps/orchestrator/src/validate.ts --no-frontend --qa sandbox-qa"
+  },
+  "devDependencies": {
+    "prettier": "3.10.1"
+  }
+}

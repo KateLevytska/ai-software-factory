@@ -1,0 +1,67 @@
+<ht-admin-page [heading]="text.title" [lead]="lead()">
+  @if (notFound()) {
+    <ht-empty-state>
+      <span slot="title">{{ text.notFoundTitle }}</span>
+      {{ text.notFoundHint }}
+      <ht-link-button slot="action" [variant]="secondary" [link]="hotelsLink">{{
+        text.toHotels
+      }}</ht-link-button>
+    </ht-empty-state>
+  } @else {
+    <ht-admin-list-states [view]="view()" [texts]="text" [addLink]="newLink()" (retry)="retry()">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p role="status" class="min-h-control content-center text-lead text-text">
+          {{ countText() }}
+        </p>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <ht-link-button [variant]="secondary" [link]="hotelsLink">{{
+            text.hotels
+          }}</ht-link-button>
+          <ht-link-button [link]="newLink()"
+            ><ht-icon name="plus" slot="icon" class="size-4" />{{ text.add }}</ht-link-button
+          >
+        </div>
+      </div>
+      <ht-admin-list>
+        @for (room of list()?.items; track room.id) {
+          <li>
+            <ht-admin-row>
+              <ht-photo slot="photo" [photo]="room.photo" />
+              <span slot="title">{{ room.name }}</span>
+              <span slot="place">{{ room.category }}</span>
+              <li slot="facts">{{ room.guestsText }}</li>
+              <li slot="facts">{{ room.areaText }}</li>
+              <li slot="facts" class="font-semibold">{{ room.priceText }}</li>
+              <div slot="actions" class="contents">
+                <ht-link-button
+                  [variant]="secondary"
+                  [link]="room.editLink"
+                  [ariaLabel]="text.editOf(room.name)"
+                  >{{ text.edit }}</ht-link-button
+                >
+                <ht-button
+                  [variant]="danger"
+                  [ariaLabel]="text.removeOf(room.name)"
+                  (click)="removal.ask(room)"
+                  >{{ text.remove }}</ht-button
+                >
+              </div>
+            </ht-admin-row>
+          </li>
+        }
+      </ht-admin-list>
+    </ht-admin-list-states>
+  }
+</ht-admin-page>
+
+<ht-confirm-dialog
+  [variant]="dangerDialog"
+  [open]="removal.asking()"
+  [busy]="removal.request.busy()"
+  (openChange)="removal.close($event)"
+  (confirmed)="confirmRemoval()"
+>
+  <span slot="title">{{ text.questionTitle }}</span>
+  {{ text.question(removal.pending()?.name ?? '') }}
+  <span slot="confirm">{{ text.remove }}</span>
+</ht-confirm-dialog>

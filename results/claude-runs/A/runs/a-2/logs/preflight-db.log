@@ -1,0 +1,10 @@
+
+> hotel-booking-backend-sandbox@0.1.0 db:up
+> docker compose up -d db
+
+ Network exp3-a-2_default Creating 
+ Network exp3-a-2_default Created 
+ Container exp3-a-2-db-1 Creating 
+ Container exp3-a-2-db-1 Created 
+ Container exp3-a-2-db-1 Starting 
+ Container exp3-a-2-db-1 Started 

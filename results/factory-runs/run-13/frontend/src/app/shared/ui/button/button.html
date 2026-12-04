@@ -1,0 +1,16 @@
+<p-button
+  class="contents"
+  [unstyled]="true"
+  [type]="type()"
+  [disabled]="isDisabled()"
+  [ariaLabel]="ariaLabel()"
+  [pt]="{ root: rootParts() }"
+>
+  <ng-template #content>
+    <span [class]="parts().icon"><ng-content select="[slot=icon]" /></span>
+    <span [class]="parts().loadingIcon"><ht-icon name="spinner" [class]="parts().spinner" /></span>
+    @if (!isIconOnly()) {
+      <ng-content />
+    }
+  </ng-template>
+</p-button>

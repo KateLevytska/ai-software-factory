@@ -1,0 +1,25 @@
+<figure
+  class="relative aspect-4/3 w-full overflow-hidden bg-background [&_img]:size-full [&_img]:object-cover"
+  [class]="class()"
+>
+  @if (state.image(); as shown) {
+    <img
+      [ngSrc]="shown.src"
+      [attr.srcset]="shown.srcset"
+      [attr.sizes]="shown.sizes"
+      [width]="size.inlineSizePx"
+      [height]="size.blockSizePx"
+      [alt]="alt()"
+      [priority]="priority()"
+      (error)="state.fail()"
+    />
+  } @else if (state.placeholder(); as defaultSrc) {
+    <img
+      [ngSrc]="defaultSrc"
+      [width]="size.inlineSizePx"
+      [height]="size.blockSizePx"
+      [alt]="alt()"
+      (error)="state.failPlaceholder()"
+    />
+  }
+</figure>

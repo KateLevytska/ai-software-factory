@@ -1,0 +1,31 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names              |  Raw size | Estimated transfer size
+chunk-CKKWA-Jt.js   | -                  | 387.44 kB |               108.64 kB
+main-XAGPDETE.js    | main               | 282.70 kB |                50.49 kB
+styles-PYXD3ECC.css | styles             |  52.57 kB |                 7.03 kB
+
+                    | Initial total      | 722.72 kB |               166.16 kB
+
+Lazy chunk files    | Names              |  Raw size | Estimated transfer size
+chunk-Bvj6OVIF.js   | -                  | 163.70 kB |                27.64 kB
+chunk-DwJbbSxj.js   | -                  | 129.21 kB |                25.94 kB
+chunk-DZb76Y6H.js   | -                  | 113.25 kB |                20.05 kB
+chunk-SlqJCfte.js   | hotel-details-page |  90.13 kB |                19.48 kB
+chunk-D5bi9Y4F.js   | -                  |  82.40 kB |                16.92 kB
+chunk-DI2L3CQd.js   | -                  |  77.14 kB |                18.64 kB
+chunk-D4xRkcs1.js   | reception-page     |  76.84 kB |                18.75 kB
+chunk-BujvDcCC.js   | shell-layout       |  57.58 kB |                12.82 kB
+chunk-CwxshQTB.js   | profile-page       |  56.57 kB |                14.00 kB
+chunk-_yt50WZW.js   | -                  |  48.53 kB |                 8.42 kB
+chunk-BZmsYAvW.js   | -                  |  41.10 kB |                 8.73 kB
+chunk-Clp4H_ji.js   | -                  |  36.99 kB |                 8.56 kB
+chunk-3lz3ZKqy.js   | admin-hotel-page   |  29.17 kB |                 8.35 kB
+chunk-BkLqBrKO.js   | hotels-page        |  18.40 kB |                 5.80 kB
+chunk-2NHkROOT.js   | admin-staff-page   |  13.14 kB |                 4.54 kB
+...and 54 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [3.178 seconds] - 2026-12-03T19:22:09.814Z
+
+Output location: /Users/Kateryna/experiment-runs-03/fonts-patch/AD3/frontend/dist/sandbox
+

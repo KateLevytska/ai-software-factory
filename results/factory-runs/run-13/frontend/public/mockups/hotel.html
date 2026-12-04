@@ -1,0 +1,313 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Готель</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. Loaded: three photos, the score, the free rooms -->
+          <section id="loaded" class="flex flex-col gap-8">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · готель завантажено (три фото, є оцінка)
+            </p>
+            <ht-hotel-header></ht-hotel-header>
+            <ht-photo-gallery></ht-photo-gallery>
+            <ht-hotel-info>
+              <ht-score slot="score">
+                <data slot="value" value="score">4,6</data>
+                <data slot="word" value="scoreWord">Чудово</data>
+                <data slot="count" value="reviewCount">128 відгуків</data>
+              </ht-score>
+            </ht-hotel-info>
+            <ht-rooms-section>
+              <p role="status" class="text-lead text-text">
+                Знайдено <data value="foundRooms">3 номери</data>
+              </p>
+              <ht-room-list>
+                <li>
+                  <ht-room-card>
+                    <img
+                      slot="photo"
+                      src="/samples/cards/card-2.webp"
+                      alt=""
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                    <data slot="title" value="roomName">Стандарт з видом на ліс</data>
+                    <data slot="category" value="category">Двомісний</data>
+                    <span slot="facts"
+                      ><data value="rooms">1 кімната</data> · <data value="guests">2 гості</data> ·
+                      <data value="area">22 м²</data></span
+                    >
+                    <ht-amenity-list slot="features" variant="features">
+                      <li><ht-icon name="wifi" class="size-4"></ht-icon>Wi-Fi</li>
+                      <li>
+                        <ht-icon name="room-feature-breakfast" class="size-4"></ht-icon>Сніданок
+                      </li>
+                      <li><ht-icon name="room-feature-balcony" class="size-4"></ht-icon>Балкон</li>
+                    </ht-amenity-list>
+                    <data slot="night" value="pricePerNight" class="font-heading text-lead"
+                      >3 200 ₴</data
+                    >
+                    <data slot="stay" value="priceForStay">9 600 ₴</data>
+                    <data slot="nights" value="nights">3 ночі</data>
+                    <ht-link-button
+                      slot="action"
+                      variant="secondary"
+                      href="/mockups/booking.html#dialog-room"
+                      >Забронювати</ht-link-button
+                    >
+                  </ht-room-card>
+                </li>
+                <li>
+                  <ht-room-card>
+                    <img
+                      slot="photo"
+                      src="/samples/cards/card-3.webp"
+                      alt=""
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                    <data slot="title" value="roomName">Комфорт із балконом</data>
+                    <data slot="category" value="category">Двомісний</data>
+                    <span slot="facts"
+                      ><data value="rooms">1 кімната</data> · <data value="guests">3 гості</data> ·
+                      <data value="area">28 м²</data></span
+                    >
+                    <ht-amenity-list slot="features" variant="features">
+                      <li><ht-icon name="wifi" class="size-4"></ht-icon>Wi-Fi</li>
+                      <li><ht-icon name="room-feature-balcony" class="size-4"></ht-icon>Балкон</li>
+                      <li>
+                        <ht-icon name="room-feature-air-conditioning" class="size-4"></ht-icon
+                        >Кондиціонер
+                      </li>
+                      <li><ht-icon name="desktop" class="size-4"></ht-icon>Телевізор</li>
+                    </ht-amenity-list>
+                    <data slot="night" value="pricePerNight" class="font-heading text-lead"
+                      >3 900 ₴</data
+                    >
+                    <data slot="stay" value="priceForStay">11 700 ₴</data>
+                    <data slot="nights" value="nights">3 ночі</data>
+                    <ht-link-button
+                      slot="action"
+                      variant="secondary"
+                      href="/mockups/booking.html#dialog-room"
+                      >Забронювати</ht-link-button
+                    >
+                  </ht-room-card>
+                </li>
+                <li>
+                  <ht-room-card>
+                    <img
+                      slot="photo"
+                      src="/brand/placeholder.svg"
+                      alt=""
+                      width="400"
+                      height="300"
+                      loading="lazy"
+                    />
+                    <data slot="title" value="roomName">Сімейний люкс</data>
+                    <data slot="category" value="category">Люкс</data>
+                    <span slot="facts"
+                      ><data value="rooms">2 кімнати</data> · <data value="guests">4 гості</data> ·
+                      <data value="area">46 м²</data></span
+                    >
+                    <ht-amenity-list slot="features" variant="features">
+                      <li><ht-icon name="wifi" class="size-4"></ht-icon>Wi-Fi</li>
+                      <li><ht-icon name="room-feature-bath" class="size-4"></ht-icon>Ванна</li>
+                      <li><ht-icon name="room-feature-minibar" class="size-4"></ht-icon>Мінібар</li>
+                      <li>
+                        <ht-icon name="room-feature-mountain-view" class="size-4"></ht-icon>Вид на
+                        гори
+                      </li>
+                    </ht-amenity-list>
+                    <data slot="night" value="pricePerNight" class="font-heading text-lead"
+                      >5 600 ₴</data
+                    >
+                    <data slot="stay" value="priceForStay">16 800 ₴</data>
+                    <data slot="nights" value="nights">3 ночі</data>
+                    <ht-link-button
+                      slot="action"
+                      variant="secondary"
+                      href="/mockups/booking.html#dialog-room"
+                      >Забронювати</ht-link-button
+                    >
+                  </ht-room-card>
+                </li>
+              </ht-room-list>
+            </ht-rooms-section>
+          </section>
+
+          <!-- 2. Two photos, no score yet -->
+          <section id="two-photos" class="flex flex-col gap-8">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · два фото, оцінки ще немає
+            </p>
+            <ht-hotel-header>
+              <h2 slot="title" class="font-heading text-title text-text">
+                <data value="hotelName">Forest Lodge</data>
+              </h2>
+            </ht-hotel-header>
+            <ht-photo-gallery variant="two"></ht-photo-gallery>
+            <ht-hotel-info></ht-hotel-info>
+          </section>
+
+          <!-- 3. One photo: one place, the full width -->
+          <section id="one-photo" class="flex flex-col gap-8">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · одне фото, є оцінка
+            </p>
+            <ht-hotel-header>
+              <h2 slot="title" class="font-heading text-title text-text">
+                <data value="hotelName">Forest Lodge</data>
+              </h2>
+            </ht-hotel-header>
+            <ht-photo-gallery variant="one"></ht-photo-gallery>
+            <ht-hotel-info>
+              <ht-score slot="score">
+                <data slot="value" value="score">4,2</data>
+                <data slot="word" value="scoreWord">Добре</data>
+                <data slot="count" value="reviewCount">1 відгук</data>
+              </ht-score>
+            </ht-hotel-info>
+          </section>
+
+          <!-- 4. No photo: the brand's default picture, one place -->
+          <section id="no-photos" class="flex flex-col gap-8">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · фото немає (типова картинка), оцінки немає
+            </p>
+            <ht-hotel-header>
+              <h2 slot="title" class="font-heading text-title text-text">
+                <data value="hotelName">Forest Lodge</data>
+              </h2>
+            </ht-hotel-header>
+            <ht-photo-gallery variant="none"></ht-photo-gallery>
+            <ht-hotel-info></ht-hotel-info>
+          </section>
+
+          <!-- 5. The photo viewer: the pressed photo, thumbnails over its right edge -->
+          <section id="viewer" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · переглядач фото
+            </p>
+            <ht-photo-viewer></ht-photo-viewer>
+          </section>
+
+          <!-- 6. The rooms load: «Знайти» busy, skeleton cards -->
+          <section id="rooms-loading" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · номери завантажуються
+            </p>
+            <ht-rooms-section>
+              <ht-search-panel slot="search" variant="rooms">
+                <ht-button
+                  slot="action"
+                  variant="primary"
+                  aria-busy="true"
+                  disabled
+                  class="w-full lg:w-auto"
+                  ><ht-icon name="spinner" slot="icon" class="size-4"></ht-icon>Знайти</ht-button
+                >
+              </ht-search-panel>
+              <div role="status">
+                <span class="sr-only">Шукаємо вільні номери</span>
+                <ht-room-list>
+                  <li><ht-skeleton-card variant="room"></ht-skeleton-card></li>
+                  <li><ht-skeleton-card variant="room"></ht-skeleton-card></li>
+                  <li><ht-skeleton-card variant="room"></ht-skeleton-card></li>
+                </ht-room-list>
+              </div>
+            </ht-rooms-section>
+          </section>
+
+          <!-- 7. No free room: say so and suggest other dates -->
+          <section id="rooms-empty" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · вільних номерів немає
+            </p>
+            <ht-rooms-section>
+              <ht-empty-state>
+                <span slot="title">Вільних номерів немає</span>
+                На ці дати вільних номерів немає. Змініть дати, кількість гостей або категорію.
+              </ht-empty-state>
+            </ht-rooms-section>
+          </section>
+
+          <!-- 8. The search failed: a message and a retry -->
+          <section id="rooms-error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · запит не виконано
+            </p>
+            <ht-rooms-section>
+              <ht-error-state>
+                <span slot="title">Не вдалося завантажити номери</span>
+                Перевірте з'єднання й повторіть спробу. Умови пошуку збережено.
+              </ht-error-state>
+            </ht-rooms-section>
+          </section>
+
+          <!-- 9. Dates outside the booking window: the reason at the dates, no request -->
+          <section id="dates-error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · помилка в датах (запит не надсилається)
+            </p>
+            <ht-rooms-section>
+              <ht-search-panel slot="search" variant="rooms">
+                <ht-date-range-field slot="dates" aria-invalid="true">
+                  <span slot="error"
+                    >Заїзд — не пізніше ніж за <data value="windowDays">365</data> днів від
+                    сьогодні; проживання — до <data value="maxNights">30</data> ночей</span
+                  >
+                </ht-date-range-field>
+              </ht-search-panel>
+            </ht-rooms-section>
+          </section>
+
+          <!-- 10. No dates yet (the page opened without a search) -->
+          <section id="rooms-no-dates" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · дати ще не обрано
+            </p>
+            <ht-rooms-section>
+              <ht-empty-state>
+                <span slot="title">Оберіть дати</span>
+                Вкажіть заїзд і виїзд, щоб побачити вільні номери та їхню ціну за проживання.
+              </ht-empty-state>
+            </ht-rooms-section>
+          </section>
+
+          <!-- 11. The page loads -->
+          <section id="loading" class="flex min-h-96 flex-col">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · сторінка завантажується
+            </p>
+            <ht-preloader>Завантажуємо готель</ht-preloader>
+          </section>
+
+          <!-- 12. The hotel was not found -->
+          <section id="not-found" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · готель не знайдено
+            </p>
+            <ht-empty-state>
+              <span slot="title">Готель не знайдено</span>
+              За цією адресою немає готелю. Можливо, його вже прибрали зі списку.
+              <ht-link-button slot="action" variant="primary" href="/mockups/hotels.html"
+                >Готелі</ht-link-button
+              >
+            </ht-empty-state>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

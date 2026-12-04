@@ -1,0 +1,46 @@
+@let schemaView = schema();
+<details
+  class="rounded-lg border border-border bg-canvas"
+  [id]="'schema-' + schemaView.name"
+  [attr.data-schema]="schemaView.name"
+>
+  <summary class="flex cursor-pointer flex-wrap items-center gap-2 p-3">
+    <code class="font-medium">{{ schemaView.name }}</code>
+    <span class="text-body-sm text-text-secondary" [class.hidden]="!schemaView.description">{{
+      schemaView.description
+    }}</span>
+  </summary>
+  <div class="flex flex-col gap-2 overflow-x-auto border-t border-border p-3">
+    <p class="flex flex-wrap gap-2 text-body-sm" [class.hidden]="!schemaView.values.length">
+      <span class="text-text-secondary">{{ text.values }}:</span>
+      @for (value of schemaView.values; track value) {
+        <code class="rounded-md bg-canvas-muted px-1.5">{{ value }}</code>
+      }
+    </p>
+    <table class="w-full text-left text-body-sm" [class.hidden]="!schemaView.fields.length">
+      <thead class="text-text-secondary">
+        <tr>
+          <th class="py-1 pr-3 font-medium">{{ text.field }}</th>
+          <th class="py-1 pr-3 font-medium">{{ text.type }}</th>
+          <th class="py-1 font-medium">{{ text.notes }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (field of schemaView.fields; track field.name) {
+          <tr class="border-t border-border align-top">
+            <td class="py-1 pr-3">
+              <code>{{ field.name }}</code>
+              <span class="text-text-tertiary" [class.hidden]="!field.required">
+                · {{ text.required }}</span
+              >
+            </td>
+            <td class="py-1 pr-3">
+              <code>{{ field.type }}</code>
+            </td>
+            <td class="py-1 text-text-secondary">{{ field.notes }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</details>

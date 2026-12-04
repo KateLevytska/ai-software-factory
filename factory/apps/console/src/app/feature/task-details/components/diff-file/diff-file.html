@@ -1,0 +1,131 @@
+@let shownFile = file();
+<button
+  type="button"
+  class="flex w-full flex-wrap items-center justify-between gap-2 px-3 py-2 text-left text-body-sm"
+  [attr.aria-expanded]="open()"
+  (click)="toggle()"
+>
+  <span class="font-mono">{{ shownFile.path }}</span>
+  <span class="text-text-tertiary">{{ summary() }}</span>
+</button>
+<ul class="flex flex-col gap-1 px-3 pb-2 text-body-sm" [class.hidden]="!fileFindings().length">
+  @for (item of fileFindings(); track item.id) {
+    <li class="rounded-md bg-warning-soft p-2" [class.opacity-60]="item.status !== Open">
+      <span class="font-medium">{{ item.rule }}</span> {{ item.text }}
+    </li>
+  }
+</ul>
+<p class="px-3 pb-2 text-body-sm text-text-tertiary" [class.hidden]="!(open() && shownFile.binary)">
+  {{ text.binary }}
+</p>
+<p
+  class="px-3 pb-2 text-body-sm text-text-tertiary"
+  [class.hidden]="!(open() && shownFile.truncated)"
+>
+  {{ text.truncated }}
+</p>
+<div class="overflow-x-auto border-t border-border" [class.hidden]="!open()">
+  <table class="w-full border-collapse font-mono text-body-sm">
+    <tbody>
+      @for (row of rows(); track row.key) {
+        @switch (row.kind) {
+          @case (RowKind.Hunk) {
+            <tr class="bg-canvas-muted text-text-tertiary">
+              <td colspan="4" class="px-2 py-1">{{ row.text }}</td>
+            </tr>
+          }
+          @default {
+            <tr [class]="row.look" [attr.data-line]="row.newLine">
+              <td class="w-12 px-2 text-right text-text-tertiary select-none">{{ row.oldLine }}</td>
+              <td class="w-12 px-2 text-right text-text-tertiary select-none">{{ row.newLine }}</td>
+              <td class="w-6 text-center">
+                <button
+                  type="button"
+                  class="text-link"
+                  [class.hidden]="!row.commentable"
+                  [attr.aria-label]="text.addRemark"
+                  (click)="write(row.newLine)"
+                >
+                  +
+                </button>
+              </td>
+              <td class="px-2 whitespace-pre">{{ row.text }}</td>
+            </tr>
+            @for (item of row.findings; track item.id) {
+              <tr [attr.data-pinned]="item.id">
+                <td colspan="4" class="px-2 py-1">
+                  <div
+                    class="flex items-start justify-between gap-3 rounded-md bg-warning-soft p-2 font-sans"
+                    [class.opacity-60]="item.status !== Open"
+                  >
+                    <span
+                      ><span class="font-medium"
+                        >{{ item.severity }} <fc-doc-link [id]="item.rule ?? ''"
+                      /></span>
+                      {{ item.text }}</span
+                    >
+                    <p-button
+                      type="button"
+                      severity="secondary"
+                      size="small"
+                      [class.hidden]="item.status !== Open"
+                      [label]="findingText.skip"
+                      (onClick)="skipped.emit(item.id)"
+                    />
+                  </div>
+                </td>
+              </tr>
+            }
+            @for (remark of row.remarks; track remark.index) {
+              <tr data-remark>
+                <td colspan="4" class="px-2 py-1">
+                  <div
+                    class="flex items-start justify-between gap-3 rounded-md bg-info-soft p-2 font-sans"
+                  >
+                    <span
+                      ><span class="font-medium">{{ text.yours }}</span> {{ remark.text }}</span
+                    >
+                    <button type="button" class="text-link" (click)="removed.emit(remark.index)">
+                      {{ text.removeRemark }}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+            @if (row.writing) {
+              <tr data-writing>
+                <td colspan="4" class="px-2 py-1">
+                  <div class="flex flex-col gap-2 font-sans">
+                    <textarea
+                      #remarkField
+                      rows="2"
+                      class="rounded-md border border-border bg-canvas p-2"
+                      [attr.aria-label]="text.addRemark"
+                      [value]="draft()"
+                      (input)="draft.set(remarkField.value)"
+                    ></textarea>
+                    <div class="flex gap-2">
+                      <p-button
+                        type="button"
+                        size="small"
+                        [label]="text.saveRemark"
+                        (onClick)="add()"
+                      />
+                      <p-button
+                        type="button"
+                        size="small"
+                        severity="secondary"
+                        [label]="text.cancel"
+                        (onClick)="write(null)"
+                      />
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            }
+          }
+        }
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,79 @@
+<section class="flex flex-col gap-3" [attr.aria-label]="text.title">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h3 class="font-medium">{{ text.title }}</h3>
+    <label class="p-button p-button-outlined cursor-pointer">
+      <ht-icon name="upload" />
+      <span>{{ text.add }}</span>
+      <input type="file" class="sr-only" multiple [accept]="accept" (change)="choose($event)" />
+    </label>
+  </div>
+  <p class="text-body-sm text-text-secondary">{{ text.hint }}</p>
+  <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+    @for (item of items(); track item.photo.id) {
+      <li class="flex flex-col gap-2 border border-border p-2">
+        <div class="relative aspect-video overflow-hidden bg-background">
+          @if (item.shownUrl; as url) {
+            <img
+              [ngSrc]="url"
+              fill
+              alt=""
+              class="object-cover"
+              (error)="hidePhoto(item.photo.id)"
+            />
+          } @else {
+            <div class="flex size-full items-center justify-center text-title text-text-secondary">
+              <ht-icon name="image" />
+            </div>
+          }
+          @if (item.first) {
+            <span class="absolute top-2 left-2 bg-canvas px-2 text-body-sm on-canvas">
+              {{ text.cover }}
+            </span>
+          }
+        </div>
+        @if (item.uploading) {
+          <p class="text-body-sm text-text-secondary" role="status">{{ text.uploading }}</p>
+        }
+        @if (item.photo.error; as error) {
+          <p class="text-body-sm text-danger" role="alert">{{ error }}</p>
+        }
+        <div class="flex justify-between">
+          <div class="flex">
+            <button
+              pButton
+              type="button"
+              [text]="true"
+              [disabled]="item.first"
+              [attr.aria-label]="text.earlier"
+              (click)="moved.emit({ index: item.index, offset: earlier })"
+            >
+              <ht-icon name="arrow-left" />
+            </button>
+            <button
+              pButton
+              type="button"
+              [text]="true"
+              [disabled]="item.last"
+              [attr.aria-label]="text.later"
+              (click)="moved.emit({ index: item.index, offset: later })"
+            >
+              <ht-icon name="arrow-right" />
+            </button>
+          </div>
+          <button
+            pButton
+            type="button"
+            [text]="true"
+            severity="danger"
+            [attr.aria-label]="text.remove"
+            (click)="removed.emit(item.index)"
+          >
+            <ht-icon name="trash" />
+          </button>
+        </div>
+      </li>
+    } @empty {
+      <li class="text-text-secondary">{{ text.empty }}</li>
+    }
+  </ul>
+</section>

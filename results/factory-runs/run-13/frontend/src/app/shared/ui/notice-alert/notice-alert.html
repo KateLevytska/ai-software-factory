@@ -1,0 +1,6 @@
+@if (notice(); as shown) {
+  <ht-alert [variant]="shown.variant ?? failure">
+    <span slot="title">{{ shown.title }}</span>
+    {{ shown.text }}
+  </ht-alert>
+}

@@ -1,0 +1,39 @@
+<form
+  class="flex flex-col gap-3 rounded-lg border border-border bg-canvas-muted p-3"
+  data-prompt-editor
+  (submit)="$event.preventDefault(); submit()"
+>
+  <div class="flex flex-col gap-1">
+    <h4 class="font-medium">{{ text.heading }}</h4>
+    <p class="text-body-sm text-text-secondary">{{ text.intro }}</p>
+  </div>
+  <label class="flex flex-col gap-1 text-body-sm">
+    <span class="font-medium">{{ text.system }} · ~{{ systemTokens() }} {{ text.tokens }}</span>
+    <textarea
+      #systemInput
+      rows="12"
+      class="rounded-md border border-border bg-canvas p-2 font-mono text-body-sm"
+      [value]="system()"
+      (input)="system.set(systemInput.value)"
+    ></textarea>
+  </label>
+  <label class="flex flex-col gap-1 text-body-sm">
+    <span class="font-medium">{{ text.task }} · ~{{ taskTokens() }} {{ text.tokens }}</span>
+    <textarea
+      #taskInput
+      rows="12"
+      class="rounded-md border border-border bg-canvas p-2 font-mono text-body-sm"
+      [value]="task()"
+      (input)="task.set(taskInput.value)"
+    ></textarea>
+  </label>
+  <div class="flex flex-wrap gap-2">
+    <p-button type="submit" [label]="text.run" [disabled]="disabled()" />
+    <p-button
+      type="button"
+      severity="secondary"
+      [label]="text.cancel"
+      (onClick)="cancelled.emit()"
+    />
+  </div>
+</form>

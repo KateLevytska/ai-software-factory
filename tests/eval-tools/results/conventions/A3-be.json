@@ -1,0 +1,1196 @@
+[
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 28,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 29,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 30,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 36,
+    "message": "UNIQUE without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 46,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 58,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 60,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 64,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 78,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 96,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 101,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 106,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 107,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 109,
+    "message": "constraint bookings_no_double_booking: a exclude constraint's name starts with ex_ (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 121,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-MIG-04",
+    "file": "migrations/001_initial.ts",
+    "line": 136,
+    "message": "CHECK without a name: Postgres makes one up that no error translation knows; name it ex_…, uq_… or ck_… (BE-MIG-04)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "scripts/seed-demo.ts",
+    "line": 112,
+    "message": "function \"photo\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/auth.ts",
+    "line": 31,
+    "message": "function \"revokeSessions\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/config.ts",
+    "line": 11,
+    "message": "function \"required\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-SEC-01",
+    "file": "src/core/crypto.ts",
+    "line": 23,
+    "message": "literal secret in code; read it from the config"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/crypto.ts",
+    "line": 25,
+    "message": "function \"newToken\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/crypto.ts",
+    "line": 29,
+    "message": "function \"sha256\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/crypto.ts",
+    "line": 33,
+    "message": "function \"newNumericCode\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/dates.ts",
+    "line": 15,
+    "message": "function \"daysBetween\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/dates.ts",
+    "line": 28,
+    "message": "function \"wallClockParts\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/dates.ts",
+    "line": 51,
+    "message": "function \"todayIn\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-DATA-05",
+    "file": "src/core/dates.ts",
+    "line": 51,
+    "message": "wall-clock time outside the Clock; inject it"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/dates.ts",
+    "line": 56,
+    "message": "function \"offsetMs\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/dates.ts",
+    "line": 63,
+    "message": "function \"zonedInstant\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/dates.ts",
+    "line": 74,
+    "message": "function \"nightsWithin\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-01",
+    "file": "src/core/db-types.ts",
+    "line": 6,
+    "message": "customer | receptionist | admin is a closed set of identifiers written as a union; make it a string enum and use its members (BE-CQ-01)"
+  },
+  {
+    "rule": "BE-CQ-01",
+    "file": "src/core/db-types.ts",
+    "line": 7,
+    "message": "active | blocked | archived is a closed set of identifiers written as a union; make it a string enum and use its members (BE-CQ-01)"
+  },
+  {
+    "rule": "BE-CQ-01",
+    "file": "src/core/db-types.ts",
+    "line": 8,
+    "message": "pending | confirmed | call_requested | rejected | cancelled is a closed set of identifiers written as a union; make it a string enum and use its members (BE-CQ-01)"
+  },
+  {
+    "rule": "BE-CQ-01",
+    "file": "src/core/db-types.ts",
+    "line": 9,
+    "message": "created | changed | cancelled | confirmed | call_requested | rejected is a closed set of identifiers written as a union; make it a string enum and use its members (BE-CQ-01)"
+  },
+  {
+    "rule": "BE-CQ-01",
+    "file": "src/core/db-types.ts",
+    "line": 10,
+    "message": "confirm_email | change_email | set_password is a closed set of identifiers written as a union; make it a string enum and use its members (BE-CQ-01)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/errors.ts",
+    "line": 17,
+    "message": "function \"badRequest\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/core/errors.ts",
+    "line": 17,
+    "message": "badRequest is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/errors.ts",
+    "line": 18,
+    "message": "function \"unauthorized\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/errors.ts",
+    "line": 19,
+    "message": "function \"forbidden\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/errors.ts",
+    "line": 20,
+    "message": "function \"notFound\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/errors.ts",
+    "line": 21,
+    "message": "function \"conflict\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/core/errors.ts",
+    "line": 21,
+    "message": "conflict is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/errors.ts",
+    "line": 22,
+    "message": "function \"invalid\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-SEC-01",
+    "file": "src/core/http.ts",
+    "line": 12,
+    "message": "literal secret in code; read it from the config"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/http.ts",
+    "line": 29,
+    "message": "function \"fieldOf\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/http.ts",
+    "line": 38,
+    "message": "function \"validationFields\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/http.ts",
+    "line": 48,
+    "message": "function \"errorHandler\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CODE-04",
+    "file": "src/core/mail.ts",
+    "line": 21,
+    "message": "console in app code; use the Fastify logger"
+  },
+  {
+    "rule": "BE-CODE-04",
+    "file": "src/core/mail.ts",
+    "line": 22,
+    "message": "console in app code; use the Fastify logger"
+  },
+  {
+    "rule": "BE-DATA-05",
+    "file": "src/core/mail.ts",
+    "line": 36,
+    "message": "wall-clock time outside the Clock; inject it"
+  },
+  {
+    "rule": "BE-ERR-03",
+    "file": "src/core/mail.ts",
+    "line": 41,
+    "message": "catch only logs; translate a known error into a DomainError or rethrow it (BE-ERR-03)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/mail.ts",
+    "line": 55,
+    "message": "function \"lastTo\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-SEC-03",
+    "file": "src/core/product.ts",
+    "line": 43,
+    "message": "environment read outside src/core/config.ts; inject the config"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/product.ts",
+    "line": 48,
+    "message": "function \"publicConfig\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/core/schemas.ts",
+    "line": 17,
+    "message": "ROLE is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/storage.ts",
+    "line": 28,
+    "message": "function \"pathOf\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-01",
+    "file": "src/core/storage.ts",
+    "line": 56,
+    "message": "jpg | png | webp is a closed set of identifiers written as a union; make it a string enum and use its members (BE-CQ-01)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/storage.ts",
+    "line": 76,
+    "message": "function \"fileUrl\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/storage.ts",
+    "line": 77,
+    "message": "function \"fileUrl\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/storage.ts",
+    "line": 78,
+    "message": "function \"fileUrl\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/core/validation.ts",
+    "line": 11,
+    "message": "EMAIL_REGEX is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/core/validation.ts",
+    "line": 23,
+    "message": "function \"passwordProblem\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/core/validation.ts",
+    "line": 33,
+    "message": "PHONE_REGEX is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/hotels.routes.ts",
+    "line": 44,
+    "message": "function \"hotelValues\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/hotels.routes.ts",
+    "line": 61,
+    "message": "function \"roomValues\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/hotels.routes.ts",
+    "line": 78,
+    "message": "function \"duplicateRoom\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/hotels.routes.ts",
+    "line": 83,
+    "message": "function \"adminHotel\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/admin/hotels.routes.ts",
+    "line": 91,
+    "message": "lines 91-99 repeat src/modules/catalog/routes.ts:111-119 (41 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/admin/hotels.routes.ts",
+    "line": 99,
+    "message": "lines 99-104 repeat src/modules/catalog/routes.ts:120-125 (48 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/hotels.routes.ts",
+    "line": 126,
+    "message": "function \"adminHotelRoutes\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/admin/hotels.routes.ts",
+    "line": 194,
+    "message": "lines 194-201 repeat src/modules/admin/hotels.routes.ts:211-218 (41 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/admin/hotels.routes.ts",
+    "line": 211,
+    "message": "lines 211-218 repeat src/modules/admin/hotels.routes.ts:194-201 (41 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/reports.routes.ts",
+    "line": 12,
+    "message": "function \"period\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/reports.routes.ts",
+    "line": 20,
+    "message": "function \"csvName\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/admin/reports.routes.ts",
+    "line": 36,
+    "message": "lines 36-40 repeat src/modules/admin/reports.routes.ts:44-48 (45 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/admin/reports.routes.ts",
+    "line": 44,
+    "message": "lines 44-48 repeat src/modules/admin/reports.routes.ts:36-40 (45 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/reports.ts",
+    "line": 19,
+    "message": "function \"stayShare\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/reports.ts",
+    "line": 59,
+    "message": "function \"confirmedStays\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/reports.ts",
+    "line": 76,
+    "message": "function \"hotelReport\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/reports.ts",
+    "line": 115,
+    "message": "function \"lostCount\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/reports.ts",
+    "line": 135,
+    "message": "function \"receptionistReport\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/reports.ts",
+    "line": 193,
+    "message": "function \"csvCell\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/staff.routes.ts",
+    "line": 23,
+    "message": "function \"staffMember\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/admin/staff.routes.ts",
+    "line": 43,
+    "message": "function \"staffRoutes\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/admin/staff.routes.ts",
+    "line": 72,
+    "message": "lines 72-75 repeat src/modules/profile/routes.ts:47-50 (47 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-16",
+    "file": "src/modules/admin/staff.routes.ts",
+    "line": 74,
+    "message": "the text \"Цей e-mail уже використовується\" is also written in src/modules/profile/routes.ts:49: keep it in one constant — one function in the feature, or in src/core/ when two features need it (BE-CQ-16)"
+  },
+  {
+    "rule": "BE-CQ-16",
+    "file": "src/modules/auth/codes.ts",
+    "line": 58,
+    "message": "the text \"Код невірний або прострочений. Перевірте лист або надішліть \" is also written in src/modules/auth/routes.ts:79: keep it in one constant — one function in the feature, or in src/core/ when two features need it (BE-CQ-16)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/auth/codes.ts",
+    "line": 61,
+    "message": "function \"consumeCode\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-SEC-01",
+    "file": "src/modules/auth/routes.ts",
+    "line": 28,
+    "message": "literal secret in code; read it from the config"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/modules/auth/routes.ts",
+    "line": 31,
+    "message": "assertCanSignIn is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/auth/routes.ts",
+    "line": 40,
+    "message": "function \"authRoutes\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/auth/routes.ts",
+    "line": 46,
+    "message": "function \"session\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/auth/routes.ts",
+    "line": 51,
+    "message": "'/register': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-SEC-05",
+    "file": "src/modules/auth/routes.ts",
+    "line": 56,
+    "message": "a role compared in a route; declare preHandler: requireRole(…) on the route (BE-SEC-05)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/auth/routes.ts",
+    "line": 77,
+    "message": "'/confirm-email': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/auth/routes.ts",
+    "line": 78,
+    "message": "lines 78-81 repeat src/modules/auth/routes.ts:135-138 (42 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-16",
+    "file": "src/modules/auth/routes.ts",
+    "line": 79,
+    "message": "the text \"Код невірний або прострочений. Перевірте лист або надішліть \" is also written in src/modules/auth/codes.ts:58: keep it in one constant — one function in the feature, or in src/core/ when two features need it (BE-CQ-16)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/auth/routes.ts",
+    "line": 91,
+    "message": "'/resend-code': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-SEC-05",
+    "file": "src/modules/auth/routes.ts",
+    "line": 94,
+    "message": "a role compared in a route; declare preHandler: requireRole(…) on the route (BE-SEC-05)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/auth/routes.ts",
+    "line": 100,
+    "message": "'/login': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/auth/routes.ts",
+    "line": 114,
+    "message": "'/logout': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/auth/routes.ts",
+    "line": 121,
+    "message": "'/session': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/auth/routes.ts",
+    "line": 123,
+    "message": "'/password/forgot': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/auth/routes.ts",
+    "line": 132,
+    "message": "'/password/reset': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/auth/routes.ts",
+    "line": 135,
+    "message": "lines 135-138 repeat src/modules/auth/routes.ts:78-81 (42 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/bookings/routes.ts",
+    "line": 29,
+    "message": "function \"lateForChange\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/bookings/routes.ts",
+    "line": 37,
+    "message": "function \"bookingRoutes\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/bookings/routes.ts",
+    "line": 41,
+    "message": "'/': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/bookings/routes.ts",
+    "line": 47,
+    "message": "'/:id': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/bookings/routes.ts",
+    "line": 53,
+    "message": "'/': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/bookings/routes.ts",
+    "line": 72,
+    "message": "'/:id': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/bookings/routes.ts",
+    "line": 82,
+    "message": "'/:id/cancel': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/bookings/routes.ts",
+    "line": 98,
+    "message": "'/:id/review': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/bookings/service.ts",
+    "line": 21,
+    "message": "function \"roomTaken\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/bookings/service.ts",
+    "line": 29,
+    "message": "function \"roomForStay\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/bookings/service.ts",
+    "line": 144,
+    "message": "function \"staleBooking\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/bookings/service.ts",
+    "line": 148,
+    "message": "function \"transition\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/bookings/stay.ts",
+    "line": 9,
+    "message": "function \"stayProblems\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-16",
+    "file": "src/modules/bookings/stay.ts",
+    "line": 22,
+    "message": "the text \"Дата виїзду має бути пізніше дати заїзду\" is also written in src/modules/catalog/routes.ts:37: keep it in one constant — one function in the feature, or in src/core/ when two features need it (BE-CQ-16)"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/modules/bookings/stay.ts",
+    "line": 35,
+    "message": "checkOutInstant is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/bookings/view.ts",
+    "line": 8,
+    "message": "function \"bookingViews\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/modules/bookings/view.ts",
+    "line": 73,
+    "message": "isActive is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-01",
+    "file": "src/modules/bookings/view.ts",
+    "line": 75,
+    "message": "upcoming | past | cancelled is a closed set of identifiers written as a union; make it a string enum and use its members (BE-CQ-01)"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/modules/bookings/view.ts",
+    "line": 77,
+    "message": "scopeOf is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/bookings/view.ts",
+    "line": 83,
+    "message": "function \"bookingActions\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/modules/bookings/view.ts",
+    "line": 83,
+    "message": "bookingActions is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/bookings/view.ts",
+    "line": 105,
+    "message": "function \"bookingReference\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/catalog/queries.ts",
+    "line": 10,
+    "message": "function \"roomIsFree\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/modules/catalog/queries.ts",
+    "line": 10,
+    "message": "roomIsFree is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-01",
+    "file": "src/modules/catalog/queries.ts",
+    "line": 24,
+    "message": "popularity | price_asc | price_desc is a closed set of identifiers written as a union; make it a string enum and use its members (BE-CQ-01)"
+  },
+  {
+    "rule": "BE-CQ-14",
+    "file": "src/modules/catalog/queries.ts",
+    "line": 97,
+    "message": "presentHotelCard is exported but no other file uses it: drop the export or the code; if a later task will use it, say so above it with // TODO(<task id>): … (BE-CQ-14)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/catalog/queries.ts",
+    "line": 113,
+    "message": "function \"photosOf\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/catalog/queries.ts",
+    "line": 122,
+    "message": "function \"hotelScore\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-16",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 37,
+    "message": "the text \"Дата виїзду має бути пізніше дати заїзду\" is also written in src/modules/bookings/stay.ts:22: keep it in one constant — one function in the feature, or in src/core/ when two features need it (BE-CQ-16)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 44,
+    "message": "function \"catalogRoutes\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 47,
+    "message": "'/hotels': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 71,
+    "message": "'/hotels/popular': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 83,
+    "message": "'/cities': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 89,
+    "message": "'/hotels/options': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 93,
+    "message": "lines 93-96 repeat src/modules/catalog/routes.ts:140-143 (53 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 93,
+    "message": "'/hotels/:id': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 111,
+    "message": "lines 111-119 repeat src/modules/admin/hotels.routes.ts:91-99 (41 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 120,
+    "message": "lines 120-125 repeat src/modules/admin/hotels.routes.ts:99-104 (48 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 140,
+    "message": "lines 140-143 repeat src/modules/catalog/routes.ts:93-96 (53 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 140,
+    "message": "'/hotels/:id/rooms': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-SEC-05",
+    "file": "src/modules/catalog/routes.ts",
+    "line": 160,
+    "message": "a role compared in a route; declare preHandler: requireRole(…) on the route (BE-SEC-05)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/desk/routes.ts",
+    "line": 46,
+    "message": "function \"notAllowed\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/desk/routes.ts",
+    "line": 49,
+    "message": "function \"deskRoutes\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/desk/routes.ts",
+    "line": 53,
+    "message": "'/hotel': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/desk/routes.ts",
+    "line": 65,
+    "message": "'/rooms': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/desk/routes.ts",
+    "line": 70,
+    "message": "'/bookings': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/desk/routes.ts",
+    "line": 104,
+    "message": "function \"ownBooking\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/desk/routes.ts",
+    "line": 107,
+    "message": "'/bookings/:id': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/desk/routes.ts",
+    "line": 113,
+    "message": "'/bookings': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/desk/routes.ts",
+    "line": 148,
+    "message": "lines 148-151 repeat src/modules/desk/routes.ts:157-160 (58 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/desk/routes.ts",
+    "line": 148,
+    "message": "lines 148-151 repeat src/modules/desk/routes.ts:183-186 (58 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/desk/routes.ts",
+    "line": 148,
+    "message": "lines 148-151 repeat src/modules/desk/routes.ts:193-196 (50 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/desk/routes.ts",
+    "line": 148,
+    "message": "'/bookings/:id/confirm': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/desk/routes.ts",
+    "line": 157,
+    "message": "lines 157-160 repeat src/modules/desk/routes.ts:148-151 (58 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/desk/routes.ts",
+    "line": 157,
+    "message": "'/bookings/:id/request-call': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/desk/routes.ts",
+    "line": 172,
+    "message": "'/bookings/:id/reject': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/desk/routes.ts",
+    "line": 183,
+    "message": "lines 183-186 repeat src/modules/desk/routes.ts:148-151 (58 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/desk/routes.ts",
+    "line": 183,
+    "message": "'/bookings/:id/cancel': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/desk/routes.ts",
+    "line": 193,
+    "message": "lines 193-196 repeat src/modules/desk/routes.ts:148-151 (50 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/desk/routes.ts",
+    "line": 193,
+    "message": "'/bookings/:id': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-01",
+    "file": "src/modules/files/routes.ts",
+    "line": 8,
+    "message": "jpg | png | webp is a closed set of identifiers written as a union; make it a string enum and use its members (BE-CQ-01)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/files/routes.ts",
+    "line": 18,
+    "message": "function \"fileRoutes\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/files/routes.ts",
+    "line": 21,
+    "message": "'/:folder/:name': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/notifications/routes.ts",
+    "line": 9,
+    "message": "function \"notificationRoutes\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/notifications/routes.ts",
+    "line": 12,
+    "message": "function \"unreadCount\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/notifications/routes.ts",
+    "line": 22,
+    "message": "'/': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/notifications/routes.ts",
+    "line": 46,
+    "message": "'/unread-count': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/notifications/routes.ts",
+    "line": 48,
+    "message": "'/:id/read': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/notifications/routes.ts",
+    "line": 69,
+    "message": "'/read-all': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/notifications/service.ts",
+    "line": 48,
+    "message": "function \"deskOf\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/modules/profile/routes.ts",
+    "line": 22,
+    "message": "function \"profileRoutes\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/profile/routes.ts",
+    "line": 25,
+    "message": "'/': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/profile/routes.ts",
+    "line": 27,
+    "message": "'/': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/profile/routes.ts",
+    "line": 40,
+    "message": "'/email': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-SEC-01",
+    "file": "src/modules/profile/routes.ts",
+    "line": 44,
+    "message": "literal secret in code; read it from the config"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/profile/routes.ts",
+    "line": 47,
+    "message": "lines 47-50 repeat src/modules/admin/staff.routes.ts:72-75 (47 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-16",
+    "file": "src/modules/profile/routes.ts",
+    "line": 49,
+    "message": "the text \"Цей e-mail уже використовується\" is also written in src/modules/admin/staff.routes.ts:74: keep it in one constant — one function in the feature, or in src/core/ when two features need it (BE-CQ-16)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/profile/routes.ts",
+    "line": 57,
+    "message": "'/email/confirm': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/profile/routes.ts",
+    "line": 78,
+    "message": "'/password': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-SEC-01",
+    "file": "src/modules/profile/routes.ts",
+    "line": 82,
+    "message": "literal secret in code; read it from the config"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/profile/routes.ts",
+    "line": 95,
+    "message": "'/photo': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/profile/routes.ts",
+    "line": 101,
+    "message": "lines 101-107 repeat src/modules/profile/routes.ts:113-119 (47 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-CQ-19",
+    "file": "src/modules/profile/routes.ts",
+    "line": 109,
+    "message": "'/photo': a route's path is a member of the feature's route enum (BE-CQ-19)"
+  },
+  {
+    "rule": "BE-CQ-15",
+    "file": "src/modules/profile/routes.ts",
+    "line": 113,
+    "message": "lines 113-119 repeat src/modules/profile/routes.ts:101-107 (47 tokens): keep one copy — one function in the feature, or in src/core/ when two features need it — and use it in both places (BE-CQ-15)"
+  },
+  {
+    "rule": "BE-DATA-05",
+    "file": "src/server.ts",
+    "line": 17,
+    "message": "wall-clock time outside the Clock; inject it"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "src/server.ts",
+    "line": 26,
+    "message": "function \"shutdown\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-DATA-05",
+    "file": "src/setup.ts",
+    "line": 31,
+    "message": "wall-clock time outside the Clock; inject it"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "test/api/catalog-admin.test.ts",
+    "line": 35,
+    "message": "function \"ids\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "test/api/desk.test.ts",
+    "line": 36,
+    "message": "function \"pendingBooking\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CODE-05",
+    "file": "test/helpers.ts",
+    "line": 71,
+    "message": "eslint-disable must name the rule and give a reason after --"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "test/helpers.ts",
+    "line": 81,
+    "message": "function \"codeFrom\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "test/helpers.ts",
+    "line": 94,
+    "message": "function \"adminToken\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "test/helpers.ts",
+    "line": 97,
+    "message": "function \"uniqueEmail\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  },
+  {
+    "rule": "BE-CQ-10",
+    "file": "test/helpers.ts",
+    "line": 165,
+    "message": "function \"stayDates\" does not start with a verb; name what it does (findBooking, computeTotal, isFree) (BE-CQ-10)"
+  }
+]

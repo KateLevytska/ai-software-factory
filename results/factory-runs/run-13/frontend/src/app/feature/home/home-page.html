@@ -1,0 +1,78 @@
+<ht-hero-banner>
+  <h1
+    slot="title"
+    [attr.aria-label]="text.title"
+    class="font-heading text-title text-text sm:text-display"
+  >
+    <span aria-hidden="true">
+      @for (word of titleWords; track $index) {
+        <span class="inline-block whitespace-nowrap">
+          @for (letter of word.letters; track $index) {
+            <span
+              class="inline-block animate-rise-in motion-reduce:animate-none"
+              [htRiseDelay]="letter.delayMs"
+              >{{ letter.char }}</span
+            >
+          }
+        </span>
+        @if (!$last) {
+          {{ ' ' }}
+        }
+      }
+    </span>
+  </h1>
+  <span slot="lead">{{ text.lead }}</span>
+  <ht-link-button slot="actions" [link]="hotelsLink"
+    ><ht-icon name="search" slot="icon" class="size-4" />{{ text.search }}</ht-link-button
+  >
+  <ht-link-button slot="actions" [variant]="secondary" [link]="hotelsLink">{{
+    text.hotels
+  }}</ht-link-button>
+</ht-hero-banner>
+
+<div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-12 lg:px-8">
+  <ht-popular-hotels [heading]="text.popular" [linkText]="text.allHotels" [link]="hotelsLink">
+    @switch (view()) {
+      @case (views.Loading) {
+        <div role="status">
+          <span class="sr-only">{{ text.loading }}</span>
+          <ht-hotel-mosaic>
+            @for (skeleton of skeletons; track skeleton) {
+              <li><ht-skeleton-card [variant]="photoSkeleton" /></li>
+            }
+          </ht-hotel-mosaic>
+        </div>
+      }
+      @case (views.Empty) {
+        <ht-empty-state>
+          <span slot="title">{{ text.emptyTitle }}</span>
+          {{ text.emptyHint }}
+          <ht-link slot="action" [link]="hotelsLink">{{ text.allHotels }}</ht-link>
+        </ht-empty-state>
+      }
+      @case (views.Error) {
+        <ht-error-state>
+          <span slot="title">{{ text.errorTitle }}</span>
+          {{ text.errorHint }}
+          <ht-button slot="action" [variant]="secondary" (click)="retry()">{{
+            text.retry
+          }}</ht-button>
+        </ht-error-state>
+      }
+      @case (views.Loaded) {
+        <ht-hotel-mosaic>
+          @for (hotel of hotels(); track hotel.id) {
+            <li>
+              <ht-hotel-card [variant]="photoCard" [photo]="hotel.photo" [link]="hotel.link">
+                <ht-stars slot="stars" [count]="hotel.stars" />
+                <span slot="title">{{ hotel.name }}</span>
+                <span slot="city">{{ hotel.city }}</span>
+                <span slot="rooms">{{ hotel.roomsText }}</span>
+              </ht-hotel-card>
+            </li>
+          }
+        </ht-hotel-mosaic>
+      }
+    }
+  </ht-popular-hotels>
+</div>

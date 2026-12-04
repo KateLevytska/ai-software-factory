@@ -1,0 +1,13 @@
+<div class="flex flex-col gap-4">
+  <div class="grid photo-thumb-grid items-center gap-4">
+    <ht-photo [photo]="photo()" [alt]="photoAlt()" [origin]="origin()" />
+    <ht-hotel-glance>
+      <ng-content select="[slot=title]" ngProjectAs="[slot=title]" />
+      <ng-content select="[slot=place]" ngProjectAs="[slot=place]" />
+      <ng-content select="[slot=score]" />
+    </ht-hotel-glance>
+  </div>
+  <ng-content select="[slot=notice]" />
+  <ng-content select="[slot=rating]" />
+  <ng-content select="[slot=comment]" />
+</div>

@@ -1,0 +1,10 @@
+<div class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+  <p>{{ text.question }}</p>
+  <ht-button
+    [variant]="textVariant"
+    [busy]="busy()"
+    [ariaLabel]="text.resendName"
+    (click)="resendRequested.emit()"
+    >{{ text.resend }}</ht-button
+  >
+</div>

@@ -1,0 +1,22 @@
+<div class="grid gap-4 md:grid-cols-2">
+  <ht-room-photos [photos]="room().photos" />
+  <div class="flex min-w-0 flex-col gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <ht-badge>{{ room().categoryText }}</ht-badge>
+      <p class="text-body-sm text-text-secondary">{{ room().factsText }}</p>
+    </div>
+    @if (room().description) {
+      <p class="text-body text-text">{{ room().description }}</p>
+    }
+    <ht-amenity-list [variant]="featuresVariant" [features]="room().features" />
+    <ht-stay-summary
+      [checkIn]="stay().checkIn"
+      [checkInTime]="stay().checkInTime"
+      [checkOut]="stay().checkOut"
+      [guests]="stay().guests"
+      [nights]="stay().nights"
+      [pricePerNight]="stay().pricePerNight"
+      [priceForStay]="stay().total"
+    />
+  </div>
+</div>

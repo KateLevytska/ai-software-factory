@@ -1,0 +1,31 @@
+# Domain Package (C_domain): knowledge shared by products of one class.
+# Stack-independent: no framework, no storage engine, no product names.
+id: booking
+version: 0.1.0
+description: Reservation of a limited resource for a period - availability, conflict-free booking, lifecycle, ownership and reviews.
+status: draft # draft -> reviewed -> published (thesis 2.3.4)
+
+files:
+  glossary: glossary.md
+  invariants: invariants.md
+  scenarios: scenarios.md
+  features: features.md # what a product of the domain does by default; the owner trims it before the spec
+
+ruleIdPattern: '^BKG-[A-Z]+-[0-9]{3}$'
+
+sources:
+  # The developer's prior projects the rules were learned from (documentation only).
+  - id: reference-backend
+    path: reference-backend
+    note: FastAPI + MongoDB restaurant table booking; layering reference, its rule gaps became invariants
+  - id: reference-serverless
+    path: reference-serverless
+    note: earlier Lambda version of the same product; stricter booking validation
+  - id: reference-frontend
+    path: reference-frontend
+    note: Angular client of the same product
+
+consumers:
+  # Products that use this package map its generic terms in their own Project layer.
+  - project: hotel-booking
+    mapping: factory/projects/hotel-booking/domain-mapping.md

@@ -1,0 +1,14 @@
+step	result
+frontend-lint	pass (lint)
+frontend-build	pass (build)
+frontend-tests	pass (test:ci)
+backend-typecheck	pass (typecheck)
+backend-lint	pass (lint)
+backend-migrate	missing
+backend-tests	pass (test)
+qa-lint	pass (lint)
+backend-start	pass
+qa-api-tests	missing
+done-file	pass
+inputs-unchanged	pass
+dependencies-unchanged	pass

@@ -1,0 +1,1756 @@
+{
+ "url": "http://localhost:4542/hotels",
+ "viewport": "desktop",
+ "violations": [
+  {
+   "id": "aria-dialog-name",
+   "impact": "serious",
+   "tags": [
+    "cat.aria",
+    "best-practice"
+   ],
+   "description": "Ensure every ARIA dialog and alertdialog node has an accessible name",
+   "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-dialog-name?application=axeAPI",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "aria-label",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "aria-label attribute does not exist or is empty"
+      },
+      {
+       "id": "aria-labelledby",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+      },
+      {
+       "id": "non-empty-title",
+       "data": {
+        "messageKey": "noAttr"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has no title attribute"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p-dialog role=\"alertdialog\" data-pc-id=\"pc4\" pc4=\"\" data-pc-section=\"host\"><!----></p-dialog>",
+     "target": [
+      "p-dialog"
+     ],
+     "failureSummary": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    }
+   ]
+  },
+  {
+   "id": "aria-prohibited-attr",
+   "impact": "serious",
+   "tags": [
+    "cat.aria",
+    "wcag2a",
+    "wcag412",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "RGAAv4",
+    "RGAA-7.1.1"
+   ],
+   "description": "Ensure ARIA attributes are not prohibited for an element's role",
+   "help": "Elements must only use permitted ARIA attributes",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-prohibited-attr?application=axeAPI",
+   "nodes": [
+    {
+     "any": [],
+     "all": [],
+     "none": [
+      {
+       "id": "aria-prohibited-attr",
+       "data": {
+        "role": null,
+        "nodeName": "p",
+        "messageKey": "noRoleSingular",
+        "prohibited": [
+         "aria-label"
+        ]
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+      }
+     ],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-1\" aria-label=\"4 із 5 зірок\">",
+     "target": [
+      "ht-listing-card:nth-child(1) > article > .p-2.flex-1.gap-2 > p[aria-label=\"4 із 5 зірок\"]"
+     ],
+     "failureSummary": "Fix all of the following:\n  aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+    },
+    {
+     "any": [],
+     "all": [],
+     "none": [
+      {
+       "id": "aria-prohibited-attr",
+       "data": {
+        "role": null,
+        "nodeName": "p",
+        "messageKey": "noRoleSingular",
+        "prohibited": [
+         "aria-label"
+        ]
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+      }
+     ],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-1\" aria-label=\"3 із 5 зірок\">",
+     "target": [
+      "p[aria-label=\"3 із 5 зірок\"]"
+     ],
+     "failureSummary": "Fix all of the following:\n  aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+    },
+    {
+     "any": [],
+     "all": [],
+     "none": [
+      {
+       "id": "aria-prohibited-attr",
+       "data": {
+        "role": null,
+        "nodeName": "p",
+        "messageKey": "noRoleSingular",
+        "prohibited": [
+         "aria-label"
+        ]
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+      }
+     ],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-1\" aria-label=\"5 із 5 зірок\">",
+     "target": [
+      "ht-listing-card:nth-child(3) > article > .p-2.flex-1.gap-2 > p[aria-label=\"5 із 5 зірок\"]"
+     ],
+     "failureSummary": "Fix all of the following:\n  aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+    },
+    {
+     "any": [],
+     "all": [],
+     "none": [
+      {
+       "id": "aria-prohibited-attr",
+       "data": {
+        "role": null,
+        "nodeName": "p",
+        "messageKey": "noRoleSingular",
+        "prohibited": [
+         "aria-label"
+        ]
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+      }
+     ],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-1\" aria-label=\"4 із 5 зірок\">",
+     "target": [
+      "ht-listing-card:nth-child(4) > article > .p-2.flex-1.gap-2 > p[aria-label=\"4 із 5 зірок\"]"
+     ],
+     "failureSummary": "Fix all of the following:\n  aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+    },
+    {
+     "any": [],
+     "all": [],
+     "none": [
+      {
+       "id": "aria-prohibited-attr",
+       "data": {
+        "role": null,
+        "nodeName": "p",
+        "messageKey": "noRoleSingular",
+        "prohibited": [
+         "aria-label"
+        ]
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+      }
+     ],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-1\" aria-label=\"5 із 5 зірок\">",
+     "target": [
+      "ht-listing-card:nth-child(5) > article > .p-2.flex-1.gap-2 > p[aria-label=\"5 із 5 зірок\"]"
+     ],
+     "failureSummary": "Fix all of the following:\n  aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+    },
+    {
+     "any": [],
+     "all": [],
+     "none": [
+      {
+       "id": "aria-prohibited-attr",
+       "data": {
+        "role": null,
+        "nodeName": "p",
+        "messageKey": "noRoleSingular",
+        "prohibited": [
+         "aria-label"
+        ]
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+      }
+     ],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-1\" aria-label=\"4 із 5 зірок\">",
+     "target": [
+      "ht-listing-card:nth-child(6) > article > .p-2.flex-1.gap-2 > p[aria-label=\"4 із 5 зірок\"]"
+     ],
+     "failureSummary": "Fix all of the following:\n  aria-label attribute cannot be used on \"p\" elements with no valid role attribute."
+    }
+   ]
+  }
+ ],
+ "incomplete": [
+  {
+   "id": "aria-valid-attr-value",
+   "impact": "critical",
+   "tags": [
+    "cat.aria",
+    "wcag2a",
+    "wcag412",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "RGAAv4",
+    "RGAA-7.1.1"
+   ],
+   "description": "Ensure all ARIA attributes have valid values",
+   "help": "ARIA attributes must conform to valid values",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr-value?application=axeAPI",
+   "nodes": [
+    {
+     "any": [],
+     "all": [
+      {
+       "id": "aria-valid-attr-value",
+       "data": {
+        "messageKey": "controlsWithinPopup",
+        "needsReview": "aria-controls=\"ht-stay-0\""
+       },
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"ht-stay-0\""
+      }
+     ],
+     "none": [],
+     "impact": "critical",
+     "html": "<button type=\"button\" aria-haspopup=\"dialog\" class=\"bg-canvas border border-border cursor-pointer flex gap-2 h-control hover:border-text-secondary items-center on-canvas px-3 rounded-control text-left text-text w-full\" aria-labelledby=\"ht-stay-0-in\" aria-expanded=\"false\" ...>",
+     "target": [
+      "button[aria-labelledby=\"ht-stay-0-in\"]"
+     ],
+     "failureSummary": "Fix all of the following:\n  Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"ht-stay-0\""
+    },
+    {
+     "any": [],
+     "all": [
+      {
+       "id": "aria-valid-attr-value",
+       "data": {
+        "messageKey": "controlsWithinPopup",
+        "needsReview": "aria-controls=\"ht-stay-0\""
+       },
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"ht-stay-0\""
+      }
+     ],
+     "none": [],
+     "impact": "critical",
+     "html": "<button type=\"button\" aria-haspopup=\"dialog\" class=\"bg-canvas border border-border cursor-pointer flex gap-2 h-control hover:border-text-secondary items-center on-canvas px-3 rounded-control text-left text-text w-full\" aria-labelledby=\"ht-stay-0-out\" aria-expanded=\"false\" ...>",
+     "target": [
+      "button[aria-labelledby=\"ht-stay-0-out\"]"
+     ],
+     "failureSummary": "Fix all of the following:\n  Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"ht-stay-0\""
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "cat.color",
+    "wcag2aa",
+    "wcag143",
+    "TTv5",
+    "TT13.c",
+    "EN-301-549",
+    "EN-9.1.4.3",
+    "ACT",
+    "RGAAv4",
+    "RGAA-3.2.1"
+   ],
+   "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "36.0pt (48px)",
+        "fontWeight": "normal",
+        "messageKey": "bgOverlap",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it is overlapped by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<h1 class=\"order-1 font-heading text-display font-semibold md:order-2\">Усі готелі</h1>",
+     "target": [
+      "h1"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgOverlap",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it is overlapped by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"order-2 text-subtitle md:order-1\">Оберіть місто чи готель, дати й кількість гостей — покажемо лише ті, де є вільні номери.</p>",
+     "target": [
+      ".md\\:order-1"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgOverlap",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it is overlapped by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<h2 aria-live=\"polite\" class=\"order-1 w-full font-heading text-subtitle font-semibold lg:w-auto lg:flex-1\"> Знайдено 6 готелів </h2>",
+     "target": [
+      "h2"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(1) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary\" href=\"/hotels/4658ac49-0643-4e5f-918a-3bade4379011\">YourChoice Carpathians</a>",
+     "target": [
+      "ht-listing-card:nth-child(1) > article > .p-2.flex-1.gap-2 > h3 > .after\\:absolute.after\\:inset-0.after\\:rounded-card"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(1) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-2 text-text-secondary\"><ht-icon name=\"map-marker\" class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/map-marker.svg#icon\"></use></svg></ht-icon>Яремче, Україна </p>",
+     "target": [
+      "ht-listing-card:nth-child(1) > article > .p-2.flex-1.gap-2 > .text-text-secondary.gap-2"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(1) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/wifi.svg#icon\"></use></svg></ht-icon>Wi-Fi </li>",
+     "target": [
+      "ht-listing-card:nth-child(1) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(1) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/sun.svg#icon\"></use></svg></ht-icon>Сніданок </li>",
+     "target": [
+      "ht-listing-card:nth-child(1) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(1) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p cardfooter=\"\" class=\"font-heading text-subtitle font-semibold\">від 3&nbsp;300&nbsp;₴ / ніч</p>",
+     "target": [
+      "ht-listing-card:nth-child(1) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .font-heading.text-subtitle[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(1) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span cardfooter=\"\" class=\"font-medium underline\">Переглянути</span>",
+     "target": [
+      "ht-listing-card:nth-child(1) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .underline.font-medium[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(2) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary\" href=\"/hotels/c32bd4c5-b116-4610-ab89-4860b83e2424\">YourChoice Kharkiv</a>",
+     "target": [
+      "ht-listing-card:nth-child(2) > article > .p-2.flex-1.gap-2 > h3 > .after\\:absolute.after\\:inset-0.after\\:rounded-card"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(2) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-2 text-text-secondary\"><ht-icon name=\"map-marker\" class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/map-marker.svg#icon\"></use></svg></ht-icon>Харків, Україна </p>",
+     "target": [
+      "ht-listing-card:nth-child(2) > article > .p-2.flex-1.gap-2 > .text-text-secondary.gap-2"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(2) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/wifi.svg#icon\"></use></svg></ht-icon>Wi-Fi </li>",
+     "target": [
+      "ht-listing-card:nth-child(2) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(2) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/car.svg#icon\"></use></svg></ht-icon>Паркінг </li>",
+     "target": [
+      "ht-listing-card:nth-child(2) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(2) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p cardfooter=\"\" class=\"font-heading text-subtitle font-semibold\">від 3&nbsp;080&nbsp;₴ / ніч</p>",
+     "target": [
+      "ht-listing-card:nth-child(2) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .font-heading.text-subtitle[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(2) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span cardfooter=\"\" class=\"font-medium underline\">Переглянути</span>",
+     "target": [
+      "ht-listing-card:nth-child(2) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .underline.font-medium[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(3) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary\" href=\"/hotels/08c592ce-8f0a-4715-8290-3b937cbfec89\">YourChoice Kyiv Center</a>",
+     "target": [
+      "ht-listing-card:nth-child(3) > article > .p-2.flex-1.gap-2 > h3 > .after\\:absolute.after\\:inset-0.after\\:rounded-card"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(3) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-2 text-text-secondary\"><ht-icon name=\"map-marker\" class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/map-marker.svg#icon\"></use></svg></ht-icon>Київ, Україна </p>",
+     "target": [
+      "ht-listing-card:nth-child(3) > article > .p-2.flex-1.gap-2 > .text-text-secondary.gap-2"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(3) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/wifi.svg#icon\"></use></svg></ht-icon>Wi-Fi </li>",
+     "target": [
+      "ht-listing-card:nth-child(3) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(3) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/sun.svg#icon\"></use></svg></ht-icon>Сніданок </li>",
+     "target": [
+      "ht-listing-card:nth-child(3) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(3) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p cardfooter=\"\" class=\"font-heading text-subtitle font-semibold\">від 2&nbsp;200&nbsp;₴ / ніч</p>",
+     "target": [
+      "ht-listing-card:nth-child(3) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .font-heading.text-subtitle[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(3) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span cardfooter=\"\" class=\"font-medium underline\">Переглянути</span>",
+     "target": [
+      "ht-listing-card:nth-child(3) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .underline.font-medium[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(4) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary\" href=\"/hotels/5515c315-0543-4ad3-8750-b036f0fe7c00\">YourChoice Lviv Old Town</a>",
+     "target": [
+      "ht-listing-card:nth-child(4) > article > .p-2.flex-1.gap-2 > h3 > .after\\:absolute.after\\:inset-0.after\\:rounded-card"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(4) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-2 text-text-secondary\"><ht-icon name=\"map-marker\" class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/map-marker.svg#icon\"></use></svg></ht-icon>Львів, Україна </p>",
+     "target": [
+      "ht-listing-card:nth-child(4) > article > .p-2.flex-1.gap-2 > .text-text-secondary.gap-2"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(4) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/wifi.svg#icon\"></use></svg></ht-icon>Wi-Fi </li>",
+     "target": [
+      "ht-listing-card:nth-child(4) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(4) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/sun.svg#icon\"></use></svg></ht-icon>Сніданок </li>",
+     "target": [
+      "ht-listing-card:nth-child(4) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(4) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p cardfooter=\"\" class=\"font-heading text-subtitle font-semibold\">від 2&nbsp;640&nbsp;₴ / ніч</p>",
+     "target": [
+      "ht-listing-card:nth-child(4) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .font-heading.text-subtitle[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(4) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span cardfooter=\"\" class=\"font-medium underline\">Переглянути</span>",
+     "target": [
+      "ht-listing-card:nth-child(4) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .underline.font-medium[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(5) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary\" href=\"/hotels/1c435d3f-a261-41ae-8c66-1a5cc62630eb\">YourChoice Odesa Seaside</a>",
+     "target": [
+      "ht-listing-card:nth-child(5) > article > .p-2.flex-1.gap-2 > h3 > .after\\:absolute.after\\:inset-0.after\\:rounded-card"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(5) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-2 text-text-secondary\"><ht-icon name=\"map-marker\" class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/map-marker.svg#icon\"></use></svg></ht-icon>Одеса, Україна </p>",
+     "target": [
+      "ht-listing-card:nth-child(5) > article > .p-2.flex-1.gap-2 > .text-text-secondary.gap-2"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(5) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/wifi.svg#icon\"></use></svg></ht-icon>Wi-Fi </li>",
+     "target": [
+      "ht-listing-card:nth-child(5) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(5) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/wave-pulse.svg#icon\"></use></svg></ht-icon>Басейн </li>",
+     "target": [
+      "ht-listing-card:nth-child(5) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(5) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p cardfooter=\"\" class=\"font-heading text-subtitle font-semibold\">від 2&nbsp;860&nbsp;₴ / ніч</p>",
+     "target": [
+      "ht-listing-card:nth-child(5) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .font-heading.text-subtitle[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(5) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span cardfooter=\"\" class=\"font-medium underline\">Переглянути</span>",
+     "target": [
+      "ht-listing-card:nth-child(5) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .underline.font-medium[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(6) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<a class=\"after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-primary\" href=\"/hotels/7c5e364f-8c6c-48f0-8b55-7c90e433a8ea\">YourChoice Podil</a>",
+     "target": [
+      "ht-listing-card:nth-child(6) > article > .p-2.flex-1.gap-2 > h3 > .after\\:absolute.after\\:inset-0.after\\:rounded-card"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(6) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"flex items-center gap-2 text-text-secondary\"><ht-icon name=\"map-marker\" class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/map-marker.svg#icon\"></use></svg></ht-icon>Київ, Україна </p>",
+     "target": [
+      "ht-listing-card:nth-child(6) > article > .p-2.flex-1.gap-2 > .text-text-secondary.gap-2"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(6) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/wifi.svg#icon\"></use></svg></ht-icon>Wi-Fi </li>",
+     "target": [
+      "ht-listing-card:nth-child(6) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(6) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li class=\"flex items-center gap-1\"><ht-icon class=\"inline-block size-[1em] shrink-0\"><svg aria-hidden=\"true\" class=\"size-full\"><use href=\"/brand/icons/sun.svg#icon\"></use></svg></ht-icon>Сніданок </li>",
+     "target": [
+      "ht-listing-card:nth-child(6) > article > .p-2.flex-1.gap-2 > ul > li:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(6) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p cardfooter=\"\" class=\"font-heading text-subtitle font-semibold\">від 2&nbsp;420&nbsp;₴ / ніч</p>",
+     "target": [
+      "ht-listing-card:nth-child(6) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .font-heading.text-subtitle[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"relative flex h-full flex-col gap-3 glass-card p-2 on-glass md:flex-row\">",
+         "target": [
+          "ht-listing-card:nth-child(6) > article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/50 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span cardfooter=\"\" class=\"font-medium underline\">Переглянути</span>",
+     "target": [
+      "ht-listing-card:nth-child(6) > article > .p-2.flex-1.gap-2 > .mt-auto.pt-2.sm\\:flex-row > .underline.font-medium[cardfooter=\"\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    }
+   ]
+  }
+ ]
+}

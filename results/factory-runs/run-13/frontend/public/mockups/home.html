@@ -1,0 +1,294 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Головна</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <!-- The banner (pattern home-showcase): the heading's letters rise one after another; under
+           reduced motion they stand still. -->
+      <ht-hero-banner>
+        <h1
+          slot="title"
+          aria-label="Знайдіть готель для відпочинку"
+          class="font-heading text-title text-text sm:text-display"
+        >
+          <span aria-hidden="true">
+            <span class="inline-block whitespace-nowrap">
+              <span
+                class="inline-block animate-rise-in [animation-delay:0ms] motion-reduce:animate-none"
+                >З</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:40ms] motion-reduce:animate-none"
+                >н</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:80ms] motion-reduce:animate-none"
+                >а</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:120ms] motion-reduce:animate-none"
+                >й</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:160ms] motion-reduce:animate-none"
+                >д</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:200ms] motion-reduce:animate-none"
+                >і</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:240ms] motion-reduce:animate-none"
+                >т</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:280ms] motion-reduce:animate-none"
+                >ь</span
+              >
+            </span>
+            <span class="inline-block whitespace-nowrap">
+              <span
+                class="inline-block animate-rise-in [animation-delay:360ms] motion-reduce:animate-none"
+                >г</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:400ms] motion-reduce:animate-none"
+                >о</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:440ms] motion-reduce:animate-none"
+                >т</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:480ms] motion-reduce:animate-none"
+                >е</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:520ms] motion-reduce:animate-none"
+                >л</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:560ms] motion-reduce:animate-none"
+                >ь</span
+              >
+            </span>
+            <span class="inline-block whitespace-nowrap">
+              <span
+                class="inline-block animate-rise-in [animation-delay:640ms] motion-reduce:animate-none"
+                >д</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:680ms] motion-reduce:animate-none"
+                >л</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:720ms] motion-reduce:animate-none"
+                >я</span
+              >
+            </span>
+            <span class="inline-block whitespace-nowrap">
+              <span
+                class="inline-block animate-rise-in [animation-delay:800ms] motion-reduce:animate-none"
+                >в</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:840ms] motion-reduce:animate-none"
+                >і</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:880ms] motion-reduce:animate-none"
+                >д</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:920ms] motion-reduce:animate-none"
+                >п</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:960ms] motion-reduce:animate-none"
+                >о</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:1000ms] motion-reduce:animate-none"
+                >ч</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:1040ms] motion-reduce:animate-none"
+                >и</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:1080ms] motion-reduce:animate-none"
+                >н</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:1120ms] motion-reduce:animate-none"
+                >к</span
+              ><span
+                class="inline-block animate-rise-in [animation-delay:1160ms] motion-reduce:animate-none"
+                >у</span
+              >
+            </span>
+          </span>
+        </h1>
+        <span slot="lead"
+          >Порівняйте ціни, оберіть вільний номер на свої дати й забронюйте — готель підтвердить
+          бронювання.</span
+        >
+        <ht-link-button slot="actions" variant="primary" href="/mockups/hotels.html"
+          ><ht-icon name="search" slot="icon" class="size-4"></ht-icon>Знайти</ht-link-button
+        >
+        <ht-link-button slot="actions" variant="secondary" href="/mockups/hotels.html"
+          >Готелі</ht-link-button
+        >
+      </ht-hero-banner>
+
+      <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-12 lg:px-8">
+        <!-- 1. Loaded: at most four hotels, in the order of the API; the number of bookings is not shown -->
+        <div id="loaded" class="flex flex-col gap-4">
+          <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+            Стан · готелі завантажено
+          </p>
+          <ht-popular-hotels>
+            <ht-hotel-mosaic>
+              <li>
+                <ht-hotel-card variant="photo">
+                  <img
+                    slot="photo"
+                    src="/samples/cards/card-1.webp"
+                    alt=""
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <ht-stars slot="stars" variant="4"></ht-stars>
+                  <data slot="title" value="hotelName">Forest Lodge</data>
+                  <data slot="city" value="city">Яремче</data>
+                  <data slot="rooms" value="freeRooms">5 вільних номерів сьогодні</data>
+                </ht-hotel-card>
+              </li>
+              <li>
+                <ht-hotel-card variant="photo">
+                  <img
+                    slot="photo"
+                    src="/samples/cards/card-2.webp"
+                    alt=""
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <ht-stars slot="stars" variant="4"></ht-stars>
+                  <data slot="title" value="hotelName">City Garden</data>
+                  <data slot="city" value="city">Львів</data>
+                  <data slot="rooms" value="freeRooms">1 вільний номер сьогодні</data>
+                </ht-hotel-card>
+              </li>
+              <li>
+                <ht-hotel-card variant="photo">
+                  <img
+                    slot="photo"
+                    src="/samples/cards/card-3.webp"
+                    alt=""
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <ht-stars slot="stars" variant="5"></ht-stars>
+                  <data slot="title" value="hotelName">Black Sea Pearl</data>
+                  <data slot="city" value="city">Одеса</data>
+                  <data slot="rooms" value="freeRooms">3 вільні номери сьогодні</data>
+                </ht-hotel-card>
+              </li>
+              <li>
+                <ht-hotel-card variant="photo">
+                  <img
+                    slot="photo"
+                    src="/samples/cards/card-4.webp"
+                    alt=""
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <ht-stars slot="stars" variant="3"></ht-stars>
+                  <data slot="title" value="hotelName">Mountain View</data>
+                  <data slot="city" value="city">Буковель</data>
+                  <data slot="rooms" value="freeRooms">12 вільних номерів сьогодні</data>
+                </ht-hotel-card>
+              </li>
+            </ht-hotel-mosaic>
+          </ht-popular-hotels>
+        </div>
+
+        <!-- 2. A hotel without a photo shows the brand's default picture; no free room tonight is said in words -->
+        <div id="no-photo" class="flex flex-col gap-4">
+          <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+            Стан · готель без фото й без вільних номерів сьогодні
+          </p>
+          <ht-popular-hotels>
+            <ht-hotel-mosaic>
+              <li>
+                <ht-hotel-card variant="photo">
+                  <img
+                    slot="photo"
+                    src="/brand/placeholder.svg"
+                    alt=""
+                    width="400"
+                    height="300"
+                    loading="lazy"
+                  />
+                  <ht-stars slot="stars" variant="3"></ht-stars>
+                  <data slot="title" value="hotelName">Hotel Carpathia</data>
+                  <data slot="city" value="city">Коломия</data>
+                  <data slot="rooms" value="freeRooms">Сьогодні вільних номерів немає</data>
+                </ht-hotel-card>
+              </li>
+              <li>
+                <ht-hotel-card variant="photo">
+                  <img
+                    slot="photo"
+                    src="/samples/cards/card-1.webp"
+                    alt=""
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <ht-stars slot="stars" variant="4"></ht-stars>
+                  <data slot="title" value="hotelName">Forest Lodge</data>
+                  <data slot="city" value="city">Яремче</data>
+                  <data slot="rooms" value="freeRooms">5 вільних номерів сьогодні</data>
+                </ht-hotel-card>
+              </li>
+            </ht-hotel-mosaic>
+          </ht-popular-hotels>
+        </div>
+
+        <!-- 3. Loading: skeleton cards in the mosaic's places -->
+        <div id="loading" class="flex flex-col gap-4">
+          <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+            Стан · завантаження
+          </p>
+          <ht-popular-hotels>
+            <div role="status">
+              <span class="sr-only">Завантажуємо популярні готелі</span>
+              <ht-hotel-mosaic>
+                <li><ht-skeleton-card variant="photo"></ht-skeleton-card></li>
+                <li><ht-skeleton-card variant="photo"></ht-skeleton-card></li>
+                <li><ht-skeleton-card variant="photo"></ht-skeleton-card></li>
+                <li><ht-skeleton-card variant="photo"></ht-skeleton-card></li>
+              </ht-hotel-mosaic>
+            </div>
+          </ht-popular-hotels>
+        </div>
+
+        <!-- 4. Empty: no hotel is booked yet; a message with the link to the whole list -->
+        <div id="empty" class="flex flex-col gap-4">
+          <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+            Стан · популярних готелів ще немає
+          </p>
+          <ht-popular-hotels>
+            <ht-empty-state>
+              <span slot="title">Популярних готелів поки немає</span>
+              Скоро тут з'являться готелі, які бронюють найчастіше. А поки перегляньте всі.
+              <ht-link slot="action" href="/mockups/hotels.html">Усі готелі</ht-link>
+            </ht-empty-state>
+          </ht-popular-hotels>
+        </div>
+
+        <!-- 5. Error: the request failed; a message and a retry -->
+        <div id="error" class="flex flex-col gap-4">
+          <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+            Стан · запит не виконано
+          </p>
+          <ht-popular-hotels>
+            <ht-error-state>
+              <span slot="title">Не вдалося завантажити популярні готелі</span>
+              Перевірте з'єднання й повторіть спробу.
+            </ht-error-state>
+          </ht-popular-hotels>
+        </div>
+      </div>
+    </ht-page>
+  </body>
+</html>

@@ -1,0 +1,179 @@
+# Global defaults: best practices every product of the Factory gets (level 1 of 3: global → domain
+# → product). One home per value; code reads them only through the generated product.config files
+# (apps/orchestrator/src/variables). The text of factory-defaults names these ids. A change here is a
+# change of the Factory; a product never overrides a global value.
+version: 1
+
+accounts:
+  email: # DEF-ACC-01
+    pattern: '^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+    maxLength: 254
+  password: # DEF-ACC-02/03
+    minLength: 8
+    maxLength: 16
+    # DEF-ACC-03: one set of special characters on every layer
+    specialCharacters:
+      - '!'
+      - '@'
+      - '#'
+      - '$'
+      - '%'
+      - '^'
+      - '&'
+      - '*'
+      - '('
+      - ')'
+      - '_'
+      - '+'
+      - '-'
+      - '='
+      - '['
+      - ']'
+      - '{'
+      - '}'
+      - ';'
+      - "'"
+      - ':'
+      - '"'
+      - '\'
+      - '|'
+      - ','
+      - '.'
+      - '<'
+      - '>'
+      - '/'
+      - '?'
+      - '~'
+      - '`'
+  personName: # DEF-ACC-06
+    minLength: 2
+    maxLength: 50
+    letters: A-Za-zА-ЯҐЄІЇа-яґєії
+    separators: "'’ -"
+  confirmationCodeDigits: 6 # DEF-ACC-07
+  phonePatterns: # DEF-ACC-10: by the product's locale
+    uk-UA: '^\+380\d{9}$'
+
+security:
+  lockout: # DEF-SEC-01
+    failedSignIns: 5
+    minutes: 10
+  tokenRefreshBeforeExpirySeconds: 300 # DEF-SEC-03
+
+photos:
+  formats: [image/jpeg, image/png, image/webp] # DEF-IMG-01
+  maxUploadBytes: 2097152 # DEF-IMG-01: 2 MB reach the server
+  outputFormat: image/webp # DEF-IMG-01
+  targetBytes: 204800 # DEF-IMG-01: 200 KB
+  quality: # DEF-IMG-01: start at the best, never below the floor; then fewer pixels
+    start: 1
+    floor: 0.75
+    step: 0.05
+  maxSidePx: 1920 # DEF-IMG-01
+  downscaleStep: 0.85 # DEF-IMG-01: below the floor the picture gets smaller, not worse
+  minScale: 0.1 # below a tenth of its size a picture is not made smaller any more
+  srcsetWidths: # DEF-IMG-01, DEF-PERF-01: by name, so code reads which one it uses
+    small: 480
+    medium: 960
+    large: 1920
+
+fields:
+  shortTextMaxLength: 255 # DEF-FLD-07
+  longTextMaxLength: 500 # DEF-FLD-06/07
+  ratingMin: 1 # DEF-FLD-08
+  ratingMax: 5
+
+ui:
+  menu: # DEF-UI-03
+    fullScreenMaxPx: 768
+    drawerMaxPx: 991
+    drawerWidthPercent: 50
+    drawerSeconds: 0.4
+    overlaySeconds: 0.3
+  loader: # DEF-UI-12
+    delayMs: 200
+    minimumMs: 400
+  calendarMonths: 1 # DEF-UI-13
+  buttonLabelMaxWords: 1 # DEF-UI-14
+
+designSystem:
+  controlHeightPx: 44 # DEF-DS-01: every control of a row, one height
+  minTapTargetPx: 44 # DEF-A11Y-01
+  radii: # DEF-DS-02: brand.corners rounded; square makes every one 0
+    control: 0.5rem
+    card: 1rem
+    badge: 9999px
+  hover: # a filled action's hover when the brand names none: its own colour, one step darker in OKLCH
+    lightnessStep: 0.08
+    darkestLightness: 0.3 # a colour this dark gets lighter on hover instead, or the change is not seen
+
+brand: # the look a product chooses (DEF-DS-02/03/04): product.variables.yaml → brand wins, the brand gate shows it
+  corners: rounded # DEF-DS-02: rounded | square (every corner 0)
+  backdropBlurPx: 0 # DEF-DS-03: the blur of a page's background photo under its overlay
+  fieldLabels: visible # DEF-DS-04: visible | hidden (no field shows its label: the placeholder names it, a number shows its unit, the label stays for screen readers)
+  # The skeleton's look until the brand gate (DEF-UI-04, DEF-DS-05): the approved brand names its own,
+  # key by key, and a colour it does not name keeps this one. Generated into styles.css, never written there.
+  colors: # the page's roles (brand-design → Surfaces) and the theme's tones, as `--color-<name>`
+    text: '#232323'
+    text-secondary: '#575757'
+    text-tertiary: '#898989'
+    link: '#0e53e9'
+    danger: '#b70b0b'
+    border: '#dadada'
+    primary: '#00ad0c'
+    text-inverse: '#ffffff'
+    background: '#f7f7f7'
+    success: '#00ad0c'
+    warning: '#ffae00'
+    scrim: '#0b0f14'
+  # DEF-DS-08: the skeleton's fonts until the brand gate, families of the Factory's font list
+  # (fonts.yaml), which builds their stacks (`--font-heading`, `--font-sans`) and the page's font links.
+  fonts:
+    heading: Montserrat
+    body: Montserrat
+  # DEF-DS-05: each is `on-<surface>` (its roles) and `--color-<surface>` (its background). A dialog and
+  # a drawer lie on canvas, like a card. A surface the brand names replaces the default of its utility
+  # whole (its scrim-on-photo-dark this scrim); a role a surface does not name reads on it (generated).
+  surfaces:
+    canvas:
+      background: '#ffffff'
+    header: # the skeleton's white header and footer, on the grey page
+      background: '#ffffff'
+    footer:
+      background: '#ffffff'
+    scrim: # lies on the palette's scrim (#0b0f14 above): every text role readable there
+      text: '#ffffff'
+      text-secondary: '#c4c9d0'
+      link: '#9cc0ff'
+      danger: '#ff9b9b'
+      border: '#7d848c'
+  # The brand's files and photo slots until the brand gate records the approved ones (FE-UI-03): the
+  # code reads them from PRODUCT_CONFIG.brand, never types a path or a focus.
+  logo: frontend/public/brand/logo.svg
+  favicon: frontend/public/brand/favicon.svg
+  photos: # a slot of a page pattern (fe-ui-patterns): its file, the side kept in view, the side text lies on
+    hero-background:
+      file: frontend/public/brand/hero-background.webp
+      focus: right
+      contentSide: left
+    auth-background:
+      file: frontend/public/brand/auth-background.webp
+      focus: right
+      contentSide: left
+    profile-background:
+      file: frontend/public/brand/profile-background.webp
+      focus: center
+      contentSide: right
+    resource-background:
+      file: frontend/public/brand/resource-background.webp
+      focus: center
+      contentSide: left
+  logoSize: # the logo file's own size, for NgOptimizedImage: the brand gate records the approved file's
+    width: 180
+    height: 48
+
+performance:
+  initialBundle: # DEF-PERF-01
+    warning: 500kB
+    error: 1MB
+  mediaCacheControl: 'public, max-age=31536000, immutable' # DEF-PERF-01

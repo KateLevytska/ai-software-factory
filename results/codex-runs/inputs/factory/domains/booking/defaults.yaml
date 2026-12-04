@@ -1,0 +1,48 @@
+# Defaults of the booking domain (level 2 of 3: global → domain → product). The rule ids are the
+# domain's (invariants.md); a product may change a value here only through product.variables.yaml →
+# overrides.domain, decided by the owner at a gate.
+version: 1
+
+stay:
+  windowDays: 365 # BKG-INV-003: check-in no later than today + 365 days
+  maxNights: 30 # BKG-INV-003
+  guestsMin: 1 # BKG-RES-002
+  guestsMax: 15
+  roomsBuckets: ['1', '2', '3+'] # BKG-RES-001
+  changeWindowHours: 2 # BKG-LC-002: change and cancel until 2 h before check-in
+  checkInTime: '14:00' # BKG-LC-002, the hotel's default
+
+pages:
+  hotels: 10 # BKG-RES-002
+  desk: 12 # BKG-DESK-001
+  staff: 10 # BKG-STAFF-001
+  popularHotels: 4 # BKG-HOME-001 (1–12)
+  notifications: 20 # BKG-NTF-001: a user's notifications, a page at a time
+
+resources:
+  unitDescriptionMaxLength: 300 # BKG-RES-001, BKG-RES-003: a unit's (room's) short description, plain text
+
+desk:
+  defaultPeriod: none # BKG-DESK-001: every booking until a period is chosen (run-8 BUG-34)
+
+staff:
+  hotelsPerReceptionist: many # BKG-STAFF-001: one | many (run-8 REQ-26); a product may choose one
+
+reviews:
+  commentMaxLength: 500 # BKG-REV-001, DEF-FLD-06
+
+# BKG-RES-001: a closed list of room features, each with its icon (run-8 BUG-25)
+roomFeatures:
+  - wifi
+  - breakfast
+  - balcony
+  - air-conditioning
+  - tv
+  - minibar
+  - kettle
+  - safe
+  - bath
+  - shower
+  - sea-view
+  - city-view
+  - mountain-view

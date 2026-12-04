@@ -1,0 +1,49 @@
+<ht-gallery-section tag="ht-menu">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+    <ht-gallery-cell [name]="text.inline">
+      <ht-menu [items]="actions" [ariaLabel]="text.menuName" />
+    </ht-gallery-cell>
+    <ht-gallery-cell [name]="text.popup" class="min-h-40">
+      <div>
+        <ht-button [variant]="secondary" [expanded]="menuOpen()" (click)="menu.toggle($event)"
+          ><ht-icon name="ellipsis-h" slot="icon" class="size-4" />{{ text.more }}</ht-button
+        >
+      </div>
+      <ht-menu
+        #menu
+        [items]="actions"
+        [popup]="true"
+        [ariaLabel]="text.menuName"
+        (shown)="menuOpen.set(true)"
+        (hidden)="menuOpen.set(false)"
+      />
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-popover">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+    <ht-gallery-cell [name]="text.open" class="min-h-48">
+      <div #popoverSample>
+        <ht-button [variant]="secondary" (click)="popover.toggle($event)">{{
+          text.trigger
+        }}</ht-button>
+      </div>
+      <ht-popover #popover [ariaLabel]="text.popoverName" [invalid]="true">
+        <p>{{ text.content }}</p>
+      </ht-popover>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-notification-bell">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-3">
+    @for (bell of bells; track bell.name) {
+      <ht-gallery-cell [name]="bell.name">
+        <div>
+          <ht-notification-bell [unreadCount]="bell.unreadCount" />
+        </div>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>

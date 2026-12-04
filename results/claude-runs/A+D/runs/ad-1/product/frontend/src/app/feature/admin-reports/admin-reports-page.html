@@ -1,0 +1,80 @@
+<section class="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-10">
+  <div class="flex flex-col gap-2">
+    <h1 class="font-heading text-title">{{ text.title }}</h1>
+    <p class="text-text-secondary">{{ text.lead }}</p>
+  </div>
+  <form novalidate (submit)="$event.preventDefault(); build()">
+    <ht-filter-bar>
+      <ht-search-field [label]="text.hotel" fieldId="report-hotel">
+        <ht-icon fieldIcon name="building" />
+        <p-select
+          inputId="report-hotel"
+          class="w-full"
+          [formField]="reportForm.hotelId"
+          [options]="hotelChoices()"
+          optionLabel="label"
+          optionValue="value"
+          [filter]="true"
+          [ariaLabel]="text.hotel"
+          [pt]="borderless"
+        />
+      </ht-search-field>
+      <ht-search-field [label]="text.type" fieldId="report-type">
+        <ht-icon fieldIcon name="chart-bar" />
+        <p-select
+          inputId="report-type"
+          class="w-full"
+          [formField]="reportForm.type"
+          [options]="typeChoices"
+          optionLabel="label"
+          optionValue="value"
+          [ariaLabel]="text.type"
+          [pt]="borderless"
+        />
+      </ht-search-field>
+      <ht-date-range-field
+        class="lg:w-96"
+        [formField]="reportForm.period"
+        [texts]="periodText"
+        [maxDate]="today"
+        [longestNights]="null"
+      />
+      <button pButton filterAction type="submit" class="w-full lg:w-auto">
+        {{ text.build }}
+      </button>
+    </ht-filter-bar>
+  </form>
+  @if (built()) {
+    <h2 class="font-heading text-subtitle" aria-live="polite">{{ heading() }}</h2>
+    @switch (status()) {
+      @case (loadStatus.Loading) {
+        <div
+          class="h-64 animate-pulse bg-border motion-reduce:animate-none"
+          role="status"
+          [attr.aria-label]="text.loading"
+        ></div>
+      }
+      @case (loadStatus.Failed) {
+        <ht-alert-message [text]="failure()" />
+      }
+      @case (loadStatus.Empty) {
+        <div class="flex flex-col items-start gap-3 bg-canvas p-4 on-canvas">
+          <p>{{ text.noData }}</p>
+          <button pButton type="button" [outlined]="true" [disabled]="true">
+            {{ text.download }}
+          </button>
+        </div>
+      }
+      @default {
+        <ht-data-table
+          [rows]="rows()"
+          [columns]="columns()"
+          [texts]="tableText"
+          [exportName]="exportName()"
+          [pageSize]="pageSize"
+        />
+      }
+    }
+    <p class="text-body-sm text-text-secondary">{{ text.later }}</p>
+  }
+</section>

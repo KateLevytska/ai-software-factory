@@ -1,0 +1,26 @@
+[
+  {
+    "rule": "FE-PERF-01",
+    "file": "shared/ui/hotel-mosaic/hotel-mosaic.html",
+    "line": 2,
+    "message": "child(…) runs on every change detection; make it a computed (or a pure pipe) and read it as a signal"
+  },
+  {
+    "rule": "FE-PERF-01",
+    "file": "shared/ui/hotel-mosaic/hotel-mosaic.html",
+    "line": 2,
+    "message": "child(…) runs on every change detection; make it a computed (or a pure pipe) and read it as a signal"
+  },
+  {
+    "rule": "FE-PERF-01",
+    "file": "shared/ui/hotel-mosaic/hotel-mosaic.html",
+    "line": 2,
+    "message": "child(…) runs on every change detection; make it a computed (or a pure pipe) and read it as a signal"
+  },
+  {
+    "rule": "FE-PERF-01",
+    "file": "shared/ui/hotel-mosaic/hotel-mosaic.html",
+    "line": 2,
+    "message": "child(…) runs on every change detection; make it a computed (or a pure pipe) and read it as a signal"
+  }
+]

@@ -1,0 +1,11 @@
+@let finding = item();
+<p class="flex flex-wrap gap-2">
+  <span class="rounded-full bg-info-soft px-2.5 py-0.5">{{ text.sources[finding.source] }}</span>
+  <span class="font-medium" [class.hidden]="!finding.severity">{{ finding.severity }}</span>
+  <span class="font-medium" [class.hidden]="!finding.rule"
+    ><fc-doc-link [id]="finding.rule ?? ''"
+  /></span>
+  <span [class.hidden]="!finding.acId">{{ finding.acId }}</span>
+</p>
+<p class="text-text-tertiary" [class.hidden]="!finding.file">{{ finding.file }}</p>
+<p>{{ finding.text }}</p>

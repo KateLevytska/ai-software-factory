@@ -1,0 +1,1847 @@
+openapi: 3.1.0
+info:
+  title: Product API
+  version: 1.0.0
+  description: >-
+    The source of truth of the product's HTTP API. Values (limits, lengths, page sizes, the currency) are
+    named by their variable's path and read from PRODUCT_CONFIG. Conventions of every operation:
+    an error answers with Problem (application/problem+json), with the rule's id in `rule` when a domain
+    rule was broken and the field's name in `errors` for a field;
+    a path id that is malformed is an unknown id (404);
+    an unknown query parameter or body property is 422 naming it;
+    dates are YYYY-MM-DD in the hotel's time zone, instants are ISO 8601 in UTC;
+    an optional property without a value is absent;
+    texts are trimmed, a required one is not blank, and a short text is at most fields.shortTextMaxLength
+    characters and a long one at most fields.longTextMaxLength unless the field says otherwise.
+security:
+  - bearer: []
+tags:
+  - { name: auth }
+  - { name: me }
+  - { name: hotels }
+  - { name: bookings }
+  - { name: desk }
+  - { name: notifications }
+  - { name: admin }
+  - { name: photos }
+  - { name: test }
+
+paths:
+  # ---------------------------------------------------------------- auth
+  /auth/registrations:
+    post:
+      tags: [auth]
+      operationId: register
+      summary: Registers a customer and sends a confirmation code to the e-mail
+      description: UC-4. BKG-AUTH-002, BKG-AUTH-003, DEF-ACC-01, DEF-ACC-02, DEF-ACC-06, DEF-ACC-07. An e-mail that has an account is 409 with the field `email`.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Registration' } } } }
+      responses:
+        '201': { description: Registered; the e-mail is not confirmed yet, content: { application/json: { schema: { $ref: '#/components/schemas/RegistrationResult' } } } }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /auth/registrations/code:
+    post:
+      tags: [auth]
+      operationId: resendRegistrationCode
+      summary: Sends a new confirmation code; the earlier one is then rejected
+      description: UC-4. BKG-AUTH-002. The same answer whether an unconfirmed account exists or not.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/EmailRequest' } } } }
+      responses:
+        '204': { description: Accepted }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /auth/registrations/confirm:
+    post:
+      tags: [auth]
+      operationId: confirmRegistration
+      summary: Confirms the e-mail with the code and signs the customer in
+      description: UC-4. BKG-AUTH-002. A wrong, used, replaced or expired code is 422 with the field `code` (see EmailCode).
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/EmailCode' } } } }
+      responses:
+        '200': { description: Confirmed and signed in, content: { application/json: { schema: { $ref: '#/components/schemas/Session' } } } }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /auth/sign-in:
+    post:
+      tags: [auth]
+      operationId: signIn
+      summary: Signs in an account of any role
+      description: >-
+        UC-5. BKG-AUTH-002, DEF-SEC-01, DEF-SEC-02, DEF-SEC-03. Wrong credentials - and a blocked, archived or
+        invited account, which cannot be told apart from them - are 401 with one message that names the attempts left,
+        also in the header X-Sign-In-Attempts-Left. Right credentials of an unconfirmed e-mail are 403 (the only 403
+        here). The lockout is 429 with Retry-After. A password of any format is accepted as input.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Credentials' } } } }
+      responses:
+        '200': { description: Signed in, content: { application/json: { schema: { $ref: '#/components/schemas/Session' } } } }
+        '401':
+          description: Wrong credentials
+          headers: { X-Sign-In-Attempts-Left: { schema: { type: integer } } }
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429':
+          description: Sign-in from this address is locked
+          headers: { Retry-After: { description: Seconds, schema: { type: integer } } }
+          content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+  /auth/refresh:
+    post:
+      tags: [auth]
+      operationId: refreshSession
+      summary: Exchanges the refresh token for new tokens of the same session
+      description: UC-5. DEF-SEC-03. An unknown, used, expired or ended one is 401, as is one of a blocked or archived account.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/RefreshRequest' } } } }
+      responses:
+        '200': { description: Refreshed, content: { application/json: { schema: { $ref: '#/components/schemas/Session' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /auth/sign-out:
+    post:
+      tags: [auth]
+      operationId: signOut
+      summary: Ends the session; its tokens are answered 401 from now on
+      description: UC-5.
+      responses:
+        '204': { description: Signed out }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/password-resets:
+    post:
+      tags: [auth]
+      operationId: requestPasswordReset
+      summary: Sends a reset code to the e-mail of an account with a password
+      description: UC-6. BKG-AUTH-002. The same answer whether the account exists or not. A repeated request replaces the code.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/EmailRequest' } } } }
+      responses:
+        '204': { description: Accepted }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /auth/password-resets/confirm:
+    post:
+      tags: [auth]
+      operationId: resetPassword
+      summary: Sets a new password with the code and ends every session of the account
+      description: UC-6. BKG-AUTH-002, BKG-AUTH-003. The account's status does not change.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PasswordReset' } } } }
+      responses:
+        '204': { description: The password is set }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /auth/invitations/code:
+    post:
+      tags: [auth]
+      operationId: resendInvitationCode
+      summary: Sends a new code to an invited member of staff
+      description: UC-21. BKG-AUTH-002. The same answer whether an invited account exists or not.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/EmailRequest' } } } }
+      responses:
+        '204': { description: Accepted }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /auth/invitations/accept:
+    post:
+      tags: [auth]
+      operationId: acceptInvitation
+      summary: The invited person sets their name and password; the account is ACTIVE and signed in
+      description: UC-21. BKG-STAFF-001, BKG-AUTH-002, BKG-AUTH-003. A wrong or expired code, or an account that is not INVITED, is 422 with the field `code`.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/InvitationAcceptance' } } } }
+      responses:
+        '200': { description: Active and signed in, content: { application/json: { schema: { $ref: '#/components/schemas/Session' } } } }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  # ---------------------------------------------------------------- me
+  /me:
+    get:
+      tags: [me]
+      operationId: getProfile
+      summary: The signed-in user's own profile
+      description: UC-12. BKG-AUTH-001. Also serves the header and the phone question of UC-7.
+      responses:
+        '200': { description: The profile, content: { application/json: { schema: { $ref: '#/components/schemas/Profile' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    put:
+      tags: [me]
+      operationId: updateProfile
+      summary: Saves the first name, the last name and the phone together
+      description: UC-12. BKG-AUTH-001, DEF-ACC-06, DEF-ACC-10.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ProfileUpdate' } } } }
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/Profile' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /me/photo:
+    put:
+      tags: [me]
+      operationId: replaceProfilePhoto
+      summary: Replaces the profile photo with the bytes of the body
+      description: UC-12. DEF-ACC-11, DEF-IMG-01. The type is judged by the content, whatever Content-Type says - another type is 422 with the field `photo`; more than photos.maxUploadBytes is 413.
+      requestBody: { $ref: '#/components/requestBodies/PhotoBytes' }
+      responses:
+        '200': { description: Replaced, content: { application/json: { schema: { $ref: '#/components/schemas/Profile' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /me/email-change:
+    post:
+      tags: [me]
+      operationId: requestEmailChange
+      summary: Sends a code to the new e-mail; a repeated request replaces the earlier one
+      description: UC-12. BKG-AUTH-002, DEF-ACC-09. An e-mail that has an account is 409 with the field `email`.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/EmailRequest' } } } }
+      responses:
+        '204': { description: The code is sent }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /me/email-change/confirm:
+    post:
+      tags: [me]
+      operationId: confirmEmailChange
+      summary: Changes the e-mail with the code
+      description: UC-12. DEF-ACC-09. 409 when the new e-mail got an account in the meantime.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CodeRequest' } } } }
+      responses:
+        '200': { description: Changed, content: { application/json: { schema: { $ref: '#/components/schemas/Profile' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /me/password:
+    put:
+      tags: [me]
+      operationId: changePassword
+      summary: Changes the password; the other sessions of the account end
+      description: UC-12. BKG-AUTH-003, DEF-ACC-05. A wrong current one is 422 with the field `currentPassword`; a weak new one 422 with the field `password`.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/PasswordChange' } } } }
+      responses:
+        '204': { description: Changed }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  # ---------------------------------------------------------------- hotels (public)
+  /hotels/popular:
+    get:
+      tags: [hotels]
+      operationId: listPopularHotels
+      summary: The most booked hotels of the last 30 days with their rooms free tonight
+      description: UC-1. BKG-HOME-001, BKG-INV-004. Most bookings first (cancelled and rejected ones not counted), then by name, then by id.
+      security: []
+      parameters:
+        - { name: limit, in: query, required: false, description: 'domain.pages.popularHotels by default', schema: { type: integer, minimum: 1, maximum: 12 } }
+      responses:
+        '200': { description: The hotels, content: { application/json: { schema: { $ref: '#/components/schemas/PopularHotelList' } } } }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /destinations:
+    get:
+      tags: [hotels]
+      operationId: listDestinations
+      summary: The cities, then the hotels, to choose a destination from
+      description: UC-2, UC-9. BKG-RES-002. Only of hotels with a room. By name.
+      security: []
+      parameters:
+        - { name: query, in: query, required: false, description: Part of the name of the city or hotel, schema: { type: string } }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/ListSize' }
+      responses:
+        '200': { description: A page of destinations, content: { application/json: { schema: { $ref: '#/components/schemas/DestinationPage' } } } }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /hotels:
+    get:
+      tags: [hotels]
+      operationId: searchHotels
+      summary: Searches the hotels that can be booked
+      description: >-
+        UC-2. BKG-RES-002, BKG-INV-001, BKG-INV-002, BKG-INV-003, BKG-INV-004. checkIn and checkOut come together (one alone is
+        422 naming the other). A period outside the booking window of every hotel in question is 422 at
+        its field; a hotel for which only its own zone makes the period invalid is left out. The price range filters the price from.
+      security: []
+      parameters:
+        - { name: city, in: query, required: false, schema: { type: string } }
+        - { name: hotelId, in: query, required: false, description: 'One hotel; never together with city (422 hotelId)', schema: { type: string } }
+        - { name: checkIn, in: query, required: false, schema: { type: string, format: date } }
+        - { name: checkOut, in: query, required: false, schema: { type: string, format: date } }
+        - { name: guests, in: query, required: false, description: domain.stay.guestsMin to domain.stay.guestsMax, schema: { type: integer } }
+        - { name: priceFrom, in: query, required: false, schema: { type: number, minimum: 0 } }
+        - { name: priceTo, in: query, required: false, description: 'Not less than priceFrom', schema: { type: number, minimum: 0 } }
+        - { name: amenities, in: query, required: false, description: Repeated; a hotel has all of them, style: form, explode: true, schema: { type: array, items: { $ref: '#/components/schemas/Amenity' } } }
+        - { name: sort, in: query, required: false, description: 'popularity,desc by default; then by name, then by id', schema: { $ref: '#/components/schemas/HotelSort' } }
+        - { $ref: '#/components/parameters/Page' }
+        - { name: size, in: query, required: false, description: domain.pages.hotels by default, schema: { type: integer, minimum: 1, maximum: 50 } }
+      responses:
+        '200': { description: A page of hotels, content: { application/json: { schema: { $ref: '#/components/schemas/HotelCardPage' } } } }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /hotels/{hotelId}:
+    get:
+      tags: [hotels]
+      operationId: getHotel
+      summary: The hotel's public page
+      description: UC-3. BKG-RES-001, BKG-REV-001. A deleted hotel is 404.
+      security: []
+      parameters: [{ $ref: '#/components/parameters/HotelId' }]
+      responses:
+        '200': { description: The hotel, content: { application/json: { schema: { $ref: '#/components/schemas/HotelDetails' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /hotels/{hotelId}/rooms:
+    get:
+      tags: [hotels]
+      operationId: searchFreeRooms
+      summary: The hotel's rooms free for a stay
+      description: UC-3, UC-18. BKG-RES-001, BKG-INV-001, BKG-INV-002, BKG-INV-003, BKG-INV-004. Cheapest first, then by name, then by id.
+      security: []
+      parameters:
+        - { $ref: '#/components/parameters/HotelId' }
+        - { $ref: '#/components/parameters/CheckIn' }
+        - { $ref: '#/components/parameters/CheckOut' }
+        - { $ref: '#/components/parameters/Guests' }
+        - { name: rooms, in: query, required: false, description: One of domain.stay.roomsBuckets (URL-encoded; the one with a plus means so many and more), schema: { type: string } }
+        - { name: category, in: query, required: false, schema: { $ref: '#/components/schemas/RoomCategory' } }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/ListSize' }
+      responses:
+        '200': { description: A page of offers, content: { application/json: { schema: { $ref: '#/components/schemas/RoomOfferPage' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  # ---------------------------------------------------------------- bookings (customer)
+  /bookings:
+    post:
+      tags: [bookings]
+      operationId: createBooking
+      summary: The customer books a room for a stay; the booking is REQUESTED
+      description: >-
+        UC-7. BKG-INV-001, BKG-INV-002, BKG-INV-003, BKG-INV-004, BKG-LC-001, BKG-AUTH-001, BKG-RES-001, BKG-EVT-001. The phone is required
+        (422 `phone`) when the account has none and is then saved in the account in the same
+        transaction; it is ignored when the account has one. Too many guests are 422 `guests` with the capacity in the message.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/BookingCreate' } } } }
+      responses:
+        '201': { description: Booked, content: { application/json: { schema: { $ref: '#/components/schemas/Booking' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+    get:
+      tags: [bookings]
+      operationId: listMyBookings
+      summary: The customer's own bookings of one tab
+      description: UC-8. BKG-AUTH-001, BKG-LC-001, BKG-INV-004. upcoming by check-in ascending, past and cancelled by check-in descending, then by id. Writes nothing.
+      parameters:
+        - { name: tab, in: query, required: true, schema: { $ref: '#/components/schemas/BookingTab' } }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/ListSize' }
+      responses:
+        '200': { description: A page of bookings, content: { application/json: { schema: { $ref: '#/components/schemas/BookingPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /bookings/{bookingId}:
+    get:
+      tags: [bookings]
+      operationId: getMyBooking
+      summary: One of the customer's own bookings
+      description: UC-8, UC-13. BKG-AUTH-001. Another customer's is 404.
+      parameters: [{ $ref: '#/components/parameters/BookingId' }]
+      responses:
+        '200': { description: The booking, content: { application/json: { schema: { $ref: '#/components/schemas/Booking' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [bookings]
+      operationId: changeMyBooking
+      summary: The customer changes the booking; it is REQUESTED again
+      description: UC-9. BKG-LC-001, BKG-LC-002, BKG-INV-001, BKG-INV-002, BKG-INV-003, BKG-INV-004, BKG-AUTH-001, BKG-EVT-001. Checked as a new booking with its own stay left out; the price is counted anew. An unknown room is 404.
+      parameters: [{ $ref: '#/components/parameters/BookingId' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/BookingChange' } } } }
+      responses:
+        '200': { description: Changed, content: { application/json: { schema: { $ref: '#/components/schemas/Booking' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /bookings/{bookingId}/available-hotels:
+    get:
+      tags: [bookings]
+      operationId: listHotelsForChange
+      summary: The hotels of a city with a room free for the stay, the booking's own stay left out
+      description: UC-9. BKG-LC-002, BKG-AUTH-001, BKG-INV-001, BKG-INV-002, BKG-INV-003, BKG-INV-004. By name, then by id.
+      parameters:
+        - { $ref: '#/components/parameters/BookingId' }
+        - { name: city, in: query, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/CheckIn' }
+        - { $ref: '#/components/parameters/CheckOut' }
+        - { $ref: '#/components/parameters/Guests' }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/ListSize' }
+      responses:
+        '200': { description: A page of hotels, content: { application/json: { schema: { $ref: '#/components/schemas/HotelOptionPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /bookings/{bookingId}/available-rooms:
+    get:
+      tags: [bookings]
+      operationId: listRoomsForChange
+      summary: The rooms of a hotel free for the stay, the booking's own stay left out
+      description: UC-9. BKG-LC-002, BKG-AUTH-001, BKG-INV-001, BKG-INV-002, BKG-INV-003, BKG-INV-004. Ordered as the hotel's free rooms. An unknown hotel is 404.
+      parameters:
+        - { $ref: '#/components/parameters/BookingId' }
+        - { name: hotelId, in: query, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/CheckIn' }
+        - { $ref: '#/components/parameters/CheckOut' }
+        - { $ref: '#/components/parameters/Guests' }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/ListSize' }
+      responses:
+        '200': { description: A page of offers, content: { application/json: { schema: { $ref: '#/components/schemas/RoomOfferPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /bookings/{bookingId}/cancel:
+    post:
+      tags: [bookings]
+      operationId: cancelMyBooking
+      summary: The customer cancels the booking; its stay is free again
+      description: UC-10. BKG-LC-001, BKG-LC-002, BKG-AUTH-001, BKG-INV-001, BKG-EVT-001.
+      parameters: [{ $ref: '#/components/parameters/BookingId' }]
+      responses:
+        '200': { description: Cancelled, content: { application/json: { schema: { $ref: '#/components/schemas/Booking' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /bookings/{bookingId}/review:
+    post:
+      tags: [bookings]
+      operationId: reviewStay
+      summary: The customer's one review of a COMPLETED booking
+      description: UC-11. BKG-REV-001, BKG-AUTH-001, BKG-LC-001. Another state or a second review is 409; neither rating nor comment is 422.
+      parameters: [{ $ref: '#/components/parameters/BookingId' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/ReviewCreate' } } } }
+      responses:
+        '201': { description: Published, content: { application/json: { schema: { $ref: '#/components/schemas/Review' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  # ---------------------------------------------------------------- front desk
+  /desk/hotels:
+    get:
+      tags: [desk]
+      operationId: listDeskHotels
+      summary: The hotels the receptionist serves now, with their rooms
+      description: UC-15, UC-18. BKG-DESK-001, BKG-AUTH-001. Deleted hotels and rooms are not in it. By name.
+      responses:
+        '200': { description: The hotels, content: { application/json: { schema: { $ref: '#/components/schemas/DeskHotelList' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /desk/bookings:
+    get:
+      tags: [desk]
+      operationId: listDeskBookings
+      summary: The bookings of the receptionist's hotels
+      description: >-
+        UC-15. BKG-DESK-001, BKG-AUTH-001, BKG-INV-004. Nearest check-in first - the stays not over yet by check-in ascending, then
+        those over by check-in descending, then by id. Without from and to every booking; with them (both inclusive, they come
+        together) those with checkIn <= to and checkOut > from. A hotel or room not theirs is 404. A deleted hotel's bookings stay listed.
+      parameters:
+        - { name: from, in: query, required: false, schema: { type: string, format: date } }
+        - { name: to, in: query, required: false, schema: { type: string, format: date } }
+        - { name: hotelId, in: query, required: false, schema: { type: string } }
+        - { name: roomId, in: query, required: false, schema: { type: string } }
+        - { name: status, in: query, required: false, description: Repeated; any of them, style: form, explode: true, schema: { type: array, items: { $ref: '#/components/schemas/BookingStatus' } } }
+        - { name: guest, in: query, required: false, description: 'Part of the first and last name or of the phone, case-insensitive', schema: { type: string } }
+        - { $ref: '#/components/parameters/Page' }
+        - { name: size, in: query, required: false, description: domain.pages.desk by default, schema: { type: integer, minimum: 1, maximum: 50 } }
+      responses:
+        '200': { description: A page of bookings, content: { application/json: { schema: { $ref: '#/components/schemas/DeskBookingPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+    post:
+      tags: [desk]
+      operationId: createDeskBooking
+      summary: The receptionist books for a customer or a visitor; the booking is CONFIRMED
+      description: >-
+        UC-18. BKG-DESK-001, BKG-LC-001, BKG-AUTH-001, BKG-AUTH-002, BKG-INV-001, BKG-INV-002, BKG-INV-003, BKG-INV-004, BKG-NTF-001,
+        BKG-EVT-001. Exactly one of email and visitor (422); an e-mail without a customer's account is 422 `email`; a
+        room of another hotel is 403. The customer is notified; a visitor's booking notifies nobody.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/DeskBookingCreate' } } } }
+      responses:
+        '201': { description: Booked, content: { application/json: { schema: { $ref: '#/components/schemas/DeskBooking' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /desk/bookings/{bookingId}:
+    get:
+      tags: [desk]
+      operationId: getDeskBooking
+      summary: One booking of the receptionist's hotels
+      description: UC-14, UC-15. BKG-DESK-001, BKG-AUTH-001. Another hotel's is 404.
+      parameters: [{ $ref: '#/components/parameters/BookingId' }]
+      responses:
+        '200': { description: The booking, content: { application/json: { schema: { $ref: '#/components/schemas/DeskBooking' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [desk]
+      operationId: changeDeskBooking
+      summary: The receptionist changes a CONFIRMED or NEEDS_CALL booking; it keeps its state
+      description: UC-17. BKG-DESK-001, BKG-LC-001, BKG-LC-002, BKG-INV-001, BKG-INV-002, BKG-INV-003, BKG-INV-004, BKG-AUTH-001, BKG-EVT-001. A room of any other hotel is 403; a REQUESTED booking is 409 (BKG-LC-001).
+      parameters: [{ $ref: '#/components/parameters/BookingId' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/BookingChange' } } } }
+      responses:
+        '200': { description: Changed, content: { application/json: { schema: { $ref: '#/components/schemas/DeskBooking' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /desk/bookings/{bookingId}/available-rooms:
+    get:
+      tags: [desk]
+      operationId: listDeskRoomsForChange
+      summary: The rooms of the booking's hotel free for the stay, its own stay left out
+      description: UC-17. BKG-DESK-001, BKG-LC-002, BKG-AUTH-001, BKG-INV-001, BKG-INV-002, BKG-INV-003, BKG-INV-004.
+      parameters:
+        - { $ref: '#/components/parameters/BookingId' }
+        - { $ref: '#/components/parameters/CheckIn' }
+        - { $ref: '#/components/parameters/CheckOut' }
+        - { $ref: '#/components/parameters/Guests' }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/ListSize' }
+      responses:
+        '200': { description: A page of offers, content: { application/json: { schema: { $ref: '#/components/schemas/RoomOfferPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /desk/bookings/{bookingId}/confirm:
+    post:
+      tags: [desk]
+      operationId: confirmBooking
+      summary: Confirms a REQUESTED or NEEDS_CALL booking
+      description: UC-16. BKG-DESK-001, BKG-LC-001, BKG-AUTH-001, BKG-EVT-001. Another state is 409.
+      parameters: [{ $ref: '#/components/parameters/BookingId' }]
+      responses:
+        '200': { description: Confirmed, content: { application/json: { schema: { $ref: '#/components/schemas/DeskBooking' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /desk/bookings/{bookingId}/request-call:
+    post:
+      tags: [desk]
+      operationId: requestCall
+      summary: Asks the guest of a REQUESTED booking to call
+      description: UC-16. BKG-DESK-001, BKG-LC-001, BKG-AUTH-001, BKG-EVT-001. Another state is 409.
+      parameters: [{ $ref: '#/components/parameters/BookingId' }]
+      responses:
+        '200': { description: The booking needs a call, content: { application/json: { schema: { $ref: '#/components/schemas/DeskBooking' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /desk/bookings/{bookingId}/reject:
+    post:
+      tags: [desk]
+      operationId: rejectBooking
+      summary: Rejects a REQUESTED or NEEDS_CALL booking with a reason
+      description: UC-16. BKG-DESK-001, BKG-LC-001, BKG-AUTH-001, BKG-EVT-001. Another state is 409; no reason is 422 `reason`.
+      parameters: [{ $ref: '#/components/parameters/BookingId' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/Rejection' } } } }
+      responses:
+        '200': { description: Rejected, content: { application/json: { schema: { $ref: '#/components/schemas/DeskBooking' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /desk/bookings/{bookingId}/cancel:
+    post:
+      tags: [desk]
+      operationId: cancelDeskBooking
+      summary: The receptionist cancels a booking; its stay is free again
+      description: UC-17. BKG-DESK-001, BKG-LC-001, BKG-LC-002, BKG-AUTH-001, BKG-INV-001, BKG-EVT-001. The states of BKG-LC-002; the desk offers it on CONFIRMED and NEEDS_CALL (DeskBooking.actions).
+      parameters: [{ $ref: '#/components/parameters/BookingId' }]
+      responses:
+        '200': { description: Cancelled, content: { application/json: { schema: { $ref: '#/components/schemas/DeskBooking' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ---------------------------------------------------------------- notifications
+  /notifications:
+    get:
+      tags: [notifications]
+      operationId: listNotifications
+      summary: The user's own notifications, newest first
+      description: UC-13, UC-14. BKG-NTF-001, BKG-AUTH-001. A receptionist's are those whose booking is at a hotel they serve now, so each can be opened. An admin is 403.
+      parameters:
+        - { $ref: '#/components/parameters/Page' }
+        - { name: size, in: query, required: false, description: domain.pages.notifications by default, schema: { type: integer, minimum: 1, maximum: 50 } }
+      responses:
+        '200': { description: A page of notifications, content: { application/json: { schema: { $ref: '#/components/schemas/NotificationPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /notifications/unread:
+    get:
+      tags: [notifications]
+      operationId: getUnreadNotifications
+      summary: The unread count and the newest notification's id, polled by the bell
+      description: UC-13, UC-14. BKG-NTF-001, BKG-AUTH-001. A changed latestId tells /reception to read its list again.
+      responses:
+        '200': { description: The count, content: { application/json: { schema: { $ref: '#/components/schemas/UnreadNotifications' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /notifications/{notificationId}/read:
+    post:
+      tags: [notifications]
+      operationId: readNotification
+      summary: Marks one of the user's notifications read
+      description: UC-13, UC-14. BKG-NTF-001, BKG-AUTH-001. Another user's is 404; a read one stays read.
+      parameters:
+        - { name: notificationId, in: path, required: true, schema: { type: string } }
+      responses:
+        '200': { description: Read, content: { application/json: { schema: { $ref: '#/components/schemas/Notification' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /notifications/read-all:
+    post:
+      tags: [notifications]
+      operationId: readAllNotifications
+      summary: Marks all of the user's notifications read
+      description: UC-13, UC-14. BKG-NTF-001, BKG-AUTH-001.
+      responses:
+        '204': { description: All are read }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  # ---------------------------------------------------------------- photos
+  /photos/{photoId}/{size}:
+    get:
+      tags: [photos]
+      operationId: getPhoto
+      summary: The bytes of a photo
+      description: UC-1, UC-2, UC-3, UC-8, UC-12, UC-19, UC-20. DEF-IMG-01. A rendition that was not uploaded is answered with the large one. Cache-Control is performance.mediaCacheControl.
+      security: []
+      parameters:
+        - { $ref: '#/components/parameters/PhotoId' }
+        - { $ref: '#/components/parameters/PhotoSize' }
+      responses:
+        '200':
+          description: The picture
+          content: { image/*: { schema: { type: string, format: binary } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /admin/photos:
+    post:
+      tags: [photos, admin]
+      operationId: uploadPhoto
+      summary: Stores the large rendition of a photo, not yet of any hotel or room
+      description: UC-19, UC-20. BKG-RES-003, BKG-AUTH-001, DEF-IMG-01. The type is judged by the content - another one is 422 with the field `photo`; more than photos.maxUploadBytes is 413. A photo that no save takes is removed later.
+      requestBody: { $ref: '#/components/requestBodies/PhotoBytes' }
+      responses:
+        '201': { description: Stored, content: { application/json: { schema: { $ref: '#/components/schemas/Photo' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /admin/photos/{photoId}/renditions/{size}:
+    put:
+      tags: [photos, admin]
+      operationId: uploadPhotoRendition
+      summary: Stores the small or medium rendition the browser made
+      description: UC-19, UC-20. BKG-RES-003, BKG-AUTH-001, DEF-IMG-01. The widths are photos.srcsetWidths. Only of a photo no hotel or room has yet (409); the size large is 422 `size`.
+      parameters:
+        - { $ref: '#/components/parameters/PhotoId' }
+        - { $ref: '#/components/parameters/PhotoSize' }
+      requestBody: { $ref: '#/components/requestBodies/PhotoBytes' }
+      responses:
+        '204': { description: Stored }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '413': { $ref: '#/components/responses/TooLarge' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  # ---------------------------------------------------------------- admin: hotels and rooms
+  /admin/hotels:
+    get:
+      tags: [admin]
+      operationId: listAdminHotels
+      summary: The hotels, by name, then by id
+      description: UC-19, UC-21, UC-22. BKG-RES-003, BKG-AUTH-001.
+      parameters:
+        - { name: query, in: query, required: false, description: Part of the name or the city, schema: { type: string } }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/ListSize' }
+      responses:
+        '200': { description: A page of hotels, content: { application/json: { schema: { $ref: '#/components/schemas/AdminHotelPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+    post:
+      tags: [admin]
+      operationId: createHotel
+      summary: Adds a hotel with its photos and receptionists in one transaction
+      description: UC-19. BKG-RES-003, BKG-RES-001, BKG-INV-004, BKG-STAFF-001, BKG-AUTH-001. Field errors - timeZone, amenities, mapLink, receptionistIds, photoIds and the others.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/HotelSave' } } } }
+      responses:
+        '201': { description: Added, content: { application/json: { schema: { $ref: '#/components/schemas/AdminHotel' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /admin/hotels/{hotelId}:
+    get:
+      tags: [admin]
+      operationId: getAdminHotel
+      summary: The hotel's values for its form
+      description: UC-19. BKG-RES-003, BKG-AUTH-001.
+      parameters: [{ $ref: '#/components/parameters/HotelId' }]
+      responses:
+        '200': { description: The hotel, content: { application/json: { schema: { $ref: '#/components/schemas/AdminHotel' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [admin]
+      operationId: updateHotel
+      summary: Saves the hotel, its photos and receptionists in one transaction
+      description: UC-19. BKG-RES-003, BKG-RES-001, BKG-INV-004, BKG-STAFF-001, BKG-AUTH-001.
+      parameters: [{ $ref: '#/components/parameters/HotelId' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/HotelSave' } } } }
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/AdminHotel' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+    delete:
+      tags: [admin]
+      operationId: deleteHotel
+      summary: Deletes a hotel and its rooms
+      description: UC-19. BKG-RES-003, BKG-AUTH-001. With a REQUESTED, NEEDS_CALL, CONFIRMED or IN_PROGRESS booking 409. The bookings already over keep the name.
+      parameters: [{ $ref: '#/components/parameters/HotelId' }]
+      responses:
+        '204': { description: Deleted }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /admin/receptionists:
+    get:
+      tags: [admin]
+      operationId: listActiveReceptionists
+      summary: The ACTIVE receptionists to choose from in a hotel's form, by name, then by id
+      description: UC-19. BKG-STAFF-001, BKG-AUTH-001.
+      parameters:
+        - { name: query, in: query, required: false, description: Part of the name or the e-mail, schema: { type: string } }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/ListSize' }
+      responses:
+        '200': { description: A page of receptionists, content: { application/json: { schema: { $ref: '#/components/schemas/ReceptionistPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /admin/hotels/{hotelId}/rooms:
+    get:
+      tags: [admin]
+      operationId: listAdminRooms
+      summary: The hotel's rooms, by name, then by id
+      description: UC-20. BKG-RES-003, BKG-AUTH-001.
+      parameters:
+        - { $ref: '#/components/parameters/HotelId' }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/ListSize' }
+      responses:
+        '200': { description: A page of rooms, content: { application/json: { schema: { $ref: '#/components/schemas/AdminRoomPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+    post:
+      tags: [admin]
+      operationId: createRoom
+      summary: Adds a room with its photos in one transaction
+      description: UC-20. BKG-RES-003, BKG-RES-001, BKG-INV-002, BKG-AUTH-001.
+      parameters: [{ $ref: '#/components/parameters/HotelId' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/RoomSave' } } } }
+      responses:
+        '201': { description: Added, content: { application/json: { schema: { $ref: '#/components/schemas/AdminRoom' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /admin/rooms/{roomId}:
+    get:
+      tags: [admin]
+      operationId: getAdminRoom
+      summary: The room's values for its form
+      description: UC-20. BKG-RES-003, BKG-AUTH-001.
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      responses:
+        '200': { description: The room, content: { application/json: { schema: { $ref: '#/components/schemas/AdminRoom' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [admin]
+      operationId: updateRoom
+      summary: Saves the room and its photos in one transaction
+      description: UC-20. BKG-RES-003, BKG-RES-001, BKG-INV-002, BKG-AUTH-001. Existing bookings keep their price and guests.
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/RoomSave' } } } }
+      responses:
+        '200': { description: Saved, content: { application/json: { schema: { $ref: '#/components/schemas/AdminRoom' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+    delete:
+      tags: [admin]
+      operationId: deleteRoom
+      summary: Deletes a room
+      description: UC-20. BKG-RES-003, BKG-AUTH-001. With a REQUESTED, NEEDS_CALL, CONFIRMED or IN_PROGRESS booking 409. The bookings already over keep the name.
+      parameters: [{ $ref: '#/components/parameters/RoomId' }]
+      responses:
+        '204': { description: Deleted }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ---------------------------------------------------------------- admin: staff
+  /admin/staff:
+    get:
+      tags: [admin]
+      operationId: listStaff
+      summary: The staff or the archive
+      description: UC-21. BKG-STAFF-001, BKG-AUTH-001.
+      parameters:
+        - { name: archived, in: query, required: false, description: 'true - the archive; false by default', schema: { type: boolean } }
+        - { name: query, in: query, required: false, description: 'Part of the name, e-mail or hotel', schema: { type: string } }
+        - { name: status, in: query, required: false, description: Repeated; any of them, style: form, explode: true, schema: { type: array, items: { $ref: '#/components/schemas/StaffStatus' } } }
+        - { name: sort, in: query, required: false, description: 'name,asc by default; then by id', schema: { $ref: '#/components/schemas/StaffSort' } }
+        - { $ref: '#/components/parameters/Page' }
+        - { name: size, in: query, required: false, description: domain.pages.staff by default, schema: { type: integer, minimum: 1, maximum: 50 } }
+      responses:
+        '200': { description: A page of staff, content: { application/json: { schema: { $ref: '#/components/schemas/StaffPage' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+    post:
+      tags: [admin]
+      operationId: inviteStaff
+      summary: Adds a receptionist or an admin as INVITED and sends the code
+      description: UC-21. BKG-STAFF-001, BKG-AUTH-001, BKG-AUTH-002. A receptionist without a hotel, or with more than domain.staff.hotelsPerReceptionist allows, is 422 `hotelIds`; an e-mail that has an account is 409 with the field `email`.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/StaffInvite' } } } }
+      responses:
+        '201': { description: Invited, content: { application/json: { schema: { $ref: '#/components/schemas/StaffMember' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /admin/staff/block:
+    post:
+      tags: [admin]
+      operationId: blockStaff
+      summary: Blocks the accounts, all or none; their sessions end
+      description: UC-21. BKG-STAFF-001, BKG-AUTH-001. Oneself, the last active admin or an archived account is 409; an unknown id is 404; one already blocked stays so.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/StaffIds' } } } }
+      responses:
+        '200': { description: Blocked, content: { application/json: { schema: { $ref: '#/components/schemas/StaffList' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /admin/staff/unblock:
+    post:
+      tags: [admin]
+      operationId: unblockStaff
+      summary: Unblocks the accounts, all or none
+      description: UC-21. BKG-STAFF-001, BKG-AUTH-001. ACTIVE again, or INVITED when the invitation was never accepted; an archived account is 409.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/StaffIds' } } } }
+      responses:
+        '200': { description: Unblocked, content: { application/json: { schema: { $ref: '#/components/schemas/StaffList' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /admin/staff/archive:
+    post:
+      tags: [admin]
+      operationId: archiveStaff
+      summary: Archives the accounts for good, all or none; their sessions end
+      description: UC-21. BKG-STAFF-001, BKG-AUTH-001. Oneself or the last active admin is 409.
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/StaffIds' } } } }
+      responses:
+        '200': { description: Archived, content: { application/json: { schema: { $ref: '#/components/schemas/StaffList' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  # ---------------------------------------------------------------- admin: reports
+  /admin/reports/staff:
+    get:
+      tags: [admin]
+      operationId: buildStaffReport
+      summary: Per receptionist the bookings confirmed, rejected, asked to call and created in the period
+      description: UC-22. BKG-RPT-001, BKG-INV-004, BKG-AUTH-001. With a hotel, the actions on its bookings. The CSV is made by the client from the same rows.
+      parameters:
+        - { $ref: '#/components/parameters/ReportFrom' }
+        - { $ref: '#/components/parameters/ReportTo' }
+        - { $ref: '#/components/parameters/ReportHotel' }
+      responses:
+        '200': { description: The report, content: { application/json: { schema: { $ref: '#/components/schemas/StaffReport' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /admin/reports/hotels:
+    get:
+      tags: [admin]
+      operationId: buildHotelsReport
+      summary: Per hotel the bookings created, the nights, the revenue and the mean rating of the period
+      description: >-
+        UC-22. BKG-RPT-001, BKG-REV-001, BKG-LC-001, BKG-INV-004, BKG-AUTH-001. The nights and the revenue are those of the nights
+        inside the period (the owner's decision) of CONFIRMED, IN_PROGRESS and COMPLETED bookings - a night belongs to the date it
+        starts on, its share is the price divided by the booking's nights. The bookings created and the reviews count by the day they were made.
+      parameters:
+        - { $ref: '#/components/parameters/ReportFrom' }
+        - { $ref: '#/components/parameters/ReportTo' }
+        - { $ref: '#/components/parameters/ReportHotel' }
+      responses:
+        '200': { description: The report, content: { application/json: { schema: { $ref: '#/components/schemas/HotelsReport' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  # ---------------------------------------------------------------- test support (registered only with TEST_SUPPORT)
+  /test/users:
+    post:
+      tags: [test]
+      operationId: createTestUser
+      summary: Creates a user of a role and signs them in
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TestUserCreate' } } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/TestUser' } } } }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /test/bookings:
+    post:
+      tags: [test]
+      operationId: createTestBooking
+      summary: Creates a booking of any dates and stored state (a stay that ended, one made a month ago); emits no event
+      description: BKG-INV-001 and the capacity still hold. COMPLETED and IN_PROGRESS come from CONFIRMED and the dates.
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TestBookingCreate' } } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/TestBooking' } } } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /test/emails:
+    get:
+      tags: [test]
+      operationId: listTestEmails
+      summary: The e-mails the stub mailer wrote to an address, newest first
+      security: []
+      parameters:
+        - { name: to, in: query, required: true, schema: { type: string } }
+        - { $ref: '#/components/parameters/Page' }
+        - { $ref: '#/components/parameters/ListSize' }
+      responses:
+        '200': { description: A page of e-mails, content: { application/json: { schema: { $ref: '#/components/schemas/TestEmailPage' } } } }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /test/delivery-failures:
+    post:
+      tags: [test]
+      operationId: failTestDeliveries
+      summary: Makes the next deliveries of notifications to an address fail, so a test sees the retry
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TestDeliveryFailure' } } } }
+      responses:
+        '204': { description: Set }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /test/map-links:
+    post:
+      tags: [test]
+      operationId: registerTestMapLink
+      summary: Says where a short Google Maps link leads, so a test needs no network
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TestMapLink' } } } }
+      responses:
+        '204': { description: Registered }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /test/clock:
+    put:
+      tags: [test]
+      operationId: setTestClock
+      summary: Sets the product's now (dates, states, windows, codes; not the sessions, the lockout or the retries)
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TestClock' } } } }
+      responses:
+        '200': { description: Set, content: { application/json: { schema: { $ref: '#/components/schemas/TestClock' } } } }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+    delete:
+      tags: [test]
+      operationId: resetTestClock
+      summary: Gives the product's now back to the real clock
+      security: []
+      responses:
+        '204': { description: Reset }
+  /test/sign-in-lockouts:
+    delete:
+      tags: [test]
+      operationId: resetSignInLockouts
+      summary: Forgets the failed sign-ins and the locks of every address
+      security: []
+      responses:
+        '204': { description: Reset }
+  /test/cleanup:
+    post:
+      tags: [test]
+      operationId: cleanUpTestData
+      summary: Deletes the named records for good, with their dependent rows and files
+      security: []
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/TestCleanup' } } } }
+      responses:
+        '200': { description: How many of each were removed, content: { application/json: { schema: { $ref: '#/components/schemas/TestRemoved' } } } }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /test/sweep:
+    post:
+      tags: [test]
+      operationId: sweepTestData
+      summary: Deletes everything marked as test data - names starting "QA ", e-mails of the domain qa.example.com
+      security: []
+      responses:
+        '200': { description: How many of each were removed, content: { application/json: { schema: { $ref: '#/components/schemas/TestRemoved' } } } }
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+
+  parameters:
+    HotelId: { name: hotelId, in: path, required: true, schema: { type: string } }
+    RoomId: { name: roomId, in: path, required: true, schema: { type: string } }
+    BookingId: { name: bookingId, in: path, required: true, schema: { type: string } }
+    PhotoId: { name: photoId, in: path, required: true, schema: { type: string } }
+    PhotoSize: { name: size, in: path, required: true, schema: { $ref: '#/components/schemas/PhotoSize' } }
+    CheckIn: { name: checkIn, in: query, required: true, schema: { type: string, format: date } }
+    CheckOut: { name: checkOut, in: query, required: true, schema: { type: string, format: date } }
+    Guests: { name: guests, in: query, required: true, description: domain.stay.guestsMin to domain.stay.guestsMax, schema: { type: integer } }
+    Page: { name: page, in: query, required: false, description: From 0, schema: { type: integer, minimum: 0, default: 0 } }
+    ListSize: { name: size, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 100, default: 100 } }
+    ReportFrom: { name: from, in: query, required: true, schema: { type: string, format: date } }
+    ReportTo: { name: to, in: query, required: true, description: 'Inclusive; not before from, not after today in the zone of any hotel of the report', schema: { type: string, format: date } }
+    ReportHotel: { name: hotelId, in: query, required: false, description: 'One hotel; all without it', schema: { type: string } }
+
+  requestBodies:
+    PhotoBytes:
+      required: true
+      description: The bytes of the photo, of photos.formats, at most photos.maxUploadBytes
+      content: { '*/*': { schema: { type: string, format: binary } } }
+
+  responses:
+    Unauthorized: { description: No valid session, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+    Forbidden: { description: Not allowed, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+    NotFound: { description: Not found, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+    Conflict: { description: In conflict with the stored state, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+    TooLarge: { description: More than photos.maxUploadBytes, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+    Unprocessable: { description: A field or a rule is broken, content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } } }
+
+  schemas:
+    # ------------------------------ errors
+    FieldProblem:
+      type: object
+      required: [field, message]
+      properties:
+        field: { type: string }
+        message: { type: string }
+    Problem:
+      type: object
+      description: The body of every error (RFC 9457)
+      required: [title, status]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string, description: A sentence for the user }
+        rule: { type: string, description: 'The id of the domain rule that was broken' }
+        errors: { type: array, items: { $ref: '#/components/schemas/FieldProblem' } }
+
+    # ------------------------------ closed lists
+    Role: { type: string, enum: [CUSTOMER, RECEPTIONIST, ADMIN] }
+    BookingStatus: { type: string, description: IN_PROGRESS and COMPLETED are derived from CONFIRMED and the clock, enum: [REQUESTED, NEEDS_CALL, CONFIRMED, IN_PROGRESS, COMPLETED, REJECTED, CANCELLED] }
+    StoredBookingStatus: { type: string, enum: [REQUESTED, NEEDS_CALL, CONFIRMED, REJECTED, CANCELLED] }
+    BookingTab: { type: string, description: 'upcoming - REQUESTED, NEEDS_CALL, CONFIRMED and IN_PROGRESS before the check-out date; past - COMPLETED and those never answered from the check-out date; cancelled - CANCELLED and REJECTED', enum: [upcoming, past, cancelled] }
+    DeskAction: { type: string, enum: [CONFIRM, REQUEST_CALL, REJECT, CHANGE, CANCEL] }
+    GuestKind: { type: string, enum: [CUSTOMER, VISITOR] }
+    DestinationKind: { type: string, enum: [CITY, HOTEL] }
+    HotelSort: { type: string, enum: ['popularity,desc', 'price,asc', 'price,desc'] }
+    Amenity: { type: string, description: The closed list of BKG-RES-001, enum: [wifi, parking, breakfast, restaurant, pool, spa, gym, pets, transfer] }
+    RoomCategory: { type: string, enum: [SINGLE, DOUBLE, SUITE] }
+    PhotoSize: { type: string, description: Widths in photos.srcsetWidths, enum: [small, medium, large] }
+    NotificationType: { type: string, description: The events of BKG-EVT-001, enum: [BOOKING_CREATED, BOOKING_CHANGED, BOOKING_CANCELLED, BOOKING_CONFIRMED, BOOKING_CALL_REQUESTED, BOOKING_REJECTED] }
+    StaffRole: { type: string, enum: [RECEPTIONIST, ADMIN] }
+    StaffStatus: { type: string, enum: [INVITED, ACTIVE, BLOCKED, ARCHIVED] }
+    StaffSort: { type: string, enum: ['name,asc', 'name,desc', 'email,asc', 'email,desc', 'role,asc', 'role,desc', 'hotel,asc', 'hotel,desc', 'createdAt,asc', 'createdAt,desc', 'status,asc', 'status,desc', 'lastSignInAt,asc', 'lastSignInAt,desc'] }
+    EmailKind: { type: string, enum: [REGISTRATION_CODE, PASSWORD_RESET_CODE, EMAIL_CHANGE_CODE, INVITATION_CODE, NOTIFICATION] }
+
+    # ------------------------------ shared values
+    Money:
+      type: object
+      description: At most two decimals; the currency is identity.currency (DEF-PRC-01)
+      required: [amount, currency]
+      properties:
+        amount: { type: number }
+        currency: { type: string }
+    Photo:
+      type: object
+      description: The paths of the renditions on the API
+      required: [id, small, medium, large]
+      properties:
+        id: { type: string }
+        small: { type: string }
+        medium: { type: string }
+        large: { type: string }
+
+    # ------------------------------ auth and profile
+    Registration:
+      type: object
+      additionalProperties: false
+      required: [firstName, lastName, email, password]
+      properties:
+        firstName: { type: string, description: DEF-ACC-06 }
+        lastName: { type: string, description: DEF-ACC-06 }
+        email: { type: string, description: DEF-ACC-01 }
+        password: { type: string, description: DEF-ACC-02 }
+    RegistrationResult:
+      type: object
+      required: [email]
+      properties:
+        email: { type: string }
+    EmailRequest:
+      type: object
+      additionalProperties: false
+      required: [email]
+      properties:
+        email: { type: string, description: DEF-ACC-01 }
+    CodeRequest:
+      type: object
+      additionalProperties: false
+      required: [code]
+      properties:
+        code: { type: string, description: See EmailCode }
+    EmailCode:
+      type: object
+      description: A code has accounts.confirmationCodeDigits digits, is valid for 15 minutes of the product's clock, once, and stops being valid after security.lockout.failedSignIns wrong tries; a new one replaces it
+      additionalProperties: false
+      required: [email, code]
+      properties:
+        email: { type: string, description: DEF-ACC-01 }
+        code: { type: string }
+    Credentials:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email: { type: string, description: DEF-ACC-01 }
+        password: { type: string }
+    RefreshRequest:
+      type: object
+      additionalProperties: false
+      required: [refreshToken]
+      properties:
+        refreshToken: { type: string }
+    SessionUser:
+      type: object
+      required: [id, role, firstName, lastName, email]
+      properties:
+        id: { type: string }
+        role: { $ref: '#/components/schemas/Role' }
+        firstName: { type: string }
+        lastName: { type: string }
+        email: { type: string }
+    Session:
+      type: object
+      required: [accessToken, refreshToken, expiresAt, user]
+      properties:
+        accessToken: { type: string }
+        refreshToken: { type: string }
+        expiresAt: { type: string, format: date-time, description: 'When the access token expires, on the real clock' }
+        user: { $ref: '#/components/schemas/SessionUser' }
+    PasswordReset:
+      type: object
+      additionalProperties: false
+      required: [email, code, password]
+      properties:
+        email: { type: string, description: DEF-ACC-01 }
+        code: { type: string, description: See EmailCode }
+        password: { type: string, description: DEF-ACC-02 }
+    InvitationAcceptance:
+      type: object
+      additionalProperties: false
+      required: [email, code, firstName, lastName, password]
+      properties:
+        email: { type: string, description: DEF-ACC-01 }
+        code: { type: string, description: See EmailCode }
+        firstName: { type: string, description: DEF-ACC-06 }
+        lastName: { type: string, description: DEF-ACC-06 }
+        password: { type: string, description: DEF-ACC-02 }
+    Profile:
+      type: object
+      required: [id, role, firstName, lastName, email, emailConfirmed, phone]
+      properties:
+        id: { type: string }
+        role: { $ref: '#/components/schemas/Role' }
+        firstName: { type: string }
+        lastName: { type: string }
+        email: { type: string }
+        emailConfirmed: { type: boolean }
+        phone: { type: [string, 'null'] }
+        photo: { $ref: '#/components/schemas/Photo' }
+    ProfileUpdate:
+      type: object
+      additionalProperties: false
+      required: [firstName, lastName, phone]
+      properties:
+        firstName: { type: string, description: DEF-ACC-06 }
+        lastName: { type: string, description: DEF-ACC-06 }
+        phone: { type: [string, 'null'], description: DEF-ACC-10 }
+    PasswordChange:
+      type: object
+      additionalProperties: false
+      required: [currentPassword, password]
+      properties:
+        currentPassword: { type: string }
+        password: { type: string, description: DEF-ACC-02 }
+
+    # ------------------------------ hotels
+    PopularHotel:
+      type: object
+      required: [id, name, city, stars, freeRoomsTonight]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        city: { type: string }
+        stars: { type: integer }
+        photo: { $ref: '#/components/schemas/Photo' }
+        freeRoomsTonight: { type: integer }
+    PopularHotelList:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/PopularHotel' } }
+    Destination:
+      type: object
+      required: [kind, name, city]
+      properties:
+        kind: { $ref: '#/components/schemas/DestinationKind' }
+        name: { type: string, description: The city or the hotel }
+        city: { type: string }
+        hotelId: { type: string, description: Of a hotel }
+    DestinationPage:
+      type: object
+      required: [items, total, page, size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/Destination' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+    HotelCard:
+      type: object
+      required: [id, name, city, country, stars, amenities, priceFrom, score, reviewCount]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        city: { type: string }
+        country: { type: string }
+        stars: { type: integer }
+        photo: { $ref: '#/components/schemas/Photo' }
+        amenities: { type: array, description: At most two, items: { $ref: '#/components/schemas/Amenity' } }
+        priceFrom: { $ref: '#/components/schemas/Money' }
+        score: { type: [number, 'null'], description: The mean rating with one decimal; null without a rating }
+        reviewCount: { type: [integer, 'null'], description: Reviews with a rating; null without one }
+    HotelCardPage:
+      type: object
+      required: [items, total, page, size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/HotelCard' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+    GeoPoint:
+      type: object
+      required: [latitude, longitude]
+      properties:
+        latitude: { type: number }
+        longitude: { type: number }
+    HotelDetails:
+      type: object
+      required: [id, name, city, country, stars, description, amenities, photos, timeZone, checkInTime, mapLink, location, score, reviewCount, categories]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        city: { type: string }
+        country: { type: string }
+        stars: { type: integer }
+        description: { type: string }
+        amenities: { type: array, items: { $ref: '#/components/schemas/Amenity' } }
+        photos: { type: array, description: The first is the cover, items: { $ref: '#/components/schemas/Photo' } }
+        timeZone: { type: string, description: IANA }
+        checkInTime: { type: string, description: HH:MM }
+        mapLink: { type: string }
+        location: { $ref: '#/components/schemas/GeoPoint' }
+        score: { type: [number, 'null'] }
+        reviewCount: { type: [integer, 'null'] }
+        categories: { type: array, description: Of the hotel's own rooms, items: { $ref: '#/components/schemas/RoomCategory' } }
+    HotelOption:
+      type: object
+      required: [id, name, city, timeZone]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        city: { type: string }
+        timeZone: { type: string }
+    HotelOptionPage:
+      type: object
+      required: [items, total, page, size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/HotelOption' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+    RoomOffer:
+      type: object
+      required: [id, name, category, description, roomsCount, capacity, area, features, photos, pricePerNight, nights, total]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        category: { $ref: '#/components/schemas/RoomCategory' }
+        description: { type: string }
+        roomsCount: { type: integer }
+        capacity: { type: integer }
+        area: { type: number, description: m² }
+        features: { type: array, description: Keys of domain.roomFeatures, items: { type: string } }
+        photos: { type: array, items: { $ref: '#/components/schemas/Photo' } }
+        pricePerNight: { $ref: '#/components/schemas/Money' }
+        nights: { type: integer }
+        total: { $ref: '#/components/schemas/Money' }
+    RoomOfferPage:
+      type: object
+      required: [items, total, page, size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/RoomOffer' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+
+    # ------------------------------ bookings
+    BookingChange:
+      type: object
+      additionalProperties: false
+      required: [roomId, checkIn, checkOut, guests]
+      properties:
+        roomId: { type: string }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        guests: { type: integer }
+    BookingCreate:
+      type: object
+      additionalProperties: false
+      required: [roomId, checkIn, checkOut, guests]
+      properties:
+        roomId: { type: string }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        guests: { type: integer }
+        phone: { type: string, description: 'DEF-ACC-10; required when the account has none' }
+    BookingHotel:
+      type: object
+      required: [id, name, city, country, timeZone, checkInTime, deleted]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        city: { type: string }
+        country: { type: string }
+        photo: { $ref: '#/components/schemas/Photo' }
+        timeZone: { type: string }
+        checkInTime: { type: string, description: HH:MM }
+        deleted: { type: boolean, description: The hotel has no page any more }
+    BookingRoom:
+      type: object
+      required: [id, name, category]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        category: { $ref: '#/components/schemas/RoomCategory' }
+    Booking:
+      type: object
+      required: [id, hotel, room, checkIn, checkOut, nights, guests, status, price, createdAt, rejectionReason, hasReview, canChange, canCancel, canReview]
+      properties:
+        id: { type: string }
+        hotel: { $ref: '#/components/schemas/BookingHotel' }
+        room: { $ref: '#/components/schemas/BookingRoom' }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        nights: { type: integer }
+        guests: { type: integer }
+        status: { $ref: '#/components/schemas/BookingStatus' }
+        price: { $ref: '#/components/schemas/Money' }
+        createdAt: { type: string, format: date-time }
+        rejectionReason: { type: [string, 'null'] }
+        hasReview: { type: boolean }
+        canChange: { type: boolean, description: BKG-LC-002 at the time of the answer }
+        canCancel: { type: boolean, description: BKG-LC-002 at the time of the answer }
+        canReview: { type: boolean, description: COMPLETED without a review }
+    BookingPage:
+      type: object
+      required: [items, total, page, size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/Booking' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+    ReviewCreate:
+      type: object
+      description: At least one of the two
+      additionalProperties: false
+      properties:
+        rating: { type: integer, description: fields.ratingMin to fields.ratingMax }
+        comment: { type: string, description: At most domain.reviews.commentMaxLength characters }
+    Review:
+      type: object
+      required: [id, bookingId, rating, comment, createdAt]
+      properties:
+        id: { type: string }
+        bookingId: { type: string }
+        rating: { type: [integer, 'null'] }
+        comment: { type: [string, 'null'] }
+        createdAt: { type: string, format: date-time }
+
+    # ------------------------------ front desk
+    DeskRoom:
+      type: object
+      required: [id, name, category, capacity]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        category: { $ref: '#/components/schemas/RoomCategory' }
+        capacity: { type: integer }
+    DeskHotel:
+      type: object
+      required: [id, name, timeZone, rooms]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        timeZone: { type: string }
+        rooms: { type: array, items: { $ref: '#/components/schemas/DeskRoom' } }
+    DeskHotelList:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/DeskHotel' } }
+    BookingGuest:
+      type: object
+      required: [kind, firstName, lastName, phone]
+      properties:
+        kind: { $ref: '#/components/schemas/GuestKind' }
+        firstName: { type: string }
+        lastName: { type: string }
+        phone: { type: [string, 'null'] }
+    DeskBooking:
+      type: object
+      required: [id, hotel, room, checkIn, checkOut, nights, guests, status, price, guest, createdAt, rejectionReason, actions]
+      properties:
+        id: { type: string }
+        hotel: { $ref: '#/components/schemas/BookingHotel' }
+        room: { $ref: '#/components/schemas/BookingRoom' }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        nights: { type: integer }
+        guests: { type: integer }
+        status: { $ref: '#/components/schemas/BookingStatus' }
+        price: { $ref: '#/components/schemas/Money' }
+        guest: { $ref: '#/components/schemas/BookingGuest' }
+        createdAt: { type: string, format: date-time }
+        rejectionReason: { type: [string, 'null'] }
+        actions: { type: array, description: What the desk offers at the time of the answer, items: { $ref: '#/components/schemas/DeskAction' } }
+    DeskBookingPage:
+      type: object
+      required: [items, total, page, size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/DeskBooking' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+    Visitor:
+      type: object
+      additionalProperties: false
+      required: [firstName, lastName, phone]
+      properties:
+        firstName: { type: string, description: DEF-ACC-06 }
+        lastName: { type: string, description: DEF-ACC-06 }
+        phone: { type: string, description: DEF-ACC-10 }
+    DeskBookingCreate:
+      type: object
+      description: Exactly one of email and visitor
+      additionalProperties: false
+      required: [roomId, checkIn, checkOut, guests]
+      properties:
+        roomId: { type: string }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        guests: { type: integer }
+        email: { type: string, description: 'The customer''s account (DEF-ACC-01)' }
+        visitor: { $ref: '#/components/schemas/Visitor' }
+    Rejection:
+      type: object
+      additionalProperties: false
+      required: [reason]
+      properties:
+        reason: { type: string, description: At most fields.longTextMaxLength characters }
+
+    # ------------------------------ notifications
+    Notification:
+      type: object
+      required: [id, type, bookingId, hotelName, checkIn, checkOut, reason, createdAt, read]
+      properties:
+        id: { type: string }
+        type: { $ref: '#/components/schemas/NotificationType' }
+        bookingId: { type: string }
+        hotelName: { type: string }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        reason: { type: [string, 'null'], description: Of a rejection }
+        createdAt: { type: string, format: date-time }
+        read: { type: boolean }
+    NotificationPage:
+      type: object
+      required: [items, total, page, size, unreadCount]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/Notification' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+        unreadCount: { type: integer }
+    UnreadNotifications:
+      type: object
+      required: [count, latestId]
+      properties:
+        count: { type: integer }
+        latestId: { type: [string, 'null'] }
+
+    # ------------------------------ admin
+    Receptionist:
+      type: object
+      required: [id, firstName, lastName, email, hotelIds]
+      properties:
+        id: { type: string }
+        firstName: { type: string }
+        lastName: { type: string }
+        email: { type: string }
+        hotelIds: { type: array, description: The hotels they serve now, items: { type: string } }
+    ReceptionistPage:
+      type: object
+      required: [items, total, page, size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/Receptionist' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+    HotelSave:
+      type: object
+      additionalProperties: false
+      required: [name, city, country, stars, description, amenities, timeZone, checkInTime, mapLink, receptionistIds, photoIds]
+      properties:
+        name: { type: string }
+        city: { type: string }
+        country: { type: string }
+        stars: { type: integer, minimum: 1, maximum: 5 }
+        description: { type: string, description: 'A long text, possibly empty' }
+        amenities: { type: array, uniqueItems: true, items: { $ref: '#/components/schemas/Amenity' } }
+        timeZone: { type: string, description: 'One of Intl.supportedValuesOf(timeZone)' }
+        checkInTime: { type: string, description: 'HH:MM; the form starts with domain.stay.checkInTime' }
+        mapLink: { type: string, description: DEF-FORM-02 }
+        receptionistIds: { type: array, uniqueItems: true, description: 'ACTIVE receptionists, each within domain.staff.hotelsPerReceptionist', items: { type: string } }
+        photoIds: { type: array, uniqueItems: true, description: 'In order, the first is the cover; free photos or the hotel''s own', items: { type: string } }
+    AdminHotel:
+      type: object
+      required: [id, name, city, country, stars, description, amenities, timeZone, checkInTime, mapLink, location, receptionists, photos]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        city: { type: string }
+        country: { type: string }
+        stars: { type: integer }
+        description: { type: string }
+        amenities: { type: array, items: { $ref: '#/components/schemas/Amenity' } }
+        timeZone: { type: string }
+        checkInTime: { type: string, description: HH:MM }
+        mapLink: { type: string }
+        location: { $ref: '#/components/schemas/GeoPoint' }
+        receptionists: { type: array, items: { $ref: '#/components/schemas/Receptionist' } }
+        photos: { type: array, items: { $ref: '#/components/schemas/Photo' } }
+    AdminHotelRow:
+      type: object
+      required: [id, name, city, country, stars, roomsCount]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        city: { type: string }
+        country: { type: string }
+        stars: { type: integer }
+        roomsCount: { type: integer }
+        photo: { $ref: '#/components/schemas/Photo' }
+    AdminHotelPage:
+      type: object
+      required: [items, total, page, size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/AdminHotelRow' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+    RoomSave:
+      type: object
+      additionalProperties: false
+      required: [name, category, roomsCount, capacity, area, features, description, pricePerNight, photoIds]
+      properties:
+        name: { type: string }
+        category: { $ref: '#/components/schemas/RoomCategory' }
+        roomsCount: { type: integer, minimum: 1 }
+        capacity: { type: integer, minimum: 1 }
+        area: { type: number, exclusiveMinimum: 0, description: m² }
+        features: { type: array, uniqueItems: true, description: Keys of domain.roomFeatures, items: { type: string } }
+        description: { type: string, description: 'At most domain.resources.unitDescriptionMaxLength characters, possibly empty' }
+        pricePerNight: { type: number, exclusiveMinimum: 0, description: In identity.currency with at most two decimals }
+        photoIds: { type: array, uniqueItems: true, description: 'In order, the first is the cover; free photos or the room''s own', items: { type: string } }
+    AdminRoom:
+      type: object
+      required: [id, hotelId, name, category, roomsCount, capacity, area, features, description, pricePerNight, photos]
+      properties:
+        id: { type: string }
+        hotelId: { type: string }
+        name: { type: string }
+        category: { $ref: '#/components/schemas/RoomCategory' }
+        roomsCount: { type: integer }
+        capacity: { type: integer }
+        area: { type: number }
+        features: { type: array, items: { type: string } }
+        description: { type: string }
+        pricePerNight: { $ref: '#/components/schemas/Money' }
+        photos: { type: array, items: { $ref: '#/components/schemas/Photo' } }
+    AdminRoomPage:
+      type: object
+      required: [items, total, page, size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/AdminRoom' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+    StaffInvite:
+      type: object
+      additionalProperties: false
+      required: [email, role]
+      properties:
+        email: { type: string, description: DEF-ACC-01 }
+        role: { $ref: '#/components/schemas/StaffRole' }
+        hotelIds: { type: array, uniqueItems: true, description: 'Of a receptionist; an admin has none (422)', items: { type: string } }
+    StaffHotel:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string }
+        name: { type: string }
+    StaffMember:
+      type: object
+      required: [id, firstName, lastName, email, role, hotels, createdAt, status, lastSignInAt]
+      properties:
+        id: { type: string }
+        firstName: { type: [string, 'null'], description: Null until the invitation is accepted }
+        lastName: { type: [string, 'null'] }
+        email: { type: string }
+        role: { $ref: '#/components/schemas/StaffRole' }
+        hotels: { type: array, items: { $ref: '#/components/schemas/StaffHotel' } }
+        createdAt: { type: string, format: date-time }
+        status: { $ref: '#/components/schemas/StaffStatus' }
+        lastSignInAt: { type: [string, 'null'], format: date-time }
+    StaffPage:
+      type: object
+      required: [items, total, page, size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/StaffMember' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+    StaffIds:
+      type: object
+      additionalProperties: false
+      required: [ids]
+      properties:
+        ids: { type: array, minItems: 1, uniqueItems: true, items: { type: string } }
+    StaffList:
+      type: object
+      required: [items]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/StaffMember' } }
+    StaffReportRow:
+      type: object
+      required: [receptionistId, firstName, lastName, email, confirmed, rejected, callsRequested, created]
+      properties:
+        receptionistId: { type: string }
+        firstName: { type: [string, 'null'] }
+        lastName: { type: [string, 'null'] }
+        email: { type: string }
+        confirmed: { type: integer }
+        rejected: { type: integer }
+        callsRequested: { type: integer }
+        created: { type: integer }
+    StaffReport:
+      type: object
+      required: [items, empty]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/StaffReportRow' } }
+        empty: { type: boolean, description: 'No booking and no action in the period, whatever rows of zeros there are' }
+    HotelsReportRow:
+      type: object
+      required: [hotelId, name, bookingsCreated, nights, revenue, meanRating]
+      properties:
+        hotelId: { type: string }
+        name: { type: string }
+        bookingsCreated: { type: integer }
+        nights: { type: integer }
+        revenue: { $ref: '#/components/schemas/Money' }
+        meanRating: { type: [number, 'null'], description: One decimal; null without a rating in the period }
+    HotelsReport:
+      type: object
+      required: [items, empty]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/HotelsReportRow' } }
+        empty: { type: boolean, description: 'No booking, night or review in the period, whatever rows of zeros there are' }
+
+    # ------------------------------ test support
+    TestUserCreate:
+      type: object
+      additionalProperties: false
+      required: [role]
+      properties:
+        role: { $ref: '#/components/schemas/Role' }
+        email: { type: string, description: A new one of qa.example.com by default }
+        firstName: { type: string, description: QA by default }
+        lastName: { type: string }
+        phone: { type: string, description: None by default }
+        hotelIds: { type: array, description: 'Of a receptionist; none by default', items: { type: string } }
+        emailConfirmed: { type: boolean, description: true by default }
+        status: { $ref: '#/components/schemas/StaffStatus' }
+    TestUser:
+      type: object
+      required: [id, email, password]
+      properties:
+        id: { type: string }
+        email: { type: string }
+        password: { type: string }
+        session: { $ref: '#/components/schemas/Session' }
+    TestBookingCreate:
+      type: object
+      description: Exactly one of customerId and visitor
+      additionalProperties: false
+      required: [roomId, checkIn, checkOut, guests, status]
+      properties:
+        roomId: { type: string }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        guests: { type: integer }
+        status: { $ref: '#/components/schemas/StoredBookingStatus' }
+        rejectionReason: { type: string }
+        customerId: { type: string }
+        visitor: { $ref: '#/components/schemas/Visitor' }
+        createdAt: { type: string, format: date-time, description: The product's now by default }
+    TestBooking:
+      type: object
+      required: [id, status, price]
+      properties:
+        id: { type: string }
+        status: { $ref: '#/components/schemas/BookingStatus' }
+        price: { $ref: '#/components/schemas/Money' }
+    TestEmail:
+      type: object
+      required: [id, to, kind, subject, text, createdAt]
+      properties:
+        id: { type: string }
+        to: { type: string }
+        kind: { $ref: '#/components/schemas/EmailKind' }
+        subject: { type: string }
+        text: { type: string }
+        code: { type: string, description: Of an e-mail with a code }
+        bookingId: { type: string, description: Of a notification }
+        createdAt: { type: string, format: date-time }
+    TestEmailPage:
+      type: object
+      required: [items, total, page, size]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/TestEmail' } }
+        total: { type: integer }
+        page: { type: integer }
+        size: { type: integer }
+    TestDeliveryFailure:
+      type: object
+      additionalProperties: false
+      required: [email, times]
+      properties:
+        email: { type: string }
+        times: { type: integer, minimum: 0, maximum: 5 }
+    TestMapLink:
+      type: object
+      additionalProperties: false
+      required: [link, target]
+      properties:
+        link: { type: string }
+        target: { type: string }
+    TestClock:
+      type: object
+      additionalProperties: false
+      required: [now]
+      properties:
+        now: { type: string, format: date-time }
+    TestCleanup:
+      type: object
+      additionalProperties: false
+      properties:
+        userIds: { type: array, items: { type: string } }
+        hotelIds: { type: array, items: { type: string } }
+        roomIds: { type: array, items: { type: string } }
+        bookingIds: { type: array, items: { type: string } }
+        photoIds: { type: array, items: { type: string } }
+        mapLinks: { type: array, items: { type: string } }
+    TestRemoved:
+      type: object
+      required: [users, hotels, rooms, bookings, photos, mapLinks]
+      properties:
+        users: { type: integer }
+        hotels: { type: integer }
+        rooms: { type: integer }
+        bookings: { type: integer }
+        photos: { type: integer }
+        mapLinks: { type: integer }

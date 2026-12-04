@@ -1,0 +1,24 @@
+<p-dialog
+  [(visible)]="open"
+  [unstyled]="true"
+  [modal]="!inFlow()"
+  [appendTo]="inFlow() ? 'self' : 'body'"
+  [closable]="dismissable()"
+  [dismissableMask]="!inFlow() && dismissable()"
+  [closeOnEscape]="!inFlow() && dismissable()"
+  [focusTrap]="!inFlow()"
+  [focusOnShow]="!inFlow()"
+  [blockScroll]="!inFlow()"
+  [draggable]="false"
+  [resizable]="false"
+  [maskStyle]="maskStyle()"
+  [closeAriaLabel]="text.close"
+  [pt]="parts()"
+>
+  <ng-template #header let-labelledBy="ariaLabelledBy">
+    <h2 [id]="labelledBy" [class]="titleClass()"><ng-content select="[slot=title]" /></h2>
+  </ng-template>
+  <ng-template #closeicon><ht-icon name="times" class="size-4" /></ng-template>
+  <ng-content />
+  <ng-template #footer><ng-content select="[slot=footer]" /></ng-template>
+</p-dialog>

@@ -1,0 +1,43 @@
+<div class="flex flex-wrap items-start gap-3">
+  <p-select
+    class="w-full sm:w-56"
+    [formField]="filtersForm.sort"
+    [options]="sortOptions"
+    optionLabel="label"
+    optionValue="value"
+    [ariaLabel]="text.sort"
+    (onChange)="apply()"
+  />
+  <p-inputnumber
+    class="w-full sm:w-44"
+    [formField]="filtersForm.priceMin"
+    [min]="0"
+    [placeholder]="text.priceFrom"
+    [ariaLabel]="text.priceFrom"
+    (onBlur)="apply()"
+  />
+  <p-inputnumber
+    class="w-full sm:w-44"
+    [formField]="filtersForm.priceMax"
+    [min]="0"
+    [placeholder]="text.priceTo"
+    [ariaLabel]="text.priceTo"
+    (onBlur)="apply()"
+  />
+  <p-multiselect
+    class="w-full sm:w-56"
+    [formField]="filtersForm.amenities"
+    [options]="amenityOptions"
+    optionLabel="label"
+    optionValue="value"
+    [placeholder]="text.amenities"
+    [ariaLabel]="text.amenities"
+    (onChange)="apply()"
+  />
+  @if (filtered()) {
+    <button pButton type="button" [text]="true" (click)="cleared.emit()">{{ text.reset }}</button>
+  }
+</div>
+@if (rangeError(); as message) {
+  <p class="mt-2 text-body-sm text-danger" role="alert">{{ message }}</p>
+}

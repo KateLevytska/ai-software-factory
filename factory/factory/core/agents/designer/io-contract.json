@@ -1,0 +1,693 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-software-factory:core:agents:designer:io-contract:0.1.0",
+  "title": "Designer I/O contract",
+  "version": "0.1.0",
+  "description": "The brand of the product: logo, favicon, palette and fonts; at the approval the Factory writes it into product.variables.yaml and generates the theme from it.",
+  "$defs": {
+    "artifactRef": {
+      "type": "object",
+      "required": ["type", "id", "version"],
+      "properties": {
+        "type": {
+          "enum": [
+            "ProductSpecification",
+            "DomainPackage",
+            "StackProfile",
+            "ProjectConfig",
+            "TaskSpecification",
+            "AcceptanceCriteria",
+            "ApiContract",
+            "DataModel",
+            "Architecture",
+            "ReworkFeedback"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "input": {
+    "type": "object",
+    "required": ["taskId", "runId", "artifacts"],
+    "properties": {
+      "taskId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "attempt": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "artifacts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "description": "The approved ProductSpecification, DomainPackage and the project's StackProfiles always; for an amendment also the current ApiContract, DataModel and the TaskSpecification of the handback."
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["taskId", "runId", "status", "changedFiles", "acTrace", "selfCheck"],
+    "properties": {
+      "fixed": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Rework only: the ids in square brackets of the feedback items this run fixed. Items without an id are not listed."
+      },
+      "taskId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "status": {
+        "enum": ["completed", "needs_rework", "needs_input", "failed"],
+        "description": "completed = ready for VALIDATING; needs_rework = handback required; failed = could not proceed (technical); needs_input = questions for the product owner, the run waits for the answers."
+      },
+      "summary": {
+        "type": "string",
+        "maxLength": 2000
+      },
+      "changedFiles": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["path", "change"],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "change": {
+              "enum": ["added", "modified", "deleted"]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "acTrace": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["acId", "status", "code", "tests"],
+          "properties": {
+            "acId": {
+              "type": "string",
+              "pattern": "^AC-[0-9]+$"
+            },
+            "status": {
+              "enum": ["covered", "partial", "not_covered"]
+            },
+            "code": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "domainRules": {
+        "type": "array",
+        "description": "Domain invariant ids reflected in the UI and where.",
+        "items": {
+          "type": "object",
+          "required": ["ruleId", "where"],
+          "properties": {
+            "ruleId": {
+              "type": "string"
+            },
+            "where": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "selfCheck": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["gate", "outcome"],
+          "properties": {
+            "gate": {
+              "type": "string",
+              "description": "gate id from validation.yaml"
+            },
+            "outcome": {
+              "enum": ["pass", "fail", "skipped"]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "skillsUsed": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "handback": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["to", "reason", "refs"],
+          "properties": {
+            "to": {
+              "enum": ["solution-architect", "product-analyst"]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "AC ids, endpoint paths, schema names, rule ids"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "openQuestions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "questions": {
+        "type": "array",
+        "description": "Questions to the product owner instead of deciding a product question yourself. With status needs_input the run stops and waits for the answers; with completed they become part of the approval of the task.",
+        "items": {
+          "type": "object",
+          "required": ["id", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^Q-[0-9]+$"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 10
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Suggested answers; the person may answer in their own words"
+            }
+          }
+        }
+      },
+      "checkDefects": {
+        "type": "array",
+        "description": "A finding of a gate you are sure is wrong for your change (a defect of the check, not of your code), with evidence. A person decides: waive it, or send you back to fix the code.",
+        "items": {
+          "type": "object",
+          "required": ["gate", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "gate": {
+              "type": "string"
+            },
+            "rule": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        }
+      },
+      "artifacts": {
+        "type": "array",
+        "description": "Artifacts written by the run; versioned by the Factory when the task is DONE.",
+        "items": {
+          "type": "object",
+          "required": ["type", "path"],
+          "properties": {
+            "type": {
+              "enum": [
+                "product-spec",
+                "architecture",
+                "data-model",
+                "api-contract",
+                "backlog",
+                "review-report",
+                "brand",
+                "design"
+              ]
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "brand": {
+        "type": "object",
+        "description": "The whole brand (a brand change too, from the approved one): the Factory generates the theme from it.",
+        "required": ["name", "palette", "fonts", "logo", "favicon", "icons", "surfaces", "harmony"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "palette": {
+            "type": "object",
+            "description": "Named colours as hex values; `primary` is required (also accent, neutral, success, warning, danger, and scrim — the overlay over photos — when the brand has photos).",
+            "required": ["primary"],
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+            }
+          },
+          "fonts": {
+            "type": "object",
+            "description": "The heading and body fonts: each a family of the Factory's font list by its name, exactly as the list writes it (skill brand-design → Fonts), e.g. `Playfair Display`. The Factory builds the CSS stacks and the page's font links from it (DEF-DS-08).",
+            "required": ["heading", "body"],
+            "additionalProperties": false,
+            "properties": {
+              "heading": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A family of the Factory's font list, no fallback stack."
+              },
+              "body": {
+                "type": "string",
+                "minLength": 1,
+                "description": "A family of the Factory's font list, no fallback stack."
+              }
+            }
+          },
+          "logo": {
+            "type": "string",
+            "pattern": "^frontend/public/brand/.+\\.(svg|png)$"
+          },
+          "favicon": {
+            "type": "string",
+            "pattern": "^frontend/public/brand/.+\\.(svg|ico|png)$"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "icons": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The icon set of the product, approved with the brand (run-3, case 46): what each icon marks, and either an icon of the stack's set (@primeicons/angular name, e.g. \"search\") or an own SVG under frontend/public/brand/icons/ when the brief or the product owner asks for icons the set does not have. The frontend uses only these, each drawn from frontend/public/brand/icons/<name>.svg.",
+            "items": {
+              "type": "object",
+              "required": ["use"],
+              "additionalProperties": false,
+              "properties": {
+                "use": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "What the icon marks, in product words (search rooms, my bookings, sign out)."
+                },
+                "primeIcon": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "file": {
+                  "type": "string",
+                  "pattern": "^frontend/public/brand/icons/[a-z0-9-]+\\.svg$"
+                }
+              }
+            }
+          },
+          "photos": {
+            "type": "array",
+            "description": "Photos the product owner provided (raster files in frontend/public/brand/) and the page slot each fills, a slot of a page pattern of the frontend stack (fe-ui-patterns). Every provided photo is named; `focus` is the side of the photo whose subject must stay visible, `contentSide` the side that text and forms may cover.",
+            "items": {
+              "type": "object",
+              "required": ["use", "file", "focus", "contentSide"],
+              "additionalProperties": false,
+              "properties": {
+                "use": {
+                  "type": "string",
+                  "enum": [
+                    "auth-background",
+                    "hero-background",
+                    "profile-background",
+                    "resource-background"
+                  ],
+                  "description": "The page slot: auth-background = the full-screen background of the sign-in and registration pages; hero-background = the banner of the home page; profile-background = the background of the personal pages (the profile and the staff's front desk); resource-background = the background of the resources' pages (one resource's and the list, e.g. hotels)."
+                },
+                "file": {
+                  "type": "string",
+                  "pattern": "^frontend/public/brand/[^/]+\\.(webp|jpg|jpeg|png)$"
+                },
+                "focus": {
+                  "type": "string",
+                  "enum": ["left", "center", "right"]
+                },
+                "contentSide": {
+                  "type": "string",
+                  "enum": ["left", "center", "right"]
+                }
+              }
+            }
+          },
+          "surfaces": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Every surface content lies on, per theme (brand-design → Surfaces), named as the stack draws them: page, canvas (cards and dialogs), glass-on-photo-dark and glass-on-photo-light (a glass card over a photo's darkest and lightest tone), scrim, header, footer. Each names the colour of every role used there; the gate measures each pair (text ≥ 4.5:1, border, icon, focus and the filled action ≥ 3:1, the action's label against the action).",
+            "items": {
+              "type": "object",
+              "required": ["name", "theme", "background", "colours"],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "theme": {
+                  "enum": ["light", "dark"]
+                },
+                "background": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "A palette name or a hex colour."
+                },
+                "colours": {
+                  "type": "object",
+                  "required": ["text"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A palette name or a hex colour."
+                    },
+                    "text-secondary": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A palette name or a hex colour."
+                    },
+                    "link": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A palette name or a hex colour."
+                    },
+                    "danger": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A palette name or a hex colour."
+                    },
+                    "border": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A palette name or a hex colour."
+                    },
+                    "icon": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A palette name or a hex colour."
+                    },
+                    "focus": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A palette name or a hex colour."
+                    },
+                    "primary": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A palette name or a hex colour."
+                    },
+                    "text-inverse": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A palette name or a hex colour."
+                    },
+                    "outlined-action": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A palette name or a hex colour."
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "harmony": {
+            "type": "object",
+            "required": ["scheme"],
+            "additionalProperties": false,
+            "description": "The scheme the palette follows from its primary on the colour wheel (brand-design → Harmony) and every colour that leaves it on purpose, with why.",
+            "properties": {
+              "scheme": {
+                "enum": [
+                  "monochromatic",
+                  "analogous",
+                  "complementary",
+                  "split-complementary",
+                  "triadic"
+                ]
+              },
+              "exceptions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["colour", "reason", "note"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "colour": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "A palette name."
+                    },
+                    "reason": {
+                      "enum": ["semantic", "owner-logo", "owner-photo", "contrast"]
+                    },
+                    "note": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              },
+              "notes": {
+                "type": "string",
+                "description": "The short report for the product owner: the scheme, the 60-30-10 roles and why any colour differs."
+              }
+            }
+          }
+        }
+      },
+      "review": {
+        "type": "object",
+        "required": ["verdict", "checked", "findings"],
+        "additionalProperties": false,
+        "properties": {
+          "verdict": {
+            "enum": ["approve", "request_changes"]
+          },
+          "checked": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^AC-[0-9]+$"
+            }
+          },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["severity", "file", "rule", "message"],
+              "additionalProperties": false,
+              "properties": {
+                "severity": {
+                  "enum": ["blocking", "major", "minor"]
+                },
+                "file": {
+                  "type": "string",
+                  "description": "The screenshot or the source file (template, styles) where it shows."
+                },
+                "rule": {
+                  "type": "string",
+                  "pattern": "^DESIGN-[A-Z]+(-[0-9]+)?$",
+                  "description": "A check of the design-review checklist (DESIGN-CONTRAST, DESIGN-DUPLICATE, DESIGN-ACTION, DESIGN-STATES, DESIGN-CONSISTENCY, DESIGN-ICONS, DESIGN-PALETTE, DESIGN-SPEC, DESIGN-SYSTEM)."
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "acId": {
+                  "type": "string",
+                  "pattern": "^AC-[0-9]+$"
+                },
+                "origin": {
+                  "enum": ["missed", "rework", "main", "unseen"],
+                  "description": "Re-review only, for a blocking or major finding: missed = a previous finding still open (not fixed); rework = the fix, the change since your previous review, put it there; main = it came into the branch with main; unseen = a part of the screen the previous screenshots did not show (a filled list, a dialog). A difference the previous screenshots showed and you did not report is no finding now: name it in the summary for the owner. A round whose serious findings are all rework, main or unseen does not count against the frontend's attempts (twice per task)."
+                }
+              }
+            }
+          }
+        },
+        "description": "Design review (purpose design-review): the screens of a frontend task judged against the brand, the screen's design and the design-review checklist; findings go back to the frontend like a code review's."
+      },
+      "screenDesign": {
+        "type": "object",
+        "required": ["file", "screens", "mockups"],
+        "additionalProperties": false,
+        "description": "Screen design (kind Screen design): the design of the screens a frontend task builds, written to docs/design/screens/; the frontend builds it as designed.",
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^docs/design/(screens/)?[a-z0-9-]+\\.md$"
+          },
+          "screens": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "mockups": {
+            "type": "array",
+            "minItems": 1,
+            "description": "The mockup of each screen as the Product preview serves it: a static HTML page under frontend/public/mockups/ on the theme's classes, with sample data.",
+            "items": {
+              "type": "object",
+              "required": ["name", "path"],
+              "additionalProperties": false,
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9-]+$"
+                },
+                "path": {
+                  "type": "string",
+                  "pattern": "^/mockups/[a-z0-9-]+\\.html$"
+                }
+              }
+            }
+          }
+        }
+      },
+      "brandVariants": {
+        "type": "object",
+        "required": ["item", "variants"],
+        "additionalProperties": false,
+        "description": "Brand variants: three variants of one item of the brand card the owner asked about (run-8 BUG-38).",
+        "properties": {
+          "item": {
+            "type": "string",
+            "pattern": "^(logo|favicon|colour:[a-z0-9-]+|icon:.+)$",
+            "description": "The item, as the task names it: logo, favicon, colour:<name>, icon:<use>."
+          },
+          "variants": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["id"],
+              "additionalProperties": false,
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^v[1-3]$"
+                },
+                "primeIcon": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "file": {
+                  "type": "string",
+                  "pattern": "^frontend/public/brand/variants/[a-z0-9/._-]+\\.svg$"
+                },
+                "colour": {
+                  "type": "string",
+                  "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                },
+                "note": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "favicon": {
+                  "type": "string",
+                  "pattern": "^frontend/public/brand/variants/[a-z0-9/._-]+\\.svg$",
+                  "description": "A logo variant: its favicon, drawn from the same mark."
+                },
+                "palette": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+                  },
+                  "description": "A logo variant: its colours as the palette roles they fill (primary, accent, and any other the mark sets)."
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 60,
+                  "description": "A logo variant: the product's name its wordmark reads; taking the variant renames the product."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "if": {
+      "required": ["review"]
+    },
+    "else": {
+      "if": {
+        "required": ["screenDesign"]
+      },
+      "else": {
+        "if": {
+          "required": ["brandVariants"]
+        },
+        "else": {
+          "required": ["brand"]
+        }
+      }
+    },
+    "description": "A brand task reports `brand`, a screen design `screenDesign`, a design review `review`."
+  }
+}

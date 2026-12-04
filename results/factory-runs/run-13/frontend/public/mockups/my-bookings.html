@@ -1,0 +1,546 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Мої бронювання</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <img slot="photo" src="/brand/profile-background.webp" alt="" />
+        <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. Upcoming: a card in each state that can be upcoming, with the actions it offers -->
+          <section id="upcoming" class="flex flex-col gap-4">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · «Майбутні»: чотири стани (на сторінці профілю цей розділ — під карткою профілю)
+            </p>
+            <h2 class="font-heading text-lead text-text">Мої бронювання</h2>
+            <ht-tabs>
+              <ul class="flex flex-col gap-4">
+                <li>
+                  <ht-booking-card>
+                    <img
+                      slot="photo"
+                      src="/samples/cards/card-1.webp"
+                      alt=""
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                    <data slot="title" value="hotelName">Forest Lodge</data>
+                    <data slot="place" value="place">Яремче, Україна</data>
+                    <data slot="dates" value="stayRange">10 гру – 13 гру</data>
+                    <data slot="nights" value="nights">3 ночі</data>
+                    <data slot="guests" value="guests">2 гості</data>
+                    <ht-badge slot="state" variant="warning"
+                      ><data value="state">Очікує підтвердження</data></ht-badge
+                    >
+                    <data slot="price" value="price">9 600 ₴</data>
+                    <div slot="actions" class="contents">
+                      <ht-link-button variant="primary" href="#dialog-details"
+                        >Деталі</ht-link-button
+                      >
+                      <ht-link-button variant="secondary" href="/mockups/booking-change.html"
+                        >Змінити</ht-link-button
+                      >
+                      <ht-link-button variant="danger" href="#dialog-cancel"
+                        >Скасувати</ht-link-button
+                      >
+                    </div>
+                  </ht-booking-card>
+                </li>
+                <li>
+                  <ht-booking-card>
+                    <img
+                      slot="photo"
+                      src="/samples/cards/card-2.webp"
+                      alt=""
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                    <data slot="title" value="hotelName">City Garden</data>
+                    <data slot="place" value="place">Львів, Україна</data>
+                    <data slot="dates" value="stayRange">18 гру – 20 гру</data>
+                    <data slot="nights" value="nights">2 ночі</data>
+                    <data slot="guests" value="guests">1 гість</data>
+                    <ht-badge slot="state" variant="warning"
+                      ><data value="state">Потрібен дзвінок</data></ht-badge
+                    >
+                    <data slot="price" value="price">5 800 ₴</data>
+                    <div slot="actions" class="contents">
+                      <ht-link-button variant="primary" href="#dialog-details"
+                        >Деталі</ht-link-button
+                      >
+                      <ht-link-button variant="secondary" href="/mockups/booking-change.html"
+                        >Змінити</ht-link-button
+                      >
+                      <ht-link-button variant="danger" href="#dialog-cancel"
+                        >Скасувати</ht-link-button
+                      >
+                    </div>
+                  </ht-booking-card>
+                </li>
+                <li>
+                  <ht-booking-card>
+                    <img
+                      slot="photo"
+                      src="/samples/cards/card-3.webp"
+                      alt=""
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                    <data slot="title" value="hotelName">Sea Breeze</data>
+                    <data slot="place" value="place">Одеса, Україна</data>
+                    <data slot="dates" value="stayRange">27 гру – 3 січ</data>
+                    <data slot="nights" value="nights">7 ночей</data>
+                    <data slot="guests" value="guests">3 гості</data>
+                    <ht-badge slot="state" variant="success"
+                      ><data value="state">Підтверджено</data></ht-badge
+                    >
+                    <data slot="price" value="price">24 500 ₴</data>
+                    <div slot="actions" class="contents">
+                      <ht-link-button variant="primary" href="#dialog-details"
+                        >Деталі</ht-link-button
+                      >
+                      <ht-link-button variant="secondary" href="/mockups/booking-change.html"
+                        >Змінити</ht-link-button
+                      >
+                      <ht-link-button variant="danger" href="#dialog-cancel"
+                        >Скасувати</ht-link-button
+                      >
+                    </div>
+                  </ht-booking-card>
+                </li>
+                <li>
+                  <ht-booking-card>
+                    <img
+                      slot="photo"
+                      src="/samples/cards/card-4.webp"
+                      alt=""
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                    <data slot="title" value="hotelName">Mountain View</data>
+                    <data slot="place" value="place">Буковель, Україна</data>
+                    <data slot="dates" value="stayRange">1 гру – 4 гру</data>
+                    <data slot="nights" value="nights">3 ночі</data>
+                    <data slot="guests" value="guests">2 гості</data>
+                    <ht-badge slot="state" variant="info"
+                      ><data value="state">Триває проживання</data></ht-badge
+                    >
+                    <data slot="price" value="price">11 400 ₴</data>
+                    <ht-link-button slot="actions" variant="primary" href="#dialog-details"
+                      >Деталі</ht-link-button
+                    >
+                  </ht-booking-card>
+                </li>
+              </ul>
+              <div class="pt-6"><ht-pager></ht-pager></div>
+            </ht-tabs>
+          </section>
+
+          <!-- 2. Past: a completed stay to review, and one already reviewed -->
+          <section id="past" class="flex flex-col gap-4">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · «Минулі»: завершене проживання з дією «Відгук» і з уже залишеним відгуком
+            </p>
+            <h2 class="font-heading text-lead text-text">Мої бронювання</h2>
+            <ht-tabs variant="past">
+              <ul class="flex flex-col gap-4">
+                <li>
+                  <ht-booking-card>
+                    <img
+                      slot="photo"
+                      src="/samples/cards/card-1.webp"
+                      alt=""
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                    <data slot="title" value="hotelName">Forest Lodge</data>
+                    <data slot="place" value="place">Яремче, Україна</data>
+                    <data slot="dates" value="stayRange">12 лис – 15 лис</data>
+                    <data slot="nights" value="nights">3 ночі</data>
+                    <data slot="guests" value="guests">2 гості</data>
+                    <ht-badge slot="state"><data value="state">Завершено</data></ht-badge>
+                    <data slot="price" value="price">9 600 ₴</data>
+                    <div slot="actions" class="contents">
+                      <ht-link-button variant="primary" href="#dialog-details"
+                        >Деталі</ht-link-button
+                      >
+                      <ht-link-button variant="secondary" href="#dialog-review"
+                        >Відгук</ht-link-button
+                      >
+                    </div>
+                  </ht-booking-card>
+                </li>
+                <li>
+                  <ht-booking-card>
+                    <img
+                      slot="photo"
+                      src="/samples/cards/card-2.webp"
+                      alt=""
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                    <data slot="title" value="hotelName">City Garden</data>
+                    <data slot="place" value="place">Львів, Україна</data>
+                    <data slot="dates" value="stayRange">2 лис – 4 лис</data>
+                    <data slot="nights" value="nights">2 ночі</data>
+                    <data slot="guests" value="guests">1 гість</data>
+                    <ht-badge slot="state"><data value="state">Завершено</data></ht-badge>
+                    <data slot="price" value="price">5 800 ₴</data>
+                    <div slot="actions" class="contents">
+                      <ht-link-button variant="primary" href="#dialog-details"
+                        >Деталі</ht-link-button
+                      >
+                      <ht-review-left></ht-review-left>
+                    </div>
+                  </ht-booking-card>
+                </li>
+              </ul>
+            </ht-tabs>
+          </section>
+
+          <!-- 3. Cancelled: a cancelled booking and one rejected by the hotel -->
+          <section id="cancelled" class="flex flex-col gap-4">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · «Скасовані»: скасоване клієнтом і відхилене готелем (лише «Деталі»)
+            </p>
+            <h2 class="font-heading text-lead text-text">Мої бронювання</h2>
+            <ht-tabs variant="cancelled">
+              <ul class="flex flex-col gap-4">
+                <li>
+                  <ht-booking-card>
+                    <img
+                      slot="photo"
+                      src="/samples/cards/card-3.webp"
+                      alt=""
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                    <data slot="title" value="hotelName">Sea Breeze</data>
+                    <data slot="place" value="place">Одеса, Україна</data>
+                    <data slot="dates" value="stayRange">5 січ – 8 січ</data>
+                    <data slot="nights" value="nights">3 ночі</data>
+                    <data slot="guests" value="guests">2 гості</data>
+                    <ht-badge slot="state"><data value="state">Скасовано</data></ht-badge>
+                    <data slot="price" value="price">10 500 ₴</data>
+                    <ht-link-button slot="actions" variant="primary" href="#dialog-details"
+                      >Деталі</ht-link-button
+                    >
+                  </ht-booking-card>
+                </li>
+                <li>
+                  <ht-booking-card>
+                    <img
+                      slot="photo"
+                      src="/samples/cards/card-4.webp"
+                      alt=""
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                    />
+                    <data slot="title" value="hotelName">Mountain View</data>
+                    <data slot="place" value="place">Буковель, Україна</data>
+                    <data slot="dates" value="stayRange">20 гру – 23 гру</data>
+                    <data slot="nights" value="nights">3 ночі</data>
+                    <data slot="guests" value="guests">4 гості</data>
+                    <ht-badge slot="state" variant="danger"
+                      ><data value="state">Відхилено</data></ht-badge
+                    >
+                    <data slot="price" value="price">14 400 ₴</data>
+                    <ht-link-button slot="actions" variant="primary" href="#dialog-details-rejected"
+                      >Деталі</ht-link-button
+                    >
+                  </ht-booking-card>
+                </li>
+              </ul>
+            </ht-tabs>
+          </section>
+
+          <!-- 4. Empty tabs say so -->
+          <section id="empty" class="flex flex-col gap-4">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · порожня вкладка «Майбутні»
+            </p>
+            <h2 class="font-heading text-lead text-text">Мої бронювання</h2>
+            <ht-tabs>
+              <ht-empty-state>
+                <span slot="title">Майбутніх бронювань немає</span>
+                Оберіть готель і заброньуйте номер — бронювання з'явиться тут.
+                <ht-link-button slot="action" variant="secondary" href="/mockups/hotels.html"
+                  >Готелі</ht-link-button
+                >
+              </ht-empty-state>
+            </ht-tabs>
+          </section>
+
+          <section id="empty-cancelled" class="flex flex-col gap-4">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · порожня вкладка «Скасовані» (так само «Минулі»)
+            </p>
+            <h2 class="font-heading text-lead text-text">Мої бронювання</h2>
+            <ht-tabs variant="cancelled">
+              <ht-empty-state>
+                <span slot="title">Скасованих бронювань немає</span>
+                Тут з'являться бронювання, які ви скасували або які відхилив готель.
+              </ht-empty-state>
+            </ht-tabs>
+          </section>
+
+          <!-- 5. Loading and a failed request -->
+          <section id="loading" class="flex flex-col gap-4">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · завантаження (скелети карток)
+            </p>
+            <h2 class="font-heading text-lead text-text">Мої бронювання</h2>
+            <ht-tabs>
+              <ul class="flex flex-col gap-4" aria-busy="true">
+                <li><ht-skeleton-card></ht-skeleton-card></li>
+                <li><ht-skeleton-card></ht-skeleton-card></li>
+                <li><ht-skeleton-card></ht-skeleton-card></li>
+              </ul>
+            </ht-tabs>
+          </section>
+
+          <section id="error" class="flex flex-col gap-4">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · не вдалося завантажити бронювання
+            </p>
+            <h2 class="font-heading text-lead text-text">Мої бронювання</h2>
+            <ht-tabs>
+              <ht-error-state>
+                <span slot="title">Не вдалося завантажити бронювання</span>
+                Перевірте з'єднання й повторіть спробу.
+              </ht-error-state>
+            </ht-tabs>
+          </section>
+
+          <!-- 6. The details of a booking -->
+          <section id="dialog-details" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · деталі бронювання (відкривається й за /profile з ідентифікатором бронювання)
+            </p>
+            <ht-dialog variant="wide">
+              <span slot="title">Бронювання в «<data value="hotelName">Forest Lodge</data>»</span>
+              <ht-booking-details>
+                <ht-badge slot="state" variant="success"
+                  ><data value="state">Підтверджено</data></ht-badge
+                >
+              </ht-booking-details>
+              <ht-button slot="footer" variant="secondary">Закрити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-details-rejected" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · деталі відхиленого бронювання: причина й коли готель відхилив
+            </p>
+            <ht-dialog variant="wide">
+              <span slot="title">Бронювання в «<data value="hotelName">Mountain View</data>»</span>
+              <ht-booking-details>
+                <ht-badge slot="state" variant="danger"
+                  ><data value="state">Відхилено</data></ht-badge
+                >
+                <ht-alert slot="reason">
+                  <span slot="title"
+                    >Готель відхилив бронювання
+                    <data value="rejectedAt">9 гру 2026, 10:15</data></span
+                  >
+                  Причина: <data value="rejectionReason">на ці дати номер закрито на ремонт</data>
+                </ht-alert>
+              </ht-booking-details>
+              <ht-button slot="footer" variant="secondary">Закрити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-details-notfound" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · чужий або неіснуючий ідентифікатор бронювання (404)
+            </p>
+            <ht-dialog>
+              <span slot="title">Бронювання не знайдено</span>
+              <ht-alert>
+                <span slot="title">Такого бронювання немає серед ваших</span>
+                Перевірте посилання або відкрийте бронювання зі списку.
+              </ht-alert>
+              <ht-button slot="footer" variant="secondary">Закрити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <!-- 7. The cancellation asks first; closing it changes nothing -->
+          <section id="dialog-cancel" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед скасуванням («Назад» закриває, «Скасувати» виконує)
+            </p>
+            <ht-confirm-dialog variant="danger">
+              <span slot="title">Скасувати бронювання?</span>
+              Бронювання в «<data value="hotelName">Forest Lodge</data>» на
+              <data value="stayRange">10 гру – 13 гру</data> буде скасовано, а номер стане вільним
+              для інших гостей.
+              <span slot="cancel">Назад</span>
+              <span slot="confirm">Скасувати</span>
+            </ht-confirm-dialog>
+          </section>
+
+          <section id="cancelled-toast" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · скасовано (тост; бронювання тепер у вкладці «Скасовані»)
+            </p>
+            <ht-toast>
+              <span slot="title">Бронювання скасовано</span>
+              Воно у вкладці «Скасовані».
+            </ht-toast>
+          </section>
+
+          <section id="cancel-closed" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · скасувати вже не можна (409, BKG-LC-002): список читається знову
+            </p>
+            <ht-toast variant="error">
+              <span slot="title">Бронювання вже не можна скасувати</span>
+              До заїзду менше <data value="changeWindowHours">2</data> год або стан змінився —
+              зверніться до готелю.
+            </ht-toast>
+          </section>
+
+          <!-- 8. The review -->
+          <section id="dialog-review" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · відгук: порожній (дія вимкнена, поки немає ні зірок, ні коментаря)
+            </p>
+            <ht-dialog>
+              <span slot="title">Ваш відгук</span>
+              <ht-review-form>
+                <ht-rating-field slot="rating" variant="none"></ht-rating-field>
+              </ht-review-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Надіслати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-review-low" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · відгук: 1–2 зірки, під зірками вибачення
+            </p>
+            <ht-dialog>
+              <span slot="title">Ваш відгук</span>
+              <ht-review-form>
+                <ht-rating-field slot="rating" variant="low"></ht-rating-field>
+              </ht-review-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary">Надіслати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-review-limit" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · відгук: коментар на межі (у прототипі поле не показує введений текст)
+            </p>
+            <ht-dialog>
+              <span slot="title">Ваш відгук</span>
+              <ht-review-form>
+                <ht-rating-field slot="rating"></ht-rating-field>
+                <ht-text-area slot="comment">
+                  <span slot="label">Коментар</span>
+                  <span slot="hint">Досягнуто межі — коментар не може бути довшим</span>
+                  <span slot="count" class="font-semibold text-text"
+                    ><data value="length">500</data> / <data value="maxLength">500</data></span
+                  >
+                </ht-text-area>
+              </ht-review-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary">Надіслати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-review-busy" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · відгук надсилається (дія зайнята й вимкнена)
+            </p>
+            <ht-dialog>
+              <span slot="title">Ваш відгук</span>
+              <ht-review-form></ht-review-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" aria-busy="true" disabled
+                ><ht-icon name="spinner" slot="icon" class="size-4"></ht-icon>Надіслати</ht-button
+              >
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-review-conflict" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · відгук уже є або проживання не завершено (409, BKG-REV-001): бронювання
+              читається знову
+            </p>
+            <ht-dialog>
+              <span slot="title">Відгук залишити не можна</span>
+              <ht-alert>
+                <span slot="title">Для цього бронювання відгук уже залишено</span>
+                Один відгук на проживання; ми оновили бронювання.
+              </ht-alert>
+              <ht-button slot="footer" variant="secondary">Закрити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-review-failed" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · запит не виконано: введене збережено
+            </p>
+            <ht-dialog>
+              <span slot="title">Ваш відгук</span>
+              <ht-review-form>
+                <ht-alert slot="notice">
+                  <span slot="title">Відгук не надіслано</span>
+                  Перевірте з'єднання й повторіть спробу. Зірки й коментар збережено.
+                </ht-alert>
+              </ht-review-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary">Надіслати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="review-sent" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · відгук надіслано: тост і слова «Відгук залишено» замість дії
+            </p>
+            <ht-toast>
+              <span slot="title">Дякуємо за відгук</span>
+              Ваш відгук про «<data value="hotelName">Forest Lodge</data>» опубліковано.
+            </ht-toast>
+            <ht-booking-card>
+              <img
+                slot="photo"
+                src="/samples/cards/card-1.webp"
+                alt=""
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+              <data slot="title" value="hotelName">Forest Lodge</data>
+              <data slot="place" value="place">Яремче, Україна</data>
+              <data slot="dates" value="stayRange">12 лис – 15 лис</data>
+              <data slot="nights" value="nights">3 ночі</data>
+              <data slot="guests" value="guests">2 гості</data>
+              <ht-badge slot="state"><data value="state">Завершено</data></ht-badge>
+              <data slot="price" value="price">9 600 ₴</data>
+              <div slot="actions" class="contents">
+                <ht-link-button variant="primary" href="#dialog-details">Деталі</ht-link-button>
+                <ht-review-left></ht-review-left>
+              </div>
+            </ht-booking-card>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

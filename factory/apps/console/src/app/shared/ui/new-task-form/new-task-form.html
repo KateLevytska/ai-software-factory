@@ -1,0 +1,127 @@
+<form
+  class="flex flex-col gap-4 rounded-lg border border-border bg-canvas p-4"
+  data-new-task
+  (submit)="$event.preventDefault(); create()"
+>
+  <div class="flex flex-col gap-1">
+    <h2 class="text-lead font-medium">{{ heading() }}</h2>
+    <p class="text-body-sm text-text-secondary">{{ intro() }}</p>
+  </div>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <label class="flex flex-col gap-1 text-body-sm" for="new-task-role">
+      <span class="font-medium">{{ text.role }}</span>
+      <select
+        #roleSelect
+        id="new-task-role"
+        class="rounded-md border border-border bg-canvas p-2"
+        (change)="chooseRole(roleSelect.value)"
+      >
+        @for (roleOption of roles(); track roleOption.role) {
+          <option [value]="roleOption.role" [selected]="roleOption.role === role()">
+            {{ roleOption.label }}
+          </option>
+        }
+      </select>
+    </label>
+    <label class="flex flex-col gap-1 text-body-sm" for="new-task-kind">
+      <span class="font-medium">{{ text.kind }}</span>
+      <select
+        #kindSelect
+        id="new-task-kind"
+        class="rounded-md border border-border bg-canvas p-2"
+        [attr.title]="text.kindHint"
+        (change)="kind.set(kindSelect.value)"
+      >
+        @for (kindOption of kinds(); track kindOption) {
+          <option [value]="kindOption" [selected]="kindOption === kind()">{{ kindOption }}</option>
+        }
+      </select>
+    </label>
+    <label class="flex flex-col gap-1 text-body-sm" for="new-task-priority">
+      <span class="font-medium">{{ priorityText.label }}</span>
+      <select
+        #prioritySelect
+        id="new-task-priority"
+        class="rounded-md border border-border bg-canvas p-2"
+        [attr.title]="priorityText.hint"
+        (change)="choosePriority(prioritySelect.value)"
+      >
+        @for (priorityOption of priorities; track priorityOption.value) {
+          <option [value]="priorityOption.value" [selected]="priorityOption.value === priority()">
+            {{ priorityOption.label }}
+          </option>
+        }
+      </select>
+    </label>
+  </div>
+  <label class="flex flex-col gap-1 text-body-sm" for="new-task-title">
+    <span class="font-medium">{{ text.title }}</span>
+    <input
+      #titleInput
+      id="new-task-title"
+      type="text"
+      class="rounded-md border border-border bg-canvas p-2"
+      [value]="title()"
+      (input)="title.set(titleInput.value)"
+    />
+  </label>
+  <label class="flex flex-col gap-1 text-body-sm" for="new-task-description">
+    <span class="font-medium">{{ text.description }}</span>
+    <textarea
+      #descriptionInput
+      id="new-task-description"
+      rows="2"
+      class="rounded-md border border-border bg-canvas p-2"
+      [placeholder]="text.descriptionPlaceholder"
+      [value]="description()"
+      (input)="description.set(descriptionInput.value)"
+    ></textarea>
+  </label>
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+    <label class="flex flex-col gap-1 text-body-sm md:col-span-2" for="new-task-criteria">
+      <span class="font-medium">{{ text.criteria }}</span>
+      <textarea
+        #criteriaInput
+        id="new-task-criteria"
+        rows="4"
+        class="rounded-md border border-border bg-canvas p-2"
+        [placeholder]="text.criteriaHint"
+        [value]="criteriaText()"
+        (input)="criteriaText.set(criteriaInput.value)"
+      ></textarea>
+    </label>
+    @if (tasks().length) {
+      <label class="flex flex-col gap-1 text-body-sm" for="new-task-depends">
+        <span class="font-medium">{{ text.dependsOn }}</span>
+        <select
+          #dependsSelect
+          id="new-task-depends"
+          multiple
+          size="4"
+          class="rounded-md border border-border bg-canvas p-2"
+          [attr.title]="text.dependsOnHint"
+          (change)="chooseDependencies(dependsSelect)"
+        >
+          @for (task of tasks(); track task.id) {
+            <option [value]="task.id">{{ task.label }}</option>
+          }
+        </select>
+        <span class="text-text-tertiary">{{ text.dependsOnHint }}</span>
+      </label>
+    }
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <p-button type="submit" [label]="submitLabel()" [disabled]="missing().length > 0" />
+    <p-button
+      type="button"
+      severity="secondary"
+      [label]="text.cancel"
+      (onClick)="cancelled.emit()"
+    />
+    @if (missing().length) {
+      <span class="text-body-sm text-text-secondary" data-missing
+        >{{ text.missing }} {{ missingText() }}</span
+      >
+    }
+  </div>
+</form>

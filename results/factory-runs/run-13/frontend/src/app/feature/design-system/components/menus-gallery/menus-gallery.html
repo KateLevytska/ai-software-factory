@@ -1,0 +1,100 @@
+<ht-gallery-section tag="ht-header">
+  <div class="grid grid-cols-1 items-start gap-4">
+    <ht-gallery-cell [name]="text.visitor">
+      <ht-header>
+        @for (item of items; track item.label) {
+          <ht-nav-link slot="nav" [link]="item.link">{{ item.label }}</ht-nav-link>
+        }
+        <ht-link-button slot="actions" [variant]="secondary" [link]="link" class="max-nav:hidden"
+          ><ht-icon name="sign-in" slot="icon" class="size-4" />{{
+            menuText.signIn
+          }}</ht-link-button
+        >
+      </ht-header>
+    </ht-gallery-cell>
+    <ht-gallery-cell [name]="text.signedIn">
+      <ht-header>
+        @for (item of items; track item.label) {
+          <ht-nav-link slot="nav" [link]="item.link">{{ item.label }}</ht-nav-link>
+        }
+        <ht-user-menu
+          slot="actions"
+          class="max-nav:hidden"
+          [fullName]="user.fullName"
+          [role]="user.role"
+          [email]="user.email"
+        />
+      </ht-header>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-nav-link">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+    @for (item of items; track item.label) {
+      <ht-gallery-cell [name]="$first ? text.current : text.default">
+        <div>
+          <ht-nav-link [link]="item.link">{{ item.label }}</ht-nav-link>
+        </div>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-link-button">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-3">
+    @for (sample of linkButtons; track sample.variant) {
+      <ht-gallery-cell [name]="sample.variant">
+        <div>
+          <ht-link-button [variant]="sample.variant" [link]="link"
+            ><ht-icon [name]="sample.iconName" slot="icon" class="size-4" />{{
+              sample.label
+            }}</ht-link-button
+          >
+        </div>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-user-menu">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+    <ht-gallery-cell [name]="text.closed">
+      <div>
+        <ht-user-menu [fullName]="user.fullName" [role]="user.role" [email]="user.email" />
+      </div>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-user-menu-panel">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+    @for (variant of panels; track variant) {
+      <ht-gallery-cell [name]="variant">
+        <ht-user-menu-panel
+          [variant]="variant"
+          [fullName]="user.fullName"
+          [role]="user.role"
+          [email]="user.email"
+        />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-mobile-menu">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    @for (variant of menus; track variant) {
+      <ht-gallery-cell [name]="variant" class="[&_[role=dialog]]:min-h-120">
+        <ht-mobile-menu [(open)]="open" [variant]="variant" [inFlow]="true">
+          @for (item of items; track item.label) {
+            <a href="#" [attr.aria-current]="$first ? 'page' : null">{{ item.label }}</a>
+          }
+          <ht-link-button slot="actions" [link]="link" class="w-full">{{
+            menuText.signIn
+          }}</ht-link-button>
+        </ht-mobile-menu>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>

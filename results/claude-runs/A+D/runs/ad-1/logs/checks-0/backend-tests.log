@@ -1,0 +1,41 @@
+
+> hotel-booking-backend-sandbox@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/Users/Kateryna/experiment-runs-03/ad-1/product/backend[39m
+
+ [32m✓[39m test/features/bookings/booking.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 4567[2mms[22m[39m
+     [33m[2m✓[22m[39m B-06 AC-1: a booking waits for the hotel and is in My bookings @BKG-LC-001 [33m 449[2mms[22m[39m
+     [33m[2m✓[22m[39m B-06 AC-2: two bookings of the same free stay at once: exactly one is taken @BKG-INV-001 [33m 1266[2mms[22m[39m
+ [32m✓[39m test/features/desk/desk.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2012[2mms[22m[39m
+     [33m[2m✓[22m[39m B-08 AC-1: a receptionist sees every booking of their hotel only, nearest check-in first @BKG-DESK-001 [33m 521[2mms[22m[39m
+     [33m[2m✓[22m[39m B-08 AC-3: the desk's change keeps the state and the hotel @BKG-DESK-001 @BKG-LC-002 [33m 365[2mms[22m[39m
+     [33m[2m✓[22m[39m B-08 AC-4: the desk cannot book at a hotel that is not theirs @BKG-DESK-001 [33m 348[2mms[22m[39m
+ [32m✓[39m test/features/bookings/review.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1921[2mms[22m[39m
+     [33m[2m✓[22m[39m B-07 AC-1: a stay is reviewed only once it is completed @BKG-REV-001 [33m 392[2mms[22m[39m
+ [32m✓[39m test/features/catalog/hotels-list.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 1631[2mms[22m[39m
+ [32m✓[39m test/features/account/sign-in.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 1626[2mms[22m[39m
+ [32m✓[39m test/features/admin-hotels/admin-hotels.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1540[2mms[22m[39m
+     [33m[2m✓[22m[39m B-10 AC-1: a hotel saves its zone, map link, receptionists and photos in order @BKG-RES-003 [33m 325[2mms[22m[39m
+ [32m✓[39m test/features/staff/staff.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1548[2mms[22m[39m
+ [32m✓[39m test/features/catalog/hotel-page.test.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 1413[2mms[22m[39m
+     [33m[2m✓[22m[39m B-04 AC-1: hotels are ranked by their bookings of the last 30 days, cancelled ones not counted @BKG-HOME-001 [33m 343[2mms[22m[39m
+ [32m✓[39m test/features/notifications/notifications.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 1206[2mms[22m[39m
+     [33m[2m✓[22m[39m B-09 AC-1: the customer's booking notifies the hotel's receptionists, never the customer @BKG-NTF-001 @BKG-EVT-001 [33m 615[2mms[22m[39m
+ [32m✓[39m test/features/reports/reports.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 823[2mms[22m[39m
+     [33m[2m✓[22m[39m B-12 AC-1: a receptionist's confirmations, rejections, calls and bookings for guests in the period @BKG-RPT-001 [33m 411[2mms[22m[39m
+ [32m✓[39m test/features/account/profile.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 738[2mms[22m[39m
+ [32m✓[39m test/features/test-support/test-support.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 597[2mms[22m[39m
+     [33m[2m✓[22m[39m B-14 AC-1: the cleanup removes the hotels and users it names with their bookings [33m 370[2mms[22m[39m
+ [32m✓[39m test/core/outbox.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 417[2mms[22m[39m
+     [33m[2m✓[22m[39m B-09 AC-5: a consumer that fails leaves the event for the next round and the booking untouched @BKG-EVT-001 [33m 365[2mms[22m[39m
+ [32m✓[39m test/features/uploads/uploads.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 414[2mms[22m[39m
+ [32m✓[39m test/core/building-blocks.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 50[2mms[22m[39m
+ [32m✓[39m test/core/security-config.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m121 passed[39m[22m[90m (121)[39m
+[2m   Start at [22m 18:18:48
+[2m   Duration [22m 23.52s[2m (transform 178ms, setup 0ms, import 1.81s, tests 20.50s, environment 1ms)[22m
+

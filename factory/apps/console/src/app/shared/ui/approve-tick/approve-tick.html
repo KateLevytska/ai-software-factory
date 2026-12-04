@@ -1,0 +1,14 @@
+<label
+  class="inline-flex cursor-pointer items-center gap-1.5 text-body-sm"
+  [attr.data-tick]="item()"
+>
+  <input
+    #box
+    type="checkbox"
+    class="size-4 cursor-pointer"
+    [checked]="checked()"
+    [attr.aria-label]="text.approveItem(label())"
+    (change)="toggled.emit(box.checked)"
+  />
+  <span aria-hidden="true">{{ text.approve }}</span>
+</label>

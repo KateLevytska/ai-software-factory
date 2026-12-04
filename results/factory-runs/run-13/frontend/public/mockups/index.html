@@ -1,0 +1,259 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Прототип</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <main class="mx-auto flex max-w-4xl flex-col gap-8 px-4 py-10">
+      <header class="flex flex-col gap-3">
+        <img src="/brand/logo.svg" alt="" data-alt="productName" class="h-10 w-auto self-start" />
+        <h1 class="font-heading text-title text-text">
+          Прототип <data value="productName">YourChoice</data>
+        </h1>
+        <p class="text-body text-text-secondary">
+          Клікабельний прототип: дизайн-система й екрани продукту. Екран отримує посилання, щойно
+          його макет затверджено.
+        </p>
+      </header>
+
+      <section aria-labelledby="system" class="flex flex-col gap-3">
+        <h2 id="system" class="font-heading text-lead text-text">Дизайн-система</h2>
+        <ul class="flex flex-col gap-2">
+          <li>
+            <a
+              href="/mockups/components.html"
+              class="inline-flex min-h-control items-center text-body font-semibold text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Компоненти: усі частини, з яких складено екрани</a
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="public" class="flex flex-col gap-3">
+        <h2 id="public" class="font-heading text-lead text-text">Для всіх відвідувачів</h2>
+        <ul class="flex flex-col gap-2 text-body text-text">
+          <li>
+            <a
+              href="/mockups/home.html"
+              data-screen="home"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Головна сторінка</a
+            >
+            <span class="text-text-secondary">— D-04</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/shell.html"
+              data-screen="shell"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Шапка й меню кожної ролі</a
+            >
+            <span class="text-text-secondary">— D-04</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/notifications.html"
+              data-screen="notifications"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Сповіщення: дзвінок і список</a
+            >
+            <span class="text-text-secondary">— D-04</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/not-found.html"
+              data-screen="not-found"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Сторінку не знайдено</a
+            >
+            <span class="text-text-secondary">— D-04</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/hotels.html"
+              data-screen="hotels"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Усі готелі</a
+            >
+            <span class="text-text-secondary">— D-05</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/hotel.html"
+              data-screen="hotel"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Сторінка готелю</a
+            >
+            <span class="text-text-secondary">— D-06</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/booking.html"
+              data-screen="booking"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Бронювання номера: діалоги</a
+            >
+            <span class="text-text-secondary">— D-06</span>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="auth" class="flex flex-col gap-3">
+        <h2 id="auth" class="font-heading text-lead text-text">Вхід і реєстрація</h2>
+        <ul class="flex flex-col gap-2 text-body text-text">
+          <li>
+            <a
+              href="/mockups/login.html"
+              data-screen="login"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Вхід</a
+            >
+            <span class="text-text-secondary">— D-03</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/register.html"
+              data-screen="register"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Реєстрація</a
+            >
+            <span class="text-text-secondary">— D-03</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/password-reset.html"
+              data-screen="password-reset"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Відновлення пароля</a
+            >
+            <span class="text-text-secondary">— D-03</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/invitation.html"
+              data-screen="invitation"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Запрошення співробітника</a
+            >
+            <span class="text-text-secondary">— D-03</span>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="account" class="flex flex-col gap-3">
+        <h2 id="account" class="font-heading text-lead text-text">Кабінет і ресепшн</h2>
+        <ul class="flex flex-col gap-2 text-body text-text">
+          <li>
+            <a
+              href="/mockups/profile.html"
+              data-screen="profile"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Профіль: фото, дані, e-mail, пароль</a
+            >
+            <span class="text-text-secondary">— D-07</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/my-bookings.html"
+              data-screen="my-bookings"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Мої бронювання, скасування, відгук</a
+            >
+            <span class="text-text-secondary">— D-07</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/booking-change.html"
+              data-screen="booking-change"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Зміна бронювання</a
+            >
+            <span class="text-text-secondary">— D-07</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/reception.html"
+              data-screen="reception"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Ресепшн: бронювання готелю</a
+            >
+            <span class="text-text-secondary">— D-08</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/reception-booking.html"
+              data-screen="reception-booking"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Ресепшн: відповіді, зміна, нове бронювання</a
+            >
+            <span class="text-text-secondary">— D-08</span>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="admin" class="flex flex-col gap-3">
+        <h2 id="admin" class="font-heading text-lead text-text">Адміністратор</h2>
+        <ul class="flex flex-col gap-2 text-body text-text">
+          <li>
+            <a
+              href="/mockups/admin-hotels.html"
+              data-screen="admin-hotels"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Готелі й номери</a
+            >
+            <span class="text-text-secondary">— D-09</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/admin-hotel-form.html"
+              data-screen="admin-hotel-form"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Форма готелю</a
+            >
+            <span class="text-text-secondary">— D-09</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/admin-rooms.html"
+              data-screen="admin-rooms"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Номери готелю</a
+            >
+            <span class="text-text-secondary">— D-09</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/admin-room-form.html"
+              data-screen="admin-room-form"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Форма номера</a
+            >
+            <span class="text-text-secondary">— D-09</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/admin-staff.html"
+              data-screen="admin-staff"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Співробітники</a
+            >
+            <span class="text-text-secondary">— D-10</span>
+          </li>
+          <li>
+            <a
+              href="/mockups/admin-reports.html"
+              data-screen="admin-reports"
+              class="inline-flex min-h-control items-center text-link underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              >Звіти</a
+            >
+            <span class="text-text-secondary">— D-10</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>

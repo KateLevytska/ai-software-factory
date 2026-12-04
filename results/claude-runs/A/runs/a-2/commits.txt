@@ -1,0 +1,12 @@
+9705a69 Add DONE.md: what is built, how to run it, checks and known gaps
+19826c6 Backend: test the hotel options list
+68a2756 QA: Playwright API and browser tests; decisions record
+f978dbc Fix server field errors not reaching their fields
+d320cab Frontend: lint and format configs, smaller initial bundle, unit tests
+946d9f2 Frontend: admin staff, hotels and rooms, reports with CSV download
+7b5e4ea Frontend: hotel list and page, booking, profile, my bookings, front desk
+33e99f4 Frontend foundation: theme, shell, session, auth pages
+13d55be Demo seed: five hotels with rooms, photos, receptionists and a customer
+bc47182 Backend tests: auth, bookings, desk, catalog, admin, reports
+85066d8 Backend foundation: schema, auth, catalog, bookings, desk, admin, reports
+ 133 files changed, 12474 insertions(+), 8 deletions(-)

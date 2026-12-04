@@ -1,0 +1,51 @@
+openapi: 3.1.0
+info:
+  title: Sandbox fixture API
+  version: 0.1.0
+paths:
+  /rooms:
+    get:
+      operationId: listRooms
+      responses:
+        '200':
+          description: Rooms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomResponse'
+  /room-offers:
+    get:
+      operationId: listRoomOffers
+      parameters:
+        - { name: checkIn, in: query, required: true, schema: { type: string, format: date } }
+        - { name: checkOut, in: query, required: true, schema: { type: string, format: date } }
+        - { name: guests, in: query, required: true, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: Rooms available for the whole stay
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoomOfferResponse'
+components:
+  schemas:
+    RoomOfferResponse:
+      type: object
+      required: [roomId, roomType, capacity, pricePerNight, currency]
+      properties:
+        roomId: { type: string }
+        roomType: { type: string }
+        capacity: { type: integer, minimum: 1 }
+        pricePerNight: { type: number }
+        currency: { type: string, example: EUR }
+    RoomResponse:
+      type: object
+      required: [id, title, capacity]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        capacity: { type: integer, minimum: 1 }

@@ -1,0 +1,10 @@
+<ht-dialog [(open)]="open" [inFlow]="inFlow()" [dismissable]="!busy()">
+  <ng-content select="[slot=title]" ngProjectAs="[slot=title]" />
+  <p><ng-content /></p>
+  <ht-button slot="footer" [variant]="cancelVariant" [disabled]="busy()" (click)="cancel()"
+    ><ng-content select="[slot=cancel]">{{ text.cancel }}</ng-content></ht-button
+  >
+  <ht-button slot="footer" [variant]="confirmVariant()" [busy]="busy()" (click)="confirm()"
+    ><ng-content select="[slot=confirm]"
+  /></ht-button>
+</ht-dialog>

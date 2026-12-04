@@ -1,0 +1,20 @@
+{
+  "description": "Data service with an httpResource read, a typed write, endpoints and a view model.",
+  "variants": {
+    "feature": "feature/__feature__",
+    "shared": "shared"
+  },
+  "defaultVariant": "feature",
+  "forbiddenNameSuffixes": [
+    "-service"
+  ],
+  "checkReservedClassName": true,
+  "requires": [
+    "core/http/build-api-path.util.ts"
+  ],
+  "next": [
+    "Replace the endpoint paths in models/__name__-endpoint.enum.ts with the ApiContract paths",
+    "Type the response with the generated OpenAPI schema and map it to __Name__ViewModel via the httpResource parse option (fe-api-models)",
+    "Add the task's read/write methods; keep services free of subscribe, toasts and navigation (FE-DATA-05)"
+  ]
+}

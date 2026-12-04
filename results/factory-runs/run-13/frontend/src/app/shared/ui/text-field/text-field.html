@@ -1,0 +1,29 @@
+<div
+  [class]="parts.root"
+  [attr.aria-invalid]="isInvalid() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+>
+  <label [class]="parts.label">
+    <input
+      pInputText
+      [pInputTextUnstyled]="true"
+      [class]="parts.control"
+      placeholder=" "
+      [id]="ids.input"
+      [type]="type()"
+      [value]="value()"
+      [disabled]="disabled()"
+      [required]="required()"
+      [attr.autocomplete]="autocomplete()"
+      [attr.aria-label]="label()"
+      [attr.aria-invalid]="isInvalid()"
+      [attr.aria-describedby]="describedBy()"
+      (input)="onInput($event)"
+      (blur)="touch.emit()"
+    />
+    <span [class]="parts.srLabel">{{ label() }}</span>
+    <span [class]="parts.overlay" aria-hidden="true">{{ label() }}</span>
+  </label>
+  <p [class]="parts.hint" [id]="ids.hint">{{ hint() }}</p>
+  <p [class]="parts.error" role="alert" [id]="ids.error">{{ errorText() }}</p>
+</div>

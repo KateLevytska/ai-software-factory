@@ -1,0 +1,42 @@
+# The product on one host: the database, its migrations, the API and the web client (port 8080).
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+      POSTGRES_DB: app
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 2s
+      retries: 30
+  migrate:
+    build: { context: .., dockerfile: deploy/Dockerfile.backend }
+    command: ['node', '--experimental-transform-types', 'scripts/migrate.ts', 'latest']
+    environment: &api-env
+      NODE_ENV: production
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/app
+      TOKEN_SECRET: ${TOKEN_SECRET:?set TOKEN_SECRET in deploy/.env}
+      FILES_BASE_URL: /api/media
+      CORS_ORIGIN: http://localhost:8080
+      # The web server is the only proxy whose X-Forwarded-For counts (DEF-SEC-01).
+      TRUSTED_PROXIES: 172.16.0.0/12,10.0.0.0/8,192.168.0.0/16
+    depends_on:
+      db: { condition: service_healthy }
+  backend:
+    build: { context: .., dockerfile: deploy/Dockerfile.backend }
+    environment: *api-env
+    volumes:
+      - files:/app/files
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+  frontend:
+    build: { context: .., dockerfile: deploy/Dockerfile.frontend }
+    ports:
+      - '8080:8080'
+    depends_on: [backend]
+volumes:
+  db-data:
+  files:

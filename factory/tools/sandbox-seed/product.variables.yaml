@@ -1,0 +1,8 @@
+# The stack sandboxes' start values (sandbox, sandbox-backend, sandbox-qa): their generated files and the
+# template run (verify-sandbox.mjs) are built from this seed the way init-workspace builds a product's
+# (tools/product-seed.mjs, then apps/orchestrator/src/variables/generate.ts). No product reads it.
+version: 1
+identity:
+  name: Stack sandbox
+  locale: uk-UA
+  currency: UAH

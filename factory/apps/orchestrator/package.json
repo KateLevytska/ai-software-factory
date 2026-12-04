@@ -1,0 +1,28 @@
+{
+  "name": "@factory/orchestrator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic orchestrator of the AI Software Factory (thesis 2.4, 3.3)",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --experimental-transform-types --experimental-sqlite src/main.ts",
+    "dev": "node --experimental-transform-types --experimental-sqlite --watch src/main.ts",
+    "test": "node --experimental-transform-types --experimental-sqlite --test \"src/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "validate": "node --experimental-transform-types --experimental-sqlite src/validate.ts",
+    "start:real": "FACTORY_FRONTEND=../../sandbox node --experimental-transform-types --experimental-sqlite src/main.ts",
+    "start:agents": "FACTORY_PROVIDER=api node --experimental-transform-types --experimental-sqlite src/main.ts",
+    "lint": "node ../console/node_modules/eslint/bin/eslint.js src"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.300",
+    "fastify": "^5.12.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "~6.0.2"
+  }
+}

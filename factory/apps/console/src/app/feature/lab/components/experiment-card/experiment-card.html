@@ -1,0 +1,224 @@
+<article
+  class="flex flex-col gap-3 rounded-lg border border-border bg-canvas p-4"
+  [attr.data-experiment]="card().id"
+>
+  <header class="flex flex-wrap items-start justify-between gap-2">
+    <div class="flex flex-col gap-1">
+      <h3 class="font-medium">{{ card().id }} · {{ card().title }}</h3>
+      <p class="flex flex-wrap gap-x-2 text-body-sm text-text-tertiary">
+        <span>{{ origin() }}</span>
+        <span>· {{ text.codeFrom }} {{ card().base }}</span>
+        <span [class.hidden]="!card().branch">· {{ text.branch }} {{ card().branch }}</span>
+        <span
+          >· {{ text.total }}: {{ card().total.cost }} · {{ card().total.time }} ·
+          {{ card().total.turns }} {{ text.turnsUnit }}</span
+        >
+      </p>
+    </div>
+    @if (card().running) {
+      <p-button
+        type="button"
+        severity="danger"
+        [outlined]="true"
+        [label]="text.stop"
+        (onClick)="stopped.emit()"
+      />
+    } @else if (confirmingDelete()) {
+      <div class="flex flex-wrap items-center gap-2" role="group" data-lab-delete>
+        <span class="text-body-sm">{{ text.deleteQuestion }}</span>
+        <p-button
+          type="button"
+          severity="danger"
+          [label]="text.delete"
+          (onClick)="deleted.emit()"
+        />
+        <p-button type="button" [text]="true" [label]="text.cancel" (onClick)="cancelDelete()" />
+      </div>
+    } @else {
+      <p-button
+        type="button"
+        severity="danger"
+        [text]="true"
+        [label]="text.delete"
+        (onClick)="askDelete()"
+      />
+    }
+  </header>
+
+  @if (card().draft; as draft) {
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 rounded-md bg-info-soft p-3"
+      data-lab-draft
+    >
+      <div class="flex flex-col gap-1">
+        <p class="text-body-sm text-text-secondary">{{ text.draftHeading }} · {{ draft.agent }}</p>
+        <p class="font-medium">{{ draft.title }}</p>
+        <p class="text-body-sm text-text-secondary">{{ text.draftHint }}</p>
+      </div>
+      <div class="flex flex-wrap items-end gap-3">
+        <label class="flex flex-col gap-1 text-body-sm" [for]="'draft-base-' + card().id">
+          <span class="font-medium">{{ text.draftBase }}</span>
+          <select
+            #draftBaseSelect
+            class="rounded-md border border-border bg-canvas p-2"
+            [id]="'draft-base-' + card().id"
+            (change)="draftBase.set(draftBaseSelect.value)"
+          >
+            @for (option of baseOptions(); track option.value) {
+              <option [value]="option.value" [selected]="option.value === draftBase()">
+                {{ option.label }}
+              </option>
+            }
+          </select>
+        </label>
+        <p-button
+          type="button"
+          [label]="text.runDraft"
+          [disabled]="card().running"
+          (onClick)="adopted.emit(draftBase())"
+        />
+      </div>
+    </div>
+  }
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-body-sm">
+      <thead class="text-text-secondary">
+        <tr>
+          <th class="p-2 font-medium" scope="col">{{ text.columns.step }}</th>
+          <th class="p-2 font-medium" scope="col">{{ text.columns.agent }}</th>
+          <th class="p-2 font-medium" scope="col">{{ text.columns.status }}</th>
+          <th class="p-2 font-medium" scope="col">{{ text.columns.model }}</th>
+          <th class="p-2 font-medium" scope="col">{{ text.columns.time }}</th>
+          <th class="p-2 font-medium" scope="col">{{ text.columns.turns }}</th>
+          <th class="p-2 font-medium" scope="col">{{ text.columns.tokens }}</th>
+          <th class="p-2 font-medium" scope="col">{{ text.columns.cost }}</th>
+          <th class="p-2 font-medium" scope="col">{{ text.columns.checks }}</th>
+          <th class="p-2 font-medium" scope="col">{{ text.columns.review }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of card().rows; track row.index) {
+          <tr class="border-t border-border align-top" [attr.data-step]="row.index">
+            <td class="p-2">{{ row.index }}</td>
+            <td class="p-2">
+              <span class="flex items-center gap-2">
+                <fc-agent-mark [role]="row.role" />
+                <span
+                  >{{ row.agent }} <span class="text-text-tertiary">{{ row.does }}</span></span
+                >
+              </span>
+            </td>
+            <td class="p-2" [class.text-text-secondary]="row.running">
+              {{ row.running ? text.running : row.status }}
+            </td>
+            <td class="p-2">{{ row.model }}</td>
+            <td class="p-2">{{ row.time }}</td>
+            <td class="p-2">{{ row.turns }}</td>
+            <td class="p-2">{{ row.tokens }}</td>
+            <td class="p-2">{{ row.cost }}</td>
+            <td
+              class="p-2"
+              [class.text-success]="row.checksPassed === true"
+              [class.text-error]="row.checksPassed === false"
+              [attr.title]="row.failedChecks"
+            >
+              {{ row.checks ?? '—' }}
+            </td>
+            <td class="p-2">{{ row.review ?? '—' }}</td>
+          </tr>
+          <tr [attr.data-step-summary]="row.index">
+            <td></td>
+            <td class="px-2 pb-2 text-text-secondary" colspan="9">
+              <p class="line-clamp-3 whitespace-pre-line">{{ row.summary }}</p>
+              <p class="text-error" [class.hidden]="!row.failedChecks">
+                {{ text.columns.checks }}: {{ row.failedChecks }}
+              </p>
+              <details [class.hidden]="!row.feedback">
+                <summary class="cursor-pointer text-text-tertiary">{{ text.feedback }}</summary>
+                <p class="whitespace-pre-line">{{ row.feedback }}</p>
+              </details>
+              <fc-run-details [row]="row" (incorrect)="judge(row.runId, $event)" />
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td class="p-2 text-text-secondary" colspan="10">{{ text.noSteps }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="rounded-md bg-warning-soft p-2 text-body-sm" [class.hidden]="!card().testMode">
+    {{ text.testMode }}
+  </p>
+  <p class="text-body-sm text-text-tertiary" [class.hidden]="!card().hasVerification">
+    {{ qaNote }}
+  </p>
+
+  <details class="text-body-sm">
+    <summary class="cursor-pointer font-medium">{{ codeText.open }}</summary>
+    <fc-experiment-code
+      class="mt-2 block"
+      [experimentId]="card().id"
+      [version]="version()"
+      (served)="served.emit($event)"
+    />
+  </details>
+
+  <div class="flex flex-wrap items-end gap-3 border-t border-border pt-3">
+    <label class="flex flex-col gap-1 text-body-sm" [attr.for]="'next-agent-' + card().id">
+      <span class="font-medium">{{ text.nextAgent }}</span>
+      <select
+        #agentSelect
+        class="rounded-md border border-border bg-canvas p-2"
+        [id]="'next-agent-' + card().id"
+        (change)="chooseRole(agentSelect.value)"
+      >
+        @for (agent of card().agents; track agent.role) {
+          <option [value]="agent.role" [selected]="agent.role === role()">{{ agent.label }}</option>
+        }
+      </select>
+    </label>
+    <label class="flex flex-col gap-1 text-body-sm" [attr.for]="'next-effort-' + card().id">
+      <span class="font-medium">{{ effortText.effort }}</span>
+      <select
+        #effortSelect
+        class="rounded-md border border-border bg-canvas p-2"
+        [id]="'next-effort-' + card().id"
+        [attr.title]="effortText.effortHint"
+        [disabled]="isReviewer()"
+        (change)="chooseEffort(effortSelect.value)"
+      >
+        <option value="" [selected]="effort() === null">{{ effortText.effortAuto }}</option>
+        @for (level of efforts; track level) {
+          <option [value]="level" [selected]="level === effort()">{{ level }}</option>
+        }
+      </select>
+    </label>
+    <p-button
+      type="button"
+      severity="secondary"
+      [label]="text.run"
+      [disabled]="card().running || !role()"
+      (onClick)="runNext()"
+    />
+    <p-button
+      type="button"
+      severity="secondary"
+      [text]="true"
+      [label]="promptText.show"
+      [disabled]="!role()"
+      (onClick)="showPrompt()"
+    />
+  </div>
+  @if (draftPrompt(); as prompt) {
+    <fc-prompt-editor
+      [prompt]="prompt"
+      [disabled]="card().running"
+      (run)="runWithPrompt($event)"
+      (cancelled)="promptDismissed.emit()"
+    />
+  }
+</article>

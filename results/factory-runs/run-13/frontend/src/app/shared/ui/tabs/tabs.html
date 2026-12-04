@@ -1,0 +1,22 @@
+<div [class]="parts.root">
+  <div #list role="tablist" [class]="parts.tablist" [attr.aria-label]="label()">
+    @for (view of views(); track view.id) {
+      <button
+        type="button"
+        role="tab"
+        [class]="parts.tab"
+        [id]="view.domId"
+        [attr.aria-selected]="view.selected"
+        [attr.aria-controls]="view.selected ? panelId : null"
+        [attr.tabindex]="view.selected ? 0 : -1"
+        (click)="value.set(view.id)"
+        (keydown)="onKeydown($event, list)"
+      >
+        {{ view.label }}
+      </button>
+    }
+  </div>
+  <div role="tabpanel" [id]="panelId" [attr.aria-labelledby]="chosenDomId()">
+    <ng-content />
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<fieldset class="flex flex-col gap-2" data-brand-fonts>
+  <legend class="text-body-sm font-medium">{{ text.title }}</legend>
+  <p class="text-body-sm text-text-secondary">{{ text.hint }}</p>
+  @for (font of fields; track font.role) {
+    <div class="flex flex-col gap-1 text-body-sm" [attr.data-font]="font.role">
+      <span class="font-medium" [id]="font.labelId">{{ font.label }}</span>
+      <p-select
+        [inputId]="font.id"
+        [ariaLabelledBy]="font.labelId"
+        [formField]="font.field"
+        [options]="groups()"
+        [group]="true"
+        optionGroupLabel="label"
+        optionGroupChildren="items"
+        optionLabel="family"
+        optionValue="family"
+        [filter]="true"
+        filterBy="family"
+        [placeholder]="text.placeholder"
+        appendTo="body"
+        (onChange)="choose(font.role, $event.value)"
+      >
+        <ng-template #item let-option>
+          <fc-font-sample [stack]="option.stack">{{ option.family }}</fc-font-sample>
+        </ng-template>
+        <ng-template #selectedItem let-option>
+          <fc-font-sample [stack]="option.stack">{{ option.family }}</fc-font-sample>
+        </ng-template>
+      </p-select>
+    </div>
+  }
+  <figure class="flex flex-col gap-1 rounded-md border border-border p-3" data-font-sample>
+    <figcaption class="text-body-sm text-text-tertiary">{{ text.sample }}</figcaption>
+    <fc-font-sample
+      class="block text-lead font-semibold"
+      [stack]="stacks().heading"
+      data-sample-heading
+      >{{ text.sampleHeading }}</fc-font-sample
+    >
+    <fc-font-sample class="block text-body-sm" [stack]="stacks().body" data-sample-text>{{
+      text.sampleText
+    }}</fc-font-sample>
+  </figure>
+</fieldset>

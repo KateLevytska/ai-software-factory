@@ -1,0 +1,20 @@
+{
+  "description": "A section of photo cards in a mosaic (pattern home-showcase): heading with an accent, a link to the full list, loading, empty and failed states, and a photo card with an overlay, a badge, the item's facts and an arrow to its page.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "Put the section on the page: <__prefix__-showcase-section [heading]=\"text.heading\" [accent]=\"text.accent\" [allLabel]=\"text.all\" [allLink]=\"allLink\" [status]=\"status()\" [texts]=\"text.states\" (retry)=\"reload()\">cards</__prefix__-showcase-section>",
+    "Render one <__prefix__-photo-card> per item with [span]=\"item.span\", the span set once in the page's computed view model with chooseMosaicSpan(index) (utils/choose-mosaic-span.util.ts); its badge goes into an element marked cardBadge, its facts (chips, status) into the card's content",
+    "Add the icons arrow-right (and those of the item's facts, e.g. map-marker, star-fill) to the brand's icon set when they are missing"
+  ],
+  "keepExisting": [
+    "shared/ui/icon/icon.ts",
+    "shared/ui/icon/icon.spec.ts"
+  ]
+}

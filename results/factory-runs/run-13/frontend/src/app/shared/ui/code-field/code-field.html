@@ -1,0 +1,35 @@
+<div
+  [class]="parts.root"
+  [attr.aria-invalid]="isInvalid() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+>
+  <p-inputotp
+    [unstyled]="true"
+    [formField]="innerForm"
+    [length]="digits"
+    [integerOnly]="true"
+    [pt]="pt()"
+    (onBlur)="touch.emit()"
+  >
+    <ng-template #input let-token let-events="events" let-index="index">
+      <input
+        [class]="parts.cell"
+        inputmode="numeric"
+        maxlength="1"
+        autocomplete="one-time-code"
+        [attr.aria-label]="text.digit(index)"
+        [attr.aria-describedby]="describedBy()"
+        [attr.aria-invalid]="isInvalid() ? 'true' : null"
+        [value]="token ?? ''"
+        [disabled]="disabled()"
+        (input)="events.input($event)"
+        (keydown)="events.keydown($event)"
+        (focus)="events.focus($event)"
+        (blur)="events.blur($event)"
+        (paste)="events.paste($event)"
+      />
+    </ng-template>
+  </p-inputotp>
+  <p [class]="parts.hint" [id]="ids.hint">{{ hint() }}</p>
+  <p [class]="parts.error" role="alert" [id]="ids.error">{{ errorText() }}</p>
+</div>

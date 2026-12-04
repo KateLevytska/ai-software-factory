@@ -1,0 +1,12 @@
+<ht-photo-backdrop>
+  @if (backdropPhoto(); as src) {
+    <img slot="photo" [ngSrc]="src" fill alt="" (error)="hideBackdropPhoto()" />
+  }
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-10 lg:px-8">
+    <ht-page-head>
+      <h1 slot="title" class="font-heading text-title text-text">{{ heading() }}</h1>
+      <span slot="lead">{{ lead() }}</span>
+    </ht-page-head>
+    <ng-content />
+  </div>
+</ht-photo-backdrop>

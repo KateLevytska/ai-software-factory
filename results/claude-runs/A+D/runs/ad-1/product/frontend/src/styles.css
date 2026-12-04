@@ -1,0 +1,349 @@
+@import 'tailwindcss';
+@plugin 'tailwindcss-primeui';
+/* The designer's mockups are drawn with the theme's classes too (screen-design, FE-TW-01). */
+@source '../public/mockups/*.html';
+
+@theme {
+  /*
+   * Colours and fonts have one home, product.variables.yaml → brand (the Factory's defaults until the brand
+   * gate): the page's colours, the palette, every surface's background and its `on-<surface>` utility
+   * are the generated block at the end of this file (DEF-VAR-01, DEF-DS-05). Here only the tones the
+   * brand does not name, read from those values, so one brand change reaches them too.
+   */
+  --color-danger-soft: color-mix(in oklab, var(--color-danger) 10%, var(--color-canvas));
+  --color-success-soft: color-mix(in oklab, var(--color-success) 12%, var(--color-canvas));
+  --color-warning-soft: color-mix(in oklab, var(--color-warning) 14%, var(--color-canvas));
+  --color-info-soft: color-mix(in oklab, var(--color-primary) 10%, var(--color-canvas));
+
+  /* Typography (reference .p-12 … .main-title) */
+  --text-body-sm: 0.75rem;
+  --text-body-sm--line-height: 1rem;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.5rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 2rem;
+  --text-subtitle: 1.5rem;
+  --text-subtitle--line-height: 2rem;
+  --text-title: 1.5rem;
+  --text-title--line-height: 2.5rem;
+  --text-display: 3rem;
+  --text-display--line-height: 3rem;
+
+  /* Motion: the entrance of the home banner (pattern home-showcase, reference reference-landing) */
+  --animate-rise-in: rise-in 350ms ease-out both;
+  --animate-fade-up: fade-up 500ms ease-out both;
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  /* Motion: the page preloader (tpl-page-preloader); its durations come from PRELOADER_CONFIG */
+  --animate-preloader-pulse: preloader-pulse ease-in-out infinite;
+  --animate-preloader-in: preloader-in ease-out;
+
+  @keyframes preloader-pulse {
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  @keyframes preloader-in {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* The shell's main: the routed page fills it down to the footer, so a short page's photo reaches it (DEF-DS-05) */
+@utility page-outlet {
+  & > :not(router-outlet) {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+  }
+}
+
+/* A glass card over a photo: the translucent canvas, its blur, corners and shadow; its colours are the generated `on-glass`, used with it */
+@utility glass-card {
+  border-radius: var(--radius-card);
+  background-color: color-mix(in oklab, var(--color-canvas) 70%, transparent);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(var(--blur-sm));
+}
+
+/* A small action laid over a photo (All photos · N, the thumbnails' switch): readable on any photo; its colours are the generated `on-scrim`, used with it */
+@utility scrim-chip {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  cursor: pointer;
+  border-radius: var(--radius-control);
+  background-color: color-mix(in oklab, var(--color-scrim) 70%, transparent);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 3);
+  font-size: var(--text-body-sm);
+  line-height: var(--text-body-sm--line-height);
+  color: var(--color-text);
+  &:hover {
+    background-color: var(--color-scrim);
+  }
+}
+
+/* The shell's header and footer on their surfaces' backgrounds (generated from brand.surfaces); their colours are `on-header` and `on-footer` */
+@utility surface-header {
+  background-color: var(--color-header);
+}
+@utility surface-footer {
+  background-color: var(--color-footer);
+}
+
+/* A card holding a field whose panel opens (a calendar): over the sections after it while open (DEF-DS-05) */
+@utility panel-host {
+  position: relative;
+  &:has([data-panel-open]) {
+    z-index: 30;
+  }
+}
+
+/* Whatever is clickable shows it (DEF-DS-01); PrimeNG's controls get their one height in app.config's pt */
+button:not(:disabled),
+[role='button']:not([aria-disabled='true']),
+select:not(:disabled),
+summary,
+label[for] {
+  cursor: pointer;
+}
+button:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+/* <product-variables> generated from product.variables.yaml: never edit by hand */
+@theme {
+  --color-text: #141414;
+  --color-text-secondary: #4d4d4d;
+  --color-text-tertiary: #6b6b6b;
+  --color-link: #141414;
+  --color-danger: #b3261e;
+  --color-border: #858585;
+  --color-primary: #141414;
+  --color-text-inverse: #ffffff;
+  --color-background: #f4f4f4;
+  --color-success: #2e6b3f;
+  --color-warning: #8a5a00;
+  --color-scrim: #0a0a0a;
+  --color-primary-hover: #3a3a3a;
+  --color-focus: #141414;
+  --color-header: #ffffff;
+  --color-footer: #ffffff;
+  --color-canvas: #ffffff;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Playfair Display', ui-serif, Georgia, serif;
+  --radius-control: 0;
+  --radius-card: 0;
+  --radius-badge: 0;
+  --spacing-control: 2.75rem;
+  --blur-backdrop: 1px;
+  --breakpoint-drawer: 769px;
+  --breakpoint-nav: 992px;
+  --container-drawer: 50vw;
+}
+
+/* brand.surfaces: a template puts a surface and its on-<surface> together, never a colour */
+@utility on-page {
+  --color-text: #141414;
+  --color-text-secondary: #4d4d4d;
+  --color-link: #141414;
+  --color-danger: #b3261e;
+  --color-border: #858585;
+  --color-primary: #141414;
+  --color-text-inverse: #ffffff;
+  --color-focus: #141414;
+  --color-primary-hover: #3a3a3a;
+  color: var(--color-text);
+  --p-focus-ring-color: var(--color-focus);
+  --p-button-primary-focus-ring-color: var(--color-focus);
+  --p-button-secondary-focus-ring-color: var(--color-focus);
+  --p-button-danger-focus-ring-color: var(--color-focus);
+  --p-button-primary-background: var(--color-primary);
+  --p-button-primary-hover-background: var(--color-primary-hover);
+  --p-button-primary-active-background: var(--color-primary-hover);
+  --p-button-primary-border-color: var(--color-primary);
+  --p-button-primary-hover-border-color: var(--color-primary-hover);
+  --p-button-primary-active-border-color: var(--color-primary-hover);
+  --p-button-primary-color: var(--color-text-inverse);
+  --p-button-primary-hover-color: var(--color-text-inverse);
+  --p-button-primary-active-color: var(--color-text-inverse);
+  --p-button-outlined-primary-border-color: #141414;
+  --p-button-outlined-primary-color: #141414;
+  --p-button-outlined-primary-hover-background: color-mix(in oklab, #141414 8%, transparent);
+  --p-button-outlined-primary-active-background: color-mix(in oklab, #141414 16%, transparent);
+}
+
+@utility on-header {
+  --color-text: #141414;
+  --color-text-secondary: #4d4d4d;
+  --color-link: #141414;
+  --color-danger: #b3261e;
+  --color-border: #858585;
+  --color-primary: #141414;
+  --color-text-inverse: #ffffff;
+  --color-focus: #141414;
+  --color-primary-hover: #3a3a3a;
+  color: var(--color-text);
+  --p-focus-ring-color: var(--color-focus);
+  --p-button-primary-focus-ring-color: var(--color-focus);
+  --p-button-secondary-focus-ring-color: var(--color-focus);
+  --p-button-danger-focus-ring-color: var(--color-focus);
+  --p-button-primary-background: var(--color-primary);
+  --p-button-primary-hover-background: var(--color-primary-hover);
+  --p-button-primary-active-background: var(--color-primary-hover);
+  --p-button-primary-border-color: var(--color-primary);
+  --p-button-primary-hover-border-color: var(--color-primary-hover);
+  --p-button-primary-active-border-color: var(--color-primary-hover);
+  --p-button-primary-color: var(--color-text-inverse);
+  --p-button-primary-hover-color: var(--color-text-inverse);
+  --p-button-primary-active-color: var(--color-text-inverse);
+  --p-button-outlined-primary-border-color: #141414;
+  --p-button-outlined-primary-color: #141414;
+  --p-button-outlined-primary-hover-background: color-mix(in oklab, #141414 8%, transparent);
+  --p-button-outlined-primary-active-background: color-mix(in oklab, #141414 16%, transparent);
+}
+
+@utility on-footer {
+  --color-text: #141414;
+  --color-text-secondary: #4d4d4d;
+  --color-link: #141414;
+  --color-danger: #b3261e;
+  --color-border: #858585;
+  --color-primary: #141414;
+  --color-text-inverse: #ffffff;
+  --color-focus: #141414;
+  --color-primary-hover: #3a3a3a;
+  color: var(--color-text);
+  --p-focus-ring-color: var(--color-focus);
+  --p-button-primary-focus-ring-color: var(--color-focus);
+  --p-button-secondary-focus-ring-color: var(--color-focus);
+  --p-button-danger-focus-ring-color: var(--color-focus);
+  --p-button-primary-background: var(--color-primary);
+  --p-button-primary-hover-background: var(--color-primary-hover);
+  --p-button-primary-active-background: var(--color-primary-hover);
+  --p-button-primary-border-color: var(--color-primary);
+  --p-button-primary-hover-border-color: var(--color-primary-hover);
+  --p-button-primary-active-border-color: var(--color-primary-hover);
+  --p-button-primary-color: var(--color-text-inverse);
+  --p-button-primary-hover-color: var(--color-text-inverse);
+  --p-button-primary-active-color: var(--color-text-inverse);
+  --p-button-outlined-primary-border-color: #141414;
+  --p-button-outlined-primary-color: #141414;
+  --p-button-outlined-primary-hover-background: color-mix(in oklab, #141414 8%, transparent);
+  --p-button-outlined-primary-active-background: color-mix(in oklab, #141414 16%, transparent);
+}
+
+@utility on-canvas {
+  --color-text: #141414;
+  --color-text-secondary: #4d4d4d;
+  --color-link: #141414;
+  --color-danger: #b3261e;
+  --color-border: #858585;
+  --color-primary: #141414;
+  --color-text-inverse: #ffffff;
+  --color-focus: #141414;
+  --color-primary-hover: #3a3a3a;
+  color: var(--color-text);
+  --p-focus-ring-color: var(--color-focus);
+  --p-button-primary-focus-ring-color: var(--color-focus);
+  --p-button-secondary-focus-ring-color: var(--color-focus);
+  --p-button-danger-focus-ring-color: var(--color-focus);
+  --p-button-primary-background: var(--color-primary);
+  --p-button-primary-hover-background: var(--color-primary-hover);
+  --p-button-primary-active-background: var(--color-primary-hover);
+  --p-button-primary-border-color: var(--color-primary);
+  --p-button-primary-hover-border-color: var(--color-primary-hover);
+  --p-button-primary-active-border-color: var(--color-primary-hover);
+  --p-button-primary-color: var(--color-text-inverse);
+  --p-button-primary-hover-color: var(--color-text-inverse);
+  --p-button-primary-active-color: var(--color-text-inverse);
+  --p-button-outlined-primary-border-color: #141414;
+  --p-button-outlined-primary-color: #141414;
+  --p-button-outlined-primary-hover-background: color-mix(in oklab, #141414 8%, transparent);
+  --p-button-outlined-primary-active-background: color-mix(in oklab, #141414 16%, transparent);
+}
+
+@utility on-glass {
+  --color-text: #141414;
+  --color-text-secondary: #333333;
+  --color-link: #141414;
+  --color-danger: #b3261e;
+  --color-border: #858585;
+  --color-primary: #141414;
+  --color-text-inverse: #ffffff;
+  --color-focus: #141414;
+  --color-primary-hover: #3a3a3a;
+  color: var(--color-text);
+  --p-focus-ring-color: var(--color-focus);
+  --p-button-primary-focus-ring-color: var(--color-focus);
+  --p-button-secondary-focus-ring-color: var(--color-focus);
+  --p-button-danger-focus-ring-color: var(--color-focus);
+  --p-button-primary-background: var(--color-primary);
+  --p-button-primary-hover-background: var(--color-primary-hover);
+  --p-button-primary-active-background: var(--color-primary-hover);
+  --p-button-primary-border-color: var(--color-primary);
+  --p-button-primary-hover-border-color: var(--color-primary-hover);
+  --p-button-primary-active-border-color: var(--color-primary-hover);
+  --p-button-primary-color: var(--color-text-inverse);
+  --p-button-primary-hover-color: var(--color-text-inverse);
+  --p-button-primary-active-color: var(--color-text-inverse);
+  --p-button-outlined-primary-border-color: #141414;
+  --p-button-outlined-primary-color: #141414;
+  --p-button-outlined-primary-hover-background: color-mix(in oklab, #141414 8%, transparent);
+  --p-button-outlined-primary-active-background: color-mix(in oklab, #141414 16%, transparent);
+}
+
+@utility on-scrim {
+  --color-text: #ffffff;
+  --color-text-secondary: #d6d6d6;
+  --color-link: #ffffff;
+  --color-danger: #ffb4ab;
+  --color-border: #9a9a9a;
+  --color-primary: #ffffff;
+  --color-text-inverse: #141414;
+  --color-focus: #ffffff;
+  --color-primary-hover: #e0e0e0;
+  color: var(--color-text);
+  --p-focus-ring-color: var(--color-focus);
+  --p-button-primary-focus-ring-color: var(--color-focus);
+  --p-button-secondary-focus-ring-color: var(--color-focus);
+  --p-button-danger-focus-ring-color: var(--color-focus);
+  --p-button-primary-background: var(--color-primary);
+  --p-button-primary-hover-background: var(--color-primary-hover);
+  --p-button-primary-active-background: var(--color-primary-hover);
+  --p-button-primary-border-color: var(--color-primary);
+  --p-button-primary-hover-border-color: var(--color-primary-hover);
+  --p-button-primary-active-border-color: var(--color-primary-hover);
+  --p-button-primary-color: var(--color-text-inverse);
+  --p-button-primary-hover-color: var(--color-text-inverse);
+  --p-button-primary-active-color: var(--color-text-inverse);
+  --p-button-outlined-primary-border-color: #ffffff;
+  --p-button-outlined-primary-color: #ffffff;
+  --p-button-outlined-primary-hover-background: color-mix(in oklab, #ffffff 8%, transparent);
+  --p-button-outlined-primary-active-background: color-mix(in oklab, #ffffff 16%, transparent);
+}
+/* </product-variables> */

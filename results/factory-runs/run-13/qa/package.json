@@ -1,0 +1,29 @@
+{
+  "name": "hotel-booking-qa-sandbox",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reference QA suites of the qa-playwright stack profile (not a product): black-box API and browser tests in TypeScript with Playwright",
+  "type": "module",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "test:api": "playwright test --project=api",
+    "test:e2e": "playwright test --project=e2e",
+    "test:api:ci": "PLAYWRIGHT_JUNIT_OUTPUT_NAME=reports/api-junit.xml playwright test --project=api --reporter=junit,line",
+    "test:e2e:ci": "PLAYWRIGHT_JUNIT_OUTPUT_NAME=reports/e2e-junit.xml playwright test --project=e2e --reporter=junit,line",
+    "lint": "eslint . && tsc --noEmit",
+    "format": "prettier --write --no-error-on-unmatched-pattern \"api/**/*.ts\" \"e2e/**/*.ts\" \"support/**/*.ts\"",
+    "format:check": "prettier --check --no-error-on-unmatched-pattern \"api/**/*.ts\" \"e2e/**/*.ts\" \"support/**/*.ts\"",
+    "check:conventions": "node \"/Users/Kateryna/Local Sites/thesis/ai-software-factory/factory/stacks/qa-playwright/checks/run.mjs\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.10.1",
+    "eslint": "^9.39.1",
+    "prettier": "3.10.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.46.4"
+  }
+}

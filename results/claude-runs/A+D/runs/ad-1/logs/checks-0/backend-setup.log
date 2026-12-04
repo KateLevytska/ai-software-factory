@@ -1,0 +1,7 @@
+
+> hotel-booking-backend-sandbox@0.1.0 setup
+> node --experimental-transform-types scripts/setup.ts
+
+(node:44925) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+setup: 2 step(s) done

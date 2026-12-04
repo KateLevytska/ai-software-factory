@@ -1,0 +1,21 @@
+/** Text that says where a task stands and why nobody works on it right now (FE-TEXT-01). */
+export const TASK_STANDING_TEXT = {
+  blockedBy: 'Blocked by',
+  waitsFor: 'Waits for',
+  queued: 'Queued',
+  reworkQueued: 'Rework · queued',
+  paused: 'the factory is paused — press Start',
+  roleBusy: 'one agent per role at a time; now:',
+  slotBusy: 'all agent slots are busy',
+  starting: 'starts in a moment',
+  run: 'run',
+  noRuns: 'not started',
+  reworksLeft: 'auto-rework(s) left',
+  handbacks: 'handback(s)',
+  working: 'working',
+  reviewing: 'reviewing',
+  designReviewing: 'design review of the screens',
+  drawingVariants: 'drawing the brand variants you asked for',
+  testing: 'testing',
+  merging: 'resolving a merge conflict',
+} as const;

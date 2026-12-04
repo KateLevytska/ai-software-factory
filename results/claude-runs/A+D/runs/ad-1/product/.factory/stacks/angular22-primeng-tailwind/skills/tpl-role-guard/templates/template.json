@@ -1,0 +1,11 @@
+{
+  "description": "Auth foundation, once per project: UserRole enum, SessionService with single-flight refresh, roleGuard/authGuard/guestGuard.",
+  "nameRequired": false,
+  "variants": { "core": { "dir": "core/auth", "files": "files", "needsValues": true, "minValues": 2 } },
+  "requires": ["core/routing/app-route.enum.ts", "../environments/environment.ts"],
+  "next": [
+    "Protect routes: canActivate: [roleGuard(UserRole.X)] / [authGuard]; use guestGuard on login and registration routes",
+    "Start the session after sign-in with SessionService.start(...); align AuthEndpoint with the ApiContract",
+    "Then run tpl-interceptor --variant standard to attach tokens and refresh on 401"
+  ]
+}

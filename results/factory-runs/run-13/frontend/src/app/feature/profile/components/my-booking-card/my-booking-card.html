@@ -1,0 +1,30 @@
+<ht-booking-card [photo]="booking().photo">
+  <span slot="title">{{ booking().hotelName }}</span>
+  <span slot="place">{{ booking().place }}</span>
+  <span slot="dates">{{ booking().dates }}</span>
+  <span slot="nights">{{ booking().nights }}</span>
+  <span slot="guests">{{ booking().guests }}</span>
+  <ht-badge slot="state" [variant]="booking().badge">{{ booking().stateText }}</ht-badge>
+  <span slot="price">{{ booking().price }}</span>
+  <div slot="actions" class="contents">
+    <ht-button [ariaLabel]="detailsName()" (click)="emitDetails()">{{ text.details }}</ht-button>
+    @if (booking().canChange) {
+      <ht-link-button [variant]="secondary" [link]="changeLink()" [ariaLabel]="changeName()">{{
+        text.change
+      }}</ht-link-button>
+    }
+    @if (booking().canCancel) {
+      <ht-button [variant]="danger" [ariaLabel]="cancelName()" (click)="emitCancel()">{{
+        text.cancel
+      }}</ht-button>
+    }
+    @if (booking().canReview) {
+      <ht-button [variant]="secondary" [ariaLabel]="reviewName()" (click)="emitReview()">{{
+        reviewText.action
+      }}</ht-button>
+    }
+    @if (booking().hasReview) {
+      <ht-review-left />
+    }
+  </div>
+</ht-booking-card>

@@ -1,0 +1,19 @@
+
+> hotel-booking-backend-sandbox@0.1.0 test
+> vitest run
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/Users/Kateryna/experiment-runs-03/a-2/product/backend[39m
+
+ [32m✓[39m test/api/auth.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 1014[2mms[22m[39m
+ [32m✓[39m test/api/bookings.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 810[2mms[22m[39m
+ [32m✓[39m test/api/desk.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 574[2mms[22m[39m
+ [32m✓[39m test/api/catalog-admin.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 399[2mms[22m[39m
+ [32m✓[39m test/unit/rules.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m test/unit/dates.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m      Tests [22m [1m[32m74 passed[39m[22m[90m (74)[39m
+[2m   Start at [22m 17:32:19
+[2m   Duration [22m 3.84s[2m (transform 101ms, setup 0ms, import 654ms, tests 2.82s, environment 0ms)[22m
+

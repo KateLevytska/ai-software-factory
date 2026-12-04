@@ -1,0 +1,8 @@
+<ht-photo-backdrop>
+  @if (backdropSrc(); as src) {
+    <img slot="photo" [ngSrc]="src" fill alt="" (error)="backdropSrc.set(null)" />
+  }
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+    <ng-content />
+  </div>
+</ht-photo-backdrop>

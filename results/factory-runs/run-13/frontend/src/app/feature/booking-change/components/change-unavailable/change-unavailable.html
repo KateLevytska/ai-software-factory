@@ -1,0 +1,20 @@
+@switch (view()) {
+  @case (views.Error) {
+    <ht-error-state>
+      <span slot="title">{{ text.loadFailedTitle }}</span>
+      {{ text.checkConnection }}
+      <ht-button slot="action" [variant]="secondary" (click)="retried.emit()">{{
+        text.retry
+      }}</ht-button>
+    </ht-error-state>
+  }
+  @default {
+    <ht-error-state>
+      <span slot="title">{{ reason().title }}</span>
+      {{ reason().hint }}
+      <ht-link-button slot="action" [variant]="secondary" [link]="backLink()">{{
+        text.back
+      }}</ht-link-button>
+    </ht-error-state>
+  }
+}

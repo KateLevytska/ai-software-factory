@@ -1,0 +1,22 @@
+@if (confirmation(); as words) {
+  <ht-confirm-dialog
+    [open]="true"
+    [variant]="words.variant"
+    [busy]="busy()"
+    (openChange)="close($event)"
+    (confirmed)="answered.emit(null)"
+  >
+    <span slot="title">{{ words.title }}</span>
+    {{ words.question }}
+    <span slot="cancel">{{ words.back }}</span>
+    <span slot="confirm">{{ words.confirm }}</span>
+  </ht-confirm-dialog>
+} @else {
+  <ht-reject-reason-form
+    [booking]="booking()"
+    [busy]="busy()"
+    [refusedReason]="refusedReason()"
+    (submitted)="answered.emit($event)"
+    (closed)="closed.emit()"
+  />
+}

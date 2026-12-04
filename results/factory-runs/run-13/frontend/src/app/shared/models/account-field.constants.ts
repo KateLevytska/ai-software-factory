@@ -1,0 +1,22 @@
+/** The words of the account fields and their main action, written once for every form that has them (FE-CQ-17, DEF-FLD-02), in the language of `identity.locale`. */
+export const ACCOUNT_FIELD_TEXT = {
+  email: 'Електронна пошта',
+  emailHint: 'наприклад, username@domain.com',
+  password: 'Пароль',
+  newPassword: 'Новий пароль',
+  confirmPassword: 'Повторіть пароль',
+  firstName: "Ім'я",
+  firstNameHint: 'наприклад, Олена',
+  lastName: 'Прізвище',
+  lastNameHint: 'наприклад, Іваненко',
+  signIn: 'Увійти',
+  backToSignIn: 'Назад до входу',
+  forgotPassword: 'Забули пароль?',
+  register: 'Зареєструватися',
+  changePassword: 'Змінити пароль',
+  profileLead: 'Керуйте особистими даними та бронюваннями',
+  passwordChanged: 'Пароль змінено',
+  emailConfirmed: 'Email підтверджено',
+  emailNotConfirmed: 'Не підтверджено',
+  accept: 'Прийняти',
+} as const;

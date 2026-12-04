@@ -1,0 +1,187 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Бронювання номера</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. The room's dialog for a customer: every photo, the facts, the stay and its price -->
+          <section id="dialog-room" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · номер (клієнт; те саме бачить відвідувач без сесії)
+            </p>
+            <ht-dialog variant="wide">
+              <span slot="title"><data value="roomName">Стандарт з видом на ліс</data></span>
+              <ht-room-details></ht-room-details>
+              <ht-button slot="footer" variant="primary">Забронювати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <!-- 2. A receptionist or an admin: the card and the dialog without the booking action -->
+          <section id="dialog-room-staff" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · номер для рецепціоніста й адміністратора (без дії бронювання)
+            </p>
+            <ht-room-card>
+              <img
+                slot="photo"
+                src="/samples/cards/card-2.webp"
+                alt=""
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+              <ht-link-button
+                slot="action"
+                variant="secondary"
+                href="/mockups/booking.html#dialog-room-staff-open"
+                >Докладніше</ht-link-button
+              >
+            </ht-room-card>
+            <div id="dialog-room-staff-open">
+              <ht-dialog variant="wide">
+                <span slot="title"><data value="roomName">Стандарт з видом на ліс</data></span>
+                <ht-room-details></ht-room-details>
+                <ht-button slot="footer" variant="secondary">Закрити</ht-button>
+              </ht-dialog>
+            </div>
+          </section>
+
+          <!-- 3. A visitor without a session: sign in, register or go home -->
+          <section id="dialog-signin" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · потрібен вхід (відвідувач без сесії)
+            </p>
+            <ht-dialog>
+              <span slot="title">Увійдіть, щоб забронювати</span>
+              <p>
+                Бронювати можуть лише гості з обліковим записом. Після входу чи реєстрації ви
+                повернетеся до цього готелю з тими самими датами й гостями.
+              </p>
+              <ht-link-button slot="footer" variant="secondary" href="/mockups/home.html"
+                >Головна</ht-link-button
+              >
+              <ht-link-button slot="footer" variant="secondary" href="/mockups/register.html"
+                >Зареєструватися</ht-link-button
+              >
+              <ht-link-button slot="footer" variant="primary" href="/mockups/login.html"
+                >Увійти</ht-link-button
+              >
+            </ht-dialog>
+          </section>
+
+          <!-- 4. A customer without a phone: asked for it, the action is off until it is valid -->
+          <section id="dialog-phone" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання про телефон (у прототипі поле не показує введене значення)
+            </p>
+            <ht-dialog>
+              <span slot="title">Вкажіть телефон</span>
+              <p>Готель зателефонує вам, якщо знадобиться уточнити бронювання.</p>
+              <ht-text-field type="tel">
+                <span slot="label">Телефон</span>
+                <span slot="hint">наприклад, +380501234567</span>
+              </ht-text-field>
+              <ht-button slot="footer" variant="secondary">Назад</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Забронювати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <!-- 5. A phone outside the format: the error at the field, nothing is sent -->
+          <section id="dialog-phone-error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · телефон не у форматі (помилка біля поля, запит не надсилається)
+            </p>
+            <ht-dialog>
+              <span slot="title">Вкажіть телефон</span>
+              <p>Готель зателефонує вам, якщо знадобиться уточнити бронювання.</p>
+              <ht-text-field type="tel" aria-invalid="true">
+                <span slot="label">Телефон</span>
+                <span slot="error">Телефон у форматі +380XXXXXXXXX</span>
+              </ht-text-field>
+              <ht-button slot="footer" variant="secondary">Назад</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Забронювати</ht-button>
+            </ht-dialog>
+          </section>
+
+          <!-- 6. The request runs: the action is busy and disabled, a second press sends nothing -->
+          <section id="dialog-busy" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · запит виконується
+            </p>
+            <ht-dialog variant="wide">
+              <span slot="title"><data value="roomName">Стандарт з видом на ліс</data></span>
+              <ht-room-details></ht-room-details>
+              <ht-button slot="footer" variant="primary" aria-busy="true" disabled
+                ><ht-icon name="spinner" slot="icon" class="size-4"></ht-icon>Забронювати</ht-button
+              >
+            </ht-dialog>
+          </section>
+
+          <!-- 7. The room was taken meanwhile: a message that names it, a new search -->
+          <section id="dialog-taken" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · номер зайняли, поки ви бронювали
+            </p>
+            <ht-dialog>
+              <span slot="title">Номер зайнято</span>
+              <ht-alert>
+                <span slot="title"
+                  >Номер «<data value="roomName">Стандарт з видом на ліс</data>» щойно забронював
+                  інший гість</span
+                >
+                Ми оновимо вільні номери на ваші дати — оберіть інший.
+              </ht-alert>
+              <ht-button slot="footer" variant="secondary">Закрити</ht-button>
+              <ht-button slot="footer" variant="primary"
+                ><ht-icon name="search" slot="icon" class="size-4"></ht-icon>Знайти</ht-button
+              >
+            </ht-dialog>
+          </section>
+
+          <!-- 8. The request failed: nothing was booked, a retry -->
+          <section id="dialog-failed" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · запит не виконано
+            </p>
+            <ht-dialog>
+              <span slot="title">Не вдалося забронювати</span>
+              <ht-alert>
+                <span slot="title">Бронювання не створено</span>
+                Перевірте з'єднання й повторіть спробу. Дати й гості збережено.
+              </ht-alert>
+              <ht-button slot="footer" variant="secondary">Закрити</ht-button>
+              <ht-button slot="footer" variant="primary">Повторити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <!-- 9. Booked: it waits for the hotel; the way to the bookings -->
+          <section id="booked" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · бронювання створено
+            </p>
+            <ht-dialog>
+              <span slot="title">Бронювання створено</span>
+              <ht-alert variant="info">
+                <span slot="title">Чекаємо на відповідь готелю</span>
+                Готель підтвердить бронювання або зателефонує вам. Ми повідомимо вас у застосунку й
+                листом.
+              </ht-alert>
+              <ht-stay-summary></ht-stay-summary>
+              <ht-button slot="footer" variant="secondary">Закрити</ht-button>
+              <ht-link-button slot="footer" variant="primary" href="/mockups/my-bookings.html"
+                >Бронювання</ht-link-button
+              >
+            </ht-dialog>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

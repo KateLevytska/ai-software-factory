@@ -1,0 +1,23 @@
+❯ Building...
+✔ Building...
+Application bundle generation complete. [0.833 seconds] - 2026-12-03T20:34:40.479Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/frontend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/validators.spec.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m20 passed[39m[22m[90m (20)[39m
+[2m   Start at [22m 22:34:40
+[2m   Duration [22m 870ms[2m (environment 70%, setup 14%, transform 5%, import 4%, tests 4%, worker 2%)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+
+=============================== Coverage summary ===============================
+Statements   : 1.72% ( 11/636 )
+Branches     : 0% ( 0/268 )
+Functions    : 2.16% ( 4/185 )
+Lines        : 1.88% ( 11/584 )
+================================================================================

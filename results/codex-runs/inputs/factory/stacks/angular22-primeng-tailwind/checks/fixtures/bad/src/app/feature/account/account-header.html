@@ -1,0 +1,16 @@
+<!-- FE-CQ-03: @if inside @if; FE-ROUTE-02: literal and concatenated routerLink (run-3, T-01 header) -->
+<nav>
+  <a routerLink="/">Home</a>
+  @if (principal(); as user) {
+    @if (areaLink(); as area) {
+      <a [routerLink]="'/' + area.path">{{ area.label }}</a>
+    }
+  }
+  <!-- FE-CQ-09: one-letter names in the template (run-3, case 56) -->
+  @let c = card();
+  @for (t of c.tasks; track t.id) {
+    <span>{{ t.title }}</span>
+  }
+  <!-- FE-PERF-05: a logo that may be missing, shown without @if and (error) (run-3, case 69) -->
+  <img ngSrc="brand/logo.svg" width="180" height="32" alt="Logo" />
+</nav>

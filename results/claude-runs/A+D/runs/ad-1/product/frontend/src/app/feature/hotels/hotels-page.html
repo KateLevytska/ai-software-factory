@@ -1,0 +1,87 @@
+<ht-photo-backdrop [photo]="backdrop">
+  <div class="flex flex-col gap-8 px-6 py-10 md:px-16">
+    <ht-page-intro [heading]="text.title" [lead]="text.lead" />
+    <ht-hotels-search
+      [destinations]="destinationList()"
+      [initial]="search()"
+      [busy]="hotels.isLoading()"
+      [limits]="limits"
+      (searched)="searchHotels($event)"
+    />
+    <ht-results-toolbar [heading]="found()">
+      <ht-hotels-filters
+        toolbarFilters
+        [filters]="filters()"
+        [filtered]="filtered()"
+        (changed)="filterHotels($event)"
+        (cleared)="resetSearch()"
+      />
+    </ht-results-toolbar>
+    @switch (status()) {
+      @case (loadStatus.Loading) {
+        <div class="grid gap-4 lg:grid-cols-2" role="status" [attr.aria-label]="text.loading">
+          @for (item of skeletons; track item) {
+            <div class="h-52 animate-pulse bg-border motion-reduce:animate-none"></div>
+          }
+        </div>
+      }
+      @case (loadStatus.Failed) {
+        <div class="flex flex-wrap items-center gap-4 bg-canvas p-4 on-canvas" role="alert">
+          <p>{{ text.failed }}</p>
+          <button pButton type="button" [outlined]="true" (click)="reload()">
+            {{ text.retry }}
+          </button>
+        </div>
+      }
+      @case (loadStatus.Empty) {
+        <div class="flex flex-col items-start gap-4 bg-canvas p-6 on-canvas">
+          <p>{{ text.empty }}</p>
+          <button pButton type="button" [outlined]="true" (click)="resetSearch()">
+            {{ text.reset }}
+          </button>
+        </div>
+      }
+      @default {
+        <div class="grid gap-4 lg:grid-cols-2">
+          @for (card of cards(); track card.id) {
+            <ht-listing-card
+              [heading]="card.name"
+              [photo]="card.coverPhotoUrl"
+              [link]="'/' + hotelLink + '/' + card.id"
+              [linkQuery]="card.stayQuery"
+            >
+              <p class="flex items-center gap-1" [attr.aria-label]="card.starsLabel">
+                @for (star of card.starList; track star) {
+                  <ht-icon name="star-fill" aria-hidden="true" />
+                }
+              </p>
+              <p class="flex items-center gap-2 text-text-secondary">
+                <ht-icon name="map-marker" />{{ card.city }}, {{ card.country }}
+              </p>
+              @if (card.scoreText; as score) {
+                <p class="font-medium">{{ score }}</p>
+              }
+              <ul class="flex flex-wrap gap-3 text-body-sm">
+                @for (amenity of card.amenityLooks; track amenity.label) {
+                  <li class="flex items-center gap-1">
+                    <ht-icon [name]="amenity.icon" />{{ amenity.label }}
+                  </li>
+                }
+              </ul>
+              <p cardFooter class="font-heading text-subtitle font-semibold">{{ card.price }}</p>
+              <span cardFooter class="font-medium underline">{{ text.view }}</span>
+            </ht-listing-card>
+          }
+        </div>
+        @if (pageCount() > 1) {
+          <ht-page-pager
+            [page]="params().page"
+            (pageChange)="openPage($event)"
+            [pageCount]="pageCount()"
+            [texts]="pagerText"
+          />
+        }
+      }
+    }
+  </div>
+</ht-photo-backdrop>

@@ -1,0 +1,8 @@
+
+> hotel-booking-backend-sandbox@0.1.0 check:contract
+> node --experimental-transform-types "../.factory/stacks/fastify-postgres/checks/api-contract.mjs" --app src/app.ts --contract ../contracts/openapi.yaml
+
+(node:44862) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+0 failure(s), 0 pending operation(s)

@@ -1,0 +1,16 @@
+<div class="grid items-start gap-x-4 sm:grid-cols-2">
+  <ht-text-field
+    [formField]="firstName()"
+    [type]="textType"
+    [label]="text.firstName"
+    [hint]="text.firstNameHint"
+    autocomplete="given-name"
+  />
+  <ht-text-field
+    [formField]="lastName()"
+    [type]="textType"
+    [label]="text.lastName"
+    [hint]="text.lastNameHint"
+    autocomplete="family-name"
+  />
+</div>

@@ -1,0 +1,11 @@
+<ng-template #search><ng-content select="[slot=search]" /></ng-template>
+<form role="search" [class]="parts().form" (submit)="$event.preventDefault()">
+  @if (parts().search; as searchClass) {
+    <div [class]="searchClass"><ng-container [ngTemplateOutlet]="search" /></div>
+  } @else {
+    <ng-container [ngTemplateOutlet]="search" />
+  }
+  @if (hasStatus()) {
+    <div [class]="statusClass"><ng-content select="[slot=status]" /></div>
+  }
+</form>

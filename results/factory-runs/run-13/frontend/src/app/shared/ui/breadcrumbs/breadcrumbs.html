@@ -1,0 +1,12 @@
+<p-breadcrumb [model]="steps()" [unstyled]="true" [pt]="pt()">
+  <ng-template #item let-step>
+    @if (step.routerLink) {
+      <a [routerLink]="step.routerLink" [class]="parts.itemLink">{{ step.label }}</a>
+    } @else {
+      {{ step.label }}
+    }
+  </ng-template>
+  <ng-template #separator
+    ><ht-icon name="chevron-right" [class]="parts.separatorIcon"
+  /></ng-template>
+</p-breadcrumb>

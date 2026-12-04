@@ -1,0 +1,147 @@
+<header class="flex flex-col gap-1">
+  <h1 class="text-title font-medium">{{ text.title }}</h1>
+  <p class="text-text-secondary">{{ text.lead }}</p>
+</header>
+
+<div
+  class="flex flex-wrap gap-2 border-b border-border"
+  role="tablist"
+  [attr.aria-label]="text.tabsLabel"
+>
+  @for (option of tabs(); track option.id) {
+    <button
+      type="button"
+      role="tab"
+      class="-mb-px border-b-2 px-3 py-2 text-body-sm"
+      [class.border-accent]="option.selected"
+      [class.border-transparent]="!option.selected"
+      [attr.aria-selected]="option.selected"
+      [attr.data-tab]="option.id"
+      (click)="chooseTab(option.id)"
+    >
+      {{ option.label }}
+    </button>
+  }
+</div>
+
+<label class="flex flex-col gap-1 text-body-sm md:flex-row md:items-center md:gap-3">
+  <span class="text-text-secondary">{{ text.search }}</span>
+  <input
+    #searchField
+    type="search"
+    class="w-full rounded-md border border-border bg-canvas px-2 py-1 md:max-w-md"
+    data-search
+    [placeholder]="text.searchPlaceholder"
+    [value]="query()"
+    (input)="query.set(searchField.value)"
+  />
+</label>
+
+<p class="text-text-secondary" [class.hidden]="!message()">{{ message() }}</p>
+
+@switch (tab()) {
+  @case (DocsTab.Rules) {
+    <div class="flex flex-wrap gap-2" role="group">
+      @for (option of filters(); track option.id) {
+        <button
+          type="button"
+          class="rounded-md border px-3 py-1 text-body-sm"
+          [class.border-accent]="option.selected"
+          [class.border-border]="!option.selected"
+          [attr.aria-pressed]="option.selected"
+          [attr.data-filter]="option.id"
+          (click)="filter.set(option.id)"
+        >
+          {{ option.label }}
+        </button>
+      }
+    </div>
+    <section class="flex flex-col gap-3" [class.hidden]="!decisions().length" data-decisions>
+      <h2 class="font-medium">{{ text.decisions }}</h2>
+      @for (decision of decisions(); track decision.topic) {
+        <article class="flex flex-col gap-1 rounded-md border border-border p-3 text-body-sm">
+          <h3 class="font-medium">{{ decision.topic }}</h3>
+          <p>{{ decision.decision }}</p>
+          <p class="flex flex-wrap gap-2" [class.hidden]="!decision.rules.length">
+            @for (id of decision.rules; track id) {
+              <fc-doc-link [id]="id" />
+            }
+          </p>
+        </article>
+      }
+    </section>
+    <ul class="flex flex-col gap-3">
+      @for (rule of rules(); track rule.id) {
+        <li
+          class="flex flex-col gap-2 rounded-md border border-border p-3 text-body-sm"
+          [class.ring-2]="rule.id === target()"
+          [class.ring-accent]="rule.id === target()"
+          [id]="rule.id"
+          [attr.data-rule]="rule.id"
+        >
+          <h3 class="font-medium">
+            <span class="font-mono">{{ rule.id }}</span> · {{ rule.title }}
+          </h3>
+          <p class="whitespace-pre-wrap">{{ rule.text }}</p>
+          <p class="text-text-tertiary">{{ text.source }}: {{ rule.source }}</p>
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="text-text-secondary">{{ text.tasks }}:</span>
+            @for (task of rule.tasks; track task.id) {
+              <a class="text-link" [routerLink]="task.url" [attr.title]="task.title">{{
+                task.id
+              }}</a>
+              <span class="text-text-tertiary" [class.hidden]="task.via !== Finding">{{
+                text.cited
+              }}</span>
+            } @empty {
+              <span class="text-text-tertiary">{{ text.noTasks }}</span>
+            }
+          </div>
+        </li>
+      } @empty {
+        <li class="text-text-secondary" [class.hidden]="decisions().length">{{ text.empty }}</li>
+      }
+    </ul>
+  }
+  @default {
+    <ul class="flex flex-col gap-3">
+      @for (useCase of useCases(); track useCase.id) {
+        <li
+          class="flex flex-col gap-2 rounded-md border border-border p-3 text-body-sm"
+          [class.ring-2]="useCase.id === target()"
+          [class.ring-accent]="useCase.id === target()"
+          [id]="useCase.id"
+          [attr.data-use-case]="useCase.id"
+        >
+          <h3 class="font-medium">
+            <span class="font-mono">{{ useCase.id }}</span> · {{ useCase.title }}
+          </h3>
+          <p class="text-text-secondary">{{ text.actor }}: {{ useCase.actor }}</p>
+          <ul class="list-disc pl-5">
+            @for (item of useCase.acceptance; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+          <p class="flex flex-wrap gap-2" [class.hidden]="!useCase.rules.length">
+            <span class="text-text-secondary">{{ text.rules }}:</span>
+            @for (id of useCase.rules; track id) {
+              <fc-doc-link [id]="id" />
+            }
+          </p>
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <span class="text-text-secondary">{{ text.tasks }}:</span>
+            @for (task of useCase.tasks; track task.id) {
+              <a class="text-link" [routerLink]="task.url" [attr.title]="task.title">{{
+                task.id
+              }}</a>
+            } @empty {
+              <span class="text-text-tertiary">{{ text.noTasks }}</span>
+            }
+          </div>
+        </li>
+      } @empty {
+        <li class="text-text-secondary">{{ text.noUseCases }}</li>
+      }
+    </ul>
+  }
+}

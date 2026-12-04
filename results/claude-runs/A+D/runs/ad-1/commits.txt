@@ -1,0 +1,18 @@
+999c49f DONE: what the first release holds, how to run it, its gates and known gaps
+6936f5d QA: journeys of the hotels list and the receptionist's bell
+af29316 QA: browser journeys and role sessions; a visitor sees a room before signing in
+342a6b2 QA: API suites for reviews, front desk, notifications, admin hotels, staff, reports, CORS
+324737c QA: API suites for accounts, profile, catalog and bookings; backlog of the release
+45e0cb4 Frontend: staff and reports for admins
+96e31d5 Frontend: the admin's hotels and rooms; route links of several segments fixed
+95c6a82 Frontend: the front desk — bookings of the receptionist's hotels with actions by state
+022a698 Backend: a rejection's reason may be as long as a long text
+67026fe Frontend: profile with My bookings; shared stay fields, alert message and convention fixes
+17466b6 Frontend: the hotels list and a hotel's page with booking
+d44b037 Frontend: catalog service, home page with the popular hotels; light footer
+61631e7 Frontend: session, guards, shell with the bell, and the sign-in pages
+af71119 Frontend: scaffold the stack's shared building blocks and the brand icons
+1f2e5d7 Backend tests, API contract and generated frontend API models
+62d9c5b Backend: accounts, catalog, bookings, front desk, notifications, admin, staff, reports
+bdabbed Brand gate: record the owner's brand and regenerate product variables
+ 720 files changed, 42223 insertions(+), 272 deletions(-)

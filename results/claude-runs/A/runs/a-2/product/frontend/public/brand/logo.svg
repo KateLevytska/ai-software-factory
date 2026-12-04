@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 40" role="img" aria-label="YourChoice">
+  <rect x="1" y="1" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M9 9 L20 22 L31 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <path d="M20 22 V32" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <text x="50" y="28" font-family="Montserrat, 'Segoe UI', Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="0.5" fill="currentColor">Your<tspan font-weight="400">Choice</tspan></text>
+</svg>

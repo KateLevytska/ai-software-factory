@@ -1,0 +1,38 @@
+<ht-hero-banner [heading]="text.title" [lead]="text.lead">
+  <a pButton [routerLink]="hotelsLink">{{ text.find }}</a>
+  <a pButton [routerLink]="hotelsLink" [outlined]="true">{{ text.all }}</a>
+</ht-hero-banner>
+<ht-showcase-section
+  [heading]="text.showcase"
+  [accent]="text.accent"
+  [allLabel]="text.all"
+  [allLink]="hotelsLink"
+  [status]="status()"
+  [texts]="text.states"
+  (retry)="reload()"
+>
+  @for (card of cards(); track card.id) {
+    <ht-photo-card
+      [class]="card.span"
+      [heading]="card.name"
+      [photo]="card.photoUrl"
+      [link]="card.link"
+      [span]="card.span"
+    >
+      <span
+        cardBadge
+        class="flex items-center gap-1 rounded-badge bg-canvas px-3 py-1 text-body-sm on-canvas"
+      >
+        <span class="sr-only">{{ card.starsLabel }}</span>
+        @for (star of card.starList; track star) {
+          <ht-icon name="star-fill" aria-hidden="true" />
+        }
+      </span>
+      <span class="flex items-center gap-2 text-body-sm">
+        <ht-icon name="map-marker" />
+        {{ card.city }}
+      </span>
+      <span class="text-body-sm text-text-secondary">{{ card.freeText }}</span>
+    </ht-photo-card>
+  }
+</ht-showcase-section>

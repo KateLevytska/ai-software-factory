@@ -1,0 +1,7 @@
+<ht-step [variant]="done">
+  <span slot="title">{{ title() }}</span>
+  {{ value() }}
+  <span slot="action" class="inline-flex items-center gap-1.5 text-body-sm text-text-secondary"
+    ><ht-icon name="lock" class="size-4" />{{ text.pinned }}</span
+  >
+</ht-step>

@@ -1,0 +1,181 @@
+{
+  "$comment": "Who enforces each 'auto' rule. by: checks (checks/run.mjs, same id), quality-gate (a gate of core/agents/qa-agent/validation.yaml). check:skills verifies every auto rule is listed and every 'checks' entry exists.",
+  "rules": {
+    "QA-STRUCT-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-STRUCT-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-STRUCT-04": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-BOX-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-BOX-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-BOX-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-TRACE-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-TRACE-02": [
+      {
+        "by": "quality-gate",
+        "rule": "domain-trace"
+      }
+    ],
+    "QA-TRACE-03": [
+      {
+        "by": "quality-gate",
+        "rule": "verification-trace"
+      }
+    ],
+    "QA-DATA-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-DATA-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-DATA-04": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-DATA-05": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-DATA-07": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-DATA-06": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-UI-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-UI-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-API-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-DEF-01": [
+      {
+        "by": "quality-gate",
+        "rule": "defect-evidence (JUnit reports of api-suite and e2e-suite)"
+      }
+    ],
+    "QA-CQ-01": [
+      {
+        "by": "eslint",
+        "rule": "max-depth 2, max-nested-callbacks 2 (3 in tests), no-nested-ternary, max-params 3, complexity 10"
+      }
+    ],
+    "QA-CQ-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-CQ-04": [
+      {
+        "by": "eslint",
+        "rule": "no-restricted-syntax: test.skip, test.fixme, test.describe.skip"
+      }
+    ],
+    "QA-CQ-05": [
+      {
+        "by": "eslint",
+        "rule": "id-length min 2 (exceptions _, i, j, x, y)"
+      }
+    ],
+    "QA-CQ-06": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-CQ-07": [
+      {
+        "by": "eslint",
+        "rule": "@typescript-eslint/no-magic-numbers on support/** and e2e/**/*.page.ts"
+      }
+    ],
+    "QA-CQ-08": [
+      {
+        "by": "checks"
+      },
+      {
+        "by": "eslint",
+        "rule": "explicit-member-accessibility no-public, prefer-readonly"
+      }
+    ],
+    "QA-CQ-09": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-CQ-10": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-CQ-11": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-CQ-12": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-API-04": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-CQ-13": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-CQ-14": [
+      {
+        "by": "checks"
+      }
+    ]
+  }
+}

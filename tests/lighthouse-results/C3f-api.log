@@ -1,0 +1,298 @@
+(node:54427) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"level":30,"time":1796325878711,"pid":54427,"hostname":"Kates-magic-box.local","msg":"Server listening at http://127.0.0.1:3345"}
+{"level":30,"time":1796325878712,"pid":54427,"hostname":"Kates-magic-box.local","msg":"Server listening at http://192.168.1.179:3345"}
+{"level":30,"time":1796325884326,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-1","req":{"method":"POST","url":"/auth/sign-in","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62384},"msg":"incoming request"}
+{"level":30,"time":1796325884364,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-1","res":{"statusCode":200},"responseTime":38.50366699999995,"msg":"request completed"}
+{"level":30,"time":1796325884368,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-2","req":{"method":"POST","url":"/admin/hotels","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62386},"msg":"incoming request"}
+{"level":30,"time":1796325884394,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-2","res":{"statusCode":201},"responseTime":25.290082999999868,"msg":"request completed"}
+{"level":30,"time":1796325884395,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-3","req":{"method":"POST","url":"/admin/hotels/63ea48a1-e82d-4388-9d18-9d1bfbb00f06/rooms","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62384},"msg":"incoming request"}
+{"level":30,"time":1796325884405,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-3","res":{"statusCode":201},"responseTime":10.110249999999724,"msg":"request completed"}
+{"level":30,"time":1796325884418,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-4","req":{"method":"GET","url":"/hotels","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62388},"msg":"incoming request"}
+{"level":30,"time":1796325884437,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-4","res":{"statusCode":200},"responseTime":18.244708000000173,"msg":"request completed"}
+{"level":30,"time":1796325891288,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-5","req":{"method":"GET","url":"/hotels","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62427},"msg":"incoming request"}
+{"level":30,"time":1796325891299,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-5","res":{"statusCode":200},"responseTime":10.923124999999345,"msg":"request completed"}
+{"level":30,"time":1796325894727,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-6","req":{"method":"GET","url":"/hotels/popular?limit=4","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62467},"msg":"incoming request"}
+{"level":30,"time":1796325894733,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-6","res":{"statusCode":200},"responseTime":5.439583999999741,"msg":"request completed"}
+{"level":30,"time":1796325905954,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-7","req":{"method":"GET","url":"/hotels/popular?limit=4","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62535},"msg":"incoming request"}
+{"level":30,"time":1796325905966,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-7","res":{"statusCode":200},"responseTime":12.045000000001892,"msg":"request completed"}
+{"level":30,"time":1796325917173,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-8","req":{"method":"GET","url":"/hotels/popular?limit=4","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62613},"msg":"incoming request"}
+{"level":30,"time":1796325917188,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-8","res":{"statusCode":200},"responseTime":14.967541999998502,"msg":"request completed"}
+{"level":30,"time":1796325928874,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-9","req":{"method":"GET","url":"/hotels?guests=1&sort=popularity,desc&page=0&size=10","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62687},"msg":"incoming request"}
+{"level":30,"time":1796325928874,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-a","req":{"method":"GET","url":"/destinations?size=100","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62689},"msg":"incoming request"}
+{"level":30,"time":1796325928888,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-a","res":{"statusCode":200},"responseTime":13.40587499999674,"msg":"request completed"}
+{"level":30,"time":1796325928888,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-9","res":{"statusCode":200},"responseTime":14.435417000000598,"msg":"request completed"}
+{"level":30,"time":1796325940251,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-b","req":{"method":"GET","url":"/hotels?guests=1&sort=popularity,desc&page=0&size=10","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62765},"msg":"incoming request"}
+{"level":30,"time":1796325940252,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-c","req":{"method":"GET","url":"/destinations?size=100","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62766},"msg":"incoming request"}
+{"level":30,"time":1796325940262,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-c","res":{"statusCode":200},"responseTime":9.693875000004482,"msg":"request completed"}
+{"level":30,"time":1796325940264,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-b","res":{"statusCode":200},"responseTime":12.686874999999418,"msg":"request completed"}
+{"level":30,"time":1796325951833,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-d","req":{"method":"GET","url":"/hotels?guests=1&sort=popularity,desc&page=0&size=10","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62846},"msg":"incoming request"}
+{"level":30,"time":1796325951834,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-e","req":{"method":"GET","url":"/destinations?size=100","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":62847},"msg":"incoming request"}
+{"level":30,"time":1796325951844,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-e","res":{"statusCode":200},"responseTime":10.310125000003609,"msg":"request completed"}
+{"level":30,"time":1796325951846,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-d","res":{"statusCode":200},"responseTime":12.545834000004106,"msg":"request completed"}
+{"level":30,"time":1796326000512,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-f","req":{"method":"GET","url":"/hotels/63ea48a1-e82d-4388-9d18-9d1bfbb00f06","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":63142},"msg":"incoming request"}
+{"level":30,"time":1796326000540,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-f","res":{"statusCode":200},"responseTime":27.79233299999032,"msg":"request completed"}
+{"level":30,"time":1796326013887,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-g","req":{"method":"GET","url":"/hotels/63ea48a1-e82d-4388-9d18-9d1bfbb00f06","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":63223},"msg":"incoming request"}
+{"level":30,"time":1796326013898,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-g","res":{"statusCode":200},"responseTime":10.774749999982305,"msg":"request completed"}
+{"level":30,"time":1796326027139,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-h","req":{"method":"GET","url":"/hotels/63ea48a1-e82d-4388-9d18-9d1bfbb00f06","host":"localhost:3345","remoteAddress":"127.0.0.1","remotePort":63302},"msg":"incoming request"}
+{"level":30,"time":1796326027148,"pid":54427,"hostname":"Kates-magic-box.local","reqId":"req-h","res":{"statusCode":200},"responseTime":8.402791999978945,"msg":"request completed"}
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: Connection terminated unexpectedly
+    at Connection.<anonymous> (/Users/Kateryna/Local Sites/thesis/ai-software-factory/workspace/hotel-booking-app/backend/node_modules/pg/lib/client.js:204:73)
+    at Connection.wrapper (node:events:639:12)
+    at Connection.emit (node:events:514:28)
+    at Socket.<anonymous> (/Users/Kateryna/Local Sites/thesis/ai-software-factory/workspace/hotel-booking-app/backend/node_modules/pg/lib/connection.js:64:12)
+    at Socket.emit (node:events:514:28)
+    at TCP.<anonymous> (node:net:362:12)
+Emitted 'error' event on BoundPool instance at:
+    at Client.idleListener (/Users/Kateryna/Local Sites/thesis/ai-software-factory/workspace/hotel-booking-app/backend/node_modules/pg-pool/index.js:62:10)
+    at Client.emit (node:events:514:28)
+    at Client._handleErrorEvent (/Users/Kateryna/Local Sites/thesis/ai-software-factory/workspace/hotel-booking-app/backend/node_modules/pg/lib/client.js:422:10)
+    at Connection.<anonymous> (/Users/Kateryna/Local Sites/thesis/ai-software-factory/workspace/hotel-booking-app/backend/node_modules/pg/lib/client.js:222:16)
+    at Connection.wrapper (node:events:639:12)
+    at Connection.emit (node:events:514:28)
+    at Socket.<anonymous> (/Users/Kateryna/Local Sites/thesis/ai-software-factory/workspace/hotel-booking-app/backend/node_modules/pg/lib/connection.js:64:12)
+    at Socket.emit (node:events:514:28)
+    at TCP.<anonymous> (node:net:362:12) {
+  client: Client {
+    _events: [Object: null prototype] { error: [Function (anonymous)] },
+    _eventsCount: 1,
+    _maxListeners: undefined,
+    connectionParameters: ConnectionParameters {
+      user: 'postgres',
+      database: 'hotel',
+      port: 5545,
+      host: 'localhost',
+      binary: false,
+      options: undefined,
+      ssl: false,
+      sslnegotiation: undefined,
+      client_encoding: '',
+      replication: undefined,
+      isDomainSocket: false,
+      application_name: undefined,
+      fallback_application_name: undefined,
+      statement_timeout: false,
+      lock_timeout: false,
+      idle_in_transaction_session_timeout: false,
+      query_timeout: false,
+      connect_timeout: 0
+    },
+    user: 'postgres',
+    database: 'hotel',
+    port: 5545,
+    host: 'localhost',
+    replication: undefined,
+    _Promise: [Function: Promise],
+    _types: TypeOverrides {
+      _types: {
+        getTypeParser: [Function: getTypeParser],
+        setTypeParser: [Function: setTypeParser],
+        arrayParser: { create: [Function: create] },
+        builtins: {
+          BOOL: 16,
+          BYTEA: 17,
+          CHAR: 18,
+          INT8: 20,
+          INT2: 21,
+          INT4: 23,
+          REGPROC: 24,
+          TEXT: 25,
+          OID: 26,
+          TID: 27,
+          XID: 28,
+          CID: 29,
+          JSON: 114,
+          XML: 142,
+          PG_NODE_TREE: 194,
+          SMGR: 210,
+          PATH: 602,
+          POLYGON: 604,
+          CIDR: 650,
+          FLOAT4: 700,
+          FLOAT8: 701,
+          ABSTIME: 702,
+          RELTIME: 703,
+          TINTERVAL: 704,
+          CIRCLE: 718,
+          MACADDR8: 774,
+          MONEY: 790,
+          MACADDR: 829,
+          INET: 869,
+          ACLITEM: 1033,
+          BPCHAR: 1042,
+          VARCHAR: 1043,
+          DATE: 1082,
+          TIME: 1083,
+          TIMESTAMP: 1114,
+          TIMESTAMPTZ: 1184,
+          INTERVAL: 1186,
+          TIMETZ: 1266,
+          BIT: 1560,
+          VARBIT: 1562,
+          NUMERIC: 1700,
+          REFCURSOR: 1790,
+          REGPROCEDURE: 2202,
+          REGOPER: 2203,
+          REGOPERATOR: 2204,
+          REGCLASS: 2205,
+          REGTYPE: 2206,
+          UUID: 2950,
+          TXID_SNAPSHOT: 2970,
+          PG_LSN: 3220,
+          PG_NDISTINCT: 3361,
+          PG_DEPENDENCIES: 3402,
+          TSVECTOR: 3614,
+          TSQUERY: 3615,
+          GTSVECTOR: 3642,
+          REGCONFIG: 3734,
+          REGDICTIONARY: 3769,
+          JSONB: 3802,
+          REGNAMESPACE: 4089,
+          REGROLE: 4096
+        }
+      },
+      text: {},
+      binary: {}
+    },
+    _ending: true,
+    _ended: true,
+    _connecting: false,
+    _connected: true,
+    _connectionError: false,
+    _queryable: false,
+    _activeQuery: null,
+    _txStatus: 'I',
+    enableChannelBinding: false,
+    scramMaxIterations: 100000,
+    connection: Connection {
+      _events: [Object: null prototype] {
+        newListener: [Function (anonymous)],
+        connect: [Function (anonymous)],
+        sslconnect: [Function (anonymous)],
+        authenticationCleartextPassword: [Function: bound _handleAuthCleartextPassword],
+        authenticationMD5Password: [Function: bound _handleAuthMD5Password],
+        authenticationSASL: [Function: bound _handleAuthSASL],
+        authenticationSASLContinue: [Function: bound _handleAuthSASLContinue] AsyncFunction,
+        authenticationSASLFinal: [Function: bound _handleAuthSASLFinal],
+        backendKeyData: [Function: bound _handleBackendKeyData],
+        error: [Function: bound _handleErrorEvent],
+        errorMessage: [Function: bound _handleErrorMessage],
+        readyForQuery: [Function: bound _handleReadyForQuery],
+        notice: [Function: bound _handleNotice],
+        rowDescription: [Function: bound _handleRowDescription],
+        dataRow: [Function: bound _handleDataRow],
+        portalSuspended: [Function: bound _handlePortalSuspended],
+        emptyQuery: [Function: bound _handleEmptyQuery],
+        commandComplete: [Function: bound _handleCommandComplete],
+        parseComplete: [Function: bound _handleParseComplete],
+        copyInResponse: [Function: bound _handleCopyInResponse],
+        copyData: [Function: bound _handleCopyData],
+        notification: [Function: bound _handleNotification]
+      },
+      _eventsCount: 22,
+      _maxListeners: undefined,
+      stream: Socket {
+        connecting: false,
+        _hadError: false,
+        _parent: null,
+        _host: 'localhost',
+        _closeAfterHandlingError: false,
+        _events: {
+          close: [Function (anonymous)],
+          error: [Function: reportStreamError],
+          prefinish: undefined,
+          finish: undefined,
+          drain: undefined,
+          data: [Function (anonymous)],
+          end: [
+            [Function: onReadableStreamEnd],
+            [Function (anonymous)],
+            Symbol(events.emitting): 0
+          ],
+          readable: undefined,
+          connect: undefined
+        },
+        _readableState: ReadableState {
+          highWaterMark: 65536,
+          buffer: [],
+          bufferIndex: 0,
+          length: 0,
+          pipes: [],
+          awaitDrainWriters: null,
+          Symbol(kState): 194512756
+        },
+        _writableState: WritableState {
+          highWaterMark: 65536,
+          length: 0,
+          corked: 0,
+          onwrite: [Function (anonymous)],
+          writelen: 0,
+          bufferedIndex: 0,
+          pendingcb: 0,
+          Symbol(kState): 1091450228,
+          Symbol(kBufferedValue): null,
+          Symbol(kWriteCbValue): null
+        },
+        allowHalfOpen: false,
+        _maxListeners: undefined,
+        _eventsCount: 4,
+        _sockname: null,
+        _pendingData: null,
+        _pendingEncoding: '',
+        server: null,
+        _server: null,
+        autoSelectFamilyAttemptedAddresses: [ '::1:5545' ],
+        write: [Function: writeAfterFIN],
+        Symbol(async_id_symbol): 2127,
+        Symbol(kHandle): null,
+        Symbol(lastWriteQueueSize): 0,
+        Symbol(timeout): null,
+        Symbol(kBuffer): null,
+        Symbol(kBufferCb): null,
+        Symbol(kBufferGen): null,
+        Symbol(shapeMode): true,
+        Symbol(kCapture): false,
+        Symbol(kSetNoDelay): true,
+        Symbol(kSetKeepAlive): false,
+        Symbol(kSetKeepAliveInitialDelay): 0,
+        Symbol(kSetTOS): undefined,
+        Symbol(kBytesRead): 3326,
+        Symbol(kBytesWritten): 3920
+      },
+      _keepAlive: false,
+      _keepAliveInitialDelayMillis: 0,
+      parsedStatements: {},
+      submittedNamedStatements: {},
+      ssl: false,
+      sslNegotiation: 'postgres',
+      _ending: false,
+      _emitMessage: false,
+      _connecting: true,
+      Symbol(shapeMode): false,
+      Symbol(kCapture): false
+    },
+    _queryQueue: [],
+    _sentQueryQueue: [],
+    pipeline: false,
+    binary: false,
+    processID: 115,
+    secretKey: 523136919,
+    ssl: false,
+    sslNegotiation: 'postgres',
+    _connectionTimeoutMillis: 0,
+    _connectionCallback: null,
+    saslSession: null,
+    release: [Function (anonymous)],
+    readyForQuery: true,
+    hasExecuted: true,
+    _poolUseCount: 11,
+    Symbol(shapeMode): false,
+    Symbol(kCapture): false
+  }
+}
+
+Node.js v24.22.3

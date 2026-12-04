@@ -1,0 +1,22 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-5RHR6NUR.js    | main          | 653.67 kB |               144.79 kB
+styles-C3ZCVLCE.css | styles        |  28.01 kB |                 6.13 kB
+
+                    | Initial total | 681.68 kB |               150.92 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-C6mTXkkk.js   | -             |  41.83 kB |                11.32 kB
+chunk-D64bSnYN.js   | admin-page    |  25.64 kB |                 6.36 kB
+chunk-D5_1G0hn.js   | -             |  14.59 kB |                 4.25 kB
+chunk-njDKyY0n.js   | hotel-page    |  12.00 kB |                 3.91 kB
+chunk-CZQlMGo7.js   | -             |  10.19 kB |                 3.37 kB
+chunk-DbV1iPUi.js   | auth-page     |   9.59 kB |                 2.94 kB
+chunk-EvZ2GxUi.js   | profile-page  |   8.81 kB |                 2.85 kB
+chunk-CtU433M7.js   | bookings-list | 159 bytes |               159 bytes
+
+Application bundle generation complete. [1.925 seconds] - 2026-12-03T20:45:05.692Z
+
+Output location: /Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/frontend/dist/sandbox
+

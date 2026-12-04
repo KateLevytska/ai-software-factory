@@ -1,0 +1,12 @@
+<form novalidate class="flex flex-col gap-2" (submit)="$event.preventDefault()">
+  <ng-content select="[slot=kind]" />
+  <p class="min-h-2"></p>
+  <ng-content select="[slot=hotel]" />
+  <ng-content select="[slot=guest]" />
+  <div class="grid items-start gap-x-3 sm:grid-cols-[1fr_14rem]">
+    <ng-content select="[slot=stay]" />
+  </div>
+  <ng-content select="[slot=room]" />
+  <ng-content select="[slot=notice]" />
+  <ng-content select="[slot=summary]" />
+</form>

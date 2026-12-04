@@ -1,0 +1,15 @@
+<p-menu
+  appendTo="body"
+  [model]="model()"
+  [popup]="popup()"
+  [ariaLabel]="ariaLabel()"
+  [pt]="pt"
+  (onShow)="shown.emit()"
+  (onHide)="hidden.emit()"
+>
+  <ng-template #item let-item>
+    <span [class]="item.danger ? parts.itemLinkDanger : parts.itemLink"
+      ><ht-icon [name]="item.icon" class="size-4" /><span>{{ item.label }}</span></span
+    >
+  </ng-template>
+</p-menu>

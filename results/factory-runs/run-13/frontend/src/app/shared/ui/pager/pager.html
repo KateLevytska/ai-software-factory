@@ -1,0 +1,35 @@
+@if (pageCount() > 1) {
+  <nav [class]="parts.root" [attr.aria-label]="text.navigation">
+    <button
+      type="button"
+      [class]="parts.prev"
+      [attr.aria-label]="text.previous"
+      [disabled]="onFirst()"
+      (click)="page.set(page() - 1)"
+    >
+      <ht-icon name="chevron-left" [class]="parts.icon" />
+    </button>
+    <span [class]="parts.pages">
+      @for (number of pages(); track number) {
+        <button
+          type="button"
+          [class]="number === page() ? parts.pageCurrent : parts.page"
+          [attr.aria-label]="text.page(number)"
+          [attr.aria-current]="number === page() ? 'page' : null"
+          (click)="page.set(number)"
+        >
+          {{ number }}
+        </button>
+      }
+    </span>
+    <button
+      type="button"
+      [class]="parts.next"
+      [attr.aria-label]="text.next"
+      [disabled]="onLast()"
+      (click)="page.set(page() + 1)"
+    >
+      <ht-icon name="chevron-right" [class]="parts.icon" />
+    </button>
+  </nav>
+}

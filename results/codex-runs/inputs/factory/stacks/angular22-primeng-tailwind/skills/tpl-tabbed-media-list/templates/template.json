@@ -1,0 +1,25 @@
+{
+  "description": "A list on a photo page split by tabs (pattern account-profile: a customer's bookings): segment tabs — a pill switch on phones, an underlined row from md, arrow keys between them — and a media card with the item's photo, heading, facts and an aside for its state, price and action.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "Put the tabs over the list: <__prefix__-segment-tabs [tabs]=\"tabs\" [(selected)]=\"tab\" [label]=\"text.bookings\" />; the selected tab is a parameter of the list's resource, so the server filters",
+    "One <__prefix__-media-card [heading]=\"…\" [photo]=\"…\"> per item: its facts as content, its state, price and action in an element marked cardAside",
+    "Empty, loading and failed states of the list as for any list (fe-ui-patterns)"
+  ],
+  "keepExisting": [
+    "shared/ui/media-card/media-card.ts",
+    "shared/ui/media-card/media-card.html",
+    "shared/ui/media-card/media-card.spec.ts",
+    "shared/ui/cover-photo/cover-photo.ts",
+    "shared/ui/cover-photo/cover-photo.html",
+    "shared/ui/cover-photo/cover-photo.spec.ts",
+    "shared/ui/cover-photo/photo-focus.enum.ts"
+  ]
+}

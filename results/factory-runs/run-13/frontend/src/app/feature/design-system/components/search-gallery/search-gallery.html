@@ -1,0 +1,81 @@
+<ht-gallery-section tag="ht-search-panel">
+  <div class="grid grid-cols-1 items-start gap-4">
+    @for (state of panelStates; track state.id) {
+      <ht-gallery-cell [name]="state.id">
+        <ht-search-panel>
+          <ht-select-field
+            slot="destination"
+            [label]="samples.destination.label"
+            [searchLabel]="samples.destination.searchLabel"
+            [options]="samples.destination.options"
+            [filter]="true"
+          />
+          <ht-date-range-field
+            slot="dates"
+            [label]="samples.dates.label"
+            [touched]="state.invalid"
+            [errors]="state.invalid ? samples.dates.errors : []"
+          />
+          <ht-stepper-field
+            slot="guests"
+            [label]="samples.guests.label"
+            [min]="samples.guests.min"
+            [max]="samples.guests.max"
+            [units]="samples.guests.units"
+            [value]="samples.guests.value"
+          />
+          <ht-button slot="action" [type]="submit" [busy]="state.busy" class="w-full lg:w-auto">
+            <ht-icon name="search" slot="icon" class="size-4" />{{ samples.search }}
+          </ht-button>
+        </ht-search-panel>
+      </ht-gallery-cell>
+    }
+    <ht-gallery-cell name="rooms">
+      <ht-search-panel [variant]="roomsVariant">
+        <ht-date-range-field slot="dates" [label]="samples.dates.label" />
+        <ht-stepper-field
+          slot="guests"
+          [label]="samples.guests.label"
+          [min]="samples.guests.min"
+          [max]="samples.guests.max"
+          [units]="samples.guests.units"
+          [value]="samples.guests.value"
+        />
+        <ht-stepper-field
+          slot="rooms"
+          [label]="samples.rooms.label"
+          [min]="samples.rooms.min"
+          [max]="samples.rooms.max"
+          [units]="samples.rooms.units"
+          [value]="samples.rooms.value"
+        />
+        <ht-select-field
+          slot="category"
+          [label]="samples.category.label"
+          [options]="samples.category.options"
+        />
+        <ht-button slot="action" [type]="submit" class="w-full lg:w-auto">
+          <ht-icon name="search" slot="icon" class="size-4" />{{ samples.search }}
+        </ht-button>
+      </ht-search-panel>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-filter-bar">
+  <div class="grid grid-cols-1 items-start gap-4">
+    @for (bar of filterBars; track bar.id) {
+      <ht-gallery-cell [name]="bar.id">
+        <ht-filter-bar [(open)]="bar.shown">
+          <div class="min-w-0 sm:w-56">
+            <ht-multiselect-field
+              [label]="filterText.amenities.label"
+              [options]="filterText.amenities.options"
+            />
+          </div>
+          <ht-button [variant]="textVariant">{{ filterText.reset }}</ht-button>
+        </ht-filter-bar>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>

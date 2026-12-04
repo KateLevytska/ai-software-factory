@@ -1,0 +1,24 @@
+<section class="flex flex-col gap-4 glass-card p-4 on-glass sm:p-6">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <div class="flex min-w-0 flex-col gap-1">
+      <h2 class="font-heading text-lead text-text"><ng-content select="[slot=title]" /></h2>
+      <p class="text-body text-text-secondary"><ng-content select="[slot=period]" /></p>
+    </div>
+    <ng-content select="[slot=action]" />
+  </div>
+  @if (variant() === variants.Empty) {
+    <div
+      role="status"
+      class="flex flex-col items-center gap-2 border border-border bg-canvas px-6 py-10 text-center on-canvas"
+    >
+      <ht-icon name="search" class="size-8 text-text-secondary" />
+      <h3 class="font-heading text-lead text-text">{{ text.noData }}</h3>
+      <p class="max-w-md text-body text-text-secondary">
+        <ng-container [ngTemplateOutlet]="body" />
+      </p>
+    </div>
+  } @else {
+    <ng-container [ngTemplateOutlet]="body" />
+  }
+</section>
+<ng-template #body><ng-content /></ng-template>

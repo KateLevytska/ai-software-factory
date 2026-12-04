@@ -1,0 +1,54 @@
+# Stack Profile: reusable sub-level of the Project layer (C_project = C_stack ∪ C_local).
+# Black-box acceptance testing of a running product: API tests in Python, browser
+# tests in Playwright. A project enables it in project.yaml; nothing here is product-specific.
+id: qa-pytest-playwright
+version: 0.1.0
+layer: qa
+description: Black-box acceptance tests - pytest + httpx against the HTTP API, Playwright (TypeScript) against the web UI, JUnit reports for the Factory.
+
+versions: # accepted lines; pinned when the QA sandbox is scaffolded
+  python: '~3.13'
+  pytest: '^8.4'
+  pytest-asyncio: '^1.2'
+  httpx: '~0.28'
+  ruff: '~0.14'
+  node: '^22.12 || ^24'
+  '@playwright/test': '^1.56'
+  typescript: '~6.0.0'
+
+paths:
+  root: qa # relative to the product repository; run commands from here
+  api: qa/api
+  e2e: qa/e2e
+  reports: qa/reports
+  testFilePattern: '(^|/)(test_[^/]+\.py|[^/]+\.spec\.ts)$' # matched against repository-relative paths
+
+scope:
+  # Root-relative files the agent must not change: dependencies and test runner configuration.
+  protected:
+    - pyproject.toml
+    - uv.lock
+    - package.json
+    - package-lock.json
+    - playwright.config.ts
+    - tsconfig.json
+
+requires:
+  # The product under test runs outside the QA root; its addresses come from the environment.
+  env: [API_URL, BASE_URL]
+
+commands: # run from paths.root
+  install: uv sync --frozen && npm ci && npx playwright install chromium
+  lint: uv run ruff check api && npx tsc --noEmit -p .
+  formatCheck: uv run ruff format --check api && npx prettier --check "e2e/**/*.ts"
+  testApi: uv run pytest api -q -p no:cacheprovider --junitxml=reports/api-junit.xml
+  testE2e: PLAYWRIGHT_JUNIT_OUTPUT_NAME=reports/e2e-junit.xml npx playwright test --reporter=junit,line
+  checkConventions: node ${factory.root}/factory/stacks/qa-pytest-playwright/checks/run.mjs
+
+conventions: conventions/README.md # index; one file per section
+skillIndex: qa-skill-index
+
+reference:
+  # Engineering reference the conventions were extracted from (documentation only).
+  repo: reference-api-tests
+  note: Hand-written API suite of the restaurant product (pytest + requests). Kept - one fixture-built API client, pytest markers. Fixed - default URL of a deployed environment and default passwords in config, a location id that must pre-exist in that environment, tests named by sheet ids instead of criteria, status-code-only assertions, naive datetime.now() dates, no browser tests.

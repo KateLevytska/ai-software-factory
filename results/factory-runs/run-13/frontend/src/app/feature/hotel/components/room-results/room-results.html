@@ -1,0 +1,51 @@
+@switch (view()) {
+  @case (views.NoDates) {
+    <ht-empty-state>
+      <span slot="title">{{ text.noDatesTitle }}</span>
+      {{ text.noDatesHint }}
+    </ht-empty-state>
+  }
+  @case (views.Loading) {
+    <div role="status">
+      <span class="sr-only">{{ text.loadingRooms }}</span>
+      <ht-room-list>
+        @for (skeleton of skeletons; track skeleton) {
+          <li><ht-skeleton-card [variant]="skeletonVariant" /></li>
+        }
+      </ht-room-list>
+    </div>
+  }
+  @case (views.Empty) {
+    <ht-empty-state>
+      <span slot="title">{{ text.emptyTitle }}</span>
+      {{ text.emptyHint }}
+    </ht-empty-state>
+  }
+  @case (views.Error) {
+    <ht-error-state>
+      <span slot="title">{{ text.errorTitle }}</span>
+      {{ text.errorHint }}
+      <ht-button slot="action" [variant]="secondary" (click)="retried.emit()">{{
+        text.retry
+      }}</ht-button>
+    </ht-error-state>
+  }
+  @case (views.Loaded) {
+    <p role="status" class="text-lead text-text">{{ foundText() }}</p>
+    <ht-room-list>
+      @for (room of rooms(); track room.id) {
+        <li>
+          <ht-room-offer-card [offer]="room">
+            <ht-button
+              slot="action"
+              [variant]="secondary"
+              [ariaLabel]="action() + ' ' + room.name"
+              (click)="opened.emit(room)"
+              >{{ action() }}</ht-button
+            >
+          </ht-room-offer-card>
+        </li>
+      }
+    </ht-room-list>
+  }
+}

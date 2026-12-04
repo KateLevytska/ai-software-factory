@@ -1,0 +1,283 @@
+23:47:02 (96426) WARN ProjectReader Glob pattern "!src/**/product.config.ts" did not exclude any files.
+23:47:03 (96426) WARN ProjectReader Glob pattern "!src/**/rule-id.ts" did not exclude any files.
+23:47:03 (96426) WARN ProjectReader Glob pattern "!src/**/test-support/**" did not exclude any files.
+23:47:03 (96426) WARN ProjectReader Glob pattern "!src/**/*.d.ts" did not exclude any files.
+23:47:03 (96426) INFO ProjectReader Found 33 of 101 file(s) to be mutated.
+23:47:03 (96426) INFO Instrumenter Instrumented 33 source file(s) with 2816 mutant(s)
+23:47:03 (96426) INFO ConcurrencyTokenProvider Creating 1 test runner process(es).
+23:47:03 (96426) INFO BroadcastReporter Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+23:47:03 (96426) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+23:47:08 (96426) INFO DryRunExecutor Initial test run succeeded. Ran 74 tests in 4 seconds (net 2163.941787999999 ms, overhead 1978.0582120000008 ms).
+Mutation testing 0% (elapsed: <1m, remaining: ~20m) 347/2270 tested (2 survived, 0 timed out)
+Mutation testing 3% (elapsed: <1m, remaining: ~8m) 376/2270 tested (3 survived, 0 timed out)
+Mutation testing 5% (elapsed: <1m, remaining: ~8m) 390/2270 tested (4 survived, 0 timed out)
+Mutation testing 6% (elapsed: <1m, remaining: ~10m) 397/2270 tested (5 survived, 0 timed out)
+Mutation testing 6% (elapsed: <1m, remaining: ~11m) 410/2270 tested (8 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~1m, remaining: ~13m) 418/2270 tested (13 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~1m, remaining: ~14m) 425/2270 tested (16 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~1m, remaining: ~16m) 437/2270 tested (18 survived, 0 timed out)
+Mutation testing 7% (elapsed: ~1m, remaining: ~18m) 437/2270 tested (18 survived, 0 timed out)
+Mutation testing 8% (elapsed: ~1m, remaining: ~17m) 443/2270 tested (18 survived, 0 timed out)
+Mutation testing 9% (elapsed: ~1m, remaining: ~18m) 451/2270 tested (21 survived, 0 timed out)
+Mutation testing 9% (elapsed: ~2m, remaining: ~19m) 466/2270 tested (28 survived, 0 timed out)
+Mutation testing 9% (elapsed: ~2m, remaining: ~21m) 482/2270 tested (37 survived, 0 timed out)
+Mutation testing 9% (elapsed: ~2m, remaining: ~21m) 495/2270 tested (43 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~2m, remaining: ~22m) 512/2270 tested (50 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~2m, remaining: ~23m) 534/2270 tested (56 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~2m, remaining: ~25m) 557/2270 tested (62 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~3m, remaining: ~26m) 578/2270 tested (68 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~3m, remaining: ~27m) 596/2270 tested (74 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~3m, remaining: ~28m) 617/2270 tested (77 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~3m, remaining: ~29m) 636/2270 tested (77 survived, 0 timed out)
+Mutation testing 10% (elapsed: ~3m, remaining: ~29m) 655/2270 tested (80 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~3m, remaining: ~30m) 673/2270 tested (85 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~4m, remaining: ~31m) 692/2270 tested (91 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~4m, remaining: ~32m) 712/2270 tested (91 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~4m, remaining: ~32m) 731/2270 tested (98 survived, 0 timed out)
+Mutation testing 11% (elapsed: ~4m, remaining: ~33m) 753/2270 tested (106 survived, 0 timed out)
+Mutation testing 12% (elapsed: ~4m, remaining: ~33m) 775/2270 tested (111 survived, 0 timed out)
+Mutation testing 12% (elapsed: ~4m, remaining: ~34m) 796/2270 tested (114 survived, 0 timed out)
+Mutation testing 13% (elapsed: ~5m, remaining: ~33m) 811/2270 tested (122 survived, 0 timed out)
+Mutation testing 13% (elapsed: ~5m, remaining: ~33m) 826/2270 tested (126 survived, 0 timed out)
+Mutation testing 14% (elapsed: ~5m, remaining: ~31m) 841/2270 tested (132 survived, 0 timed out)
+Mutation testing 15% (elapsed: ~5m, remaining: ~30m) 847/2270 tested (134 survived, 0 timed out)
+Mutation testing 16% (elapsed: ~5m, remaining: ~28m) 853/2270 tested (137 survived, 0 timed out)
+Mutation testing 17% (elapsed: ~5m, remaining: ~27m) 870/2270 tested (142 survived, 0 timed out)
+Mutation testing 17% (elapsed: ~6m, remaining: ~27m) 888/2270 tested (144 survived, 0 timed out)
+Mutation testing 18% (elapsed: ~6m, remaining: ~26m) 908/2270 tested (144 survived, 0 timed out)
+Mutation testing 19% (elapsed: ~6m, remaining: ~26m) 924/2270 tested (148 survived, 0 timed out)
+Mutation testing 19% (elapsed: ~6m, remaining: ~26m) 942/2270 tested (152 survived, 0 timed out)
+Mutation testing 19% (elapsed: ~6m, remaining: ~27m) 962/2270 tested (160 survived, 0 timed out)
+Mutation testing 19% (elapsed: ~6m, remaining: ~27m) 981/2270 tested (167 survived, 0 timed out)
+Mutation testing 20% (elapsed: ~7m, remaining: ~26m) 999/2270 tested (169 survived, 0 timed out)
+Mutation testing 22% (elapsed: ~7m, remaining: ~25m) 1010/2270 tested (170 survived, 0 timed out)
+Mutation testing 22% (elapsed: ~7m, remaining: ~24m) 1022/2270 tested (171 survived, 0 timed out)
+Mutation testing 23% (elapsed: ~7m, remaining: ~23m) 1034/2270 tested (173 survived, 0 timed out)
+Mutation testing 24% (elapsed: ~7m, remaining: ~23m) 1044/2270 tested (173 survived, 0 timed out)
+Mutation testing 25% (elapsed: ~7m, remaining: ~22m) 1056/2270 tested (178 survived, 0 timed out)
+Mutation testing 25% (elapsed: ~8m, remaining: ~22m) 1071/2270 tested (182 survived, 0 timed out)
+Mutation testing 26% (elapsed: ~8m, remaining: ~22m) 1083/2270 tested (186 survived, 0 timed out)
+Mutation testing 27% (elapsed: ~8m, remaining: ~22m) 1097/2270 tested (188 survived, 0 timed out)
+Mutation testing 27% (elapsed: ~8m, remaining: ~22m) 1103/2270 tested (192 survived, 0 timed out)
+Mutation testing 28% (elapsed: ~8m, remaining: ~22m) 1109/2270 tested (195 survived, 0 timed out)
+Mutation testing 28% (elapsed: ~8m, remaining: ~21m) 1114/2270 tested (199 survived, 0 timed out)
+Mutation testing 29% (elapsed: ~9m, remaining: ~21m) 1130/2270 tested (202 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~9m, remaining: ~21m) 1137/2270 tested (205 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~9m, remaining: ~20m) 1147/2270 tested (205 survived, 0 timed out)
+Mutation testing 31% (elapsed: ~9m, remaining: ~20m) 1160/2270 tested (206 survived, 0 timed out)
+Mutation testing 33% (elapsed: ~9m, remaining: ~19m) 1175/2270 tested (207 survived, 0 timed out)
+Mutation testing 35% (elapsed: ~9m, remaining: ~17m) 1195/2270 tested (207 survived, 0 timed out)
+Mutation testing 37% (elapsed: ~10m, remaining: ~16m) 1215/2270 tested (207 survived, 0 timed out)
+Mutation testing 39% (elapsed: ~10m, remaining: ~15m) 1235/2270 tested (207 survived, 0 timed out)
+Mutation testing 41% (elapsed: ~10m, remaining: ~14m) 1248/2270 tested (207 survived, 0 timed out)
+Mutation testing 41% (elapsed: ~10m, remaining: ~14m) 1256/2270 tested (208 survived, 0 timed out)
+Mutation testing 43% (elapsed: ~10m, remaining: ~14m) 1267/2270 tested (209 survived, 0 timed out)
+Mutation testing 44% (elapsed: ~10m, remaining: ~13m) 1277/2270 tested (211 survived, 0 timed out)
+Mutation testing 44% (elapsed: ~11m, remaining: ~13m) 1284/2270 tested (211 survived, 0 timed out)
+Mutation testing 44% (elapsed: ~11m, remaining: ~13m) 1292/2270 tested (214 survived, 0 timed out)
+Mutation testing 45% (elapsed: ~11m, remaining: ~13m) 1304/2270 tested (216 survived, 0 timed out)
+Mutation testing 46% (elapsed: ~11m, remaining: ~13m) 1310/2270 tested (220 survived, 0 timed out)
+Mutation testing 46% (elapsed: ~11m, remaining: ~13m) 1318/2270 tested (223 survived, 0 timed out)
+Mutation testing 47% (elapsed: ~11m, remaining: ~13m) 1327/2270 tested (226 survived, 0 timed out)
+Mutation testing 47% (elapsed: ~12m, remaining: ~13m) 1336/2270 tested (227 survived, 0 timed out)
+Mutation testing 48% (elapsed: ~12m, remaining: ~12m) 1344/2270 tested (229 survived, 0 timed out)
+Mutation testing 49% (elapsed: ~12m, remaining: ~12m) 1348/2270 tested (233 survived, 0 timed out)
+Mutation testing 49% (elapsed: ~12m, remaining: ~12m) 1362/2270 tested (238 survived, 0 timed out)
+Mutation testing 49% (elapsed: ~12m, remaining: ~12m) 1385/2270 tested (241 survived, 0 timed out)
+Mutation testing 49% (elapsed: ~12m, remaining: ~12m) 1407/2270 tested (247 survived, 0 timed out)
+Mutation testing 49% (elapsed: ~13m, remaining: ~13m) 1426/2270 tested (251 survived, 0 timed out)
+Mutation testing 49% (elapsed: ~13m, remaining: ~13m) 1446/2270 tested (253 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~13m, remaining: ~13m) 1467/2270 tested (265 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~13m, remaining: ~13m) 1487/2270 tested (273 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~13m, remaining: ~13m) 1508/2270 tested (284 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~13m, remaining: ~13m) 1530/2270 tested (288 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~14m, remaining: ~13m) 1547/2270 tested (289 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~14m, remaining: ~13m) 1564/2270 tested (290 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~14m, remaining: ~13m) 1580/2270 tested (293 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~14m, remaining: ~14m) 1602/2270 tested (309 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~14m, remaining: ~14m) 1619/2270 tested (310 survived, 0 timed out)
+Mutation testing 51% (elapsed: ~14m, remaining: ~14m) 1638/2270 tested (316 survived, 0 timed out)
+Mutation testing 51% (elapsed: ~15m, remaining: ~14m) 1654/2270 tested (318 survived, 0 timed out)
+Mutation testing 51% (elapsed: ~15m, remaining: ~14m) 1672/2270 tested (319 survived, 0 timed out)
+Mutation testing 51% (elapsed: ~15m, remaining: ~14m) 1685/2270 tested (323 survived, 0 timed out)
+Mutation testing 52% (elapsed: ~15m, remaining: ~14m) 1696/2270 tested (327 survived, 0 timed out)
+Mutation testing 52% (elapsed: ~15m, remaining: ~14m) 1712/2270 tested (333 survived, 0 timed out)
+Mutation testing 52% (elapsed: ~15m, remaining: ~14m) 1725/2270 tested (335 survived, 0 timed out)
+Mutation testing 52% (elapsed: ~16m, remaining: ~14m) 1742/2270 tested (341 survived, 0 timed out)
+Mutation testing 52% (elapsed: ~16m, remaining: ~14m) 1759/2270 tested (348 survived, 0 timed out)
+Mutation testing 52% (elapsed: ~16m, remaining: ~14m) 1778/2270 tested (353 survived, 0 timed out)
+Mutation testing 53% (elapsed: ~16m, remaining: ~14m) 1796/2270 tested (354 survived, 0 timed out)
+Mutation testing 53% (elapsed: ~16m, remaining: ~14m) 1815/2270 tested (355 survived, 0 timed out)
+Mutation testing 53% (elapsed: ~16m, remaining: ~14m) 1832/2270 tested (357 survived, 0 timed out)
+Mutation testing 54% (elapsed: ~17m, remaining: ~13m) 1844/2270 tested (358 survived, 0 timed out)
+Mutation testing 56% (elapsed: ~17m, remaining: ~13m) 1858/2270 tested (358 survived, 0 timed out)
+Mutation testing 57% (elapsed: ~17m, remaining: ~12m) 1866/2270 tested (360 survived, 0 timed out)
+Mutation testing 57% (elapsed: ~17m, remaining: ~12m) 1887/2270 tested (365 survived, 0 timed out)
+Mutation testing 58% (elapsed: ~17m, remaining: ~12m) 1908/2270 tested (366 survived, 0 timed out)
+Mutation testing 60% (elapsed: ~17m, remaining: ~11m) 1921/2270 tested (368 survived, 0 timed out)
+Mutation testing 61% (elapsed: ~18m, remaining: ~11m) 1930/2270 tested (371 survived, 0 timed out)
+Mutation testing 62% (elapsed: ~18m, remaining: ~10m) 1938/2270 tested (373 survived, 0 timed out)
+Mutation testing 65% (elapsed: ~18m, remaining: ~9m) 1950/2270 tested (374 survived, 0 timed out)
+Mutation testing 68% (elapsed: ~18m, remaining: ~8m) 1967/2270 tested (374 survived, 0 timed out)
+Mutation testing 68% (elapsed: ~18m, remaining: ~8m) 1971/2270 tested (378 survived, 0 timed out)
+Mutation testing 70% (elapsed: ~18m, remaining: ~7m) 1988/2270 tested (380 survived, 0 timed out)
+Mutation testing 72% (elapsed: ~19m, remaining: ~7m) 2000/2270 tested (380 survived, 0 timed out)
+Mutation testing 73% (elapsed: ~19m, remaining: ~6m) 2007/2270 tested (382 survived, 0 timed out)
+Mutation testing 76% (elapsed: ~19m, remaining: ~6m) 2025/2270 tested (385 survived, 0 timed out)
+Mutation testing 77% (elapsed: ~19m, remaining: ~5m) 2031/2270 tested (386 survived, 0 timed out)
+Mutation testing 77% (elapsed: ~19m, remaining: ~5m) 2037/2270 tested (386 survived, 0 timed out)
+Mutation testing 78% (elapsed: ~19m, remaining: ~5m) 2045/2270 tested (389 survived, 0 timed out)
+Mutation testing 78% (elapsed: ~20m, remaining: ~5m) 2052/2270 tested (392 survived, 0 timed out)
+Mutation testing 78% (elapsed: ~20m, remaining: ~5m) 2061/2270 tested (399 survived, 0 timed out)
+Mutation testing 79% (elapsed: ~20m, remaining: ~5m) 2078/2270 tested (402 survived, 0 timed out)
+Mutation testing 79% (elapsed: ~20m, remaining: ~5m) 2088/2270 tested (404 survived, 0 timed out)
+Mutation testing 80% (elapsed: ~20m, remaining: ~4m) 2107/2270 tested (405 survived, 0 timed out)
+Mutation testing 81% (elapsed: ~20m, remaining: ~4m) 2121/2270 tested (408 survived, 0 timed out)
+Mutation testing 82% (elapsed: ~21m, remaining: ~4m) 2138/2270 tested (409 survived, 0 timed out)
+Mutation testing 82% (elapsed: ~21m, remaining: ~4m) 2151/2270 tested (413 survived, 0 timed out)
+Mutation testing 86% (elapsed: ~21m, remaining: ~3m) 2173/2270 tested (413 survived, 0 timed out)
+Mutation testing 88% (elapsed: ~21m, remaining: ~2m) 2179/2270 tested (414 survived, 0 timed out)
+Mutation testing 88% (elapsed: ~21m, remaining: ~2m) 2183/2270 tested (417 survived, 0 timed out)
+Mutation testing 89% (elapsed: ~21m, remaining: ~2m) 2186/2270 tested (418 survived, 0 timed out)
+Mutation testing 90% (elapsed: ~22m, remaining: ~2m) 2192/2270 tested (420 survived, 0 timed out)
+Mutation testing 92% (elapsed: ~22m, remaining: ~1m) 2203/2270 tested (421 survived, 0 timed out)
+Mutation testing 95% (elapsed: ~22m, remaining: ~1m) 2215/2270 tested (422 survived, 0 timed out)
+Mutation testing 96% (elapsed: ~22m, remaining: <1m) 2220/2270 tested (422 survived, 0 timed out)
+Mutation testing 98% (elapsed: ~22m, remaining: <1m) 2233/2270 tested (423 survived, 0 timed out)
+Mutation testing 98% (elapsed: ~22m, remaining: <1m) 2248/2270 tested (426 survived, 0 timed out)
+Mutation testing 99% (elapsed: ~23m, remaining: <1m) 2261/2270 tested (427 survived, 0 timed out)
+
+All tests
+  api
+    auth.test.ts
+      ✓ sign-in rejects the malformed e-mail "not-an-email" with 422 and an email field error [line 28] (killed 11)
+      ~ sign-in rejects the malformed e-mail "anna@" with 422 and an email field error [line 28] (covered 36)
+      ~ sign-in rejects the malformed e-mail "anna@example" with 422 and an email field error [line 28] (covered 36)
+      ~ sign-in rejects the malformed e-mail "anna@@example.com" with 422 and an email field error [line 28] (covered 36)
+      ~ sign-in rejects the malformed e-mail "" with 422 and an email field error [line 28] (covered 36)
+      ✓ sign-in returns the role of the account and ignores a role the client sends [line 37] (killed 94)
+      ✓ sign-in refuses a wrong password without telling whether the account exists [line 49] (killed 6)
+      ✓ sign-in signs out: the token stops working [line 57] (killed 33)
+      ✓ registration needs the e-mail confirmed with a code before the customer can sign in [line 66] (killed 13)
+      ✓ registration checks the password rules and its confirmation [line 89] (killed 11)
+      ✓ registration refuses an e-mail that already has an account [line 102] (killed 4)
+      ~ registration rejects a malformed e-mail at registration [line 110] (covered 36)
+      ✓ the profile changes names and phone, and the e-mail only after the code from the new address [line 120] (killed 22)
+      ✓ the profile changes the password with the current one [line 144] (killed 16)
+      ✓ the profile keeps a photo through the storage and refuses files that are not images [line 159] (killed 28)
+      ~ the profile is only for signed-in people [line 178] (covered 26)
+      ✓ staff accounts lets an admin add a receptionist who sets a password with the code from the invitation [line 184] (killed 92)
+      ✓ staff accounts blocks, unblocks and archives staff; a blocked person cannot sign in [line 192] (killed 38)
+      ✓ staff accounts needs a hotel for a receptionist and refuses an admin blocking themself [line 212] (killed 10)
+      ✓ staff accounts adds another admin [line 223] (killed 4)
+      ✓ permissions the API enforces the role of the account on every protected operation [line 235] (killed 6)
+    bookings.test.ts
+      ✓ booking a room creates a booking that waits for the hotel, at the price of the room [line 40] (killed 180)
+      ✓ booking a room never gives one room to two guests for the same night [line 57] (killed 13)
+      ✓ booking a room lets exactly one of many simultaneous requests win the room [line 72] (killed 8)
+      ✓ booking a room asks a customer without a phone for one and keeps it in the profile [line 80] (killed 11)
+      ✓ booking a room keeps the stay rules: from today, within the window, up to the maximum nights, for the room capacity [line 90] (killed 18)
+      ~ booking a room is for customers only, and a guest must sign in [line 103] (covered 59)
+      ✓ changing and cancelling a change waits for the hotel again; another customer cannot see or touch the booking [line 112] (killed 25)
+      ✓ changing and cancelling a change may overlap the booking’s own nights [line 129] (killed 1)
+      ✓ changing and cancelling closes changes and cancellation 24 hours before check-in [line 141] (killed 39)
+      ✓ notifications tell the desk what the customer did and the customer what the desk did, in the app and by e-mail [line 165] (killed 82)
+      ✓ reviews after check-out a customer leaves one review that cannot be changed, and it forms the hotel score [line 189] (killed 81)
+    catalog-admin.test.ts
+      ✓ the hotel list shows every hotel with its price from, sorted by price [line 38] (killed 33)
+      ✓ the hotel list searches by a city or a hotel name, guests, price and amenities [line 46] (killed 18)
+      ✓ the hotel list with dates, leaves out hotels without a free room [line 56] (killed 44)
+      ✓ the hotel list lists every hotel by city and name for the selects [line 66] (killed 7)
+      ✓ the hotel list sorts by popularity: the most booked first [line 76] (killed 3)
+      ✓ a hotel page shows the hotel and searches its free rooms with the price per night and for the stay [line 84] (killed 50)
+      ✓ a hotel page answers 404 for an unknown hotel [line 100] (killed 1)
+      ✓ hotels and rooms in the admin area creates and edits a hotel, validating the time zone and amenities [line 106] (killed 13)
+      ✓ hotels and rooms in the admin area adds photos to hotels and rooms through the storage and removes them [line 137] (killed 49)
+      ✓ hotels and rooms in the admin area refuses a duplicate room number and hides an inactive room from guests [line 155] (killed 14)
+      ✓ reports count the nights and revenue of confirmed stays by the stay, per hotel and per receptionist, also as CSV [line 195] (killed 146)
+    desk.test.ts
+      ✓ the front desk sees the bookings of its own hotel only [line 46] (killed 47)
+      ✓ the front desk filters by dates, room, state and guest [line 55] (killed 15)
+      ✓ the front desk confirms, asks for a call and rejects only with a reason [line 71] (killed 61)
+      ✓ the front desk changes a confirmed booking and it stays confirmed; cancels it and tells the customer [line 105] (killed 20)
+      ✓ the front desk cannot move a booking to another hotel [line 124] (killed 9)
+      ✓ the front desk books a room for a visitor without an account and for a customer, confirmed at once [line 137] (killed 49)
+  unit
+    dates.test.ts
+      ✓ calendar dates validates ISO dates, including impossible days [line 5] (killed 7)
+      ✓ calendar dates adds days and counts nights across months and years [line 11] (killed 10)
+      ~ calendar dates knows the hotel's today in its own time zone [line 16] (covered 27)
+      ~ calendar dates turns a wall-clock time of a hotel into an instant, also across daylight saving [line 22] (covered 33)
+      ✓ calendar dates counts the nights of a stay that fall inside a period [line 28] (killed 2)
+    rules.test.ts
+      ✓ the e-mail format accepts anna@example.com [line 9] (killed 3)
+      ~ the e-mail format accepts a.b-c+tag@mail.example.com.ua [line 9] (covered 7)
+      ~ the e-mail format accepts X_1%2@sub-domain.io [line 9] (covered 7)
+      ✓ the e-mail format rejects [line 24] (killed 2)
+      ~ the e-mail format rejects anna [line 24] (covered 7)
+      ~ the e-mail format rejects anna@ [line 24] (covered 7)
+      ~ the e-mail format rejects @example.com [line 24] (covered 7)
+      ~ the e-mail format rejects anna@example [line 24] (covered 7)
+      ~ the e-mail format rejects anna@example.c [line 24] (covered 7)
+      ~ the e-mail format rejects an na@example.com [line 24] (covered 7)
+      ~ the e-mail format rejects anna@-example.com [line 24] (covered 7)
+      ~ the e-mail format rejects anna@example..com [line 24] (covered 7)
+      ~ the e-mail format rejects анна@приклад.укр [line 24] (covered 7)
+      ✓ the password rules asks for the length, a letter and a digit [line 30] (killed 15)
+      ✓ the stay rules accepts a stay from today [line 42] (killed 3)
+      ✓ the stay rules refuses a stay in the past, too far ahead, too long or without nights [line 46] (killed 4)
+      ~ the stay rules closes changes 24 hours before the check-in time [line 53] (covered 36)
+      ✓ reports counts the nights and revenue of a stay in the period of the stay [line 59] (killed 3)
+      ✓ reports writes CSV with a byte order mark and quotes where needed [line 65] (killed 8)
+      ✓ validation errors name the field that failed [line 72] (killed 11)
+---------------------|------------------|----------|-----------|------------|----------|----------|
+                     | % Mutation score |          |           |            |          |          |
+File                 |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+---------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files            |  66.15 |   77.68 |     1493 |         0 |        429 |      335 |       13 |
+ core                |  55.58 |   77.54 |      214 |         0 |         62 |      109 |        3 |
+  auth.ts            |  84.00 |   85.71 |       42 |         0 |          7 |        1 |        0 |
+  config.ts          |   0.00 |    0.00 |        0 |         0 |          0 |       34 |        0 |
+  crypto.ts          |  78.13 |   80.65 |       25 |         0 |          6 |        1 |        2 |
+  dates.ts           |  90.67 |   90.67 |       68 |         0 |          7 |        0 |        0 |
+  db-types.ts        |    n/a |     n/a |        0 |         0 |          0 |        0 |        0 |
+  db.ts              |   0.00 |    0.00 |        0 |         0 |          0 |        5 |        0 |
+  errors.ts          |  10.00 |   12.50 |        1 |         0 |          7 |        2 |        0 |
+  http.ts            |  37.88 |   78.13 |       25 |         0 |          7 |       34 |        0 |
+  mail.ts            |  28.57 |   80.00 |        8 |         0 |          2 |       18 |        0 |
+  product.ts         |   0.00 |    0.00 |        0 |         0 |          0 |        3 |        0 |
+  schemas.ts         |    n/a |     n/a |        0 |         0 |          0 |        0 |        0 |
+  storage.ts         |  37.50 |   48.65 |       18 |         0 |         19 |       11 |        0 |
+  validation.ts      |  79.41 |   79.41 |       27 |         0 |          7 |        0 |        1 |
+ modules             |  68.42 |   77.64 |     1274 |         0 |        367 |      221 |       10 |
+  admin              |  65.00 |   75.36 |      312 |         0 |        102 |       66 |        9 |
+   hotels.routes.ts  |  51.30 |   65.83 |       79 |         0 |         41 |       34 |        9 |
+   reports.routes.ts |  52.78 |   63.33 |       19 |         0 |         11 |        6 |        0 |
+   reports.ts        |  75.29 |   80.86 |      131 |         0 |         31 |       12 |        0 |
+   staff.routes.ts   |  71.55 |   81.37 |       83 |         0 |         19 |       14 |        0 |
+  auth               |  61.57 |   78.70 |      133 |         0 |         36 |       47 |        0 |
+   codes.ts          |  75.71 |   79.10 |       53 |         0 |         14 |        3 |        0 |
+   present.ts        |  80.00 |   80.00 |        4 |         0 |          1 |        0 |        0 |
+   routes.ts         |  53.90 |   78.35 |       76 |         0 |         21 |       44 |        0 |
+  bookings           |  76.44 |   80.42 |      386 |         0 |         94 |       25 |        0 |
+   routes.ts         |  72.27 |   77.48 |       86 |         0 |         25 |        8 |        0 |
+   service.ts        |  71.14 |   75.71 |      106 |         0 |         34 |        9 |        0 |
+   stay.ts           |  77.08 |   86.05 |       37 |         0 |          6 |        5 |        0 |
+   view.ts           |  83.07 |   84.41 |      157 |         0 |         29 |        3 |        0 |
+  catalog            |  62.34 |   72.18 |      192 |         0 |         74 |       42 |        1 |
+   queries.ts        |  73.68 |   75.38 |       98 |         0 |         32 |        3 |        1 |
+   routes.ts         |  53.71 |   69.12 |       94 |         0 |         42 |       39 |        0 |
+  desk               |  68.29 |   74.67 |      112 |         0 |         38 |       14 |        0 |
+   routes.ts         |  68.29 |   74.67 |      112 |         0 |         38 |       14 |        0 |
+  files              |  60.71 |   68.00 |       17 |         0 |          8 |        3 |        0 |
+   routes.ts         |  60.71 |   68.00 |       17 |         0 |          8 |        3 |        0 |
+  notifications      |  94.12 |   94.12 |       80 |         0 |          5 |        0 |        0 |
+   routes.ts         |  92.73 |   92.73 |       51 |         0 |          4 |        0 |        0 |
+   service.ts        |  96.67 |   96.67 |       29 |         0 |          1 |        0 |        0 |
+  profile            |  55.26 |   80.77 |       42 |         0 |         10 |       24 |        0 |
+   routes.ts         |  55.26 |   80.77 |       42 |         0 |         10 |       24 |        0 |
+ app.ts              |  71.43 |  100.00 |        5 |         0 |          0 |        2 |        0 |
+ setup.ts            |   0.00 |    0.00 |        0 |         0 |          0 |        3 |        0 |
+---------------------|--------|---------|----------|-----------|------------|----------|----------|
+00:10:14 (96426) INFO JsonReporter Your report can be found at: file:///Users/Kateryna/experiment-runs-03/mutation-results/A3.json
+00:10:14 (96426) INFO MutationTestExecutor Done in 23 minutes and 11 seconds.

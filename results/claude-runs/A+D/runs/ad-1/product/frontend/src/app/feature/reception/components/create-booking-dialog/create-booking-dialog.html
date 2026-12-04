@@ -1,0 +1,78 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [header]="text.title"
+  [dismissableMask]="true"
+  styleClass="w-full max-w-xl"
+  appendTo="body"
+>
+  <form
+    class="flex flex-col gap-5 bg-canvas on-canvas"
+    novalidate
+    (submit)="$event.preventDefault(); save()"
+  >
+    <ht-cascade-step [label]="text.whom" [open]="true">
+      <p-selectbutton
+        [formField]="createForm.kind"
+        [options]="kindOptions"
+        optionLabel="label"
+        optionValue="value"
+        [allowEmpty]="false"
+        [ariaLabel]="text.whom"
+      />
+      @if (isVisitor()) {
+        <div class="grid gap-4 md:grid-cols-2 md:items-start">
+          <ht-text-field
+            [formField]="createForm.firstName"
+            [label]="text.firstName"
+            autocomplete="off"
+          />
+          <ht-text-field
+            [formField]="createForm.lastName"
+            [label]="text.lastName"
+            autocomplete="off"
+          />
+        </div>
+        <ht-text-field [formField]="createForm.phone" [label]="text.phone" autocomplete="off" />
+      } @else {
+        <ht-text-field
+          [formField]="createForm.email"
+          [label]="text.email"
+          [hint]="text.emailHint"
+          [type]="emailType"
+          autocomplete="off"
+        />
+      }
+    </ht-cascade-step>
+    @if (severalHotels()) {
+      <ht-cascade-step [label]="text.hotel" [open]="true">
+        <p-select
+          class="w-full"
+          [formField]="createForm.hotelId"
+          [options]="hotelOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [placeholder]="text.hotel"
+          [ariaLabel]="text.hotel"
+        />
+      </ht-cascade-step>
+    }
+    <ht-stay-room-steps
+      [stay]="createForm.stay"
+      [guests]="createForm.guests"
+      [room]="createForm.roomId"
+      [rooms]="rooms()"
+      [limits]="limits()"
+      [stayOpen]="stayOpen()"
+      [roomOpen]="roomOpen()"
+    />
+    <ht-dialog-footer
+      [submitLabel]="text.save"
+      [closeLabel]="text.close"
+      [ready]="createForm().valid() && ready()"
+      [busy]="busy()"
+      [message]="message()"
+      (closed)="visible.set(false)"
+    />
+  </form>
+</p-dialog>

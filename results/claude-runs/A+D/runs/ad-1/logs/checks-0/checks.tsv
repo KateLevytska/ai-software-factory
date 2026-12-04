@@ -1,0 +1,17 @@
+step	result
+frontend-lint	pass
+frontend-build	pass
+frontend-tests	pass
+frontend-conventions	pass
+backend-typecheck	pass
+backend-lint	pass
+backend-migrate	pass
+backend-tests	pass
+backend-conventions	pass
+backend-contract	pass
+qa-lint	pass
+qa-conventions	pass
+backend-start	pass
+qa-api-tests	pass
+done-file	pass
+inputs-unchanged	pass

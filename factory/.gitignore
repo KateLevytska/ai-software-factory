@@ -1,0 +1,28 @@
+node_modules/
+dist/
+.angular/
+coverage/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+runs/
+apps/orchestrator/data/
+
+# PrimeUI license keys (see src/environments/primeui-license.example.ts)
+**/src/environments/primeui-license.ts
+
+# Product repository of the real agents (its own git repository, tools/init-workspace.mjs)
+workspace/
+
+# Orchestrator stores (FACTORY_DB)
+apps/orchestrator/*.db
+apps/orchestrator/*.db-shm
+apps/orchestrator/*.db-wal
+
+# Commands and log of tools/factory-supervisor.mjs
+apps/orchestrator/control/
+
+# add-on integrations: per-project state (imported issues, exported frames, mail log)
+factory/projects/*/integrations/

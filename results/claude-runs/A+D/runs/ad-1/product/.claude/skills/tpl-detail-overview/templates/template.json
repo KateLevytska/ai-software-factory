@@ -1,0 +1,28 @@
+{
+  "description": "The overview of an item's page on a brand photo (pattern resource-details): the page on the photo under the overlay; a header with breadcrumbs, the name with its stars, the place and a slot for an action; tiles of the item's features (an icon and its words) and a card of its score, shown only when there is one, with a slot for links.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "Put the page on the photo: <__prefix__-photo-backdrop [photo]=\"brand.resourcePhotoSrc\"> header, gallery, overview, search, results </__prefix__-photo-backdrop>",
+    "<__prefix__-detail-header [crumbs]=\"crumbs()\" [heading]=\"resource.name\" [stars]=\"resource.stars\" [starsLabel]=\"…\" [place]=\"…\" [texts]=\"text.header\" />",
+    "The About card: description and one <__prefix__-feature-tile [label]=\"…\"> per feature with its icon as content, mapped from the API's enum (fe-api-models)",
+    "<__prefix__-score-card [score]=\"resource.score\" [place]=\"resource.place\" …> — the score, the embedded map of the place (DEF-FORM-02) — with View on map as a link marked cardFooter"
+  ],
+  "keepExisting": [
+    "shared/ui/photo-backdrop/photo-backdrop.ts",
+    "shared/ui/photo-backdrop/photo-backdrop.html",
+    "shared/ui/photo-backdrop/photo-backdrop.spec.ts",
+    "shared/ui/cover-photo/cover-photo.ts",
+    "shared/ui/cover-photo/cover-photo.html",
+    "shared/ui/cover-photo/cover-photo.spec.ts",
+    "shared/ui/cover-photo/photo-focus.enum.ts",
+    "shared/ui/icon/icon.ts",
+    "shared/ui/icon/icon.spec.ts"
+  ]
+}

@@ -1,0 +1,108 @@
+<a class="text-body-sm text-link" [routerLink]="home">{{ text.back }}</a>
+@if (details.error()) {
+  <p class="rounded-lg bg-error-soft p-4" role="alert">{{ text.loadFailed }}</p>
+}
+@if (task(); as task) {
+  <fc-task-summary
+    [task]="task"
+    [standing]="standing()"
+    [time]="time()"
+    [lastReason]="lastReason()"
+    [blocked]="blocked()"
+    [pullRequest]="pullRequest()"
+    (prioritized)="prioritize($event)"
+  />
+}
+
+@if (approval(); as pending) {
+  <fc-approval-card
+    [task]="pending.task"
+    [view]="pending.view"
+    [fileUrl]="fileUrl"
+    (decided)="decide($event)"
+    (variantsAsked)="askVariants($event)"
+    (variantChosen)="chooseVariant($event)"
+  />
+}
+
+<div
+  class="flex flex-wrap gap-2 border-b border-border"
+  role="tablist"
+  [attr.aria-label]="text.tabsLabel"
+  [class.hidden]="!task()"
+>
+  @for (tab of tabs(); track tab.id) {
+    <button
+      type="button"
+      role="tab"
+      class="-mb-px border-b-2 px-3 py-2 text-body-sm"
+      [class.border-accent]="tab.selected"
+      [class.border-transparent]="!tab.selected"
+      [attr.aria-selected]="tab.selected"
+      [attr.data-tab]="tab.id"
+      (click)="selectedTab.set(tab.id)"
+    >
+      {{ tab.label }}
+    </button>
+  }
+</div>
+
+@switch (selectedTab()) {
+  @case (TaskTab.Bugs) {
+    <fc-bug-reports [bugs]="bugs()" (skipped)="skip($event)" />
+  }
+  @case (TaskTab.Code) {
+    <fc-task-diff
+      [diff]="diff.value()"
+      [loading]="diff.isLoading()"
+      [findings]="report()"
+      [remarks]="remarks()"
+      (commented)="addRemark($event)"
+      (removed)="removeRemark($event)"
+      (skipped)="skip($event)"
+    />
+  }
+  @default {
+    @if (report().length) {
+      <fc-task-report [items]="report()" (skipped)="skip($event)" />
+    }
+    @if (task(); as task) {
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="flex flex-col gap-6">
+          <section class="flex flex-col gap-2">
+            <h2 class="font-medium">{{ text.acceptance }}</h2>
+            <ul class="flex flex-col gap-1 text-body-sm">
+              @for (ac of task.acceptanceCriteria; track ac.id) {
+                <li>
+                  <span class="font-medium">{{ ac.id }}</span> {{ ac.text }}
+                </li>
+              }
+            </ul>
+          </section>
+          <section class="flex flex-col gap-2">
+            <h2 class="font-medium">{{ text.rules }}</h2>
+            <p class="flex flex-wrap gap-2">
+              @for (rule of task.domainRules; track rule) {
+                <span class="rounded-full bg-info-soft px-2.5 py-0.5 text-body-sm"
+                  ><fc-doc-link [id]="rule"
+                /></span>
+              } @empty {
+                <span class="text-body-sm text-text-tertiary">{{ text.none }}</span>
+              }
+            </p>
+          </section>
+          <fc-task-decisions
+            [actions]="actions()"
+            [running]="isRunning()"
+            [approving]="approval() !== null"
+            [recipients]="recipients()"
+            [remarks]="remarks().length"
+            (decided)="decide($event)"
+          />
+        </div>
+
+        <fc-task-runs class="lg:col-span-2" [runs]="runs()" [events]="events()" [now]="now()" />
+      </div>
+    }
+  }
+}

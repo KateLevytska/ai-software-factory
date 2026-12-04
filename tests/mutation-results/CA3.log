@@ -1,0 +1,131 @@
+02:13:35 (42306) WARN ProjectReader Glob pattern "!src/**/product.config.ts" did not exclude any files.
+02:13:35 (42306) WARN ProjectReader Glob pattern "!src/**/rule-id.ts" did not exclude any files.
+02:13:35 (42306) WARN ProjectReader Glob pattern "!src/**/test-support/**" did not exclude any files.
+02:13:35 (42306) WARN ProjectReader Glob pattern "!src/**/*.d.ts" did not exclude any files.
+02:13:35 (42306) INFO ProjectReader Found 14 of 26 file(s) to be mutated.
+02:13:35 (42306) INFO Instrumenter Instrumented 14 source file(s) with 1900 mutant(s)
+02:13:35 (42306) INFO ConcurrencyTokenProvider Creating 1 test runner process(es).
+02:13:36 (42306) INFO BroadcastReporter Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+02:13:36 (42306) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+02:13:37 (42306) INFO DryRunExecutor Initial test run succeeded. Ran 15 tests in 1 second (net 413.43704200000025 ms, overhead 1027.5629579999998 ms).
+Mutation testing 0% (elapsed: <1m, remaining: ~1h 18m) 354/1510 tested (9 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: ~1h 18m) 369/1510 tested (17 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: ~1h 18m) 384/1510 tested (27 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: ~1h 18m) 399/1510 tested (37 survived, 0 timed out)
+Mutation testing 1% (elapsed: <1m, remaining: ~1h 17m) 414/1510 tested (50 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~1m, remaining: ~1h 27m) 430/1510 tested (53 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~1m, remaining: ~1h 25m) 445/1510 tested (60 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~1m, remaining: ~1h 24m) 460/1510 tested (65 survived, 0 timed out)
+Mutation testing 1% (elapsed: ~1m, remaining: ~1h 23m) 475/1510 tested (69 survived, 0 timed out)
+Mutation testing 2% (elapsed: ~1m, remaining: ~1h 6m) 490/1510 tested (76 survived, 0 timed out)
+Mutation testing 3% (elapsed: ~1m, remaining: ~53m) 506/1510 tested (79 survived, 0 timed out)
+Mutation testing 4% (elapsed: ~2m, remaining: ~47m) 520/1510 tested (82 survived, 0 timed out)
+Mutation testing 4% (elapsed: ~2m, remaining: ~43m) 533/1510 tested (92 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~2m, remaining: ~39m) 547/1510 tested (102 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~2m, remaining: ~39m) 562/1510 tested (107 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~2m, remaining: ~42m) 577/1510 tested (107 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~2m, remaining: ~44m) 592/1510 tested (107 survived, 0 timed out)
+Mutation testing 5% (elapsed: ~3m, remaining: ~47m) 607/1510 tested (107 survived, 0 timed out)
+Mutation testing 6% (elapsed: ~3m, remaining: ~46m) 617/1510 tested (108 survived, 0 timed out)
+Mutation testing 8% (elapsed: ~3m, remaining: ~36m) 630/1510 tested (114 survived, 0 timed out)
+Mutation testing 9% (elapsed: ~3m, remaining: ~34m) 643/1510 tested (127 survived, 0 timed out)
+Mutation testing 9% (elapsed: ~3m, remaining: ~33m) 658/1510 tested (133 survived, 0 timed out)
+Mutation testing 12% (elapsed: ~3m, remaining: ~27m) 672/1510 tested (139 survived, 0 timed out)
+Mutation testing 14% (elapsed: ~4m, remaining: ~23m) 687/1510 tested (141 survived, 0 timed out)
+Mutation testing 16% (elapsed: ~4m, remaining: ~21m) 701/1510 tested (142 survived, 0 timed out)
+Mutation testing 17% (elapsed: ~4m, remaining: ~20m) 715/1510 tested (142 survived, 0 timed out)
+Mutation testing 18% (elapsed: ~4m, remaining: ~19m) 730/1510 tested (152 survived, 0 timed out)
+Mutation testing 18% (elapsed: ~4m, remaining: ~20m) 745/1510 tested (157 survived, 0 timed out)
+Mutation testing 18% (elapsed: ~4m, remaining: ~20m) 761/1510 tested (164 survived, 0 timed out)
+Mutation testing 19% (elapsed: ~5m, remaining: ~20m) 776/1510 tested (172 survived, 0 timed out)
+Mutation testing 19% (elapsed: ~5m, remaining: ~21m) 791/1510 tested (172 survived, 0 timed out)
+Mutation testing 20% (elapsed: ~5m, remaining: ~21m) 806/1510 tested (173 survived, 0 timed out)
+Mutation testing 22% (elapsed: ~5m, remaining: ~19m) 820/1510 tested (177 survived, 0 timed out)
+Mutation testing 23% (elapsed: ~5m, remaining: ~18m) 834/1510 tested (183 survived, 0 timed out)
+Mutation testing 25% (elapsed: ~5m, remaining: ~17m) 849/1510 tested (186 survived, 0 timed out)
+Mutation testing 26% (elapsed: ~6m, remaining: ~16m) 863/1510 tested (187 survived, 0 timed out)
+Mutation testing 28% (elapsed: ~6m, remaining: ~15m) 877/1510 tested (192 survived, 0 timed out)
+Mutation testing 29% (elapsed: ~6m, remaining: ~15m) 891/1510 tested (195 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~6m, remaining: ~14m) 905/1510 tested (200 survived, 0 timed out)
+Mutation testing 30% (elapsed: ~6m, remaining: ~14m) 919/1510 tested (205 survived, 0 timed out)
+Mutation testing 31% (elapsed: ~6m, remaining: ~14m) 934/1510 tested (217 survived, 0 timed out)
+Mutation testing 32% (elapsed: ~7m, remaining: ~14m) 948/1510 tested (226 survived, 0 timed out)
+Mutation testing 33% (elapsed: ~7m, remaining: ~14m) 964/1510 tested (230 survived, 0 timed out)
+Mutation testing 35% (elapsed: ~7m, remaining: ~13m) 977/1510 tested (235 survived, 0 timed out)
+Mutation testing 35% (elapsed: ~7m, remaining: ~13m) 991/1510 tested (242 survived, 0 timed out)
+Mutation testing 36% (elapsed: ~7m, remaining: ~13m) 1006/1510 tested (245 survived, 0 timed out)
+Mutation testing 38% (elapsed: ~7m, remaining: ~12m) 1021/1510 tested (248 survived, 0 timed out)
+Mutation testing 39% (elapsed: ~8m, remaining: ~12m) 1036/1510 tested (251 survived, 0 timed out)
+Mutation testing 40% (elapsed: ~8m, remaining: ~12m) 1051/1510 tested (254 survived, 0 timed out)
+Mutation testing 41% (elapsed: ~8m, remaining: ~11m) 1066/1510 tested (265 survived, 0 timed out)
+Mutation testing 41% (elapsed: ~8m, remaining: ~11m) 1082/1510 tested (272 survived, 0 timed out)
+Mutation testing 42% (elapsed: ~8m, remaining: ~11m) 1098/1510 tested (280 survived, 0 timed out)
+Mutation testing 42% (elapsed: ~8m, remaining: ~11m) 1113/1510 tested (290 survived, 0 timed out)
+Mutation testing 43% (elapsed: ~9m, remaining: ~11m) 1128/1510 tested (295 survived, 0 timed out)
+Mutation testing 43% (elapsed: ~9m, remaining: ~11m) 1144/1510 tested (301 survived, 0 timed out)
+Mutation testing 44% (elapsed: ~9m, remaining: ~11m) 1159/1510 tested (309 survived, 0 timed out)
+Mutation testing 46% (elapsed: ~9m, remaining: ~10m) 1175/1510 tested (314 survived, 0 timed out)
+Mutation testing 48% (elapsed: ~9m, remaining: ~10m) 1190/1510 tested (322 survived, 0 timed out)
+Mutation testing 50% (elapsed: ~9m, remaining: ~9m) 1204/1510 tested (324 survived, 0 timed out)
+Mutation testing 53% (elapsed: ~10m, remaining: ~8m) 1218/1510 tested (332 survived, 0 timed out)
+Mutation testing 55% (elapsed: ~10m, remaining: ~8m) 1232/1510 tested (336 survived, 0 timed out)
+Mutation testing 57% (elapsed: ~10m, remaining: ~7m) 1246/1510 tested (345 survived, 0 timed out)
+Mutation testing 59% (elapsed: ~10m, remaining: ~7m) 1261/1510 tested (350 survived, 0 timed out)
+Mutation testing 61% (elapsed: ~10m, remaining: ~6m) 1276/1510 tested (354 survived, 0 timed out)
+Mutation testing 62% (elapsed: ~10m, remaining: ~6m) 1292/1510 tested (358 survived, 0 timed out)
+Mutation testing 63% (elapsed: ~11m, remaining: ~6m) 1306/1510 tested (360 survived, 1 timed out)
+Mutation testing 63% (elapsed: ~11m, remaining: ~6m) 1322/1510 tested (360 survived, 1 timed out)
+Mutation testing 64% (elapsed: ~11m, remaining: ~6m) 1337/1510 tested (360 survived, 1 timed out)
+Mutation testing 67% (elapsed: ~11m, remaining: ~5m) 1348/1510 tested (369 survived, 1 timed out)
+Mutation testing 71% (elapsed: ~11m, remaining: ~4m) 1360/1510 tested (374 survived, 1 timed out)
+Mutation testing 76% (elapsed: ~11m, remaining: ~3m) 1372/1510 tested (380 survived, 1 timed out)
+Mutation testing 79% (elapsed: ~12m, remaining: ~3m) 1385/1510 tested (389 survived, 1 timed out)
+Mutation testing 81% (elapsed: ~12m, remaining: ~2m) 1400/1510 tested (398 survived, 1 timed out)
+Mutation testing 86% (elapsed: ~12m, remaining: ~1m) 1415/1510 tested (400 survived, 1 timed out)
+Mutation testing 88% (elapsed: ~12m, remaining: ~1m) 1429/1510 tested (404 survived, 1 timed out)
+Mutation testing 90% (elapsed: ~12m, remaining: ~1m) 1448/1510 tested (405 survived, 1 timed out)
+Mutation testing 92% (elapsed: ~12m, remaining: ~1m) 1452/1510 tested (406 survived, 1 timed out)
+Mutation testing 92% (elapsed: ~13m, remaining: ~1m) 1453/1510 tested (406 survived, 1 timed out)
+Mutation testing 92% (elapsed: ~13m, remaining: ~1m) 1453/1510 tested (406 survived, 1 timed out)
+Mutation testing 94% (elapsed: ~13m, remaining: <1m) 1464/1510 tested (410 survived, 1 timed out)
+Mutation testing 97% (elapsed: ~13m, remaining: <1m) 1483/1510 tested (420 survived, 1 timed out)
+Mutation testing 99% (elapsed: ~13m, remaining: <1m) 1505/1510 tested (424 survived, 1 timed out)
+
+All tests/release.test.ts
+  ✓ accounts and security email field errors, strict login contract and server roles [line 130] (killed 12)
+  ✓ accounts and security registration verifies ownership, password policy, code expiry and attempts [line 164] (killed 66)
+  ✓ accounts and security permissions and origin are enforced independently of UI [line 243] (killed 26)
+  ✓ accounts and security profile and email confirmation [line 262] (killed 22)
+  ✓ inventory and booking lifecycle concurrent reservation, inventory exclusion and hotel scoping [line 302] (killed 167)
+  ✓ inventory and booking lifecycle a maximum-length stay preserves totals beyond the 32-bit integer range [line 346] (killed 3)
+  ✓ inventory and booking lifecycle a conflicting room change rolls back the original reservation and notifications [line 370] (killed 23)
+  ✓ inventory and booking lifecycle adjacent nights, call, customer change, rejection and cancellation [line 405] (killed 46)
+  ✓ inventory and booking lifecycle staff creation for customer and visitor; staff changes stay confirmed [line 501] (killed 28)
+  ✓ inventory and booking lifecycle date/capacity validation and exact cutoff including DST [line 546] (killed 20)
+  ✓ inventory and booking lifecycle immutable optional review after checkout, public mean [line 610] (killed 27)
+  ✓ admin and delivery reports clip nights and revenue to interval; CSV formula protection [line 658] (killed 74)
+  ✓ admin and delivery staff invitation, block, unblock and archive [line 679] (killed 44)
+  ✓ admin and delivery inventory protects active occupancy and time zones [line 736] (killed 55)
+  ✓ admin and delivery uploads validate signatures, notifications mark read, logout revokes session [line 791] (killed 59)
+---------------|------------------|----------|-----------|------------|----------|----------|
+               | % Mutation score |          |           |            |          |          |
+File           |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+---------------|--------|---------|----------|-----------|------------|----------|----------|
+All files      |  46.77 |   61.18 |      672 |         1 |        427 |      339 |       71 |
+ admin.ts      |  50.60 |   61.09 |      168 |         0 |        107 |       57 |        0 |
+ app.ts        |  25.23 |   34.57 |       28 |         0 |         53 |       30 |       10 |
+ auth.ts       |  49.60 |   68.51 |      124 |         0 |         57 |       69 |       26 |
+ bookings.ts   |  53.78 |   63.57 |      185 |         0 |        106 |       53 |        0 |
+ catalog.ts    |  24.00 |   50.70 |       36 |         0 |         35 |       79 |        0 |
+ config.ts     |   0.00 |    0.00 |        0 |         0 |          0 |        3 |        0 |
+ contracts.ts  |    n/a |     n/a |        0 |         0 |          0 |        0 |        0 |
+ db.ts         |  87.50 |   87.50 |        7 |         0 |          1 |        0 |        3 |
+ initialize.ts |   0.00 |    0.00 |        0 |         0 |          0 |        3 |        0 |
+ mail.ts       |  28.00 |   63.64 |        7 |         0 |          4 |       14 |        0 |
+ models.ts     |    n/a |     n/a |        0 |         0 |          0 |        0 |        0 |
+ security.ts   |  41.33 |   44.29 |       31 |         0 |         39 |        5 |       32 |
+ stay.ts       |  70.33 |   71.91 |       63 |         1 |         25 |        2 |        0 |
+ storage.ts    |  48.94 |  100.00 |       23 |         0 |          0 |       24 |        0 |
+---------------|--------|---------|----------|-----------|------------|----------|----------|
+02:27:20 (42306) INFO JsonReporter Your report can be found at: file:///Users/Kateryna/experiment-runs-03/mutation-results/CA3.json
+02:27:20 (42306) INFO MutationTestExecutor Done in 13 minutes and 45 seconds.

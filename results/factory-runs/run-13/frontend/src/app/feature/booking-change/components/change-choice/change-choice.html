@@ -1,0 +1,32 @@
+@switch (view()) {
+  @case (listViews.Loading) {
+    <div role="status">
+      <span class="sr-only">{{ text.loadingChoices }}</span>
+      <ht-skeleton-card [variant]="skeletonVariant" />
+    </div>
+  }
+  @case (listViews.Error) {
+    <ht-error-state>
+      <span slot="title">{{ text.choicesFailedTitle }}</span>
+      {{ text.checkConnection }}
+      <ht-button slot="action" [variant]="secondary" (click)="retried.emit()">{{
+        text.retry
+      }}</ht-button>
+    </ht-error-state>
+  }
+  @case (listViews.Empty) {
+    <ht-empty-state>
+      <span slot="title">{{ emptyTitle() }}</span>
+      {{ emptyHint() }}
+    </ht-empty-state>
+  }
+  @default {
+    <ht-select-field
+      [label]="label()"
+      [options]="options()"
+      [value]="value()"
+      [filter]="filter()"
+      (valueChange)="picked.emit($event)"
+    />
+  }
+}

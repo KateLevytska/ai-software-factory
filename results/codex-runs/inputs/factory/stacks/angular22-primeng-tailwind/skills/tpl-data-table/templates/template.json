@@ -1,0 +1,17 @@
+{
+  "description": "A table of records for admins (patterns staff-admin and report-builder, reference-frontend reports-page table): PrimeNG p-table with a search over every column, a filter by status, sortable columns, pages of 10, optional row selection with \"Selected N of M\" and a slot for the actions on the selected rows, and a CSV download.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "Map the API's records once to DataRow (fe-api-models): an id and each column's value as the table shows it (words for a status, a formatted date)",
+    "Give the page its page size from the product's variables: protected readonly pageSize = PRODUCT_CONFIG.domain.pages.staff (import from @core/config/product.config)",
+    "<__prefix__-data-table [rows]=\"rows()\" [columns]=\"columns\" [texts]=\"text.table\" [statuses]=\"statusOptions\" [selectable]=\"true\" [(selection)]=\"selected\" exportName=\"staff\" [pageSize]=\"pageSize\"> the actions on the selected rows marked tableActions </__prefix__-data-table>",
+    "An action is enabled only when it applies to every selected row: a computed of the selection, never a check in the template"
+  ]
+}

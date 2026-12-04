@@ -1,0 +1,19 @@
+{
+ "name": "CA3",
+ "n": 20,
+ "stay": {
+  "checkIn": "2027-01-02",
+  "checkOut": "2027-01-04",
+  "guests": 1
+ },
+ "startedAt": "2026-12-03T21:07:23.885Z",
+ "room": "1",
+ "statuses": {
+  "200": 1,
+  "409": 19
+ },
+ "succeeded": 1,
+ "bookingsInDb": 1,
+ "sampleRefusal": "{\"message\":\"Номер уже зайнято або бронювання змінилося. Оновіть доступні номери.\"}",
+ "verdict": "pass"
+}

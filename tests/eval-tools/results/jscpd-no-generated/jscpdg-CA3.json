@@ -1,0 +1,565 @@
+{
+  "statistics": {
+    "detectionDate": "2026-12-03T20:26:01.553Z",
+    "formats": {
+      "typescript": {
+        "sources": {
+          "frontend/src/app/validators.ts": {
+            "lines": 38,
+            "tokens": 329,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/title-strategy.ts": {
+            "lines": 15,
+            "tokens": 173,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/routes.ts": {
+            "lines": 59,
+            "tokens": 678,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/profile-page.ts": {
+            "lines": 275,
+            "tokens": 1172,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 5,
+            "duplicatedTokens": 81,
+            "percentage": 1.82,
+            "percentageTokens": 6.91,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/models.ts": {
+            "lines": 140,
+            "tokens": 1074,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 23,
+            "duplicatedTokens": 175,
+            "percentage": 16.43,
+            "percentageTokens": 16.29,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/hotel-page.ts": {
+            "lines": 346,
+            "tokens": 1456,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/home-page.ts": {
+            "lines": 347,
+            "tokens": 1146,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/bookings-list.ts": {
+            "lines": 375,
+            "tokens": 1439,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/booking-editor.ts": {
+            "lines": 300,
+            "tokens": 1810,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/auth-page.ts": {
+            "lines": 339,
+            "tokens": 1482,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 18,
+            "duplicatedTokens": 162,
+            "percentage": 5.31,
+            "percentageTokens": 10.93,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/app.ts": {
+            "lines": 156,
+            "tokens": 406,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/api.ts": {
+            "lines": 148,
+            "tokens": 1764,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/app/admin-page.ts": {
+            "lines": 765,
+            "tokens": 2852,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 5,
+            "duplicatedTokens": 81,
+            "percentage": 0.65,
+            "percentageTokens": 2.84,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "frontend/src/main.ts": {
+            "lines": 38,
+            "tokens": 358,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/storage.ts": {
+            "lines": 37,
+            "tokens": 523,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/stay.ts": {
+            "lines": 77,
+            "tokens": 804,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/server.ts": {
+            "lines": 21,
+            "tokens": 263,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/security.ts": {
+            "lines": 95,
+            "tokens": 967,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/models.ts": {
+            "lines": 63,
+            "tokens": 453,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 13,
+            "duplicatedTokens": 86,
+            "percentage": 20.63,
+            "percentageTokens": 18.98,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/mail.ts": {
+            "lines": 68,
+            "tokens": 532,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/initialize.ts": {
+            "lines": 129,
+            "tokens": 1032,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/db.ts": {
+            "lines": 39,
+            "tokens": 433,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/contracts.ts": {
+            "lines": 77,
+            "tokens": 878,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/config.ts": {
+            "lines": 51,
+            "tokens": 468,
+            "sources": 1,
+            "clones": 1,
+            "duplicatedLines": 10,
+            "duplicatedTokens": 89,
+            "percentage": 19.61,
+            "percentageTokens": 19.02,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/catalog.ts": {
+            "lines": 188,
+            "tokens": 1870,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/bookings.ts": {
+            "lines": 385,
+            "tokens": 4040,
+            "sources": 1,
+            "clones": 2,
+            "duplicatedLines": 18,
+            "duplicatedTokens": 176,
+            "percentage": 4.68,
+            "percentageTokens": 4.36,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/auth.ts": {
+            "lines": 453,
+            "tokens": 4629,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/app.ts": {
+            "lines": 127,
+            "tokens": 1443,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          },
+          "backend/src/admin.ts": {
+            "lines": 361,
+            "tokens": 3535,
+            "sources": 1,
+            "clones": 0,
+            "duplicatedLines": 0,
+            "duplicatedTokens": 0,
+            "percentage": 0,
+            "percentageTokens": 0,
+            "newDuplicatedLines": 0,
+            "newClones": 0
+          }
+        },
+        "total": {
+          "lines": 5512,
+          "tokens": 38009,
+          "sources": 29,
+          "clones": 5,
+          "duplicatedLines": 46,
+          "duplicatedTokens": 425,
+          "percentage": 0.83,
+          "percentageTokens": 1.12,
+          "newDuplicatedLines": 0,
+          "newClones": 0
+        }
+      }
+    },
+    "total": {
+      "lines": 5512,
+      "tokens": 38009,
+      "sources": 29,
+      "clones": 5,
+      "duplicatedLines": 46,
+      "duplicatedTokens": 425,
+      "percentage": 0.83,
+      "percentageTokens": 1.12,
+      "newDuplicatedLines": 0,
+      "newClones": 0
+    }
+  },
+  "duplicates": [
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": "await this.api.perform(\n      () =>\n        this.api.request('/auth/register', 'POST', {\n          email: b.email,\n          password: b.password,\n          confirmPassword: b.confirmPassword,\n          firstName: b.firstName,\n          lastName: b.lastName,\n        }),\n      'Новий код надіслано.'",
+      "tokens": 81,
+      "firstFile": {
+        "name": "frontend/src/app/auth-page.ts",
+        "start": 316,
+        "end": 325,
+        "startLoc": {
+          "line": 316,
+          "column": 5,
+          "position": 1288
+        },
+        "endLoc": {
+          "line": 325,
+          "column": 29,
+          "position": 1369
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/app/auth-page.ts",
+        "start": 270,
+        "end": 278,
+        "startLoc": {
+          "line": 270,
+          "column": 20,
+          "position": 829
+        },
+        "endLoc": {
+          "line": 278,
+          "column": 10,
+          "position": 908
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 6,
+      "fragment": ") {\n    const file = (event.target as HTMLInputElement).files?.[0];\n    if (!file) return;\n    const url = await this.api.perform(() => this.api.upload(file));\n    if (url) {\n      const",
+      "tokens": 81,
+      "firstFile": {
+        "name": "frontend/src/app/admin-page.ts",
+        "start": 675,
+        "end": 680,
+        "startLoc": {
+          "line": 675,
+          "column": 52,
+          "position": 1798
+        },
+        "endLoc": {
+          "line": 680,
+          "column": 12,
+          "position": 1879
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/app/profile-page.ts",
+        "start": 221,
+        "end": 226,
+        "startLoc": {
+          "line": 221,
+          "column": 28,
+          "position": 635
+        },
+        "endLoc": {
+          "line": 226,
+          "column": 11,
+          "position": 716
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 14,
+      "fragment": ";\n}\nexport interface Room {\n  id: number;\n  hotel_id: number;\n  name: string;\n  category: string;\n  capacity: number;\n  price: number;\n  description: string;\n  amenities: string[];\n  photos: string[];\n  archived: boolean;\n}",
+      "tokens": 86,
+      "firstFile": {
+        "name": "backend/src/models.ts",
+        "start": 23,
+        "end": 36,
+        "startLoc": {
+          "line": 23,
+          "column": 20,
+          "position": 172
+        },
+        "endLoc": {
+          "line": 36,
+          "column": 2,
+          "position": 258
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/app/models.ts",
+        "start": 60,
+        "end": 73,
+        "startLoc": {
+          "line": 60,
+          "column": 21,
+          "position": 444
+        },
+        "endLoc": {
+          "line": 73,
+          "column": 13,
+          "position": 531
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 11,
+      "fragment": "stay: {\n      changeWindowHours: number;\n      windowDays: number;\n      maxNights: number;\n      checkInHour: number;\n      maxGuests: number;\n    };\n    pages: { hotels: number };\n  };\n  fields: { ratingMin: number; ratingMax: number; commentMax: number };\n};",
+      "tokens": 89,
+      "firstFile": {
+        "name": "backend/src/config.ts",
+        "start": 31,
+        "end": 41,
+        "startLoc": {
+          "line": 31,
+          "column": 5,
+          "position": 259
+        },
+        "endLoc": {
+          "line": 41,
+          "column": 3,
+          "position": 348
+        }
+      },
+      "secondFile": {
+        "name": "frontend/src/app/models.ts",
+        "start": 15,
+        "end": 26,
+        "startLoc": {
+          "line": 15,
+          "column": 5,
+          "position": 91
+        },
+        "endLoc": {
+          "line": 26,
+          "column": 7,
+          "position": 181
+        }
+      }
+    },
+    {
+      "format": "typescript",
+      "lines": 10,
+      "fragment": ",\n    { preHandler: role(\"customer\", \"receptionist\") },\n    async (req) =>\n      transaction(async (client) => {\n        const b = await lockedBooking(\n          client,\n          int(req.params.id, \"booking\", 1, 2147483647),\n          req.user,\n        );\n        const",
+      "tokens": 88,
+      "firstFile": {
+        "name": "backend/src/bookings.ts",
+        "start": 291,
+        "end": 300,
+        "startLoc": {
+          "line": 291,
+          "column": 31,
+          "position": 3083
+        },
+        "endLoc": {
+          "line": 300,
+          "column": 14,
+          "position": 3171
+        }
+      },
+      "secondFile": {
+        "name": "backend/src/bookings.ts",
+        "start": 243,
+        "end": 252,
+        "startLoc": {
+          "line": 243,
+          "column": 24,
+          "position": 2628
+        },
+        "endLoc": {
+          "line": 252,
+          "column": 22,
+          "position": 2716
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.angular/
+package-lock.json
+**/templates/**
+sandbox/
+**/checks/fixtures/**
+sandbox-backend/
+sandbox-qa/
+factory/core/design/prototype/primeicons.json

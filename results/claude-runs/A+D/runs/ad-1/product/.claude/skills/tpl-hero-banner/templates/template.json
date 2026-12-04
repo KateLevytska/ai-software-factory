@@ -1,0 +1,24 @@
+{
+  "description": "The banner of the home page (pattern home-showcase): the brand photo with an overlay, a heading whose letters rise one after another, a lead and the page's actions that follow it (reference reference-landing).",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "Match the overlay to brand.photos → hero-background's contentSide: left keeps bg-linear-to-r; right takes bg-linear-to-l and md:ml-auto on the content (the photo and its focus are read from PRODUCT_CONFIG: never typed)",
+    "Add the animation tokens animate-rise-in and animate-fade-up to styles.css when they are missing (skill fe-tailwind-theme)",
+    "Use it at the top of the home page: <__prefix__-hero-banner [heading]=\"text.heroHeading\" [lead]=\"text.heroLead\">primary and secondary action links</__prefix__-hero-banner>"
+  ],
+  "keepExisting": [
+    "shared/ui/cover-photo/cover-photo.ts",
+    "shared/ui/cover-photo/cover-photo.html",
+    "shared/ui/cover-photo/cover-photo.spec.ts",
+    "shared/ui/cover-photo/photo-focus.enum.ts",
+    "shared/ui/cover-photo/to-photo-focus.util.ts",
+    "shared/ui/cover-photo/to-photo-focus.util.spec.ts"
+  ]
+}

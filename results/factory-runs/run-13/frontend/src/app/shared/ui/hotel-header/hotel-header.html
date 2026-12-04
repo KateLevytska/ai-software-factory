@@ -1,0 +1,11 @@
+<header class="flex flex-col gap-3">
+  <ht-breadcrumbs [items]="crumbs()" />
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <ng-content select="[slot=title]" />
+    <ng-content select="[slot=stars]" />
+  </div>
+  <p class="flex items-center gap-2 text-body text-text-secondary">
+    <ht-icon name="map-marker" class="size-5 shrink-0" />
+    <span><ng-content select="[slot=place]" /></span>
+  </p>
+</header>

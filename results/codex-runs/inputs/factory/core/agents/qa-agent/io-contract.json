@@ -1,0 +1,508 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-software-factory:core:agents:qa-agent:io-contract:0.1.0",
+  "title": "QA Agent I/O contract",
+  "version": "0.1.0",
+  "$defs": {
+    "artifactRef": {
+      "type": "object",
+      "required": ["type", "id", "version"],
+      "properties": {
+        "type": {
+          "enum": [
+            "TaskSpecification",
+            "AcceptanceCriteria",
+            "ApiContract",
+            "DomainPackage",
+            "StackProfile",
+            "ProjectConfig",
+            "ReworkFeedback"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "input": {
+    "type": "object",
+    "required": ["taskId", "runId", "artifacts"],
+    "properties": {
+      "taskId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "attempt": {
+        "type": "integer",
+        "minimum": 1,
+        "default": 1
+      },
+      "artifacts": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/artifactRef"
+        },
+        "description": "Must include TaskSpecification and AcceptanceCriteria of the QA task and of every verified task, and ApiContract; DomainPackage when they name domain rules; ReworkFeedback when attempt > 1.",
+        "allOf": [
+          {
+            "contains": {
+              "properties": {
+                "type": {
+                  "const": "TaskSpecification"
+                }
+              },
+              "required": ["type"]
+            }
+          },
+          {
+            "contains": {
+              "properties": {
+                "type": {
+                  "const": "AcceptanceCriteria"
+                }
+              },
+              "required": ["type"]
+            }
+          },
+          {
+            "contains": {
+              "properties": {
+                "type": {
+                  "const": "ApiContract"
+                }
+              },
+              "required": ["type"]
+            }
+          }
+        ]
+      }
+    },
+    "additionalProperties": false
+  },
+  "output": {
+    "type": "object",
+    "required": [
+      "taskId",
+      "runId",
+      "status",
+      "changedFiles",
+      "verified",
+      "defects",
+      "acTrace",
+      "selfCheck"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "taskId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": "string"
+      },
+      "status": {
+        "enum": ["completed", "needs_rework", "needs_input", "failed"],
+        "description": "completed = ready for VALIDATING; needs_rework = handback required; failed = could not proceed (technical); needs_input = questions for the product owner, the run waits for the answers."
+      },
+      "summary": {
+        "type": "string",
+        "maxLength": 1000
+      },
+      "changedFiles": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["path", "change"],
+          "properties": {
+            "path": {
+              "type": "string"
+            },
+            "change": {
+              "enum": ["added", "modified", "deleted"]
+            },
+            "scaffoldedBy": {
+              "type": "string",
+              "description": "tpl-* skill that generated the file, if any"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "verified": {
+        "type": "array",
+        "description": "Each acceptance criterion of each verified task with the black-box tests that verify it and their outcome in this run.",
+        "items": {
+          "type": "object",
+          "required": ["taskId", "acId", "tests", "outcome"],
+          "properties": {
+            "taskId": {
+              "type": "string"
+            },
+            "acId": {
+              "type": "string",
+              "pattern": "^AC-[0-9]+$"
+            },
+            "tests": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "string"
+              },
+              "description": "Repository-relative test files: black-box tests (qa/...), or with outcome internal the verified task's own tests."
+            },
+            "outcome": {
+              "enum": ["passed", "failed", "internal", "deferred"],
+              "description": "internal: the criterion has no outcome observable from outside (e.g. a database constraint behind no endpoint yet); `tests` then names the verified task's own tests that prove it and `reason` says why no black-box test can. deferred: it cannot be verified from outside until another task is done (e.g. there is no way yet to create the user the check needs); `until` names that task, `reason` says what is missing, `tests` may be empty. Never cover such an AC with a skipped test or hard-coded credentials."
+            },
+            "reason": {
+              "type": "string",
+              "description": "Required with outcome internal or deferred."
+            },
+            "until": {
+              "type": "string",
+              "pattern": "^[A-Z]-[0-9]+$",
+              "description": "Required with outcome deferred: the task whose completion makes the AC verifiable."
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "defects": {
+        "type": "array",
+        "description": "Every failing test, as a defect of the verified task that owns the behaviour.",
+        "items": {
+          "type": "object",
+          "required": ["id", "taskId", "test", "title", "expected", "actual"],
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^D-[0-9]+$"
+            },
+            "taskId": {
+              "type": "string"
+            },
+            "acId": {
+              "type": "string",
+              "pattern": "^AC-[0-9]+$"
+            },
+            "ruleId": {
+              "type": "string"
+            },
+            "test": {
+              "type": "string",
+              "description": "Test title as the suite reports it (Playwright title)."
+            },
+            "title": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "expected": {
+              "type": "string"
+            },
+            "actual": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "acTrace": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["acId", "status", "code", "tests"],
+          "properties": {
+            "acId": {
+              "type": "string",
+              "pattern": "^AC-[0-9]+$"
+            },
+            "status": {
+              "enum": ["covered", "partial", "not_covered"]
+            },
+            "code": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "domainRules": {
+        "type": "array",
+        "description": "Domain invariant ids enforced on the server and where (code, migration and test paths).",
+        "items": {
+          "type": "object",
+          "required": ["ruleId", "where"],
+          "properties": {
+            "ruleId": {
+              "type": "string"
+            },
+            "where": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "skillsUsed": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "selfCheck": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["gate", "outcome"],
+          "properties": {
+            "gate": {
+              "type": "string",
+              "description": "gate id from validation.yaml"
+            },
+            "outcome": {
+              "enum": ["pass", "fail", "skipped"]
+            },
+            "detail": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "description": "The gates of validation.yaml with their real outcome; and, when this run verified criteria with black-box tests, one row per review rule QA-TRACE-04, QA-UI-04, QA-API-02 and QA-CQ-03: what you checked against qa-review-standard and fixed (owner, 01.12: the QA reviewer returned 8 of 10 QA runs for these four rules while the runs' self-checks named only lint and tests)."
+      },
+      "handback": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["to", "reason", "refs"],
+          "properties": {
+            "to": {
+              "enum": ["solution-architect", "product-analyst", "designer"]
+            },
+            "reason": {
+              "type": "string"
+            },
+            "refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "AC ids, endpoint paths, schema names, rule ids"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "environmentProblem": {
+        "type": "string",
+        "minLength": 10,
+        "description": "Set when the environment, not the product or your tests, stopped the work: the browser does not start, the shell refuses a command, the product does not answer. Name the command and the error. The run is not counted as an attempt; the task waits until the environment is repaired."
+      },
+      "openQuestions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "questions": {
+        "type": "array",
+        "description": "Questions to the product owner instead of deciding a product question yourself. With status needs_input the run stops and waits for the answers; with completed they become part of the approval of the task.",
+        "items": {
+          "type": "object",
+          "required": ["id", "text"],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^Q-[0-9]+$"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 10
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Suggested answers; the person may answer in their own words"
+            }
+          }
+        }
+      },
+      "checkDefects": {
+        "type": "array",
+        "description": "A finding of a gate you are sure is wrong for your change (a defect of the check, not of your code), with evidence. A person decides: waive it, or send you back to fix the code.",
+        "items": {
+          "type": "object",
+          "required": ["gate", "reason"],
+          "additionalProperties": false,
+          "properties": {
+            "gate": {
+              "type": "string"
+            },
+            "rule": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 20
+            }
+          }
+        }
+      },
+      "fixed": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Rework only: the ids in square brackets of the feedback items this run fixed ([review|BE-CQ-05|backend/src/…], [qa|B-04 AC-2: …]). Minor items you did not fix stay open; leave them out."
+      }
+    },
+    "allOf": [
+      {
+        "if": {
+          "properties": {
+            "status": {
+              "const": "needs_rework"
+            }
+          }
+        },
+        "then": {
+          "required": ["handback"],
+          "properties": {
+            "handback": {
+              "minItems": 1
+            }
+          }
+        }
+      },
+      {
+        "if": {
+          "required": ["status", "verified"],
+          "properties": {
+            "status": {
+              "const": "completed"
+            },
+            "verified": {
+              "contains": {
+                "required": ["outcome"],
+                "properties": {
+                  "outcome": {
+                    "enum": ["passed", "failed"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "selfCheck": {
+              "allOf": [
+                {
+                  "contains": {
+                    "required": ["gate", "outcome", "detail"],
+                    "properties": {
+                      "gate": {
+                        "const": "QA-TRACE-04"
+                      },
+                      "outcome": {
+                        "const": "pass"
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 60
+                      }
+                    }
+                  }
+                },
+                {
+                  "contains": {
+                    "required": ["gate", "outcome", "detail"],
+                    "properties": {
+                      "gate": {
+                        "const": "QA-UI-04"
+                      },
+                      "outcome": {
+                        "const": "pass"
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 60
+                      }
+                    }
+                  }
+                },
+                {
+                  "contains": {
+                    "required": ["gate", "outcome", "detail"],
+                    "properties": {
+                      "gate": {
+                        "const": "QA-API-02"
+                      },
+                      "outcome": {
+                        "const": "pass"
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 60
+                      }
+                    }
+                  }
+                },
+                {
+                  "contains": {
+                    "required": ["gate", "outcome", "detail"],
+                    "properties": {
+                      "gate": {
+                        "const": "QA-CQ-03"
+                      },
+                      "outcome": {
+                        "const": "pass"
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 60
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

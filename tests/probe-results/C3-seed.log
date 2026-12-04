@@ -1,0 +1,19 @@
+
+> hotel-booking-backend-sandbox@0.1.0 migrate
+> node --experimental-transform-types scripts/migrate.ts latest
+
+(node:93503) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+latest  Up   0001_accounts  Success
+latest  Up   0002_hotels_rooms_photos  Success
+latest  Up   0003_bookings_reviews  Success
+latest  Up   0004_events_notifications  Success
+
+> hotel-booking-backend-sandbox@0.1.0 setup
+> node --experimental-transform-types scripts/setup.ts
+
+(node:93523) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+setup: first admin created
+setup: 1 step(s) done
+seeded hotel c25929cd-dd4d-4b14-803e-2e4c037cfa8e

@@ -1,0 +1,62 @@
+<ht-gallery-section tag="ht-footer">
+  <ht-gallery-cell name="default"><ht-footer /></ht-gallery-cell>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-page">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    @for (variant of pages; track variant) {
+      <ht-gallery-cell [name]="variant" class="[&_ht-page>div]:min-h-80">
+        <ht-page [variant]="variant">
+          <div
+            slot="header"
+            class="flex h-16 items-center border-b border-border surface-header px-4 text-body-sm on-header"
+          >
+            {{ text.header }}
+          </div>
+          <section class="px-4 py-8">
+            <h3 class="font-heading text-lead text-text">{{ text.page }}</h3>
+          </section>
+        </ht-page>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-photo-backdrop">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+    <ht-gallery-cell [name]="text.defaultPhoto">
+      <ht-photo-backdrop
+        ><p class="p-8 text-lead">{{ text.overPhoto }}</p></ht-photo-backdrop
+      >
+    </ht-gallery-cell>
+    <ht-gallery-cell [name]="text.ownPhoto">
+      <ht-photo-backdrop>
+        @if (ownPhoto(); as src) {
+          <img slot="photo" [ngSrc]="src" fill alt="" (error)="hideOwnPhoto()" />
+        }
+        <p class="p-8 text-lead">{{ text.overPhoto }}</p>
+      </ht-photo-backdrop>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-breadcrumbs">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+    @for (sample of breadcrumbs; track sample.name) {
+      <ht-gallery-cell [name]="sample.name">
+        <ht-breadcrumbs [items]="sample.items" />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-photo">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ht-gallery-cell [name]="text.withPhoto">
+      <ht-photo [photo]="photo" origin="" [alt]="text.photoAlt" />
+    </ht-gallery-cell>
+    <ht-gallery-cell [name]="text.defaultPhoto">
+      <ht-photo [alt]="text.photoAlt" />
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>

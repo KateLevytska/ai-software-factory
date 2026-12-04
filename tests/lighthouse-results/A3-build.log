@@ -1,0 +1,32 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names                 |  Raw size | Estimated transfer size
+main-IYF25NCD.js    | main                  | 285.34 kB |                57.67 kB
+chunk-D9MlZTgr.js   | -                     | 223.16 kB |                64.09 kB
+chunk-CmH5FrEj.js   | -                     |  87.31 kB |                21.84 kB
+styles-XI77NAVL.css | styles                |  29.28 kB |                 5.43 kB
+
+                    | Initial total         | 625.09 kB |               149.04 kB
+
+Lazy chunk files    | Names                 |  Raw size | Estimated transfer size
+chunk-Blrg4Qby.js   | -                     | 115.94 kB |                20.15 kB
+chunk-COKDuBwu.js   | desk-page             |  58.53 kB |                14.51 kB
+chunk-C4FdBXr7.js   | -                     |  55.03 kB |                14.18 kB
+chunk-D9U8mhvH.js   | primeng-toast         |  47.99 kB |                 9.33 kB
+chunk-B3hVw4k6.js   | -                     |  41.13 kB |                 8.71 kB
+chunk-BcRRwvfp.js   | -                     |  36.79 kB |                 5.29 kB
+chunk-QxJ5qQeI.js   | -                     |  34.48 kB |                 8.07 kB
+chunk-tete4QZC.js   | profile-page          |  26.87 kB |                 7.40 kB
+chunk-CaI2NjA8.js   | hotel-page            |  24.34 kB |                 7.35 kB
+chunk-CHRdMB4W.js   | hotels-page           |  19.64 kB |                 5.71 kB
+chunk-C_LIqkec.js   | -                     |  18.40 kB |                 5.70 kB
+chunk-BQUDPjXP.js   | primeng-drawer        |  17.93 kB |                 4.28 kB
+chunk-BiTvNa38.js   | primeng-confirmdialog |  14.41 kB |                 3.92 kB
+chunk-Ir09e1Bv.js   | staff-page            |  10.89 kB |                 3.53 kB
+chunk-q_ptXJDT.js   | reports-page          |   9.13 kB |                 3.15 kB
+...and 21 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [2.070 seconds] - 2026-12-03T20:43:06.028Z
+
+Output location: /Users/Kateryna/experiment-runs-03/a-2/product/frontend/dist/sandbox
+

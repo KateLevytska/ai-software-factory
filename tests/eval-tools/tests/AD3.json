@@ -1,0 +1,5375 @@
+[
+{
+"level": "BE unit",
+"file": "backend/test/core/security-config.test.ts",
+"title": "refuses the example token secret and a short one",
+"describe": "the configuration of a production API",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/core/security-config.test.ts",
+"title": "refuses the test routes in production",
+"describe": "the configuration of a production API",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/core/security-config.test.ts",
+"title": "reads the client IP only through the proxies it names",
+"describe": "the configuration of a production API",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/core/security-config.test.ts",
+"title": "forbid sniffing and framing everywhere, and add HSTS in production",
+"describe": "the configuration of a production API > the security headers",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/core/building-blocks.test.ts",
+"title": "gives the calendar date in the hotel time zone @BKG-INV-004",
+"describe": "core building blocks",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/core/building-blocks.test.ts",
+"title": "pins the business time while the wall clock runs on @BKG-INV-004",
+"describe": "core building blocks",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/core/building-blocks.test.ts",
+"title": "a rule violation is a domain error with 422 and its rule",
+"describe": "core building blocks",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/core/building-blocks.test.ts",
+"title": "describes one error body with its field problems",
+"describe": "core building blocks",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/core/building-blocks.test.ts",
+"title": "signs a principal and refuses a forged or expired token",
+"describe": "core building blocks",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/core/building-blocks.test.ts",
+"title": "checks the role of the principal @BKG-AUTH-001",
+"describe": "core building blocks",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/core/building-blocks.test.ts",
+"title": "answers 401 without a token",
+"describe": "core building blocks",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/core/building-blocks.test.ts",
+"title": "answers a body that is not JSON with a 400 problem, not a 500",
+"describe": "core building blocks",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/core/building-blocks.test.ts",
+"title": "answers a media type it does not parse with a 415 problem",
+"describe": "core building blocks",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/core/outbox.test.ts",
+"title": "B-09 AC-5: a consumer that fails leaves the event for the next round and the booking untouched @BKG-EVT-001",
+"describe": "the outbox",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/core/outbox.test.ts",
+"title": "runs rounds on an interval and stops",
+"describe": "the outbox",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/admin-hotels/admin-hotels.test.ts",
+"title": "B-10 AC-1: a hotel saves its zone, map link, receptionists and photos in order @BKG-RES-003",
+"describe": "B-10 the admin’s hotels and rooms",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/admin-hotels/admin-hotels.test.ts",
+"title": "B-10 AC-2: a receptionist of another hotel cannot be assigned to a second one @BKG-STAFF-001",
+"describe": "B-10 the admin’s hotels and rooms",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/admin-hotels/admin-hotels.test.ts",
+"title": "B-10 AC-3: rooms are added, read and changed with their closed list of features @BKG-RES-003",
+"describe": "B-10 the admin’s hotels and rooms",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/admin-hotels/admin-hotels.test.ts",
+"title": "B-10 AC-4: a room or a hotel with a booking not yet over is not deleted; once over it goes, its name kept @BKG-RES-003",
+"describe": "B-10 the admin’s hotels and rooms",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/admin-hotels/admin-hotels.test.ts",
+"title": "B-10 AC-5: only an admin manages hotels @BKG-AUTH-001",
+"describe": "B-10 the admin’s hotels and rooms",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/desk/desk.test.ts",
+"title": "B-08 AC-1: a receptionist sees every booking of their hotel only, nearest check-in first @BKG-DESK-001",
+"describe": "B-08 the front desk",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/desk/desk.test.ts",
+"title": "B-08 AC-1: the filter keeps the stays overlapping a period, a room, states and a guest @BKG-DESK-001",
+"describe": "B-08 the front desk",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/desk/desk.test.ts",
+"title": "B-08 AC-2: confirm, ask to call and reject with a reason follow the lifecycle @BKG-LC-001",
+"describe": "B-08 the front desk",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/desk/desk.test.ts",
+"title": "B-08 AC-3: the desk's change keeps the state and the hotel @BKG-DESK-001 @BKG-LC-002",
+"describe": "B-08 the front desk",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/desk/desk.test.ts",
+"title": "B-08 AC-4: a booking for a visitor or a customer by e-mail starts confirmed @BKG-DESK-001 @BKG-AUTH-001",
+"describe": "B-08 the front desk",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/desk/desk.test.ts",
+"title": "B-08 AC-4: the desk cannot book at a hotel that is not theirs @BKG-DESK-001",
+"describe": "B-08 the front desk",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/booking.test.ts",
+"title": "B-06 AC-1: a booking waits for the hotel and is in My bookings @BKG-LC-001",
+"describe": "B-06 a customer books a room",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/booking.test.ts",
+"title": "B-06 AC-2: an overlapping stay is refused, a touching one is taken @BKG-INV-001",
+"describe": "B-06 a customer books a room",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/booking.test.ts",
+"title": "B-06 AC-2: two bookings of the same free stay at once: exactly one is taken @BKG-INV-001",
+"describe": "B-06 a customer books a room",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/booking.test.ts",
+"title": "B-06 AC-3: a party above the room capacity is refused naming it @BKG-INV-002",
+"describe": "B-06 a customer books a room",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/booking.test.ts",
+"title": "B-06 AC-5: a customer without a phone gives one when booking; it is kept in the profile",
+"describe": "B-06 a customer books a room",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/booking.test.ts",
+"title": "B-06 AC-6: another customer's booking is not found; staff and visitors cannot use customer operations @BKG-AUTH-001",
+"describe": "B-06 a customer books a room",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/booking.test.ts",
+"title": "B-06 AC-7: the owner's change of a confirmed booking waits for the hotel again @BKG-LC-001 @BKG-LC-002",
+"describe": "B-06 a customer books a room",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/booking.test.ts",
+"title": "B-06 AC-8: a cancelled booking keeps its record and frees its nights @BKG-LC-001",
+"describe": "B-06 a customer books a room",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/booking.test.ts",
+"title": "B-06 AC-9: change and cancel close two hours before check-in in the hotel’s zone @BKG-LC-002",
+"describe": "B-06 a customer books a room",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/booking.test.ts",
+"title": "B-06 AC-10: a completed stay is past and reading it changes nothing @BKG-LC-001",
+"describe": "B-06 a customer books a room",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/review.test.ts",
+"title": "B-07 AC-1: a stay is reviewed only once it is completed @BKG-REV-001",
+"describe": "B-07 reviews",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/review.test.ts",
+"title": "B-07 AC-2: a second review, also at the same moment, is refused @BKG-REV-001",
+"describe": "B-07 reviews",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/bookings/review.test.ts",
+"title": "B-07 AC-4: the score is the mean of the ratings, reviews without one not counted @BKG-REV-001",
+"describe": "B-07 reviews",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotel-page.test.ts",
+"title": "B-04 AC-1: hotels are ranked by their bookings of the last 30 days, cancelled ones not counted @BKG-HOME-001",
+"describe": "B-04 popular hotels",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotel-page.test.ts",
+"title": "B-04 AC-2: the rooms free tonight leave out a room booked tonight, not one checking out today @BKG-HOME-001",
+"describe": "B-04 popular hotels",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotel-page.test.ts",
+"title": "B-04 AC-3: a limit outside 1–12 is refused @BKG-HOME-001",
+"describe": "B-04 popular hotels",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotel-page.test.ts",
+"title": "B-05 AC-1: the details of a hotel and its score; an unknown hotel is 404 @BKG-RES-001",
+"describe": "B-04 popular hotels > B-05 a hotel page",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotel-page.test.ts",
+"title": "B-05 AC-2: free rooms that hold the party, with the price per night and of the stay @BKG-RES-001 @BKG-INV-001",
+"describe": "B-04 popular hotels > B-05 a hotel page",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotel-page.test.ts",
+"title": "B-05 AC-3: the category and the number of rooms narrow the offers @BKG-RES-001",
+"describe": "B-04 popular hotels > B-05 a hotel page",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotel-page.test.ts",
+"title": "B-05 AC-4: an invalid stay is refused with the field and its rule @BKG-INV-003 @BKG-INV-004",
+"describe": "B-04 popular hotels > B-05 a hotel page",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotels-list.test.ts",
+"title": "B-03 AC-1: only hotels that can be booked are listed, each from its cheapest room @BKG-RES-002",
+"describe": "B-03 the hotels list",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotels-list.test.ts",
+"title": "B-03 AC-2: with a stay and guests only hotels with a free room for the party are listed @BKG-INV-001 @BKG-INV-002",
+"describe": "B-03 the hotels list",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotels-list.test.ts",
+"title": "B-03 AC-3: amenities and the price range filter the list",
+"describe": "B-03 the hotels list",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotels-list.test.ts",
+"title": "B-03 AC-4: the list is sorted by popularity or by price, ties by name @BKG-HOME-001",
+"describe": "B-03 the hotels list",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotels-list.test.ts",
+"title": "B-03 AC-5: pages of the asked size with the total",
+"describe": "B-03 the hotels list",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/catalog/hotels-list.test.ts",
+"title": "B-03 AC-7: the destinations are the cities, then the hotels that have rooms",
+"describe": "B-03 the hotels list",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/uploads/uploads.test.ts",
+"title": "B-13 AC-1: a JPEG keeps its picture and loses its EXIF",
+"describe": "B-13 uploads",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/uploads/uploads.test.ts",
+"title": "B-13 AC-1: a WebP loses its EXIF chunk and its flag",
+"describe": "B-13 uploads",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/uploads/uploads.test.ts",
+"title": "B-13 AC-2: a file larger than the limit is 413, a text 422, another type 415, no session 401",
+"describe": "B-13 uploads",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/staff/staff.test.ts",
+"title": "B-11 AC-1: an admin invites a receptionist of a hotel; the code sets the password @BKG-STAFF-001",
+"describe": "B-11 staff accounts",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/staff/staff.test.ts",
+"title": "B-11 AC-1: an e-mail that has an account is refused @BKG-STAFF-001",
+"describe": "B-11 staff accounts",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/staff/staff.test.ts",
+"title": "B-11 AC-2: a blocked account is signed out at its next request, unblocked it signs in again @BKG-STAFF-001",
+"describe": "B-11 staff accounts",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/staff/staff.test.ts",
+"title": "B-11 AC-3: archived accounts are listed apart and never come back @BKG-STAFF-001",
+"describe": "B-11 staff accounts",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/staff/staff.test.ts",
+"title": "B-11 AC-4: an admin never blocks themselves, and a batch with one broken rule changes nothing @BKG-STAFF-001",
+"describe": "B-11 staff accounts",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/staff/staff.test.ts",
+"title": "B-11 AC-5: only an admin manages staff @BKG-STAFF-001",
+"describe": "B-11 staff accounts",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/test-support/test-support.test.ts",
+"title": "B-14 AC-1: the cleanup removes the hotels and users it names with their bookings",
+"describe": "B-14 test support",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/test-support/test-support.test.ts",
+"title": "B-14 AC-2: the sweep removes what is marked as test data; the clock can be pinned and released",
+"describe": "B-14 test support",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/profile.test.ts",
+"title": "B-02 AC-1: the name and the phone change in one save; a wrong phone is refused",
+"describe": "B-02 the own profile",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/profile.test.ts",
+"title": "B-02 AC-2: a photo is checked by its bytes and replaces the previous one",
+"describe": "B-02 the own profile",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/profile.test.ts",
+"title": "B-02 AC-3: a new password needs the current one",
+"describe": "B-02 the own profile",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/profile.test.ts",
+"title": "B-02 AC-4: the e-mail is confirmed with its code, and a new e-mail changes only after its code",
+"describe": "B-02 the own profile",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/profile.test.ts",
+"title": "B-02 AC-4: a code that does not match is refused at the field",
+"describe": "B-02 the own profile",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/sign-in.test.ts",
+"title": "B-01 AC-1: registration opens a customer session and sends a code to confirm the e-mail",
+"describe": "B-01 accounts and sessions",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/sign-in.test.ts",
+"title": "B-01 AC-1: an e-mail that has an account is refused",
+"describe": "B-01 accounts and sessions",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/sign-in.test.ts",
+"title": "B-01 AC-1: the confirmation must match the password",
+"describe": "B-01 accounts and sessions",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/sign-in.test.ts",
+"title": "B-01 AC-4: every role signs in on one operation and gets its role from the account",
+"describe": "B-01 accounts and sessions",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/sign-in.test.ts",
+"title": "B-01 AC-5: a wrong password answers 401 with the attempts left, the fifth locks the address @DEF-SEC-01",
+"describe": "B-01 accounts and sessions",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/sign-in.test.ts",
+"title": "B-01 AC-5: parallel failures from one address are all counted @DEF-SEC-01",
+"describe": "B-01 accounts and sessions",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/sign-in.test.ts",
+"title": "B-01 AC-6: a refresh token gives a new session once; signing out ends the session",
+"describe": "B-01 accounts and sessions",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/sign-in.test.ts",
+"title": "B-01 AC-7: a forgotten password is reset with the code from the e-mail",
+"describe": "B-01 accounts and sessions",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/features/account/sign-in.test.ts",
+"title": "B-01 AC-8: an invited account cannot sign in before it sets its password",
+"describe": "B-01 accounts and sessions",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/notifications/notifications.test.ts",
+"title": "B-09 AC-1: the customer's booking notifies the hotel's receptionists, never the customer @BKG-NTF-001 @BKG-EVT-001",
+"describe": "B-09 notifications",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/notifications/notifications.test.ts",
+"title": "B-09 AC-2: what the desk does goes to the owner, a rejection with its reason @BKG-NTF-001",
+"describe": "B-09 notifications",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/notifications/notifications.test.ts",
+"title": "B-09 AC-3: a user reads and marks only their own notifications @BKG-NTF-001 @BKG-AUTH-001",
+"describe": "B-09 notifications",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/notifications/notifications.test.ts",
+"title": "B-09 AC-4: an admin has no notifications @BKG-NTF-001",
+"describe": "B-09 notifications",
+"expects": 0,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/reports/reports.test.ts",
+"title": "B-12 AC-1: a receptionist's confirmations, rejections, calls and bookings for guests in the period @BKG-RPT-001",
+"describe": "B-12 reports",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/reports/reports.test.ts",
+"title": "B-12 AC-2: a period with nothing in it is empty @BKG-RPT-001",
+"describe": "B-12 reports",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/features/reports/reports.test.ts",
+"title": "B-12 AC-3: a period ending after today is refused; only admins build reports @BKG-RPT-001",
+"describe": "B-12 reports",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/app.spec.ts",
+"title": "renders the routed layouts with one toast outlet",
+"describe": "App",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/config/to-public-url.util.spec.ts",
+"title": "serves a file of frontend/public from the root",
+"describe": "toPublicUrl",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/config/to-public-url.util.spec.ts",
+"title": "keeps a path that is already a URL",
+"describe": "toPublicUrl",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/config/primeng-translation.config.spec.ts",
+"title": "says a multi-select’s count in the product’s language",
+"describe": "PRIMENG_TRANSLATION",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/role.guard.spec.ts",
+"title": "sends signed-out users to login",
+"describe": "role guards",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/role.guard.spec.ts",
+"title": "sends users without the role home and lets users with it through",
+"describe": "role guards",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/role.guard.spec.ts",
+"title": "lets only signed-out users reach guest pages",
+"describe": "role guards",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/session-storage.config.spec.ts",
+"title": "is the browser localStorage unless a test gives its own @DEF-SEC-03",
+"describe": "SESSION_STORAGE",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/session-service/session-service.spec.ts",
+"title": "F-02 AC-1: takes the role from the session the API answered @DEF-SEC-04",
+"describe": "SessionService",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/session-service/session-service.spec.ts",
+"title": "keeps the session between visits @DEF-SEC-03",
+"describe": "SessionService",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/session-service/session-service.spec.ts",
+"title": "shares one refresh request between concurrent callers and keeps the new tokens",
+"describe": "SessionService",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/session-service/session-service.spec.ts",
+"title": "ends the session when the refresh fails",
+"describe": "SessionService",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/session-service/session-service.spec.ts",
+"title": "signs out on the server too",
+"describe": "SessionService",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/session-service/session-service.spec.ts",
+"title": "lands each role in its area, or back where the visitor came from @DEF-SEC-04",
+"describe": "SessionService",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/list-visible-nav-items.util.spec.ts",
+"title": "shows a guest only the items of everyone",
+"describe": "listVisibleNavItems",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/list-visible-nav-items.util.spec.ts",
+"title": "adds the items of the user role",
+"describe": "listVisibleNavItems",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/app-header/app-header.spec.ts",
+"title": "shows the menu and offers sign-in to a guest",
+"describe": "AppHeader",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/app-header/app-header.spec.ts",
+"title": "shows the user menu instead of sign-in once signed in",
+"describe": "AppHeader",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/app-header/app-header.spec.ts",
+"title": "opens the mobile menu from the menu button",
+"describe": "AppHeader",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/app-header/app-header.spec.ts",
+"title": "turns translucent once the page is scrolled",
+"describe": "AppHeader",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/brand-logo/brand-logo.spec.ts",
+"title": "links to the home page, named by the logo whose alt is the product name (as the mockup)",
+"describe": "BrandLogo",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/brand-logo/brand-logo.spec.ts",
+"title": "leads home from another page when clicked (run-6: the href read / and the click stayed put)",
+"describe": "BrandLogo",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/brand-logo/brand-logo.spec.ts",
+"title": "shows the product name when the logo does not load",
+"describe": "BrandLogo",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/mobile-menu/mobile-menu.spec.ts",
+"title": "offers sign-in to a guest",
+"describe": "MobileMenu",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/mobile-menu/mobile-menu.spec.ts",
+"title": "shows the signed-in user with the profile and sign-out",
+"describe": "MobileMenu",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/mobile-menu/mobile-menu.spec.ts",
+"title": "closes when a menu item is chosen",
+"describe": "MobileMenu",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/shell-layout/shell-layout.spec.ts",
+"title": "F-01 AC-1: frames the page with the header and the footer",
+"describe": "ShellLayout",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/shell-layout/shell-layout.spec.ts",
+"title": "F-04 AC-1: a customer gets the bell with the unread count @BKG-NTF-001",
+"describe": "ShellLayout",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/shell-layout/shell-layout.spec.ts",
+"title": "F-04 AC-4: an admin has no bell and asks nothing about notifications @BKG-NTF-001",
+"describe": "ShellLayout",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/user-menu/user-menu.spec.ts",
+"title": "is a closed button named for the account",
+"describe": "UserMenu",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/user-menu/user-menu.spec.ts",
+"title": "opens on hover, keeps open on the click that follows and closes when the pointer leaves",
+"describe": "UserMenu",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/user-menu/user-menu.spec.ts",
+"title": "opens on a click with the name, role and e-mail",
+"describe": "UserMenu",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/user-menu/user-menu.spec.ts",
+"title": "opens on a click and closes on Escape, back on the button",
+"describe": "UserMenu",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/user-menu/user-menu.spec.ts",
+"title": "links to the profile and signs out",
+"describe": "UserMenu",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/layout/app-footer/app-footer.spec.ts",
+"title": "shows the logo and the copyright of the product for this year",
+"describe": "AppFooter",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/theme/read-field-labels.util.spec.ts",
+"title": "returns the product's choice",
+"describe": "readFieldLabels",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/refresh.interceptor.spec.ts",
+"title": "refreshes once for parallel 401s and retries each request with the new token",
+"describe": "refreshInterceptor",
+"expects": 7,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/refresh.interceptor.spec.ts",
+"title": "passes other errors through untouched",
+"describe": "refreshInterceptor",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/auth.interceptor.spec.ts",
+"title": "adds the bearer token to API requests",
+"describe": "authInterceptor",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/auth.interceptor.spec.ts",
+"title": "never sends the token to other hosts",
+"describe": "authInterceptor",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/build-api-path.util.spec.ts",
+"title": "fills the placeholders of a contract path, encoded",
+"describe": "buildApiPath",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/build-api-path.util.spec.ts",
+"title": "refuses a placeholder without a value",
+"describe": "buildApiPath",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/error.interceptor.spec.ts",
+"title": "delivers an AppError built from the problem of the server",
+"describe": "errorInterceptor",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/app-interceptors.spec.ts",
+"title": "refreshes on 401 and retries with the new token",
+"describe": "APP_INTERCEPTORS",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/app-interceptors.spec.ts",
+"title": "gives the caller an AppError when the refresh fails, and signs out",
+"describe": "APP_INTERCEPTORS",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/app-interceptors.spec.ts",
+"title": "turns a problem of the server into an AppError with its detail and rule",
+"describe": "APP_INTERCEPTORS",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/api-base-url.interceptor.spec.ts",
+"title": "puts the API's base URL before an API path",
+"describe": "apiBaseUrlInterceptor",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/http/api-base-url.interceptor.spec.ts",
+"title": "leaves the site's static files and other hosts alone",
+"describe": "apiBaseUrlInterceptor",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/routing/build-route-commands.util.spec.ts",
+"title": "links a path of several segments and its parameter as the router reads them",
+"describe": "buildRouteCommands",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/routing/build-route-url.util.spec.ts",
+"title": "builds the absolute URL of every route of the enum",
+"describe": "buildRouteUrl",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/routing/unsaved-changes.guard.spec.ts",
+"title": "F-09 AC-6: lets a form without changes go and asks before one with changes is left @BKG-RES-003",
+"describe": "unsavedChangesGuard",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/errors/describe-request-failure.util.spec.ts",
+"title": "names the rule first, then the status, else the page's text — never the server's detail",
+"describe": "describeRequestFailure",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/errors/describe-request-failure.util.spec.ts",
+"title": "shows the server words for the statuses the page names",
+"describe": "describeRequestFailure",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/errors/to-app-error.spec.ts",
+"title": "reads detail, rule and field errors from the problem",
+"describe": "toAppError",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/errors/to-app-error.spec.ts",
+"title": "keeps an error that is already an AppError",
+"describe": "toAppError",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/errors/to-app-error.spec.ts",
+"title": "reports network failures",
+"describe": "toAppError",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/errors/to-app-error.spec.ts",
+"title": "falls back to a generic message without leaking details",
+"describe": "toAppError",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/errors/request-state.spec.ts",
+"title": "is busy while the request runs and sends nothing twice",
+"describe": "RequestState",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/errors/request-state.spec.ts",
+"title": "puts the server's field errors on their fields, else one message in the page's words",
+"describe": "RequestState",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/notifications/notifications-service/notifications-service.spec.ts",
+"title": "F-04 AC-1: counts the unread ones and notices a new arrival @BKG-NTF-001",
+"describe": "NotificationsService",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/notifications/notifications-service/notifications-service.spec.ts",
+"title": "F-04 AC-2: lists them with their type in words and the reason of a rejection @BKG-NTF-001",
+"describe": "NotificationsService",
+"expects": 8,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/notifications/notifications-service/notifications-service.spec.ts",
+"title": "F-04 AC-3: marks one or all read and lowers the count",
+"describe": "NotificationsService",
+"expects": 7,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/media/encode-photo-for-upload.util.spec.ts",
+"title": "sends the best quality that fits the target, fitted into the longest side",
+"describe": "encodePhotoForUpload",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/media/encode-photo-for-upload.util.spec.ts",
+"title": "below the quality floor it makes the picture smaller, never worse",
+"describe": "encodePhotoForUpload",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/media/encode-photo-for-upload.util.spec.ts",
+"title": "keeps the original when the browser cannot encode the format",
+"describe": "encodePhotoForUpload",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/media/plan-next-step.util.spec.ts",
+"title": "lowers the quality to the floor, then makes the picture smaller at the floor",
+"describe": "planNextStep",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/media/plan-next-step.util.spec.ts",
+"title": "stops when the picture may not get smaller",
+"describe": "planNextStep",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/media/plan-first-step.util.spec.ts",
+"title": "starts at the best quality and fits the longest side",
+"describe": "planFirstStep",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/listing-card/listing-card.spec.ts",
+"title": "links its heading to the item's page with the search kept",
+"describe": "ListingCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/listing-card/listing-card.spec.ts",
+"title": "shows the facts and the footer of the item",
+"describe": "ListingCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "shows the brand's own logo with a status role and a visually hidden label",
+"describe": "Preloader",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "pulses the logo for the configured time",
+"describe": "Preloader",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "a logo that does not load leaves no empty frame",
+"describe": "Preloader",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "centres the mark in the content area it wraps",
+"describe": "Preloader",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "shows nothing during the delay, then fades in",
+"describe": "Preloader",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "a quick answer shows no preloader and the content is there at once",
+"describe": "Preloader",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "keeps the loading content out of reach while the preloader is shown",
+"describe": "Preloader",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "stays the minimum time when the answer comes right after it showed",
+"describe": "Preloader",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "fades out as the content fades in, then removes the preloader",
+"describe": "Preloader",
+"expects": 7,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "holds the height of the loader so the page does not jump when it appears",
+"describe": "Preloader",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "keeps the mark in the top box it appeared in, however tall the content gets",
+"describe": "Preloader",
+"expects": 7,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "with reduced motion the logo does not pulse and nothing fades",
+"describe": "Preloader",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/preloader/preloader.spec.ts",
+"title": "with reduced motion it is still shown and announced, then gives way to the content",
+"describe": "Preloader",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/fact-line/fact-line.spec.ts",
+"title": "shows the decorative icon before the words",
+"describe": "FactLine",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/entrance-delay/entrance-delay.spec.ts",
+"title": "delays the entrance animation of its element",
+"describe": "EntranceDelay",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/showcase-section/showcase-section.spec.ts",
+"title": "names the section by its heading and links to the full list",
+"describe": "ShowcaseSection",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/showcase-section/showcase-section.spec.ts",
+"title": "shows placeholders of one mosaic while loading",
+"describe": "ShowcaseSection",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/showcase-section/showcase-section.spec.ts",
+"title": "says when the list is empty",
+"describe": "ShowcaseSection",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/showcase-section/showcase-section.spec.ts",
+"title": "offers a retry when the list failed",
+"describe": "ShowcaseSection",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/guests-stepper/guests-stepper.spec.ts",
+"title": "shows the count with its noun and keeps it within the limits @BKG-INV-002",
+"describe": "GuestsStepper",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/hero-banner/hero-banner.spec.ts",
+"title": "gives screen readers the heading as one text",
+"describe": "HeroBanner",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/hero-banner/hero-banner.spec.ts",
+"title": "lets the letters rise one after another",
+"describe": "HeroBanner",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/hero-banner/hero-banner.spec.ts",
+"title": "shows the lead after the heading",
+"describe": "HeroBanner",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/hero-banner/hero-banner.spec.ts",
+"title": "shows the brand photo as a decorative image and drops it when it does not load",
+"describe": "HeroBanner",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/media-card/media-card.spec.ts",
+"title": "shows the heading, the facts and the aside of the item",
+"describe": "MediaCard",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/media-card/media-card.spec.ts",
+"title": "is not a control unless it opens details",
+"describe": "MediaCard",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/media-card/media-card.spec.ts",
+"title": "opens the details from its heading button, which covers the card",
+"describe": "MediaCard",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/segment-tabs/segment-tabs.spec.ts",
+"title": "marks the selected tab for the eye and for screen readers",
+"describe": "SegmentTabs",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/segment-tabs/segment-tabs.spec.ts",
+"title": "reads the scrim’s colours on a photo page and the page’s own on a plain one",
+"describe": "SegmentTabs",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/segment-tabs/segment-tabs.spec.ts",
+"title": "selects a tab on a click",
+"describe": "SegmentTabs",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/segment-tabs/segment-tabs.spec.ts",
+"title": "moves with the arrow keys, wrapping around",
+"describe": "SegmentTabs",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/field-frame/field-frame.spec.ts",
+"title": "points the label at the input",
+"describe": "FieldFrame",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/field-frame/field-frame.spec.ts",
+"title": "shows the hint and the errors under their ids",
+"describe": "FieldFrame",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/page-pager/page-pager.spec.ts",
+"title": "marks the current page and disables previous on the first one",
+"describe": "PagePager",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/page-pager/page-pager.spec.ts",
+"title": "shows the current page number in the accent and never on the canvas as well (run-6)",
+"describe": "PagePager",
+"expects": 7,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/page-pager/page-pager.spec.ts",
+"title": "moves to a chosen page and to the next one",
+"describe": "PagePager",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/page-pager/page-pager.spec.ts",
+"title": "is hidden while there is one page",
+"describe": "PagePager",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/profile-card/profile-card.spec.ts",
+"title": "DEF-ACC-12: names the user with the role and says the e-mail is confirmed",
+"describe": "ProfileCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/profile-card/profile-card.spec.ts",
+"title": "DEF-ACC-11: shows the initials without a photo",
+"describe": "ProfileCard",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/profile-card/profile-card.spec.ts",
+"title": "DEF-ACC-11: passes on an allowed photo",
+"describe": "ProfileCard",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/profile-card/profile-card.spec.ts",
+"title": "DEF-ACC-11: explains a refused photo and sends nothing",
+"describe": "ProfileCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-list-editor/photo-list-editor.spec.ts",
+"title": "F-09 AC-4: marks the cover and shows each photo’s progress or error @BKG-RES-003",
+"describe": "PhotoListEditor",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-list-editor/photo-list-editor.spec.ts",
+"title": "F-09 AC-4: passes on the files chosen at once, a move and a removal",
+"describe": "PhotoListEditor",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-list-editor/photo-list-editor.spec.ts",
+"title": "F-09 AC-4: says when there is no photo",
+"describe": "PhotoListEditor",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-card/photo-card.spec.ts",
+"title": "links the whole card to the item page",
+"describe": "PhotoCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-card/photo-card.spec.ts",
+"title": "puts the badge in the corner and the facts under the heading",
+"describe": "PhotoCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-card/photo-card.spec.ts",
+"title": "takes its columns in the mosaic",
+"describe": "PhotoCard",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-card/photo-card.spec.ts",
+"title": "keeps the scrim background when the photo does not load",
+"describe": "PhotoCard",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-gallery/photo-gallery.spec.ts",
+"title": "shows the first three photos as decoration, the first one large",
+"describe": "PhotoGallery",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-gallery/photo-gallery.spec.ts",
+"title": "names the count of every photo on its button",
+"describe": "PhotoGallery",
+"expects": 1,
+"trivial": true,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-gallery/photo-gallery.spec.ts",
+"title": "opens the viewer at the photo pressed",
+"describe": "PhotoGallery",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-gallery/photo-gallery.spec.ts",
+"title": "shows one photo the full width, and two without an empty place",
+"describe": "PhotoGallery",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-gallery/photo-gallery.spec.ts",
+"title": "opens every photo full screen, each named",
+"describe": "PhotoGallery",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-gallery/photo-gallery.spec.ts",
+"title": "keeps one place and no button without photos",
+"describe": "PhotoGallery",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-gallery/photo-gallery.spec.ts",
+"title": "shows the brand's default picture once, the full width, without photos",
+"describe": "PhotoGallery",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/base-text-control/base-text-control.spec.ts",
+"title": "shows no error before the field is touched",
+"describe": "BaseTextControl",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/base-text-control/base-text-control.spec.ts",
+"title": "shows the fallback text for an error without a message once touched",
+"describe": "BaseTextControl",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/stay-room-steps/stay-room-steps.spec.ts",
+"title": "F-07 AC-2: offers the free rooms, or says there is none @BKG-LC-002",
+"describe": "StayRoomSteps",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/record-card/record-card.spec.ts",
+"title": "shows the state on its own line above the heading",
+"describe": "RecordCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/record-card/record-card.spec.ts",
+"title": "puts the facts before the actions",
+"describe": "RecordCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/search-panel/search-panel.spec.ts",
+"title": "puts the search button after the fields",
+"describe": "SearchPanel",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/search-panel/search-panel.spec.ts",
+"title": "keeps the form submit",
+"describe": "SearchPanel",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/notification-bell/notification-bell.spec.ts",
+"title": "says the unread count in its name and caps the badge",
+"describe": "NotificationBell",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/notification-bell/notification-bell.spec.ts",
+"title": "shows no badge without unread notifications",
+"describe": "NotificationBell",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/notification-bell/notification-bell.spec.ts",
+"title": "opens the list, asks for it and marks the unread items",
+"describe": "NotificationBell",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/notification-bell/notification-bell.spec.ts",
+"title": "hands the chosen notification to the shell",
+"describe": "NotificationBell",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/notification-bell/notification-bell.spec.ts",
+"title": "says so when there is nothing to show",
+"describe": "NotificationBell",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/page-intro/page-intro.spec.ts",
+"title": "shows the heading as the page h1 with its lead",
+"describe": "PageIntro",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/motion-duration/motion-duration.spec.ts",
+"title": "gives its element the animation and the transition duration",
+"describe": "MotionDuration",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/dialog-footer/dialog-footer.spec.ts",
+"title": "closes on its closing button and sends only when ready",
+"describe": "DialogFooter",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/dialog-footer/dialog-footer.spec.ts",
+"title": "shows the request’s message",
+"describe": "DialogFooter",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/results-toolbar/results-toolbar.spec.ts",
+"title": "reads out the count and keeps the filters and the sort",
+"describe": "ResultsToolbar",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/alert-message/alert-message.spec.ts",
+"title": "announces a message and shows nothing without one",
+"describe": "AlertMessage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/cover-photo/to-photo-focus.util.spec.ts",
+"title": "reads a brand photo's focus as the side kept in view",
+"describe": "toPhotoFocus",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/cover-photo/to-photo-focus.util.spec.ts",
+"title": "keeps the centre for a side it does not know",
+"describe": "toPhotoFocus",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/cover-photo/cover-photo.spec.ts",
+"title": "shows the photo as decoration",
+"describe": "CoverPhoto",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/cover-photo/cover-photo.spec.ts",
+"title": "keeps the side of its focus in view",
+"describe": "CoverPhoto",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/cover-photo/cover-photo.spec.ts",
+"title": "disappears when the photo does not load",
+"describe": "CoverPhoto",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/cover-photo/cover-photo.spec.ts",
+"title": "shows the brand's default picture for a record without a photo",
+"describe": "CoverPhoto",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/auth-layout/auth-layout.spec.ts",
+"title": "shows the eyebrow and the heading",
+"describe": "AuthLayout",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/auth-layout/auth-layout.spec.ts",
+"title": "links the logo to the home page, named by the logo whose alt is the product name",
+"describe": "AuthLayout",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/auth-layout/auth-layout.spec.ts",
+"title": "shows the brand photo as a decorative image",
+"describe": "AuthLayout",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/auth-layout/auth-layout.spec.ts",
+"title": "shows the product name instead of the logo when the logo does not load",
+"describe": "AuthLayout",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/date-range-field/date-range-field.spec.ts",
+"title": "shows check-in and check-out day first",
+"describe": "DateRangeField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/date-range-field/date-range-field.spec.ts",
+"title": "names each empty trigger by its label when the labels are hidden (DEF-DS-04)",
+"describe": "DateRangeField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/date-range-field/date-range-field.spec.ts",
+"title": "opens one calendar with the stay and its nights",
+"describe": "DateRangeField",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/date-range-field/date-range-field.spec.ts",
+"title": "shows the product's number of months",
+"describe": "DateRangeField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/date-range-field/date-range-field.spec.ts",
+"title": "caps a period at the longest stay, and not at all when no longest is given",
+"describe": "DateRangeField",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/date-range-field/date-range-field.spec.ts",
+"title": "makes an earlier day the new check-in after a check-in",
+"describe": "DateRangeField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/date-range-field/date-range-field.spec.ts",
+"title": "clears the choice when the check-in is pressed again",
+"describe": "DateRangeField",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/date-range-field/date-range-field.spec.ts",
+"title": "clears the draft and applies it as no stay",
+"describe": "DateRangeField",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/date-range-field/date-range-field.spec.ts",
+"title": "closes on Esc and keeps the value",
+"describe": "DateRangeField",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/password-field/password-field.spec.ts",
+"title": "is masked by default and keeps the autocomplete hint",
+"describe": "PasswordField",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/password-field/password-field.spec.ts",
+"title": "shows and hides the password with the toggle",
+"describe": "PasswordField",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/password-field/password-field.spec.ts",
+"title": "writes typed text back to the form model",
+"describe": "PasswordField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/password-field/password-field.spec.ts",
+"title": "hides the toggle while the field is empty",
+"describe": "PasswordField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/password-field/password-field.spec.ts",
+"title": "lists the requirements and marks the met ones",
+"describe": "PasswordField",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/password-field/password-field.spec.ts",
+"title": "shows the strength next to the label, not under the field",
+"describe": "PasswordField",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/password-field/password-field.spec.ts",
+"title": "shows no strength while the field is empty",
+"describe": "PasswordField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/password-field/password-field.spec.ts",
+"title": "shows the match line, not met while the passwords differ",
+"describe": "PasswordField > PasswordField as the confirm field",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/password-field/password-field.spec.ts",
+"title": "marks the line met once the passwords match",
+"describe": "PasswordField > PasswordField as the confirm field",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/password-field/password-field.spec.ts",
+"title": "turns the line red after the field is left, without repeating it as a message",
+"describe": "PasswordField > PasswordField as the confirm field",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/form-alert/form-alert.spec.ts",
+"title": "shows the failure text, or the fields text when the server named fields",
+"describe": "FormAlert",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/stay-change-dialog/stay-change-dialog.spec.ts",
+"title": "F-07 AC-2: opens filled with the booking, asks for the choices and sends the change @BKG-LC-002",
+"describe": "StayChangeDialog",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/stay-change-dialog/stay-change-dialog.spec.ts",
+"title": "F-07 AC-2: a room no longer offered is no choice: the change waits for a new one",
+"describe": "StayChangeDialog",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/text-field/text-field.spec.ts",
+"title": "shows the label, the type and the bound value",
+"describe": "TextField",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/text-field/text-field.spec.ts",
+"title": "names itself by its placeholder and keeps the label for screen readers when labels are hidden",
+"describe": "TextField",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/text-field/text-field.spec.ts",
+"title": "writes typed text back to the form model",
+"describe": "TextField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/text-field/text-field.spec.ts",
+"title": "shows the form error once the field is left",
+"describe": "TextField",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/icon/icon.spec.ts",
+"title": "draws the named file of the brand's folder in the text's colour, hidden from screen readers",
+"describe": "Icon",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/search-field/search-field.spec.ts",
+"title": "labels its control and keeps its icon decorative",
+"describe": "SearchField",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/search-field/search-field.spec.ts",
+"title": "shows the label or keeps it for screen readers, as the product chose",
+"describe": "SearchField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/search-field/search-field.spec.ts",
+"title": "frames the control at the height of every control",
+"describe": "SearchField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/stay-fields/stay-fields.spec.ts",
+"title": "shows the stay fields and the guests of the form",
+"describe": "StayFields",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/review-dialog/review-dialog.spec.ts",
+"title": "shows the reviewed hotel with its score",
+"describe": "ReviewDialog",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/review-dialog/review-dialog.spec.ts",
+"title": "waits for stars or a comment before Send",
+"describe": "ReviewDialog",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/review-dialog/review-dialog.spec.ts",
+"title": "sends a comment alone, trimmed and without stars",
+"describe": "ReviewDialog",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/filter-bar/filter-bar.spec.ts",
+"title": "lays out the fields and puts the search button after them",
+"describe": "FilterBar",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/filter-bar/filter-bar.spec.ts",
+"title": "aligns the fields by their tops, so an error under one moves none",
+"describe": "FilterBar",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/filter-bar/filter-bar.spec.ts",
+"title": "keeps the form submit",
+"describe": "FilterBar",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/score-card/score-card.spec.ts",
+"title": "shows the score of 5 with one decimal and its words",
+"describe": "ScoreCard",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/score-card/score-card.spec.ts",
+"title": "shows only the links while there is no score",
+"describe": "ScoreCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/score-card/score-card.spec.ts",
+"title": "embeds the item's map with its name",
+"describe": "ScoreCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/detail-header/detail-header.spec.ts",
+"title": "links the steps before the current page, which it marks",
+"describe": "DetailHeader",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/detail-header/detail-header.spec.ts",
+"title": "says the stars in words next to the name",
+"describe": "DetailHeader",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/detail-header/detail-header.spec.ts",
+"title": "shows no stars for an item without them",
+"describe": "DetailHeader",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/cascade-step/cascade-step.spec.ts",
+"title": "stays hidden until the steps before it are done",
+"describe": "CascadeStep",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/cascade-step/cascade-step.spec.ts",
+"title": "shows its titled group once open",
+"describe": "CascadeStep",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/photo-backdrop/photo-backdrop.spec.ts",
+"title": "shows the page on the decorative brand photo",
+"describe": "PhotoBackdrop",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/feature-tile/feature-tile.spec.ts",
+"title": "shows the icon and the words of a feature as an item of a list",
+"describe": "FeatureTile",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/data-table/data-table.spec.ts",
+"title": "shows a row per record with each column",
+"describe": "DataTable",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/data-table/data-table.spec.ts",
+"title": "finds words in any column",
+"describe": "DataTable",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/data-table/data-table.spec.ts",
+"title": "says how many rows are selected and keeps the actions on them",
+"describe": "DataTable",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/ui/data-table/data-table.spec.ts",
+"title": "says there is no data",
+"describe": "DataTable",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/build-field-ids.util.spec.ts",
+"title": "derives the hint and error ids from the input id",
+"describe": "buildFieldIds",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/find-password-strength.util.spec.ts",
+"title": "names the level at the boundaries",
+"describe": "findPasswordStrength",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/build-stay-limits.util.spec.ts",
+"title": "starts today and ends with the booking window @BKG-INV-003",
+"describe": "buildStayLimits",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/check-profile-photo.util.spec.ts",
+"title": "DEF-ACC-11: accepts a photo of the product's formats up to its size limit",
+"describe": "checkProfilePhoto",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/check-profile-photo.util.spec.ts",
+"title": "DEF-ACC-11: refuses another type and a larger file",
+"describe": "checkProfilePhoto",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/from-iso-date.util.spec.ts",
+"title": "reads a calendar day as its local midnight",
+"describe": "fromIsoDate",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/build-map-embed-url.util.spec.ts",
+"title": "embeds the place's coordinates",
+"describe": "buildMapEmbedUrl",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/filter-rows.util.spec.ts",
+"title": "keeps every row without a query or statuses",
+"describe": "filterRows",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/filter-rows.util.spec.ts",
+"title": "finds words in any column, in any case",
+"describe": "filterRows",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/filter-rows.util.spec.ts",
+"title": "keeps only the chosen statuses",
+"describe": "filterRows",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/format-price.util.spec.ts",
+"title": "formats a price in the product currency and locale @DEF-PRC-01",
+"describe": "formatPrice",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/format-price.util.spec.ts",
+"title": "keeps the cents of a price that has them",
+"describe": "formatPrice",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/format-period.util.spec.ts",
+"title": "writes a period of one month once",
+"describe": "formatPeriod",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/format-period.util.spec.ts",
+"title": "names both months, and the years only across a new year",
+"describe": "formatPeriod",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/format-stay.util.spec.ts",
+"title": "shows both dates of the stay in the product locale, never shifted by the browser zone",
+"describe": "formatStay",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/format-badge-count.util.spec.ts",
+"title": "shows no badge without unread notifications",
+"describe": "formatBadgeCount",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/format-badge-count.util.spec.ts",
+"title": "shows the count up to the limit, then the limit with a plus",
+"describe": "formatBadgeCount",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/to-room-choice.util.spec.ts",
+"title": "names the room, its category and the price of the stay",
+"describe": "toRoomChoice",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/to-iso-date.util.spec.ts",
+"title": "writes the local calendar day",
+"describe": "toIsoDate",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/to-iso-date.util.spec.ts",
+"title": "reads it back as the same local day",
+"describe": "toIsoDate",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/read-resource-value.util.spec.ts",
+"title": "reads the value only when there is one",
+"describe": "readResourceValue",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-stars.util.spec.ts",
+"title": "gives one item per star and none for no stars",
+"describe": "listStars",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/choose-mosaic-span.util.spec.ts",
+"title": "lays out two equal cards, then a narrow and a wide one",
+"describe": "chooseMosaicSpan",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/choose-mosaic-span.util.spec.ts",
+"title": "repeats the rows for more cards",
+"describe": "chooseMosaicSpan",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-password-lines.util.spec.ts",
+"title": "lists nothing when the field shows no lines",
+"describe": "listPasswordLines",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-password-lines.util.spec.ts",
+"title": "DEF-FLD-04: lists the requirements in their order",
+"describe": "listPasswordLines",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-password-lines.util.spec.ts",
+"title": "DEF-ACC-04: the match line is met only for a filled confirm field that does not differ",
+"describe": "listPasswordLines",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/format-time-ago.util.spec.ts",
+"title": "says how long ago in the largest unit that fits",
+"describe": "formatTimeAgo",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/escape-character-class.util.spec.ts",
+"title": "escapes what a character class reads as syntax and keeps the rest",
+"describe": "escapeCharacterClass",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/format-shown-date.util.spec.ts",
+"title": "shows a day first",
+"describe": "formatShownDate",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/split-heading.util.spec.ts",
+"title": "keeps the words and their letters in order",
+"describe": "splitHeading",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/split-heading.util.spec.ts",
+"title": "lets each letter rise one step after the one before, across words",
+"describe": "splitHeading",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/split-heading.util.spec.ts",
+"title": "ignores repeated and outer spaces",
+"describe": "splitHeading",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-password-requirements.util.spec.ts",
+"title": "lists every requirement, none met for an empty password",
+"describe": "listPasswordRequirements",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-password-requirements.util.spec.ts",
+"title": "marks what a weak password already has",
+"describe": "listPasswordRequirements",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-password-requirements.util.spec.ts",
+"title": "marks all of them for a strong password",
+"describe": "listPasswordRequirements",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/describe-field.util.spec.ts",
+"title": "names the hint and the shown errors",
+"describe": "describeField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/describe-field.util.spec.ts",
+"title": "is null when nothing describes the field",
+"describe": "describeField",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/choose-load-status.util.spec.ts",
+"title": "loading first, then failed, then empty or ready",
+"describe": "chooseLoadStatus",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/count-stay-nights.util.spec.ts",
+"title": "counts the nights between check-in and check-out",
+"describe": "countStayNights",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/count-stay-nights.util.spec.ts",
+"title": "is not shifted by a change of clocks",
+"describe": "countStayNights",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-error-messages.util.spec.ts",
+"title": "shows nothing before the field is touched",
+"describe": "listErrorMessages",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-error-messages.util.spec.ts",
+"title": "shows each message, and the fallback for an error without one",
+"describe": "listErrorMessages",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/choose-resource-status.util.spec.ts",
+"title": "reads a resource as loading, failed, empty or ready",
+"describe": "chooseResourceStatus",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/build-initials.util.spec.ts",
+"title": "takes the first letter of each name, upper case",
+"describe": "buildInitials",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/build-initials.util.spec.ts",
+"title": "copes with a missing name",
+"describe": "buildInitials",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/choose-plural.util.spec.ts",
+"title": "chooses the Ukrainian form of the noun by the count",
+"describe": "choosePlural",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-page-numbers.util.spec.ts",
+"title": "shows every page when there are few",
+"describe": "listPageNumbers",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-page-numbers.util.spec.ts",
+"title": "keeps the current page in the middle",
+"describe": "listPageNumbers",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-page-numbers.util.spec.ts",
+"title": "slides to the first and the last pages",
+"describe": "listPageNumbers",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/list-page-numbers.util.spec.ts",
+"title": "shows nothing without pages",
+"describe": "listPageNumbers",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/calculate-password-score.util.spec.ts",
+"title": "gives no point to an empty password",
+"describe": "calculatePasswordScore",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/calculate-password-score.util.spec.ts",
+"title": "takes the point of a common pattern away",
+"describe": "calculatePasswordScore",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/calculate-password-score.util.spec.ts",
+"title": "gives the full score to a long strong password",
+"describe": "calculatePasswordScore",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/count-open-steps.util.spec.ts",
+"title": "opens only the first step of an empty form",
+"describe": "countOpenSteps",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/count-open-steps.util.spec.ts",
+"title": "opens the steps up to the first one not done",
+"describe": "countOpenSteps",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/count-open-steps.util.spec.ts",
+"title": "opens every step once each is done",
+"describe": "countOpenSteps",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/utils/count-open-steps.util.spec.ts",
+"title": "keeps a later step closed while an earlier one is undone again",
+"describe": "countOpenSteps",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/validators/contact.validator.spec.ts",
+"title": "a phone of the product country, optional when the form says so @DEF-ACC-10",
+"describe": "contact validators",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/validators/contact.validator.spec.ts",
+"title": "a code of the product digits @DEF-ACC-07",
+"describe": "contact validators",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/validators/credentials.validator.spec.ts",
+"title": "BKG-AUTH-002: rejects an e-mail without a domain and accepts a full one",
+"describe": "credentials rules",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/validators/credentials.validator.spec.ts",
+"title": "BKG-AUTH-003: rejects weak passwords and accepts a strong one",
+"describe": "credentials rules",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/validators/credentials.validator.spec.ts",
+"title": "BKG-AUTH-003: accepts every special character of the set, ~ and ` included",
+"describe": "credentials rules",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/validators/credentials.validator.spec.ts",
+"title": "DEF-ACC-06: accepts Latin and Cyrillic names and rejects digits",
+"describe": "credentials rules",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/validators/credentials.validator.spec.ts",
+"title": "reports an empty field with the required message",
+"describe": "credentials rules",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/validators/credentials.validator.spec.ts",
+"title": "DEF-ACC-04: the confirm field must equal the new password",
+"describe": "credentials rules",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/preloader-phase-service/preloader-phase-service.spec.ts",
+"title": "waits the delay before it shows, so nothing flashes",
+"describe": "PreloaderPhaseService",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/preloader-phase-service/preloader-phase-service.spec.ts",
+"title": "a load that ends within the delay never shows it",
+"describe": "PreloaderPhaseService",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/preloader-phase-service/preloader-phase-service.spec.ts",
+"title": "once shown it stays the minimum, then fades out and is gone",
+"describe": "PreloaderPhaseService",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/preloader-phase-service/preloader-phase-service.spec.ts",
+"title": "a load that outlasts the minimum fades out as soon as it ends",
+"describe": "PreloaderPhaseService",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/preloader-phase-service/preloader-phase-service.spec.ts",
+"title": "a new load while shown keeps the preloader until that one ends",
+"describe": "PreloaderPhaseService",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/preloader-phase-service/preloader-phase-service.spec.ts",
+"title": "its timers end with its owner",
+"describe": "PreloaderPhaseService",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/account-service/account-service.spec.ts",
+"title": "F-02 AC-1: signs in with the e-mail and the password only, never a role",
+"describe": "AccountService",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/account-service/account-service.spec.ts",
+"title": "sends each account operation to its endpoint",
+"describe": "AccountService",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/toast-service/toast-service.spec.ts",
+"title": "shows a success and an error through PrimeNG messages",
+"describe": "ToastService",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/admin-hotel-service/admin-hotel-service.spec.ts",
+"title": "F-09 AC-1: reads the hotels, one hotel with its rooms and the staff; nothing without an id",
+"describe": "AdminHotelService",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/admin-hotel-service/admin-hotel-service.spec.ts",
+"title": "F-09 AC-1: sends each write to its path and method @BKG-RES-003",
+"describe": "AdminHotelService",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/confirm-service/confirm-service.spec.ts",
+"title": "resolves true when the person confirms and false when they close it",
+"describe": "ConfirmService",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/upload-service/upload-service.spec.ts",
+"title": "F-09 AC-4: sends the compressed photo as its own bytes and gives back its key @DEF-IMG-01",
+"describe": "UploadService",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/catalog-service/catalog-service.spec.ts",
+"title": "F-05 AC-1: asks for the hotels with only the parameters that have a value @BKG-RES-002",
+"describe": "CatalogService",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/catalog-service/catalog-service.spec.ts",
+"title": "reads the popular hotels, the destinations, a hotel and its room offers",
+"describe": "CatalogService",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/booking-service/booking-service.spec.ts",
+"title": "F-06 AC-1: books, reads, changes, cancels and reviews @BKG-LC-001",
+"describe": "BookingService",
+"expects": 7,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/services/booking-service/booking-service.spec.ts",
+"title": "F-07 AC-1: reads the bookings of a tab and the choices of a change @BKG-LC-002",
+"describe": "BookingService",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/testing/desk-fixture.spec.ts",
+"title": "is a visitor’s changeable booking awaiting the hotel; a copy changes only what is given",
+"describe": "DESK_BOOKING fixture",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/testing/form-fixtures.spec.ts",
+"title": "finds a field by its name, types into it and submits its form",
+"describe": "form fixtures",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/testing/staff-fixture.spec.ts",
+"title": "is an active receptionist of one hotel",
+"describe": "STAFF_MEMBER fixture",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/testing/booking-fixture.spec.ts",
+"title": "is a changeable booking awaiting the hotel",
+"describe": "BOOKING fixture",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/testing/photo-fixtures.spec.ts",
+"title": "makes every canvas give back the compressed photo",
+"describe": "replacePhotoEncoding",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/admin-hotel-page.spec.ts",
+"title": "F-09 AC-1: a new hotel is saved and its page opens for the rooms @BKG-RES-003",
+"describe": "AdminHotelPage",
+"expects": 8,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/admin-hotel-page.spec.ts",
+"title": "F-09 AC-2: an unreadable map link is said in the page’s words @BKG-RES-003",
+"describe": "AdminHotelPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/admin-hotel-page.spec.ts",
+"title": "F-09 AC-3: deleting a room asks first; bookings not over keep it @BKG-RES-003",
+"describe": "AdminHotelPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/utils/to-receptionist-choices.util.spec.ts",
+"title": "F-09 AC-5: offers only active receptionists, with the hotel each serves @BKG-STAFF-001",
+"describe": "toReceptionistChoices",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/utils/apply-required-text.util.spec.ts",
+"title": "refuses a blank text and a too long one",
+"describe": "applyRequiredText",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/utils/list-time-zones.util.spec.ts",
+"title": "F-09 AC-2: offers the known zones and keeps the record’s own one @BKG-RES-003",
+"describe": "listTimeZones",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/utils/build-room-form-value.util.spec.ts",
+"title": "F-09 AC-3: opens a changed room with its values and a new one empty @BKG-RES-003",
+"describe": "buildRoomFormValue",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/utils/build-hotel-form-value.util.spec.ts",
+"title": "F-09 AC-1: opens a changed hotel with its values and a new one empty @BKG-RES-003",
+"describe": "buildHotelFormValue",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/utils/to-room-input.util.spec.ts",
+"title": "F-09 AC-3: sends the price as money with two decimals and the photos in order @BKG-RES-003",
+"describe": "toRoomInput",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/utils/to-hotel-input.util.spec.ts",
+"title": "F-09 AC-1: sends the fields trimmed, no link as null and the photos in order @BKG-RES-003",
+"describe": "toHotelInput",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/utils/describe-field-errors.util.spec.ts",
+"title": "F-09 AC-2: says each refused field in the page’s words @BKG-RES-003",
+"describe": "describeFieldErrors",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/components/hotel-form/hotel-form.spec.ts",
+"title": "F-09 AC-1: saves nothing until the name, the city and the country are given @BKG-RES-003",
+"describe": "HotelForm",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/components/hotel-form/hotel-form.spec.ts",
+"title": "F-09 AC-1: waits for the photos being sent",
+"describe": "HotelForm",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/components/hotel-form/hotel-form.spec.ts",
+"title": "F-09 AC-5: says when no receptionist can be assigned @BKG-STAFF-001",
+"describe": "HotelForm",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/components/room-form-dialog/room-form-dialog.spec.ts",
+"title": "F-09 AC-3: opens a changed room with its values and saves it with its photos @BKG-RES-003",
+"describe": "RoomFormDialog",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/components/room-form-dialog/room-form-dialog.spec.ts",
+"title": "F-09 AC-3: a new room saves nothing until it is named and priced",
+"describe": "RoomFormDialog",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/components/room-list/room-list.spec.ts",
+"title": "F-09 AC-3: shows each room’s facts and passes on Add, Change and Delete @BKG-RES-003",
+"describe": "RoomList",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/components/room-list/room-list.spec.ts",
+"title": "F-09 AC-3: says when the hotel has no room",
+"describe": "RoomList",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/services/photo-drafts-service/photo-drafts-service.spec.ts",
+"title": "F-09 AC-4: sends several files at once; a refused one keeps its error, the others join @BKG-RES-003",
+"describe": "PhotoDraftsService",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotel/services/photo-drafts-service/photo-drafts-service.spec.ts",
+"title": "F-09 AC-4: moves and removes in the form; the save names the order @BKG-RES-003",
+"describe": "PhotoDraftsService",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/home/home-page.spec.ts",
+"title": "F-03 AC-1: shows the banner heading and a card per popular hotel with its facts @BKG-HOME-001",
+"describe": "HomePage",
+"expects": 8,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/home/home-page.spec.ts",
+"title": "F-03 AC-2: a failed read offers to try again",
+"describe": "HomePage",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotels/admin-hotels-page.spec.ts",
+"title": "F-09 AC-1: lists the hotels with their place, stars and rooms, each linked to its page",
+"describe": "AdminHotelsPage",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotels/admin-hotels-page.spec.ts",
+"title": "F-09 AC-1: says when there is no hotel yet",
+"describe": "AdminHotelsPage",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-hotels/admin-hotels-page.spec.ts",
+"title": "F-09 AC-3: deletes a hotel after asking, then reads the list again @BKG-RES-003",
+"describe": "AdminHotelsPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotels/hotels-page.spec.ts",
+"title": "shows the page title from the text constants",
+"describe": "HotelsPage",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotels/utils/decode-destination.util.spec.ts",
+"title": "names a city or a hotel in one value and back",
+"describe": "decodeDestination",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotels/utils/encode-destination.util.spec.ts",
+"title": "names a city or a hotel in one value and back",
+"describe": "encodeDestination",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotels/utils/build-hotels-query.util.spec.ts",
+"title": "sends a stay only with both of its dates and a page of the product size @BKG-RES-002",
+"describe": "buildHotelsQuery",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotels/utils/read-hotels-params.util.spec.ts",
+"title": "F-05 AC-6: reads the search, filters, sort and page from the URL @BKG-RES-002",
+"describe": "readHotelsParams",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotels/utils/read-hotels-params.util.spec.ts",
+"title": "falls back to the defaults for what is missing or wrong",
+"describe": "readHotelsParams",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotels/components/hotels-filters/hotels-filters.spec.ts",
+"title": "F-05 AC-3: applies a valid price range when a price field is left @BKG-RES-002",
+"describe": "HotelsFilters",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotels/components/hotels-filters/hotels-filters.spec.ts",
+"title": "F-05 AC-3: explains a price from above the price to and applies nothing @BKG-RES-002",
+"describe": "HotelsFilters",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotels/components/hotels-filters/hotels-filters.spec.ts",
+"title": "F-05 AC-4: offers Reset only while a filter is chosen",
+"describe": "HotelsFilters",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotels/components/hotels-search/hotels-search.spec.ts",
+"title": "F-05 AC-2: offers the cities and the hotels and gives back the search as it was set @BKG-RES-002",
+"describe": "HotelsSearch",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/reception-page.spec.ts",
+"title": "F-08 AC-1: greets the receptionist and shows every booking of their hotels @BKG-DESK-001",
+"describe": "ReceptionPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/reception-page.spec.ts",
+"title": "F-08 AC-1: says so when there are no bookings",
+"describe": "ReceptionPage",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/reception-page.spec.ts",
+"title": "F-08 AC-3: confirms after asking, then reloads the list @BKG-DESK-001 @DEF-UI-14",
+"describe": "ReceptionPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/reception-page.spec.ts",
+"title": "F-08 AC-3: sends nothing when the receptionist steps back",
+"describe": "ReceptionPage",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/reception-page.spec.ts",
+"title": "F-08 AC-3: a state changed meanwhile is explained @BKG-LC-001",
+"describe": "ReceptionPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/reception-page.spec.ts",
+"title": "F-08 AC-3: rejects with the reason typed in its dialog @BKG-DESK-001",
+"describe": "ReceptionPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/reception-page.spec.ts",
+"title": "F-08 AC-5: opens the booking a notification names @BKG-NTF-001",
+"describe": "ReceptionPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/reception-page.spec.ts",
+"title": "F-08 AC-5: a new notification reloads the list @BKG-NTF-001",
+"describe": "ReceptionPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/reception-page.spec.ts",
+"title": "F-08 AC-4: opens the new booking dialog @BKG-DESK-001",
+"describe": "ReceptionPage",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/utils/build-desk-query.util.spec.ts",
+"title": "F-08 AC-1: asks for every booking while nothing is filtered @BKG-DESK-001",
+"describe": "buildDeskQuery",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/utils/build-desk-query.util.spec.ts",
+"title": "F-08 AC-1: sends the period, the hotel, the room, the states and the search that are set",
+"describe": "buildDeskQuery",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/utils/build-desk-card.util.spec.ts",
+"title": "F-08 AC-2: says a visitor with the phone on its own line, the room, guests and nights @BKG-DESK-001",
+"describe": "buildDeskCard",
+"expects": 9,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/utils/build-desk-card.util.spec.ts",
+"title": "F-08 AC-2: says a customer without a phone, and the hotel for one serving several @BKG-DESK-001",
+"describe": "buildDeskCard",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/components/reject-dialog/reject-dialog.spec.ts",
+"title": "F-08 AC-3: will not reject without a reason or with a too long one @BKG-DESK-001",
+"describe": "RejectDialog",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/components/reject-dialog/reject-dialog.spec.ts",
+"title": "F-08 AC-3: rejects with the reason typed, trimmed @BKG-DESK-001",
+"describe": "RejectDialog",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/components/create-booking-dialog/create-booking-dialog.spec.ts",
+"title": "F-08 AC-4: books for a visitor with the name and phone, the only hotel taken @BKG-DESK-001",
+"describe": "CreateBookingDialog",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/components/create-booking-dialog/create-booking-dialog.spec.ts",
+"title": "F-08 AC-4: books for a customer by e-mail and asks no visitor fields @BKG-DESK-001",
+"describe": "CreateBookingDialog",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/components/create-booking-dialog/create-booking-dialog.spec.ts",
+"title": "F-08 AC-4: creates nothing while the visitor has no phone",
+"describe": "CreateBookingDialog",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/components/desk-booking-card/desk-booking-card.spec.ts",
+"title": "F-08 AC-3: an awaiting booking offers Confirm and keeps Reject and Ask to call in \"⋯\" @BKG-DESK-001",
+"describe": "DeskBookingCard",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/components/desk-booking-card/desk-booking-card.spec.ts",
+"title": "F-08 AC-3: a confirmed booking offers Cancel and Change and never Reject @BKG-LC-001",
+"describe": "DeskBookingCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/components/desk-booking-card/desk-booking-card.spec.ts",
+"title": "F-08 AC-3: a finished booking offers nothing",
+"describe": "DeskBookingCard",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/components/desk-filters/desk-filters.spec.ts",
+"title": "F-08 AC-1: asks the hotel only of one who serves several @BKG-DESK-001",
+"describe": "DeskFilters",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/components/desk-filters/desk-filters.spec.ts",
+"title": "F-08 AC-1: applies the filter with the search trimmed and a room of another hotel dropped",
+"describe": "DeskFilters",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/components/desk-filters/desk-filters.spec.ts",
+"title": "F-08 AC-1: offers Reset only while something is filtered",
+"describe": "DeskFilters",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/services/desk-service/desk-service.spec.ts",
+"title": "F-08 AC-1: reads the list with its filters, the rooms and the free rooms @BKG-DESK-001",
+"describe": "DeskService",
+"expects": 9,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/services/desk-service/desk-service.spec.ts",
+"title": "F-08 AC-3: sends each decision, the change and a new booking to its path @BKG-DESK-001",
+"describe": "DeskService",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/services/desk-board-service/desk-board-service.spec.ts",
+"title": "F-08 AC-1: shows every booking first, then the filtered ones from the first page @BKG-DESK-001",
+"describe": "DeskBoardService",
+"expects": 9,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/services/desk-board-service/desk-board-service.spec.ts",
+"title": "F-08 AC-4: reads the free rooms of a new booking and of a change as choices @BKG-DESK-001",
+"describe": "DeskBoardService",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/reception/services/desk-board-service/desk-board-service.spec.ts",
+"title": "F-08 AC-3: sends a decision to its own path",
+"describe": "DeskBoardService",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/register/register-page.spec.ts",
+"title": "F-02 AC-4: a weak password lists what it lacks and sends nothing @BKG-AUTH-003",
+"describe": "RegisterPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/register/register-page.spec.ts",
+"title": "F-02 AC-4: registers a customer and goes on to confirm the e-mail",
+"describe": "RegisterPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/register/register-page.spec.ts",
+"title": "F-02 AC-4: an e-mail already registered says so",
+"describe": "RegisterPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/profile-page.spec.ts",
+"title": "F-07 AC-5: shows the account with the role and saves the name and phone @DEF-ACC-12",
+"describe": "ProfilePage",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/profile-page.spec.ts",
+"title": "F-07 AC-1: a customer sees their bookings; cancelling asks first and frees the dates @BKG-LC-002",
+"describe": "ProfilePage",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/profile-page.spec.ts",
+"title": "staff see their profile without My bookings",
+"describe": "ProfilePage",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/utils/build-booking-card.util.spec.ts",
+"title": "words the stay, the party and the price of a booking",
+"describe": "buildBookingCard",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/components/booking-card/booking-card.spec.ts",
+"title": "F-07 AC-1: a changeable booking offers change and cancel @BKG-LC-002",
+"describe": "BookingCard",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/components/booking-card/booking-card.spec.ts",
+"title": "F-07 AC-1: a booking past the window offers only its details @BKG-LC-002",
+"describe": "BookingCard",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/components/booking-card/booking-card.spec.ts",
+"title": "F-07 AC-3: a completed stay offers a review, then says it was left @BKG-REV-001",
+"describe": "BookingCard",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/components/my-bookings-list/my-bookings-list.spec.ts",
+"title": "F-07 AC-1: shows each state of the list and passes a card action on",
+"describe": "MyBookingsList",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/components/booking-details-dialog/booking-details-dialog.spec.ts",
+"title": "F-07 AC-1: shows the booking with a rejection reason and a link to its hotel @BKG-LC-001",
+"describe": "BookingDetailsDialog",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/components/personal-form/personal-form.spec.ts",
+"title": "F-07 AC-5: opens with the account values and saves the name and phone @DEF-ACC-12",
+"describe": "PersonalForm",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/components/account-actions/account-actions.spec.ts",
+"title": "F-07 AC-5: offers the password and e-mail changes and the pending confirmation @DEF-ACC-12",
+"describe": "AccountActions",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/components/password-dialog/password-dialog.spec.ts",
+"title": "F-07 AC-5: sends the current password and the new one with its confirmation @DEF-ACC-05",
+"describe": "PasswordDialog",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/components/email-dialog/email-dialog.spec.ts",
+"title": "F-07 AC-5: asks for a code to the new address, then for the code @DEF-ACC-09",
+"describe": "EmailDialog",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/services/my-bookings-service/my-bookings-service.spec.ts",
+"title": "F-07 AC-1: reads the bookings of the chosen tab",
+"describe": "MyBookingsService",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/services/my-bookings-service/my-bookings-service.spec.ts",
+"title": "F-07 AC-2: reads the hotels and rooms a change may take @BKG-LC-002",
+"describe": "MyBookingsService",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/services/profile-service/profile-service.spec.ts",
+"title": "F-07 AC-5: saves the name and the phone, the password and the e-mail change @DEF-ACC-12",
+"describe": "ProfileService",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/profile/services/profile-service/profile-service.spec.ts",
+"title": "F-07 AC-6: sends the photo compressed in the browser as its own bytes @DEF-IMG-01",
+"describe": "ProfileService",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/forgot-password/forgot-password-page.spec.ts",
+"title": "F-02 AC-6: a code goes to the e-mail, then the new password is saved @DEF-ACC-08",
+"describe": "ForgotPasswordPage",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/hotel-details-page.spec.ts",
+"title": "F-06 AC-1: shows the hotel, its amenities in words and its free rooms for the stay @BKG-RES-001",
+"describe": "HotelDetailsPage",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/hotel-details-page.spec.ts",
+"title": "F-06 AC-3: a visitor who books is asked to sign in and come back @BKG-RES-001",
+"describe": "HotelDetailsPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/hotel-details-page.spec.ts",
+"title": "F-06 AC-4: a customer without a phone gives one and books; the booking waits for the hotel @BKG-LC-001",
+"describe": "HotelDetailsPage",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/hotel-details-page.spec.ts",
+"title": "F-06 AC-5: a room taken meanwhile says so and the offers are read again @BKG-INV-001",
+"describe": "HotelDetailsPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/utils/to-offer-view.util.spec.ts",
+"title": "F-06 AC-2: shows the price per night and of the stay as the API answered @BKG-RES-001",
+"describe": "toOfferView",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/components/room-booking-form/room-booking-form.spec.ts",
+"title": "F-06 AC-4: asks for a phone in the product format only when the account has none",
+"describe": "RoomBookingForm",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/components/hotel-place-card/hotel-place-card.spec.ts",
+"title": "F-06 AC-1: names the score when there is one and opens the pasted map link @BKG-RES-001",
+"describe": "HotelPlaceCard",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/components/room-offer-card/room-offer-card.spec.ts",
+"title": "F-06 AC-2: shows the room, its features, both prices and opens its details @BKG-RES-001",
+"describe": "RoomOfferCard",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/components/room-dialog/room-dialog.spec.ts",
+"title": "F-06 AC-2: shows the room in full with both prices and Book @BKG-RES-001",
+"describe": "RoomDialog",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/components/room-dialog/room-dialog.spec.ts",
+"title": "F-06 AC-3: a visitor sees the room and Book asks them to sign in @BKG-RES-001",
+"describe": "RoomDialog",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/components/room-dialog/room-dialog.spec.ts",
+"title": "F-06 AC-4: after the booking it links to My bookings; staff cannot book",
+"describe": "RoomDialog",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/components/room-search/room-search.spec.ts",
+"title": "F-03 AC-2: searches no rooms until the stay is chosen @BKG-RES-001",
+"describe": "RoomSearch",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/hotel-details/components/room-search/room-search.spec.ts",
+"title": "F-03 AC-2: gives back the stay, the guests and the chosen room filters @BKG-RES-001",
+"describe": "RoomSearch",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-reports/admin-reports-page.spec.ts",
+"title": "F-11 AC-1: builds nothing until asked, then shows the hotels’ results with Download @BKG-RPT-001",
+"describe": "AdminReportsPage",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-reports/admin-reports-page.spec.ts",
+"title": "F-11 AC-4: an empty period says so and Download is off, even with rows of zeros @BKG-RPT-001",
+"describe": "AdminReportsPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-reports/admin-reports-page.spec.ts",
+"title": "F-11 AC-5: a period past today is explained @BKG-RPT-001",
+"describe": "AdminReportsPage",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-reports/utils/to-report-rows.util.spec.ts",
+"title": "F-11 AC-2: formats a hotel’s revenue and mean rating @BKG-RPT-001",
+"describe": "toReportRows",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-reports/utils/to-report-rows.util.spec.ts",
+"title": "F-11 AC-3: keeps a receptionist’s counts and names a missing hotel @BKG-RPT-001",
+"describe": "toReportRows",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-reports/utils/build-default-period.util.spec.ts",
+"title": "F-11 AC-1: opens on the four weeks ending today @BKG-RPT-001",
+"describe": "buildDefaultPeriod",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-reports/services/report-service/report-service.spec.ts",
+"title": "F-11 AC-1: asks nothing until built, then the report of its type for the period @BKG-RPT-001",
+"describe": "ReportService",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/confirm-email/confirm-email-page.spec.ts",
+"title": "F-02 AC-5: names the address and confirms it with the code @DEF-ACC-07",
+"describe": "ConfirmEmailPage",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/confirm-email/confirm-email-page.spec.ts",
+"title": "F-02 AC-5: a new code can be asked for",
+"describe": "ConfirmEmailPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/invitation/invitation-page.spec.ts",
+"title": "F-02 AC-7: the invited member sets a password with the code and is signed in @BKG-STAFF-001",
+"describe": "InvitationPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/invitation/invitation-page.spec.ts",
+"title": "F-02 AC-7: a new code can be asked for once the e-mail is valid",
+"describe": "InvitationPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/login/login-page.spec.ts",
+"title": "F-02 AC-2: a malformed e-mail shows its error and sends no request @BKG-AUTH-002",
+"describe": "LoginPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/login/login-page.spec.ts",
+"title": "F-02 AC-1: sends only the credentials and lands where the answered role works",
+"describe": "LoginPage",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/login/login-page.spec.ts",
+"title": "F-02 AC-3: wrong credentials show the server words with the attempts left @DEF-SEC-02",
+"describe": "LoginPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/admin-staff-page.spec.ts",
+"title": "F-10 AC-1: lists the staff with their states in words @BKG-STAFF-001",
+"describe": "AdminStaffPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/admin-staff-page.spec.ts",
+"title": "F-10 AC-3: enables only the actions that apply to every selected account @BKG-STAFF-001",
+"describe": "AdminStaffPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/admin-staff-page.spec.ts",
+"title": "F-10 AC-3: blocks after asking with the e-mails; a refused set is explained @BKG-STAFF-001",
+"describe": "AdminStaffPage",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/admin-staff-page.spec.ts",
+"title": "F-10 AC-1: the archive tab reads the archived accounts without selection",
+"describe": "AdminStaffPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/admin-staff-page.spec.ts",
+"title": "F-10 AC-2: Add opens the invitation dialog @BKG-STAFF-001",
+"describe": "AdminStaffPage",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/utils/to-staff-row.util.spec.ts",
+"title": "F-10 AC-1: says each column in words, a missing value as a dash @BKG-STAFF-001",
+"describe": "toStaffRow",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/utils/describe-staff-action.util.spec.ts",
+"title": "F-10 AC-3: asks with the action’s own word, naming the e-mails @DEF-UI-14",
+"describe": "describeStaffAction",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/utils/list-staff-actions.util.spec.ts",
+"title": "F-10 AC-3: offers only the actions that apply to every selected account @BKG-STAFF-001",
+"describe": "listStaffActions",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/components/add-staff-dialog/add-staff-dialog.spec.ts",
+"title": "F-10 AC-2: a receptionist is not invited without a hotel @BKG-STAFF-001",
+"describe": "AddStaffDialog",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/components/add-staff-dialog/add-staff-dialog.spec.ts",
+"title": "F-10 AC-2: invites with the e-mail, the role and the hotel @BKG-STAFF-001",
+"describe": "AddStaffDialog",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/services/staff-service/staff-service.spec.ts",
+"title": "F-10 AC-1: reads the staff or the archive @BKG-STAFF-001",
+"describe": "StaffService",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/feature/admin-staff/services/staff-service/staff-service.spec.ts",
+"title": "F-10 AC-2: invites and sends each action with the ids @BKG-STAFF-001",
+"describe": "StaffService",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/cors.spec.ts",
+"title": "B-01 AC-4: the web client may send ${operation.method} to ${operation.name}",
+"describe": "",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-11-staff.spec.ts",
+"title": "B-11 AC-1: an invited receptionist sets a password with the code and signs in @BKG-STAFF-001",
+"describe": "",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-11-staff.spec.ts",
+"title": "B-11 AC-1: a receptionist is not invited without a hotel @BKG-STAFF-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-11-staff.spec.ts",
+"title": "B-11 AC-2: a blocked receptionist is signed out at the next request @BKG-STAFF-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-11-staff.spec.ts",
+"title": "B-11 AC-2: an unblocked receptionist signs in again @BKG-STAFF-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-11-staff.spec.ts",
+"title": "B-11 AC-3: an archived account is listed in the archive only @BKG-STAFF-001",
+"describe": "",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-11-staff.spec.ts",
+"title": "B-11 AC-4: an admin cannot block themselves @BKG-STAFF-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-11-staff.spec.ts",
+"title": "B-11 AC-4: a batch with one broken rule changes nothing @BKG-STAFF-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-11-staff.spec.ts",
+"title": "B-11 AC-5: a receptionist cannot manage staff @BKG-STAFF-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-02-profile.spec.ts",
+"title": "B-02 AC-1: the name and the phone change in one save",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-02-profile.spec.ts",
+"title": "B-02 AC-1: a phone of another format is refused at the field",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-02-profile.spec.ts",
+"title": "B-02 AC-3: a new password needs the current one",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-02-profile.spec.ts",
+"title": "B-02 AC-3: with the current password the new one signs in",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-06-bookings.spec.ts",
+"title": "B-06 AC-1: a booking of a free room waits for the hotel @BKG-LC-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-06-bookings.spec.ts",
+"title": "B-06 AC-2: an overlapping stay of the same room is refused @BKG-INV-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-06-bookings.spec.ts",
+"title": "B-06 AC-2: a stay starting on the other’s check-out day is taken @BKG-INV-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-06-bookings.spec.ts",
+"title": "B-06 AC-2: of five parallel bookings of the same nights exactly one is taken @BKG-INV-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-06-bookings.spec.ts",
+"title": "B-06 AC-3: a party above the room’s capacity is refused @BKG-INV-002",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-06-bookings.spec.ts",
+"title": "B-06 AC-4: a stay starting past the booking window is refused @BKG-INV-003",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-06-bookings.spec.ts",
+"title": "B-06 AC-6: a changed booking waits for the hotel again @BKG-LC-002",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-06-bookings.spec.ts",
+"title": "B-06 AC-7: another customer’s booking is not found @BKG-AUTH-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-06-bookings.spec.ts",
+"title": "B-06 AC-8: a cancelled booking keeps its record and frees its nights @BKG-LC-001",
+"describe": "",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-12-reports.spec.ts",
+"title": "B-12 AC-1: a hotel’s report counts a booking made in the period @BKG-RPT-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-12-reports.spec.ts",
+"title": "B-12 AC-1: a receptionist’s confirmation is counted in the staff report @BKG-RPT-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-12-reports.spec.ts",
+"title": "B-12 AC-2: a period with nothing in it is empty @BKG-RPT-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-12-reports.spec.ts",
+"title": "B-12 AC-3: a period ending after today is refused @BKG-RPT-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-12-reports.spec.ts",
+"title": "B-12 AC-3: a receptionist cannot build reports @BKG-RPT-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-10-admin-hotels.spec.ts",
+"title": "B-10 AC-1: a hotel keeps its zone and the coordinates of its map link @BKG-RES-003",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-10-admin-hotels.spec.ts",
+"title": "B-10 AC-1: an unknown time zone is refused at its field @BKG-RES-003",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-10-admin-hotels.spec.ts",
+"title": "B-10 AC-1: a link without a place is refused at its field @BKG-RES-003",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-10-admin-hotels.spec.ts",
+"title": "B-10 AC-1: the hotel’s receptionist is saved with it @BKG-STAFF-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-10-admin-hotels.spec.ts",
+"title": "B-10 AC-4: a room with a booking not yet over is not deleted @BKG-RES-003",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-10-admin-hotels.spec.ts",
+"title": "B-10 AC-4: a hotel with a booking not yet over is not deleted @BKG-RES-003",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-10-admin-hotels.spec.ts",
+"title": "B-10 AC-4: a room without bookings is deleted and offered no more @BKG-RES-003",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-10-admin-hotels.spec.ts",
+"title": "B-10 AC-5: a customer cannot add a hotel @BKG-AUTH-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-07-reviews.spec.ts",
+"title": "B-07 AC-1: a stay not yet completed cannot be reviewed @BKG-REV-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-07-reviews.spec.ts",
+"title": "B-07 AC-3: stars outside the rating scale are refused @BKG-REV-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-09-notifications.spec.ts",
+"title": "B-09 AC-1: a new booking reaches the hotel’s receptionist in the app @BKG-NTF-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-09-notifications.spec.ts",
+"title": "B-09 AC-1: a new booking reaches the hotel’s receptionist by e-mail @BKG-NTF-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-09-notifications.spec.ts",
+"title": "B-09 AC-2: a rejection reaches the customer with its reason @BKG-NTF-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-09-notifications.spec.ts",
+"title": "B-09 AC-3: marking all read lowers the unread count to none @BKG-NTF-001",
+"describe": "",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-09-notifications.spec.ts",
+"title": "B-09 AC-3: another user’s notification cannot be marked @BKG-NTF-001 @BKG-AUTH-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-09-notifications.spec.ts",
+"title": "B-09 AC-4: an admin has no notifications @BKG-NTF-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-1: registration opens a customer session @BKG-AUTH-002",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-1: an e-mail that has an account is refused",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-2: registration refuses the malformed e-mail \"${email}\" @BKG-AUTH-002",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-2: sign-in refuses the malformed e-mail \"${email}\" @BKG-AUTH-002",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-3: a password without a digit is refused at the field @BKG-AUTH-003",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-3: a password one past the longest is refused @BKG-AUTH-003",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-4: a ${role} signs in at the one operation and gets the account's role",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-4: a role sent by the client changes nothing",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-4: a protected operation checks the account, not the client @BKG-AUTH-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-5: a wrong password answers 401 with the attempts left @DEF-SEC-02",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-6: a refresh token gives a new session once",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-6: signing out ends the session",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-7: a forgotten password is reset with the code from the e-mail",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-7: a reset for an unknown e-mail answers the same",
+"describe": "",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-01-accounts.spec.ts",
+"title": "B-01 AC-7: a wrong reset code is refused at the field",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-08-front-desk.spec.ts",
+"title": "B-08 AC-1: a receptionist sees the bookings of their hotel @BKG-DESK-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-08-front-desk.spec.ts",
+"title": "B-08 AC-1: a booking of another hotel is not found at the desk @BKG-DESK-001 @BKG-AUTH-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-08-front-desk.spec.ts",
+"title": "B-08 AC-1: a period keeps only the stays that overlap it @BKG-DESK-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-08-front-desk.spec.ts",
+"title": "B-08 AC-2: a receptionist confirms an awaiting booking @BKG-LC-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-08-front-desk.spec.ts",
+"title": "B-08 AC-2: a rejection without a reason is refused @BKG-DESK-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-08-front-desk.spec.ts",
+"title": "B-08 AC-2: a confirmed booking cannot be rejected @BKG-LC-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-08-front-desk.spec.ts",
+"title": "B-08 AC-3: a change by the desk keeps the booking confirmed @BKG-LC-002",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-08-front-desk.spec.ts",
+"title": "B-08 AC-4: a booking for a visitor starts confirmed @BKG-DESK-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-08-front-desk.spec.ts",
+"title": "B-08 AC-4: a booking for a customer by e-mail is theirs @BKG-DESK-001 @BKG-AUTH-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-08-front-desk.spec.ts",
+"title": "B-08 AC-4: the desk cannot book a room of another hotel @BKG-DESK-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-03-hotels-list.spec.ts",
+"title": "B-03 AC-1: a hotel with a room is listed with its price from @BKG-RES-002",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-03-hotels-list.spec.ts",
+"title": "B-03 AC-1: a hotel without rooms is not listed @BKG-RES-002",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-03-hotels-list.spec.ts",
+"title": "B-03 AC-2: a hotel whose only room is taken for the stay is not listed @BKG-INV-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-03-hotels-list.spec.ts",
+"title": "B-03 AC-2: a party larger than every room lists nothing @BKG-INV-002",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-03-hotels-list.spec.ts",
+"title": "B-03 AC-3: a price range above the room leaves the hotel out @BKG-RES-002",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-03-hotels-list.spec.ts",
+"title": "B-03 AC-3: an amenity the hotel lacks leaves it out @BKG-RES-002",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-03-hotels-list.spec.ts",
+"title": "B-03 AC-7: the destinations name the hotel’s city once it has a room",
+"describe": "",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-05-hotel-page.spec.ts",
+"title": "B-05 AC-1: a hotel’s details are read by a visitor @BKG-RES-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-05-hotel-page.spec.ts",
+"title": "B-05 AC-1: an unknown hotel is 404 @BKG-RES-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-05-hotel-page.spec.ts",
+"title": "B-05 AC-2: a free room is offered with its price per night and for the stay @BKG-RES-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-05-hotel-page.spec.ts",
+"title": "B-05 AC-2: a room smaller than the party is not offered @BKG-INV-002",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-05-hotel-page.spec.ts",
+"title": "B-05 AC-4: a stay that starts before today is refused @BKG-INV-003",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/b-05-hotel-page.spec.ts",
+"title": "B-05 AC-4: a stay one night longer than the longest is refused @BKG-INV-003",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/booking.spec.ts",
+"title": "F-06 AC-3: a visitor sees a room’s details and Book asks them to sign in @BKG-RES-001",
+"describe": "",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/booking.spec.ts",
+"title": "F-06 AC-3: after signing in the visitor is back at the same hotel and stay @BKG-RES-001",
+"describe": "",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/booking.spec.ts",
+"title": "F-06 AC-4: a customer gives a phone and books; the booking waits for the hotel @BKG-LC-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/reports.spec.ts",
+"title": "F-11 AC-4: a hotel with nothing in the period says so and Download is off @BKG-RPT-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/hotels-list.spec.ts",
+"title": "F-05 AC-1: a hotel of the searched city links to its page with the same stay @BKG-RES-002",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/notifications.spec.ts",
+"title": "F-04 AC-1: a receptionist’s bell counts a new booking of their hotel @BKG-NTF-001",
+"describe": "",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/notifications.spec.ts",
+"title": "F-04 AC-2: the bell lists the new booking in words @BKG-NTF-001",
+"describe": "",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/admin-hotels.spec.ts",
+"title": "F-09 AC-1: an admin adds a hotel and its page opens for the rooms @BKG-RES-003",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/front-desk.spec.ts",
+"title": "F-08 AC-3: a receptionist confirms an awaiting booking after the question @BKG-DESK-001",
+"describe": "",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/front-desk.spec.ts",
+"title": "F-08 AC-3: a receptionist rejects a booking with a reason the customer sees @BKG-DESK-001",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/my-bookings.spec.ts",
+"title": "F-07 AC-1: a customer cancels an upcoming booking after the question @BKG-LC-002",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/my-bookings.spec.ts",
+"title": "F-07 AC-1: a cancelled booking is under Cancelled with its state @BKG-LC-001",
+"describe": "",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/staff.spec.ts",
+"title": "F-10 AC-2: an admin invites a receptionist of a hotel @BKG-STAFF-001",
+"describe": "",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/sign-in.spec.ts",
+"title": "F-02 AC-1: a ${landing.role.toLowerCase()} signs in at /login and lands in their area",
+"describe": "",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/sign-in.spec.ts",
+"title": "F-02 AC-1: the sign-in sends the e-mail and the password only",
+"describe": "",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/sign-in.spec.ts",
+"title": "F-02 AC-2: a malformed e-mail shows its error and sends no request @BKG-AUTH-002",
+"describe": "",
+"expects": 3,
+"trivial": false,
+"skipped": false
+}
+]

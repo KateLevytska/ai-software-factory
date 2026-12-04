@@ -1,0 +1,87 @@
+@if (error()) {
+  <p class="mb-4 rounded-lg bg-error-soft p-4" role="alert">{{ error() }}</p>
+}
+@if (snapshot(); as snap) {
+  <section class="flex flex-col gap-6">
+    <fc-project-header
+      [project]="snap.project"
+      [connection]="connection()"
+      (started)="start()"
+      (paused)="pause()"
+      (resetRequested)="reset()"
+      (modeChanged)="setMode($event)"
+    />
+
+    <fc-kpi-tiles [project]="snap.project" [now]="now()" />
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-lead font-medium">{{ text.attention }}</h2>
+      <fc-attention-panel
+        [tasks]="snap.tasks"
+        [approvals]="approvals()"
+        [fileUrl]="fileUrl"
+        (decided)="decide($event)"
+        (variantsAsked)="askVariants($event)"
+        (variantChosen)="chooseVariant($event)"
+      />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="text-lead font-medium">{{ text.board }}</h2>
+      <fc-new-task-panel
+        [(open)]="adding"
+        [roles]="taskRoles()"
+        [tasks]="dependencyOptions()"
+        (opened)="loadKinds()"
+        (created)="createTask($event)"
+      />
+      <fc-agent-board
+        [tasks]="snap.tasks"
+        [runs]="snap.runs"
+        [activity]="activity()"
+        [project]="snap.project"
+        [now]="now()"
+        [events]="events()"
+        [(agent)]="agent"
+        [(states)]="states"
+        [(query)]="query"
+        (decided)="decide($event)"
+        (prioritized)="prioritize($event)"
+      />
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lead font-medium">
+          {{ text.activity }}
+          <span class="text-body-sm font-normal text-text-tertiary"
+            >· {{ text.activityOrder }}</span
+          >
+        </h2>
+        <div class="flex rounded-md border border-border" role="group">
+          <button
+            type="button"
+            class="px-3 py-1 text-body-sm"
+            [class.bg-canvas-muted]="keyEventsOnly()"
+            [attr.aria-pressed]="keyEventsOnly()"
+            (click)="keyEventsOnly.set(true)"
+          >
+            {{ text.important }}
+          </button>
+          <button
+            type="button"
+            class="px-3 py-1 text-body-sm"
+            [class.bg-canvas-muted]="!keyEventsOnly()"
+            [attr.aria-pressed]="!keyEventsOnly()"
+            (click)="keyEventsOnly.set(false)"
+          >
+            {{ text.everything }}
+          </button>
+        </div>
+      </div>
+      <div class="max-h-96 overflow-y-auto rounded-lg border border-border bg-canvas px-3">
+        <fc-activity-feed [events]="feed()" [emptyText]="text.activityEmpty" />
+      </div>
+    </section>
+  </section>
+}

@@ -1,0 +1,352 @@
+(node:62344) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+{"level":30,"time":1796327737004,"pid":62344,"hostname":"Kates-magic-box.local","msg":"Server listening at http://127.0.0.1:3348"}
+{"level":30,"time":1796327737004,"pid":62344,"hostname":"Kates-magic-box.local","msg":"Server listening at http://192.168.1.179:3348"}
+{"level":30,"time":1796327742623,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-1","req":{"method":"GET","url":"/hotels","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56201},"msg":"incoming request"}
+{"level":30,"time":1796327742652,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-1","res":{"statusCode":200},"responseTime":29.266583999999966,"msg":"request completed"}
+{"level":30,"time":1796327744743,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-2","req":{"method":"GET","url":"/hotels","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56214},"msg":"incoming request"}
+{"level":30,"time":1796327744748,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-2","res":{"statusCode":200},"responseTime":4.455417000000125,"msg":"request completed"}
+{"level":30,"time":1796327752907,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-3","req":{"method":"GET","url":"/popular-hotels?limit=4","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56281},"msg":"incoming request"}
+{"level":30,"time":1796327752913,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-3","res":{"statusCode":200},"responseTime":5.919625000000451,"msg":"request completed"}
+{"level":30,"time":1796327752937,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-4","req":{"method":"GET","url":"/files/ef2e5927dd70e698fd6d2ed489acd286.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56285},"msg":"incoming request"}
+{"level":30,"time":1796327752938,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-5","req":{"method":"GET","url":"/files/0efb5c896132c257d81a1463873ba5ce.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56286},"msg":"incoming request"}
+{"level":30,"time":1796327752938,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-6","req":{"method":"GET","url":"/files/4f0a365b7ce8afd40f92ae0058ae5fd3.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56287},"msg":"incoming request"}
+{"level":30,"time":1796327752941,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-4","res":{"statusCode":200},"responseTime":3.4963750000006257,"msg":"request completed"}
+{"level":30,"time":1796327752948,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-6","res":{"statusCode":200},"responseTime":9.637125000001106,"msg":"request completed"}
+{"level":30,"time":1796327752948,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-5","res":{"statusCode":200},"responseTime":10.25670799999898,"msg":"request completed"}
+{"level":30,"time":1796327764559,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-7","req":{"method":"GET","url":"/popular-hotels?limit=4","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56361},"msg":"incoming request"}
+{"level":30,"time":1796327764563,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-7","res":{"statusCode":200},"responseTime":3.8584589999991294,"msg":"request completed"}
+{"level":30,"time":1796327764592,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-8","req":{"method":"GET","url":"/files/ef2e5927dd70e698fd6d2ed489acd286.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56365},"msg":"incoming request"}
+{"level":30,"time":1796327764592,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-9","req":{"method":"GET","url":"/files/0efb5c896132c257d81a1463873ba5ce.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56366},"msg":"incoming request"}
+{"level":30,"time":1796327764592,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-a","req":{"method":"GET","url":"/files/4f0a365b7ce8afd40f92ae0058ae5fd3.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56367},"msg":"incoming request"}
+{"level":30,"time":1796327764594,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-8","res":{"statusCode":200},"responseTime":2.495875000000524,"msg":"request completed"}
+{"level":30,"time":1796327764603,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-a","res":{"statusCode":200},"responseTime":11.152249999999185,"msg":"request completed"}
+{"level":30,"time":1796327764604,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-9","res":{"statusCode":200},"responseTime":11.698333000000275,"msg":"request completed"}
+{"level":30,"time":1796327776036,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-b","req":{"method":"GET","url":"/popular-hotels?limit=4","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56438},"msg":"incoming request"}
+{"level":30,"time":1796327776038,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-b","res":{"statusCode":200},"responseTime":2.361125000003085,"msg":"request completed"}
+{"level":30,"time":1796327776070,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-c","req":{"method":"GET","url":"/files/ef2e5927dd70e698fd6d2ed489acd286.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56442},"msg":"incoming request"}
+{"level":30,"time":1796327776071,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-d","req":{"method":"GET","url":"/files/0efb5c896132c257d81a1463873ba5ce.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56443},"msg":"incoming request"}
+{"level":30,"time":1796327776071,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-e","req":{"method":"GET","url":"/files/4f0a365b7ce8afd40f92ae0058ae5fd3.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56444},"msg":"incoming request"}
+{"level":30,"time":1796327776076,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-c","res":{"statusCode":200},"responseTime":5.305459000002884,"msg":"request completed"}
+{"level":30,"time":1796327776090,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-e","res":{"statusCode":200},"responseTime":19.0479589999959,"msg":"request completed"}
+{"level":30,"time":1796327776090,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-d","res":{"statusCode":200},"responseTime":19.680333999996947,"msg":"request completed"}
+{"level":30,"time":1796327787513,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-f","req":{"method":"GET","url":"/hotels?sort=popularity,desc&page=0&size=10","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56520},"msg":"incoming request"}
+{"level":30,"time":1796327787514,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-g","req":{"method":"GET","url":"/destinations","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56522},"msg":"incoming request"}
+{"level":30,"time":1796327787527,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-g","res":{"statusCode":200},"responseTime":12.531499999997322,"msg":"request completed"}
+{"level":30,"time":1796327787527,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-f","res":{"statusCode":200},"responseTime":13.351875000000291,"msg":"request completed"}
+{"level":30,"time":1796327787566,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-h","req":{"method":"GET","url":"/files/ef2e5927dd70e698fd6d2ed489acd286.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56528},"msg":"incoming request"}
+{"level":30,"time":1796327787567,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-i","req":{"method":"GET","url":"/files/0efb5c896132c257d81a1463873ba5ce.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56530},"msg":"incoming request"}
+{"level":30,"time":1796327787567,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-j","req":{"method":"GET","url":"/files/4f0a365b7ce8afd40f92ae0058ae5fd3.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56531},"msg":"incoming request"}
+{"level":30,"time":1796327787567,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-k","req":{"method":"GET","url":"/files/d685504a67ddcde5c6532e95a843274c.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56532},"msg":"incoming request"}
+{"level":30,"time":1796327787568,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-i","res":{"statusCode":200},"responseTime":1.593457999995735,"msg":"request completed"}
+{"level":30,"time":1796327787568,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-j","res":{"statusCode":200},"responseTime":1.6191250000047148,"msg":"request completed"}
+{"level":30,"time":1796327787568,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-h","res":{"statusCode":200},"responseTime":2.0048750000059954,"msg":"request completed"}
+{"level":30,"time":1796327787575,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-k","res":{"statusCode":200},"responseTime":8.471083000004,"msg":"request completed"}
+{"level":30,"time":1796327799109,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-l","req":{"method":"GET","url":"/hotels?sort=popularity,desc&page=0&size=10","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56604},"msg":"incoming request"}
+{"level":30,"time":1796327799110,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-m","req":{"method":"GET","url":"/destinations","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56605},"msg":"incoming request"}
+{"level":30,"time":1796327799120,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-m","res":{"statusCode":200},"responseTime":10.042708000000857,"msg":"request completed"}
+{"level":30,"time":1796327799120,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-l","res":{"statusCode":200},"responseTime":10.70812499999738,"msg":"request completed"}
+{"level":30,"time":1796327799163,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-n","req":{"method":"GET","url":"/files/ef2e5927dd70e698fd6d2ed489acd286.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56611},"msg":"incoming request"}
+{"level":30,"time":1796327799164,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-o","req":{"method":"GET","url":"/files/0efb5c896132c257d81a1463873ba5ce.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56613},"msg":"incoming request"}
+{"level":30,"time":1796327799164,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-p","req":{"method":"GET","url":"/files/4f0a365b7ce8afd40f92ae0058ae5fd3.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56614},"msg":"incoming request"}
+{"level":30,"time":1796327799164,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-q","req":{"method":"GET","url":"/files/d685504a67ddcde5c6532e95a843274c.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56615},"msg":"incoming request"}
+{"level":30,"time":1796327799166,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-n","res":{"statusCode":200},"responseTime":2.218124999999418,"msg":"request completed"}
+{"level":30,"time":1796327799166,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-o","res":{"statusCode":200},"responseTime":2.1427909999983967,"msg":"request completed"}
+{"level":30,"time":1796327799166,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-p","res":{"statusCode":200},"responseTime":2.142166999998153,"msg":"request completed"}
+{"level":30,"time":1796327799172,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-q","res":{"statusCode":200},"responseTime":8.43124999999418,"msg":"request completed"}
+{"level":30,"time":1796327810668,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-r","req":{"method":"GET","url":"/hotels?sort=popularity,desc&page=0&size=10","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56689},"msg":"incoming request"}
+{"level":30,"time":1796327810668,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-s","req":{"method":"GET","url":"/destinations","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56691},"msg":"incoming request"}
+{"level":30,"time":1796327810676,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-s","res":{"statusCode":200},"responseTime":7.502166999998735,"msg":"request completed"}
+{"level":30,"time":1796327810676,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-r","res":{"statusCode":200},"responseTime":8.382125000003725,"msg":"request completed"}
+{"level":30,"time":1796327810720,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-t","req":{"method":"GET","url":"/files/ef2e5927dd70e698fd6d2ed489acd286.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56697},"msg":"incoming request"}
+{"level":30,"time":1796327810720,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-u","req":{"method":"GET","url":"/files/0efb5c896132c257d81a1463873ba5ce.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56699},"msg":"incoming request"}
+{"level":30,"time":1796327810720,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-v","req":{"method":"GET","url":"/files/4f0a365b7ce8afd40f92ae0058ae5fd3.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56700},"msg":"incoming request"}
+{"level":30,"time":1796327810720,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-w","req":{"method":"GET","url":"/files/d685504a67ddcde5c6532e95a843274c.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56701},"msg":"incoming request"}
+{"level":30,"time":1796327810722,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-v","res":{"statusCode":200},"responseTime":1.5570410000073025,"msg":"request completed"}
+{"level":30,"time":1796327810722,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-t","res":{"statusCode":200},"responseTime":2.180540999994264,"msg":"request completed"}
+{"level":30,"time":1796327810722,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-u","res":{"statusCode":200},"responseTime":2.13941600000544,"msg":"request completed"}
+{"level":30,"time":1796327810728,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-w","res":{"statusCode":200},"responseTime":7.68995799998811,"msg":"request completed"}
+{"level":30,"time":1796327856135,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-x","req":{"method":"GET","url":"/hotels/5fb3fb26-9c29-4958-9012-821ee294828e","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56976},"msg":"incoming request"}
+{"level":30,"time":1796327856145,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-x","res":{"statusCode":200},"responseTime":9.339166000005207,"msg":"request completed"}
+{"level":30,"time":1796327856175,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-y","req":{"method":"GET","url":"/files/ef2e5927dd70e698fd6d2ed489acd286.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56978},"msg":"incoming request"}
+{"level":30,"time":1796327856177,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-y","res":{"statusCode":200},"responseTime":1.64412500000617,"msg":"request completed"}
+{"level":30,"time":1796327856189,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-z","req":{"method":"GET","url":"/files/4f0a365b7ce8afd40f92ae0058ae5fd3.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56978},"msg":"incoming request"}
+{"level":30,"time":1796327856190,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-10","req":{"method":"GET","url":"/files/d685504a67ddcde5c6532e95a843274c.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":56980},"msg":"incoming request"}
+{"level":30,"time":1796327856193,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-z","res":{"statusCode":200},"responseTime":3.6728750000038417,"msg":"request completed"}
+{"level":30,"time":1796327856197,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-10","res":{"statusCode":200},"responseTime":7.607833000001847,"msg":"request completed"}
+{"level":30,"time":1796327868970,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-11","req":{"method":"GET","url":"/hotels/5fb3fb26-9c29-4958-9012-821ee294828e","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":57060},"msg":"incoming request"}
+{"level":30,"time":1796327868973,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-11","res":{"statusCode":200},"responseTime":3.443165999982739,"msg":"request completed"}
+{"level":30,"time":1796327869011,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-12","req":{"method":"GET","url":"/files/ef2e5927dd70e698fd6d2ed489acd286.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":57062},"msg":"incoming request"}
+{"level":30,"time":1796327869012,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-12","res":{"statusCode":200},"responseTime":1.7189580000122078,"msg":"request completed"}
+{"level":30,"time":1796327869023,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-13","req":{"method":"GET","url":"/files/4f0a365b7ce8afd40f92ae0058ae5fd3.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":57062},"msg":"incoming request"}
+{"level":30,"time":1796327869023,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-14","req":{"method":"GET","url":"/files/d685504a67ddcde5c6532e95a843274c.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":57064},"msg":"incoming request"}
+{"level":30,"time":1796327869026,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-13","res":{"statusCode":200},"responseTime":3.193667000014102,"msg":"request completed"}
+{"level":30,"time":1796327869033,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-14","res":{"statusCode":200},"responseTime":9.589500000001863,"msg":"request completed"}
+{"level":30,"time":1796327881799,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-15","req":{"method":"GET","url":"/hotels/5fb3fb26-9c29-4958-9012-821ee294828e","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":57142},"msg":"incoming request"}
+{"level":30,"time":1796327881803,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-15","res":{"statusCode":200},"responseTime":3.4709159999911208,"msg":"request completed"}
+{"level":30,"time":1796327881838,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-16","req":{"method":"GET","url":"/files/ef2e5927dd70e698fd6d2ed489acd286.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":57144},"msg":"incoming request"}
+{"level":30,"time":1796327881839,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-16","res":{"statusCode":200},"responseTime":1.561041999986628,"msg":"request completed"}
+{"level":30,"time":1796327881850,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-17","req":{"method":"GET","url":"/files/4f0a365b7ce8afd40f92ae0058ae5fd3.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":57144},"msg":"incoming request"}
+{"level":30,"time":1796327881850,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-18","req":{"method":"GET","url":"/files/d685504a67ddcde5c6532e95a843274c.webp","host":"localhost:3348","remoteAddress":"127.0.0.1","remotePort":57146},"msg":"incoming request"}
+{"level":30,"time":1796327881851,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-17","res":{"statusCode":200},"responseTime":1.2868329999910202,"msg":"request completed"}
+{"level":30,"time":1796327881858,"pid":62344,"hostname":"Kates-magic-box.local","reqId":"req-18","res":{"statusCode":200},"responseTime":7.8027080000028946,"msg":"request completed"}
+node:events:505
+    throw er; // Unhandled 'error' event
+    ^
+
+Error: Connection terminated unexpectedly
+    at Connection.<anonymous> (/Users/Kateryna/experiment-runs-03/ad-1/product/backend/node_modules/pg/lib/client.js:204:73)
+    at Connection.wrapper (node:events:639:12)
+    at Connection.emit (node:events:514:28)
+    at Socket.<anonymous> (/Users/Kateryna/experiment-runs-03/ad-1/product/backend/node_modules/pg/lib/connection.js:64:12)
+    at Socket.emit (node:events:514:28)
+    at TCP.<anonymous> (node:net:362:12)
+Emitted 'error' event on BoundPool instance at:
+    at Client.idleListener (/Users/Kateryna/experiment-runs-03/ad-1/product/backend/node_modules/pg-pool/index.js:62:10)
+    at Client.emit (node:events:514:28)
+    at Client._handleErrorEvent (/Users/Kateryna/experiment-runs-03/ad-1/product/backend/node_modules/pg/lib/client.js:422:10)
+    at Connection.<anonymous> (/Users/Kateryna/experiment-runs-03/ad-1/product/backend/node_modules/pg/lib/client.js:222:16)
+    at Connection.wrapper (node:events:639:12)
+    at Connection.emit (node:events:514:28)
+    at Socket.<anonymous> (/Users/Kateryna/experiment-runs-03/ad-1/product/backend/node_modules/pg/lib/connection.js:64:12)
+    at Socket.emit (node:events:514:28)
+    at TCP.<anonymous> (node:net:362:12) {
+  client: Client {
+    _events: [Object: null prototype] { error: [Function (anonymous)] },
+    _eventsCount: 1,
+    _maxListeners: undefined,
+    connectionParameters: ConnectionParameters {
+      user: 'postgres',
+      database: 'hotel',
+      port: 5548,
+      host: 'localhost',
+      binary: false,
+      options: undefined,
+      ssl: false,
+      sslnegotiation: undefined,
+      client_encoding: '',
+      replication: undefined,
+      isDomainSocket: false,
+      application_name: undefined,
+      fallback_application_name: undefined,
+      statement_timeout: false,
+      lock_timeout: false,
+      idle_in_transaction_session_timeout: false,
+      query_timeout: false,
+      connect_timeout: 0
+    },
+    user: 'postgres',
+    database: 'hotel',
+    port: 5548,
+    host: 'localhost',
+    replication: undefined,
+    _Promise: [Function: Promise],
+    _types: TypeOverrides {
+      _types: {
+        getTypeParser: [Function: getTypeParser],
+        setTypeParser: [Function: setTypeParser],
+        arrayParser: { create: [Function: create] },
+        builtins: {
+          BOOL: 16,
+          BYTEA: 17,
+          CHAR: 18,
+          INT8: 20,
+          INT2: 21,
+          INT4: 23,
+          REGPROC: 24,
+          TEXT: 25,
+          OID: 26,
+          TID: 27,
+          XID: 28,
+          CID: 29,
+          JSON: 114,
+          XML: 142,
+          PG_NODE_TREE: 194,
+          SMGR: 210,
+          PATH: 602,
+          POLYGON: 604,
+          CIDR: 650,
+          FLOAT4: 700,
+          FLOAT8: 701,
+          ABSTIME: 702,
+          RELTIME: 703,
+          TINTERVAL: 704,
+          CIRCLE: 718,
+          MACADDR8: 774,
+          MONEY: 790,
+          MACADDR: 829,
+          INET: 869,
+          ACLITEM: 1033,
+          BPCHAR: 1042,
+          VARCHAR: 1043,
+          DATE: 1082,
+          TIME: 1083,
+          TIMESTAMP: 1114,
+          TIMESTAMPTZ: 1184,
+          INTERVAL: 1186,
+          TIMETZ: 1266,
+          BIT: 1560,
+          VARBIT: 1562,
+          NUMERIC: 1700,
+          REFCURSOR: 1790,
+          REGPROCEDURE: 2202,
+          REGOPER: 2203,
+          REGOPERATOR: 2204,
+          REGCLASS: 2205,
+          REGTYPE: 2206,
+          UUID: 2950,
+          TXID_SNAPSHOT: 2970,
+          PG_LSN: 3220,
+          PG_NDISTINCT: 3361,
+          PG_DEPENDENCIES: 3402,
+          TSVECTOR: 3614,
+          TSQUERY: 3615,
+          GTSVECTOR: 3642,
+          REGCONFIG: 3734,
+          REGDICTIONARY: 3769,
+          JSONB: 3802,
+          REGNAMESPACE: 4089,
+          REGROLE: 4096
+        }
+      },
+      text: {},
+      binary: {}
+    },
+    _ending: true,
+    _ended: true,
+    _connecting: false,
+    _connected: true,
+    _connectionError: false,
+    _queryable: false,
+    _activeQuery: null,
+    _txStatus: 'I',
+    enableChannelBinding: false,
+    scramMaxIterations: 100000,
+    connection: Connection {
+      _events: [Object: null prototype] {
+        newListener: [Function (anonymous)],
+        connect: [Function (anonymous)],
+        sslconnect: [Function (anonymous)],
+        authenticationCleartextPassword: [Function: bound _handleAuthCleartextPassword],
+        authenticationMD5Password: [Function: bound _handleAuthMD5Password],
+        authenticationSASL: [Function: bound _handleAuthSASL],
+        authenticationSASLContinue: [Function: bound _handleAuthSASLContinue] AsyncFunction,
+        authenticationSASLFinal: [Function: bound _handleAuthSASLFinal],
+        backendKeyData: [Function: bound _handleBackendKeyData],
+        error: [Function: bound _handleErrorEvent],
+        errorMessage: [Function: bound _handleErrorMessage],
+        readyForQuery: [Function: bound _handleReadyForQuery],
+        notice: [Function: bound _handleNotice],
+        rowDescription: [Function: bound _handleRowDescription],
+        dataRow: [Function: bound _handleDataRow],
+        portalSuspended: [Function: bound _handlePortalSuspended],
+        emptyQuery: [Function: bound _handleEmptyQuery],
+        commandComplete: [Function: bound _handleCommandComplete],
+        parseComplete: [Function: bound _handleParseComplete],
+        copyInResponse: [Function: bound _handleCopyInResponse],
+        copyData: [Function: bound _handleCopyData],
+        notification: [Function: bound _handleNotification]
+      },
+      _eventsCount: 22,
+      _maxListeners: undefined,
+      stream: Socket {
+        connecting: false,
+        _hadError: false,
+        _parent: null,
+        _host: 'localhost',
+        _closeAfterHandlingError: false,
+        _events: {
+          close: [Function (anonymous)],
+          error: [Function: reportStreamError],
+          prefinish: undefined,
+          finish: undefined,
+          drain: undefined,
+          data: [Function (anonymous)],
+          end: [
+            [Function: onReadableStreamEnd],
+            [Function (anonymous)],
+            Symbol(events.emitting): 0
+          ],
+          readable: undefined,
+          connect: undefined
+        },
+        _readableState: ReadableState {
+          highWaterMark: 65536,
+          buffer: [],
+          bufferIndex: 0,
+          length: 0,
+          pipes: [],
+          awaitDrainWriters: null,
+          Symbol(kState): 194512756
+        },
+        _writableState: WritableState {
+          highWaterMark: 65536,
+          length: 0,
+          corked: 0,
+          onwrite: [Function (anonymous)],
+          writelen: 0,
+          bufferedIndex: 0,
+          pendingcb: 0,
+          Symbol(kState): 1091450228,
+          Symbol(kBufferedValue): null,
+          Symbol(kWriteCbValue): null
+        },
+        allowHalfOpen: false,
+        _maxListeners: undefined,
+        _eventsCount: 4,
+        _sockname: null,
+        _pendingData: null,
+        _pendingEncoding: '',
+        server: null,
+        _server: null,
+        autoSelectFamilyAttemptedAddresses: [ '::1:5548' ],
+        write: [Function: writeAfterFIN],
+        Symbol(async_id_symbol): 2941,
+        Symbol(kHandle): null,
+        Symbol(lastWriteQueueSize): 0,
+        Symbol(timeout): null,
+        Symbol(kBuffer): null,
+        Symbol(kBufferCb): null,
+        Symbol(kBufferGen): null,
+        Symbol(shapeMode): true,
+        Symbol(kCapture): false,
+        Symbol(kSetNoDelay): true,
+        Symbol(kSetKeepAlive): false,
+        Symbol(kSetKeepAliveInitialDelay): 0,
+        Symbol(kSetTOS): undefined,
+        Symbol(kBytesRead): 5969,
+        Symbol(kBytesWritten): 7806
+      },
+      _keepAlive: false,
+      _keepAliveInitialDelayMillis: 0,
+      parsedStatements: {},
+      submittedNamedStatements: {},
+      ssl: false,
+      sslNegotiation: 'postgres',
+      _ending: false,
+      _emitMessage: false,
+      _connecting: true,
+      Symbol(shapeMode): false,
+      Symbol(kCapture): false
+    },
+    _queryQueue: [],
+    _sentQueryQueue: [],
+    pipeline: false,
+    binary: false,
+    processID: 112,
+    secretKey: 1207764514,
+    ssl: false,
+    sslNegotiation: 'postgres',
+    _connectionTimeoutMillis: 0,
+    _connectionCallback: null,
+    saslSession: null,
+    release: [Function (anonymous)],
+    readyForQuery: true,
+    hasExecuted: true,
+    _poolUseCount: 21,
+    Symbol(shapeMode): false,
+    Symbol(kCapture): false
+  }
+}
+
+Node.js v24.22.3

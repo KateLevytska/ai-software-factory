@@ -1,0 +1,35 @@
+<ng-template #title><ng-content select="[slot=title]" /></ng-template>
+<ng-template #body><ng-content /></ng-template>
+<section
+  [class]="parts().root"
+  [attr.aria-disabled]="variant() === variants.Closed ? 'true' : null"
+>
+  <span aria-hidden="true" [class]="parts().badge">
+    @if (variant() === variants.Done) {
+      <ht-icon name="check" class="size-4" />
+    } @else {
+      <ng-content select="[slot=number]" />
+    }
+  </span>
+  @switch (variant()) {
+    @case (variants.Open) {
+      <h3 [class]="parts().title"><ng-container [ngTemplateOutlet]="title" /></h3>
+      <div class="col-start-2 flex min-w-0 flex-col gap-3">
+        <ng-container [ngTemplateOutlet]="body" />
+      </div>
+    }
+    @case (variants.Done) {
+      <div class="flex min-w-0 flex-col">
+        <h3 [class]="parts().title"><ng-container [ngTemplateOutlet]="title" /></h3>
+        <p class="text-body text-text"><ng-container [ngTemplateOutlet]="body" /></p>
+      </div>
+      <ng-content select="[slot=action]" />
+    }
+    @default {
+      <div class="flex min-w-0 flex-col">
+        <h3 [class]="parts().title"><ng-container [ngTemplateOutlet]="title" /></h3>
+        <p class="text-body-sm text-text-secondary"><ng-container [ngTemplateOutlet]="body" /></p>
+      </div>
+    }
+  }
+</section>

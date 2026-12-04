@@ -1,0 +1,12 @@
+{
+  "description": "Routed smart page of a new feature with its text constants and spec.",
+  "variants": { "feature": "feature/__name__" },
+  "forbiddenNameSuffixes": ["-page"],
+  "checkReservedClassName": true,
+  "requires": ["core/routing/app-route.enum.ts"],
+  "next": [
+    "Add `__Name__ = '__name__'` to the AppRoute enum in core/routing/app-route.enum.ts",
+    "Register the lazy route in app.routes.ts: { path: AppRoute.__Name__, loadComponent: () => import('./feature/__name__/__name__-page').then(module => module.__Name__Page) }",
+    "Replace the placeholder title in models/__name__.constants.ts and add AC tests to __name__-page.spec.ts"
+  ]
+}

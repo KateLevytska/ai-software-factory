@@ -1,0 +1,661 @@
+
+> sandbox@0.0.0 pretest:ci
+> node scripts/ensure-primeui-license.mjs
+
+
+> sandbox@0.0.0 test:ci
+> ng test --watch=false --coverage
+
+❯ Building...
+✔ Building...
+Application bundle generation complete. [3.086 seconds] - 2026-12-02T16:18:38.693Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.1 [39m[90m/Users/Kateryna/experiment-runs-03/ad-1/product/frontend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/photo-gallery/photo-gallery.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[33m 391[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/review-dialog/review-dialog.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 358[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/login/login-page.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 209[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/components/add-staff-dialog/add-staff-dialog.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 340[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/date-range-field/date-range-field.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 666[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel-details/components/room-dialog/room-dialog.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 150[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/components/room-form-dialog/room-form-dialog.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 415[2mms[22m[39m
+   [32m✓[39m RoomFormDialog [2m(2)[22m
+     [33m[2m✓[22m[39m F-09 AC-3: opens a changed room with its values and saves it with its photos @BKG-RES-003[33m 363[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/password-field/password-field.spec.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 125[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/components/hotel-form/hotel-form.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 166[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/notification-bell/notification-bell.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 109[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/admin-hotel-page.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 373[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/components/create-booking-dialog/create-booking-dialog.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 491[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/stay-change-dialog/stay-change-dialog.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 186[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/register/register-page.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 124[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/components/reject-dialog/reject-dialog.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 67[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/mobile-menu/mobile-menu.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 88[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel-details/components/room-search/room-search.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/data-table/data-table.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 324[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/components/hotels-filters/hotels-filters.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 86[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/user-menu/user-menu.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 53[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/photo-list-editor/photo-list-editor.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/components/desk-filters/desk-filters.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 127[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/app-header/app-header.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 130[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/admin-reports-page.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 270[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel-details/hotel-details-page.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 532[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/preloader/preloader.spec.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 44[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotels/admin-hotels-page.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 104[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/invitation/invitation-page.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 72[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/confirm-email/confirm-email-page.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 66[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/services/profile-service/profile-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 56[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/booking-card/booking-card.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 40[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/shell-layout/shell-layout.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 116[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/showcase-section/showcase-section.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/email-dialog/email-dialog.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 34[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/profile-page.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 105[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/booking-details-dialog/booking-details-dialog.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/score-card/score-card.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 57[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/upload-service/upload-service.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 55[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/stay-room-steps/stay-room-steps.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/home/home-page.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 45[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/forgot-password/forgot-password-page.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 43[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/brand-logo/brand-logo.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/cover-photo/cover-photo.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 21[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/hero-banner/hero-banner.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 25[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/profile-card/profile-card.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 31[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/text-field/text-field.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 29[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/auth-layout/auth-layout.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/detail-header/detail-header.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 23[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/password-dialog/password-dialog.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/status-badge/status-badge.spec.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 47[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/page-pager/page-pager.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 30[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/segment-tabs/segment-tabs.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 26[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/filter-bar/filter-bar.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/media-card/media-card.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/hotels-page.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 63[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/photo-card/photo-card.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 22[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/listing-card/listing-card.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/components/desk-booking-card/desk-booking-card.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/personal-form/personal-form.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 20[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/search-field/search-field.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/services/desk-board-service/desk-board-service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/components/room-list/room-list.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/my-bookings-list/my-bookings-list.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 15[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel-details/components/room-booking-form/room-booking-form.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/media/encode-photo-for-upload.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/dialog-footer/dialog-footer.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/form-alert/form-alert.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/cascade-step/cascade-step.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/components/account-actions/account-actions.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/search-panel/search-panel.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/reception-page.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 763[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/alert-message/alert-message.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/session-service/session-service.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 16[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/app-interceptors.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel-details/components/room-offer-card/room-offer-card.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/field-frame/field-frame.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel-details/components/hotel-place-card/hotel-place-card.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 10[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/app.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/preloader-phase-service/preloader-phase-service.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/admin-staff-page.spec.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 550[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/services/my-bookings-service/my-bookings-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/credentials.validator.spec.ts [2m([22m[2m6 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/record-card/record-card.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/services/desk-service/desk-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/components/hotels-search/hotels-search.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 19[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/refresh.interceptor.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/services/staff-service/staff-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/photo-backdrop/photo-backdrop.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/guests-stepper/guests-stepper.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/notifications/notifications-service/notifications-service.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/app-footer/app-footer.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/stay-fields/stay-fields.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/admin-hotel-service/admin-hotel-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/auth.interceptor.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/base-text-control/base-text-control.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/entrance-delay/entrance-delay.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/errors/request-state.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/feature-tile/feature-tile.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/booking-service/booking-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/page-intro/page-intro.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/fact-line/fact-line.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/role.guard.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/account-service/account-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/routing/build-route-commands.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/motion-duration/motion-duration.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/results-toolbar/results-toolbar.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/testing/form-fixtures.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/services/report-service/report-service.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/icon/icon.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/utils/apply-required-text.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/services/photo-drafts-service/photo-drafts-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/catalog-service/catalog-service.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/validators/contact.validator.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 4[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/error.interceptor.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/toast-service/toast-service.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/split-heading.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/routing/unsaved-changes.guard.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/api-base-url.interceptor.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotel-details/utils/to-offer-view.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/services/confirm-service/confirm-service.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/auth/session-storage.config.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/utils/to-report-rows.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-password-requirements.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-error-messages.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/filter-rows.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/build-desk-card.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/testing/photo-fixtures.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/utils/to-room-input.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-price.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/choose-mosaic-span.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/list-desk-actions.util.spec.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/calculate-password-score.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/utils/build-hotel-form-value.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/http/build-api-path.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/describe-staff-action.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-badge-count.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-initials.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/utils/build-room-form-value.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/to-staff-row.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/utils/to-hotel-input.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/read-hotels-params.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-stay-limits.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/media/plan-first-step.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/errors/to-app-error.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/decode-destination.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/testing/desk-fixture.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-password-lines.util.spec.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/errors/describe-request-failure.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/describe-field.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-shown-date.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-page-numbers.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/to-room-choice.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/reception/utils/build-desk-query.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-time-ago.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/choose-load-status.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/utils/to-receptionist-choices.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-map-embed-url.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/config/primeng-translation.config.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/choose-plural.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/profile/utils/build-booking-card.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/testing/staff-fixture.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/theme/read-field-labels.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/encode-destination.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/to-iso-date.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/media/plan-next-step.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/count-open-steps.util.spec.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/check-profile-photo.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/build-field-ids.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-period.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-reports/utils/build-default-period.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-staff/utils/list-staff-actions.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/layout/list-visible-nav-items.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/ui/cover-photo/to-photo-focus.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/routing/build-route-url.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/escape-character-class.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/core/config/to-public-url.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/list-stars.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/count-stay-nights.util.spec.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/hotels/utils/build-hotels-query.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/read-resource-value.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/choose-resource-status.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/find-password-strength.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/utils/describe-field-errors.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/from-iso-date.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/shared/utils/format-stay.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/testing/booking-fixture.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[43m sandbox [49m[39m src/app/feature/admin-hotel/utils/list-time-zones.util.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m187 passed[39m[22m[90m (187)[39m
+[2m      Tests [22m [1m[32m432 passed[39m[22m[90m (432)[39m
+[2m   Start at [22m 18:18:38
+[2m   Duration [22m 3.60s[2m (environment 71%, import 12%, tests 8%, transform 6%, setup 2%)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |    92.2 |    88.25 |   82.24 |   93.73 |                   
+ app               |     100 |      100 |     100 |     100 |                   
+  app.ts           |     100 |      100 |     100 |     100 |                   
+ app/core/auth     |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  role.guard.ts    |     100 |      100 |     100 |     100 |                   
+  ...age.config.ts |     100 |      100 |     100 |     100 |                   
+ ...ession-service |   96.42 |    82.35 |   95.45 |   97.72 |                   
+  ...on-service.ts |   96.42 |    82.35 |   95.45 |   97.72 | 30                
+ app/core/config   |     100 |      100 |     100 |     100 |                   
+  brand.config.ts  |     100 |      100 |     100 |     100 |                   
+  ...ion.config.ts |     100 |      100 |     100 |     100 |                   
+  ...uct.config.ts |     100 |      100 |     100 |     100 |                   
+  ...c-url.util.ts |     100 |      100 |     100 |     100 |                   
+ app/core/errors   |     100 |      100 |     100 |     100 |                   
+  ...ilure.util.ts |     100 |      100 |     100 |     100 |                   
+  request-state.ts |     100 |      100 |     100 |     100 |                   
+  to-app-error.ts  |     100 |      100 |     100 |     100 |                   
+ app/core/http     |     100 |      100 |     100 |     100 |                   
+  ...nterceptor.ts |     100 |      100 |     100 |     100 |                   
+  ...terceptors.ts |     100 |      100 |     100 |     100 |                   
+  ...nterceptor.ts |     100 |      100 |     100 |     100 |                   
+  ...-path.util.ts |     100 |      100 |     100 |     100 |                   
+  ...nterceptor.ts |     100 |      100 |     100 |     100 |                   
+  http.config.ts   |     100 |      100 |     100 |     100 |                   
+  ...nterceptor.ts |     100 |      100 |     100 |     100 |                   
+ app/core/layout   |     100 |      100 |     100 |     100 |                   
+  layout.config.ts |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ...items.util.ts |     100 |      100 |     100 |     100 |                   
+ ...out/app-footer |     100 |      100 |     100 |     100 |                   
+  app-footer.html  |     100 |      100 |     100 |     100 |                   
+  app-footer.ts    |     100 |      100 |     100 |     100 |                   
+ ...out/app-header |   94.64 |    88.88 |      70 |     100 |                   
+  app-header.html  |   91.89 |       50 |      25 |     100 | 41                
+  app-header.ts    |     100 |      100 |     100 |     100 |                   
+ ...out/brand-logo |     100 |      100 |     100 |     100 |                   
+  brand-logo.html  |     100 |      100 |     100 |     100 |                   
+  brand-logo.ts    |     100 |      100 |     100 |     100 |                   
+ ...ut/mobile-menu |   86.88 |     87.5 |    37.5 |   95.12 |                   
+  mobile-menu.html |   87.23 |    66.66 |      20 |     100 | 2                 
+  mobile-menu.ts   |   85.71 |      100 |   66.66 |      80 | 39-40             
+ ...t/shell-layout |   63.07 |    71.42 |   33.33 |   67.34 |                   
+  ...l-layout.html |   57.14 |      100 |       0 |   83.33 | 10-11             
+  shell-layout.ts  |    65.9 |    69.23 |   43.75 |   62.16 | 77,83-111         
+ ...yout/user-menu |   90.62 |       80 |   84.61 |   95.74 |                   
+  user-menu.html   |   92.59 |      100 |   66.66 |   95.23 | 28                
+  user-menu.ts     |   89.18 |    77.77 |      90 |   96.15 | 67                
+ app/core/media    |     100 |      100 |     100 |     100 |                   
+  ...pload.util.ts |     100 |      100 |     100 |     100 |                   
+  media.config.ts  |     100 |      100 |     100 |     100 |                   
+  ...-step.util.ts |     100 |      100 |     100 |     100 |                   
+  ...-step.util.ts |     100 |      100 |     100 |     100 |                   
+ .../notifications |     100 |      100 |     100 |     100 |                   
+  ...ons.config.ts |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+ ...ations-service |     100 |    84.21 |     100 |     100 |                   
+  ...ns-service.ts |     100 |    84.21 |     100 |     100 | 19,83-99          
+ app/core/routing  |     100 |      100 |     100 |     100 |                   
+  ...route.enum.ts |     100 |      100 |     100 |     100 |                   
+  ...mands.util.ts |     100 |      100 |     100 |     100 |                   
+  ...e-url.util.ts |     100 |      100 |     100 |     100 |                   
+  ...nges.guard.ts |     100 |      100 |     100 |     100 |                   
+ app/core/theme    |     100 |       75 |     100 |     100 |                   
+  ...abels.enum.ts |     100 |      100 |     100 |     100 |                   
+  ...abels.util.ts |     100 |       50 |     100 |     100 | 7                 
+ ...re/admin-hotel |   69.78 |    78.72 |   57.57 |   75.49 |                   
+  ...tel-page.html |   60.65 |     62.5 |      20 |   72.22 | 11-15,32,54-59    
+  ...hotel-page.ts |   76.62 |    82.05 |   73.91 |   76.92 | ...55-170,188-189 
+  ...tel.config.ts |     100 |      100 |     100 |     100 |                   
+ ...nts/hotel-form |   99.02 |    85.71 |   93.33 |     100 |                   
+  hotel-form.html  |     100 |      100 |     100 |     100 |                   
+  hotel-form.ts    |   97.67 |    81.25 |   92.85 |     100 | 78-83             
+ ...om-form-dialog |   95.23 |    88.88 |    64.7 |   97.14 |                   
+  ...m-dialog.html |   93.44 |        0 |   16.66 |   96.96 | 74                
+  ...orm-dialog.ts |   97.72 |      100 |    90.9 |   97.29 | 104               
+ ...ents/room-list |     100 |      100 |     100 |     100 |                   
+  room-list.ts     |     100 |      100 |     100 |     100 |                   
+ ...n-hotel/models |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+ ...drafts-service |     100 |      100 |     100 |     100 |                   
+  ...ts-service.ts |     100 |      100 |     100 |     100 |                   
+ ...in-hotel/utils |     100 |     92.3 |     100 |     100 |                   
+  ...-text.util.ts |     100 |      100 |     100 |     100 |                   
+  ...value.util.ts |     100 |      100 |     100 |     100 |                   
+  ...value.util.ts |     100 |      100 |     100 |     100 |                   
+  ...rrors.util.ts |     100 |       75 |     100 |     100 | 9                 
+  ...zones.util.ts |     100 |      100 |     100 |     100 |                   
+  ...input.util.ts |     100 |      100 |     100 |     100 |                   
+  ...oices.util.ts |     100 |      100 |     100 |     100 |                   
+  ...input.util.ts |     100 |       50 |     100 |     100 | 15                
+ ...e/admin-hotels |   87.01 |    94.44 |    87.5 |   89.36 |                   
+  ...els-page.html |   82.69 |      100 |      50 |   82.75 | 15-19             
+  ...otels-page.ts |      96 |    93.75 |     100 |     100 | 58                
+ ...-hotels/models |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+ .../admin-reports |   99.02 |    78.57 |   93.75 |   98.64 |                   
+  ...rts-page.html |     100 |      100 |     100 |     100 |                   
+  ...ports-page.ts |      98 |       75 |   93.33 |   97.56 | 78                
+ ...reports/models |   84.61 |      100 |      50 |   83.33 |                   
+  ....constants.ts |   77.77 |      100 |   33.33 |   77.77 | 51,79             
+  ...-type.enum.ts |     100 |      100 |     100 |     100 |                   
+ ...report-service |     100 |      100 |     100 |     100 |                   
+  ...rt-service.ts |     100 |      100 |     100 |     100 |                   
+ ...-reports/utils |     100 |    83.33 |     100 |     100 |                   
+  ...eriod.util.ts |     100 |      100 |     100 |     100 |                   
+  ...-rows.util.ts |     100 |    83.33 |     100 |     100 | 19                
+ ...re/admin-staff |   81.48 |    78.57 |      72 |   82.27 |                   
+  ...aff-page.html |   78.43 |       75 |   57.14 |   83.33 | 28-32,72          
+  ...staff-page.ts |   84.21 |    81.25 |   77.77 |   81.39 | 80,100-113        
+ ...d-staff-dialog |   98.33 |       75 |   81.81 |     100 |                   
+  ...f-dialog.html |   96.77 |       25 |   33.33 |     100 | 2-32              
+  ...aff-dialog.ts |     100 |    91.66 |     100 |     100 | 65                
+ ...n-staff/models |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ...ction.enum.ts |     100 |      100 |     100 |     100 |                   
+ .../staff-service |     100 |      100 |     100 |     100 |                   
+  staff-service.ts |     100 |      100 |     100 |     100 |                   
+ ...in-staff/utils |     100 |      100 |     100 |     100 |                   
+  ...ction.util.ts |     100 |      100 |     100 |     100 |                   
+  ...tions.util.ts |     100 |      100 |     100 |     100 |                   
+  ...f-row.util.ts |     100 |      100 |     100 |     100 |                   
+ .../confirm-email |   96.66 |    94.11 |   83.33 |   97.22 |                   
+  ...ail-page.html |   96.96 |      100 |   66.66 |     100 |                   
+  ...email-page.ts |   96.29 |     92.3 |   88.88 |   95.23 | 57                
+ ...m-email/models |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+ ...orgot-password |     100 |      100 |     100 |     100 |                   
+  ...ord-page.html |     100 |      100 |     100 |     100 |                   
+  ...sword-page.ts |     100 |      100 |     100 |     100 |                   
+ ...assword/models |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+ app/feature/home  |     100 |      100 |     100 |     100 |                   
+  home-page.html   |     100 |      100 |     100 |     100 |                   
+  home-page.ts     |     100 |      100 |     100 |     100 |                   
+ ...re/home/models |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+ .../hotel-details |   88.94 |    69.81 |      80 |   90.83 |                   
+  ...ils-page.html |   83.63 |    58.33 |   42.85 |   84.48 | 37,40,50-54,74-75 
+  ...tails-page.ts |   96.25 |    73.17 |    91.3 |   96.77 | 134,174           
+ ...tel-place-card |     100 |      100 |     100 |     100 |                   
+  ...place-card.ts |     100 |      100 |     100 |     100 |                   
+ ...m-booking-form |     100 |      100 |     100 |     100 |                   
+  ...oking-form.ts |     100 |      100 |     100 |     100 |                   
+ ...ts/room-dialog |   94.73 |     87.5 |      75 |   97.82 |                   
+  room-dialog.html |   93.22 |    66.66 |   66.66 |   96.96 | 12                
+  room-dialog.ts   |     100 |      100 |     100 |     100 |                   
+ ...oom-offer-card |     100 |      100 |     100 |     100 |                   
+  ...offer-card.ts |     100 |      100 |     100 |     100 |                   
+ ...ts/room-search |     100 |    91.66 |     100 |     100 |                   
+  room-search.html |     100 |      100 |     100 |     100 |                   
+  room-search.ts   |     100 |     90.9 |     100 |     100 | 65-66             
+ ...details/models |   83.33 |       50 |   77.77 |   81.81 |                   
+  ....constants.ts |   83.33 |       50 |   77.77 |   81.81 | 67-68             
+ ...-details/utils |     100 |      100 |     100 |     100 |                   
+  ...-view.util.ts |     100 |      100 |     100 |     100 |                   
+ ...feature/hotels |   54.16 |    64.44 |   40.74 |   58.65 |                   
+  hotels-page.html |   36.25 |    33.33 |       0 |   40.38 | 37-79             
+  hotels-page.ts   |   76.56 |    69.23 |   52.38 |   76.92 | 119,123-166       
+ ...hotels-filters |   95.31 |    96.29 |   78.57 |     100 |                   
+  ...-filters.html |    90.9 |      100 |      40 |     100 |                   
+  ...ls-filters.ts |     100 |    95.65 |     100 |     100 | 20                
+ .../hotels-search |     100 |      100 |     100 |     100 |                   
+  ...s-search.html |     100 |      100 |     100 |     100 |                   
+  hotels-search.ts |     100 |      100 |     100 |     100 |                   
+ .../hotels/models |      50 |      100 |      25 |      50 |                   
+  ....constants.ts |      50 |      100 |      25 |      50 | 23-25             
+ ...e/hotels/utils |     100 |       90 |     100 |     100 |                   
+  ...query.util.ts |     100 |    66.66 |     100 |     100 | 11-12             
+  ...ation.util.ts |     100 |      100 |     100 |     100 |                   
+  ...ation.util.ts |     100 |      100 |     100 |     100 |                   
+  ...arams.util.ts |     100 |    93.75 |     100 |     100 | 8                 
+ ...ure/invitation |     100 |      100 |     100 |     100 |                   
+  ...ion-page.html |     100 |      100 |     100 |     100 |                   
+  ...ation-page.ts |     100 |      100 |     100 |     100 |                   
+ ...itation/models |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+ app/feature/login |     100 |      100 |     100 |     100 |                   
+  login-page.html  |     100 |      100 |     100 |     100 |                   
+  login-page.ts    |     100 |      100 |     100 |     100 |                   
+ ...e/login/models |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+ ...eature/profile |   53.29 |    39.43 |   29.09 |   58.08 |                   
+  ...ile-page.html |   47.05 |    34.61 |    9.52 |   56.25 | ...73,78-82,86-91 
+  profile-page.ts  |   58.76 |    42.22 |   41.17 |   59.09 | ...64-236,256-264 
+ ...ccount-actions |     100 |    91.66 |     100 |     100 |                   
+  ...nt-actions.ts |     100 |    91.66 |     100 |     100 | 22                
+ ...s/booking-card |    93.1 |      100 |   66.66 |     100 |                   
+  booking-card.ts  |    93.1 |      100 |   66.66 |     100 |                   
+ ...details-dialog |   98.18 |       75 |      60 |     100 |                   
+  ...ils-dialog.ts |   98.18 |       75 |      60 |     100 | 18-36             
+ ...s/email-dialog |     100 |    88.88 |      90 |     100 |                   
+  ...l-dialog.html |     100 |       75 |   66.66 |     100 | 2                 
+  email-dialog.ts  |     100 |      100 |     100 |     100 |                   
+ ...-bookings-list |   87.23 |      100 |      50 |   96.29 |                   
+  ...kings-list.ts |   87.23 |      100 |      50 |   96.29 | 35                
+ ...assword-dialog |   97.87 |    85.71 |   71.42 |     100 |                   
+  ...ord-dialog.ts |   97.87 |    85.71 |   71.42 |     100 | 24                
+ .../personal-form |     100 |      100 |     100 |     100 |                   
+  personal-form.ts |     100 |      100 |     100 |     100 |                   
+ ...profile/models |    87.5 |      100 |      50 |    87.5 |                   
+  ....constants.ts |    87.5 |      100 |      50 |    87.5 | 99                
+ ...okings-service |    87.5 |    70.58 |   73.33 |      88 |                   
+  ...gs-service.ts |    87.5 |    70.58 |   73.33 |      88 | 70-74,82          
+ ...rofile-service |     100 |    85.71 |     100 |     100 |                   
+  ...le-service.ts |     100 |    85.71 |     100 |     100 | 23                
+ .../profile/utils |     100 |      100 |     100 |     100 |                   
+  ...-card.util.ts |     100 |      100 |     100 |     100 |                   
+ ...ture/reception |   78.72 |    60.65 |   63.82 |   85.21 |                   
+  ...ion-page.html |   71.91 |       50 |   26.66 |   81.81 | 30-34,52,85-94    
+  ...ption-page.ts |   84.69 |    65.11 |   81.25 |    87.2 | ...79-188,197-202 
+  ...ion.config.ts |     100 |      100 |     100 |     100 |                   
+ ...booking-dialog |   91.34 |    84.21 |   81.81 |   94.44 |                   
+  ...g-dialog.html |   86.66 |     62.5 |   33.33 |   88.88 | 48-51             
+  ...ing-dialog.ts |   94.91 |       90 |   89.47 |   97.77 | 104               
+ ...k-booking-card |    88.7 |    88.88 |   66.66 |   91.42 |                   
+  ...oking-card.ts |    88.7 |    88.88 |   66.66 |   91.42 | 28,46,79          
+ ...s/desk-filters |     100 |    92.59 |     100 |     100 |                   
+  desk-filters.ts  |     100 |    92.59 |     100 |     100 | 152-164           
+ .../reject-dialog |   98.11 |    88.88 |      80 |     100 |                   
+  ...t-dialog.html |   96.42 |        0 |   33.33 |     100 | 2                 
+  reject-dialog.ts |     100 |      100 |     100 |     100 |                   
+ ...ception/models |     100 |       50 |     100 |     100 |                   
+  ...lter.model.ts |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |       50 |     100 |     100 | 13                
+ ...-board-service |   95.91 |     91.3 |      90 |   94.59 |                   
+  ...rd-service.ts |   95.91 |     91.3 |      90 |   94.59 | 100-104           
+ ...s/desk-service |     100 |      100 |     100 |     100 |                   
+  desk-service.ts  |     100 |      100 |     100 |     100 |                   
+ ...eception/utils |     100 |      100 |     100 |     100 |                   
+  ...-card.util.ts |     100 |      100 |     100 |     100 |                   
+  ...query.util.ts |     100 |      100 |     100 |     100 |                   
+  ...tions.util.ts |     100 |      100 |     100 |     100 |                   
+ ...ature/register |     100 |      100 |     100 |     100 |                   
+  ...ter-page.html |     100 |      100 |     100 |     100 |                   
+  register-page.ts |     100 |      100 |     100 |     100 |                   
+ ...egister/models |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+ .../api/generated |     100 |      100 |     100 |     100 |                   
+  api-models.ts    |     100 |      100 |     100 |     100 |                   
+ app/shared/config |     100 |      100 |     100 |     100 |                   
+  ...dar.config.ts |     100 |      100 |     100 |     100 |                   
+  ...als.config.ts |     100 |      100 |     100 |     100 |                   
+  ...les.config.ts |     100 |      100 |     100 |     100 |                   
+  ...ell.config.ts |     100 |      100 |     100 |     100 |                   
+  ...der.config.ts |     100 |      100 |     100 |     100 |                   
+  ...oto.config.ts |     100 |      100 |     100 |     100 |                   
+  review.config.ts |     100 |      100 |     100 |     100 |                   
+ app/shared/models |   96.36 |      100 |      75 |   95.91 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ...tatus.enum.ts |     100 |      100 |     100 |     100 |                   
+  ...-look.enum.ts |     100 |      100 |     100 |     100 |                   
+  ...ement.enum.ts |     100 |      100 |     100 |     100 |                   
+  ...ength.enum.ts |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ....constants.ts |   77.77 |      100 |       0 |   77.77 | 23,35             
+  tab-tone.enum.ts |     100 |      100 |     100 |     100 |                   
+  ...-type.enum.ts |     100 |      100 |     100 |     100 |                   
+ ...ccount-service |     100 |      100 |     100 |     100 |                   
+  ...nt-service.ts |     100 |      100 |     100 |     100 |                   
+ ...-hotel-service |     100 |      100 |     100 |     100 |                   
+  ...el-service.ts |     100 |      100 |     100 |     100 |                   
+ ...ooking-service |     100 |     90.9 |     100 |     100 |                   
+  ...ng-service.ts |     100 |     90.9 |     100 |     100 | 42                
+ ...atalog-service |     100 |     87.5 |     100 |     100 |                   
+  ...og-service.ts |     100 |     87.5 |     100 |     100 | 57-66             
+ ...onfirm-service |     100 |      100 |     100 |     100 |                   
+  ...rm-service.ts |     100 |      100 |     100 |     100 |                   
+ ...-phase-service |   97.67 |    94.73 |     100 |     100 |                   
+  ...se-service.ts |   97.67 |    94.73 |     100 |     100 | 32                
+ .../toast-service |     100 |      100 |     100 |     100 |                   
+  toast-service.ts |     100 |      100 |     100 |     100 |                   
+ ...upload-service |     100 |    85.71 |     100 |     100 |                   
+  ...ad-service.ts |     100 |    85.71 |     100 |     100 | 18                
+ .../alert-message |     100 |      100 |     100 |     100 |                   
+  alert-message.ts |     100 |      100 |     100 |     100 |                   
+ ...ui/auth-layout |     100 |      100 |     100 |     100 |                   
+  auth-layout.html |     100 |      100 |     100 |     100 |                   
+  auth-layout.ts   |     100 |      100 |     100 |     100 |                   
+ ...e-text-control |     100 |    81.81 |     100 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ...xt-control.ts |     100 |    81.81 |     100 |     100 | 18,49             
+ ...i/cascade-step |     100 |      100 |     100 |     100 |                   
+  ...ade-step.html |     100 |      100 |     100 |     100 |                   
+  cascade-step.ts  |     100 |      100 |     100 |     100 |                   
+ ...ui/cover-photo |     100 |      100 |     100 |     100 |                   
+  cover-photo.html |     100 |      100 |     100 |     100 |                   
+  cover-photo.ts   |     100 |      100 |     100 |     100 |                   
+  ...focus.enum.ts |     100 |      100 |     100 |     100 |                   
+  ...focus.util.ts |     100 |      100 |     100 |     100 |                   
+ .../ui/data-table |   95.04 |       90 |   58.33 |   95.89 |                   
+  data-table.html  |   95.52 |       80 |       0 |   97.87 | 35                
+  data-table.ts    |   94.11 |      100 |   77.77 |    92.3 | 70-74             
+ ...te-range-field |   96.06 |    88.52 |    92.3 |   96.59 |                   
+  ...ge-field.html |      96 |      100 |      75 |     100 |                   
+  ...ange-field.ts |    96.1 |    88.13 |   95.45 |      95 | 159-161           
+ .../detail-header |     100 |    94.44 |     100 |     100 |                   
+  ...l-header.html |     100 |    83.33 |     100 |     100 | 28                
+  detail-header.ts |     100 |      100 |     100 |     100 |                   
+ .../dialog-footer |     100 |      100 |     100 |     100 |                   
+  dialog-footer.ts |     100 |      100 |     100 |     100 |                   
+ ...entrance-delay |     100 |      100 |     100 |     100 |                   
+  ...ance-delay.ts |     100 |      100 |     100 |     100 |                   
+ ...d/ui/fact-line |     100 |      100 |     100 |     100 |                   
+  fact-line.ts     |     100 |      100 |     100 |     100 |                   
+ ...i/feature-tile |     100 |      100 |     100 |     100 |                   
+  feature-tile.ts  |     100 |      100 |     100 |     100 |                   
+ ...ui/field-frame |     100 |      100 |     100 |     100 |                   
+  field-frame.html |     100 |      100 |     100 |     100 |                   
+  field-frame.ts   |     100 |      100 |     100 |     100 |                   
+ .../ui/filter-bar |     100 |      100 |     100 |     100 |                   
+  filter-bar.html  |     100 |      100 |     100 |     100 |                   
+  filter-bar.ts    |     100 |      100 |     100 |     100 |                   
+ .../ui/form-alert |     100 |      100 |     100 |     100 |                   
+  form-alert.ts    |     100 |      100 |     100 |     100 |                   
+ ...guests-stepper |     100 |      100 |     100 |     100 |                   
+  ...ts-stepper.ts |     100 |      100 |     100 |     100 |                   
+ ...ui/hero-banner |     100 |      100 |     100 |     100 |                   
+  ...ner.config.ts |     100 |      100 |     100 |     100 |                   
+  hero-banner.html |     100 |      100 |     100 |     100 |                   
+  hero-banner.ts   |     100 |      100 |     100 |     100 |                   
+ ...shared/ui/icon |     100 |      100 |     100 |     100 |                   
+  icon.ts          |     100 |      100 |     100 |     100 |                   
+ ...i/listing-card |     100 |      100 |     100 |     100 |                   
+  ...ing-card.html |     100 |      100 |     100 |     100 |                   
+  listing-card.ts  |     100 |      100 |     100 |     100 |                   
+ .../ui/media-card |     100 |      100 |     100 |     100 |                   
+  media-card.html  |     100 |      100 |     100 |     100 |                   
+  media-card.ts    |     100 |      100 |     100 |     100 |                   
+ ...otion-duration |     100 |      100 |     100 |     100 |                   
+  ...n-duration.ts |     100 |      100 |     100 |     100 |                   
+ ...ification-bell |   88.76 |       85 |   69.23 |   92.98 |                   
+  ...ion-bell.html |   85.93 |       70 |      50 |   91.89 | 59-61             
+  ...ation-bell.ts |      96 |      100 |   85.71 |      95 | 48                
+ .../ui/page-intro |     100 |      100 |     100 |     100 |                   
+  page-intro.ts    |     100 |      100 |     100 |     100 |                   
+ .../ui/page-pager |   95.12 |      100 |    90.9 |   96.55 |                   
+  page-pager.html  |   90.47 |      100 |   66.66 |   94.11 | 8                 
+  page-pager.ts    |     100 |      100 |     100 |     100 |                   
+ ...password-field |     100 |    93.75 |    92.3 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ...rd-field.html |     100 |    85.71 |      75 |     100 | 29                
+  ...word-field.ts |     100 |      100 |     100 |     100 |                   
+ ...photo-backdrop |     100 |      100 |     100 |     100 |                   
+  ...backdrop.html |     100 |      100 |     100 |     100 |                   
+  ...o-backdrop.ts |     100 |      100 |     100 |     100 |                   
+ .../ui/photo-card |     100 |      100 |     100 |     100 |                   
+  photo-card.html  |     100 |      100 |     100 |     100 |                   
+  photo-card.ts    |     100 |      100 |     100 |     100 |                   
+ .../photo-gallery |   83.14 |    73.07 |   57.14 |   88.05 |                   
+  ...-gallery.html |   78.43 |       30 |   28.57 |   84.21 | 55,62,69-76       
+  photo-gallery.ts |   89.47 |      100 |   71.42 |    93.1 | 76-80             
+ ...to-list-editor |   93.54 |     87.5 |   63.63 |   95.23 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ...t-editor.html |   93.93 |      100 |      60 |   95.34 | 21,48             
+  ...ist-editor.ts |    92.3 |    81.25 |   66.66 |   94.73 | 52                
+ ...d/ui/preloader |     100 |      100 |     100 |     100 |                   
+  preloader.html   |     100 |      100 |     100 |     100 |                   
+  preloader.ts     |     100 |      100 |     100 |     100 |                   
+ ...i/profile-card |    91.3 |       90 |      75 |      92 |                   
+  ...ile-card.html |   89.18 |       75 |      50 |   88.46 | 6-12              
+  profile-card.ts  |   93.75 |    93.75 |   83.33 |   95.83 | 44                
+ ...ui/record-card |     100 |      100 |     100 |     100 |                   
+  record-card.html |     100 |      100 |     100 |     100 |                   
+  record-card.ts   |     100 |      100 |     100 |     100 |                   
+ ...esults-toolbar |     100 |      100 |     100 |     100 |                   
+  ...ts-toolbar.ts |     100 |      100 |     100 |     100 |                   
+ .../review-dialog |   93.33 |    78.57 |      75 |   96.72 |                   
+  ...w-dialog.html |   92.98 |    33.33 |   33.33 |   97.22 | 35                
+  review-dialog.ts |   93.93 |     90.9 |   88.88 |      96 | 65                
+ .../ui/score-card |     100 |    94.44 |     100 |     100 |                   
+  score-card.html  |     100 |      100 |     100 |     100 |                   
+  score-card.ts    |     100 |    92.85 |     100 |     100 | 37                
+ ...i/search-field |     100 |      100 |     100 |     100 |                   
+  search-field.ts  |     100 |      100 |     100 |     100 |                   
+ ...i/search-panel |     100 |      100 |     100 |     100 |                   
+  search-panel.ts  |     100 |      100 |     100 |     100 |                   
+ ...i/segment-tabs |    92.3 |    93.75 |    87.5 |     100 |                   
+  ...ent-tabs.html |    87.5 |      100 |   66.66 |     100 |                   
+  segment-tabs.ts  |   95.65 |    92.85 |     100 |     100 | 45                
+ ...owcase-section |     100 |      100 |     100 |     100 |                   
+  ...ion.config.ts |     100 |      100 |     100 |     100 |                   
+  ...-section.html |     100 |      100 |     100 |     100 |                   
+  ...se-section.ts |     100 |      100 |     100 |     100 |                   
+ ...i/status-badge |     100 |      100 |     100 |     100 |                   
+  status-badge.ts  |     100 |      100 |     100 |     100 |                   
+ ...-change-dialog |   98.76 |    86.66 |      90 |     100 |                   
+  ....constants.ts |     100 |      100 |     100 |     100 |                   
+  ...e-dialog.html |   96.55 |    66.66 |   33.33 |     100 | 2                 
+  ...nge-dialog.ts |     100 |    91.66 |     100 |     100 | 64,87             
+ ...ui/stay-fields |     100 |      100 |     100 |     100 |                   
+  stay-fields.ts   |     100 |      100 |     100 |     100 |                   
+ ...tay-room-steps |     100 |      100 |     100 |     100 |                   
+  ...room-steps.ts |     100 |      100 |     100 |     100 |                   
+ .../ui/text-field |     100 |      100 |     100 |     100 |                   
+  text-field.html  |     100 |      100 |     100 |     100 |                   
+  text-field.ts    |     100 |      100 |     100 |     100 |                   
+ app/shared/utils  |     100 |    92.53 |     100 |     100 |                   
+  ...d-ids.util.ts |     100 |      100 |     100 |     100 |                   
+  ...tials.util.ts |     100 |      100 |     100 |     100 |                   
+  ...d-url.util.ts |     100 |      100 |     100 |     100 |                   
+  ...imits.util.ts |     100 |      100 |     100 |     100 |                   
+  ...score.util.ts |     100 |      100 |     100 |     100 |                   
+  ...photo.util.ts |     100 |      100 |     100 |     100 |                   
+  ...tatus.util.ts |     100 |      100 |     100 |     100 |                   
+  ...-span.util.ts |     100 |       50 |     100 |     100 | 8                 
+  ...lural.util.ts |     100 |      100 |     100 |     100 |                   
+  ...tatus.util.ts |     100 |      100 |     100 |     100 |                   
+  ...steps.util.ts |     100 |      100 |     100 |     100 |                   
+  ...ights.util.ts |     100 |       50 |     100 |     100 | 9                 
+  ...field.util.ts |     100 |      100 |     100 |     100 |                   
+  ...class.util.ts |     100 |      100 |     100 |     100 |                   
+  ...-rows.util.ts |     100 |    83.33 |     100 |     100 | 12,17             
+  ...ength.util.ts |     100 |      100 |     100 |     100 |                   
+  ...count.util.ts |     100 |      100 |     100 |     100 |                   
+  ...eriod.util.ts |     100 |      100 |     100 |     100 |                   
+  ...price.util.ts |     100 |      100 |     100 |     100 |                   
+  ...-date.util.ts |     100 |      100 |     100 |     100 |                   
+  ...-stay.util.ts |     100 |      100 |     100 |     100 |                   
+  ...e-ago.util.ts |     100 |      100 |     100 |     100 |                   
+  ...-date.util.ts |     100 |      100 |     100 |     100 |                   
+  ...sages.util.ts |     100 |      100 |     100 |     100 |                   
+  ...mbers.util.ts |     100 |      100 |     100 |     100 |                   
+  ...lines.util.ts |     100 |      100 |     100 |     100 |                   
+  ...ments.util.ts |     100 |      100 |     100 |     100 |                   
+  ...stars.util.ts |     100 |      100 |     100 |     100 |                   
+  ...value.util.ts |     100 |      100 |     100 |     100 |                   
+  ...ading.util.ts |     100 |      100 |     100 |     100 |                   
+  ...-date.util.ts |     100 |      100 |     100 |     100 |                   
+  ...hoice.util.ts |     100 |      100 |     100 |     100 |                   
+ ...red/validators |     100 |      100 |     100 |     100 |                   
+  ....validator.ts |     100 |      100 |     100 |     100 |                   
+  ....validator.ts |     100 |      100 |     100 |     100 |                   
+ app/testing       |   97.29 |      100 |   94.44 |   96.96 |                   
+  ...ng-fixture.ts |     100 |      100 |     100 |     100 |                   
+  desk-fixture.ts  |     100 |      100 |     100 |     100 |                   
+  form-fixtures.ts |   94.44 |      100 |   88.88 |   94.11 | 64                
+  ...o-fixtures.ts |     100 |      100 |     100 |     100 |                   
+  staff-fixture.ts |     100 |      100 |     100 |     100 |                   
+ environments      |     100 |      100 |     100 |     100 |                   
+  environment.ts   |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------

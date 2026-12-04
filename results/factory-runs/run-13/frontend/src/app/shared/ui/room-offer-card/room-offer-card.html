@@ -1,0 +1,10 @@
+<ht-room-card [photo]="offer().photo">
+  <span slot="title">{{ offer().name }}</span>
+  <span slot="category">{{ offer().categoryText }}</span>
+  <span slot="facts">{{ offer().factsText }}</span>
+  <ht-amenity-list slot="features" [variant]="featuresVariant" [features]="offer().features" />
+  <span slot="night" class="font-heading text-lead">{{ offer().nightText }}</span>
+  <span slot="stay">{{ offer().stayText }}</span>
+  <span slot="nights">{{ offer().nightsText }}</span>
+  <ng-content select="[slot=action]" ngProjectAs="[slot=action]" />
+</ht-room-card>

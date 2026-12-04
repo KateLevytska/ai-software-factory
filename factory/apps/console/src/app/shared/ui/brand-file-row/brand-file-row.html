@@ -1,0 +1,45 @@
+@let file = row();
+<span class="text-body-sm font-medium"
+  >{{ file.label }} ·
+  <span class="font-normal text-text-tertiary">{{
+    file.own ? text.yours : file.url ? text.designers : text.none
+  }}</span></span
+>
+<fc-image-preview class="h-12 w-40 bg-center" [url]="file.url" [label]="file.label" />
+<ng-content />
+<label class="cursor-pointer text-body-sm text-link" [for]="'brand-file-' + file.kind">
+  {{ text.upload }}
+</label>
+<input
+  type="file"
+  class="sr-only"
+  [id]="'brand-file-' + file.kind"
+  [accept]="file.accept"
+  (change)="choose($event)"
+/>
+@if (file.own) {
+  <button type="button" class="self-start text-body-sm text-link" (click)="removed.emit()">
+    {{ text.remove }}
+  </button>
+}
+@if (tooLarge()) {
+  <span class="text-body-sm text-error" role="alert">{{ hint() }}</span>
+}
+@if (file.item; as item) {
+  <fc-approve-tick
+    [item]="item"
+    [checked]="file.isTicked"
+    [label]="file.label"
+    (toggled)="ticked.emit($event)"
+  />
+}
+@if (file.variantsKey; as key) {
+  <fc-brand-variants
+    [item]="key"
+    [label]="file.label"
+    [drawn]="file.drawn"
+    [fileUrl]="fileUrl()"
+    (asked)="asked.emit($event)"
+    (chosen)="variantChosen.emit($event)"
+  />
+}

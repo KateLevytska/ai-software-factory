@@ -1,0 +1,51 @@
+@if (takenRoom(); as roomName) {
+  <ht-alert>
+    <span slot="title">{{ text.takenTitle(roomName) }}</span>
+    {{ takenHint() }}
+  </ht-alert>
+}
+@switch (view()) {
+  @case (choices.Loading) {
+    <ht-room-list>
+      @for (skeleton of skeletons; track skeleton) {
+        <li><ht-skeleton-card [variant]="skeletonVariant" /></li>
+      }
+    </ht-room-list>
+  }
+  @case (choices.Error) {
+    <ht-error-state>
+      <span slot="title">{{ text.choicesFailedTitle }}</span>
+      {{ text.checkConnection }}
+      <ht-button slot="action" [variant]="secondary" (click)="retried.emit()">{{
+        text.retry
+      }}</ht-button>
+    </ht-error-state>
+  }
+  @case (choices.Empty) {
+    <ht-empty-state>
+      <span slot="title">{{ text.noRoomsTitle }}</span>
+      {{ text.noRooms }}
+    </ht-empty-state>
+  }
+  @default {
+    <ht-room-list>
+      @for (offer of offers(); track offer.id) {
+        <li>
+          <ht-room-offer-card [offer]="offer">
+            <ht-button
+              slot="action"
+              [variant]="secondary"
+              [ariaLabel]="(offer.id === chosenId() ? text.chosen : text.choose) + ' ' + offer.name"
+              (click)="picked.emit(offer)"
+            >
+              @if (offer.id === chosenId()) {
+                <ht-icon name="check" slot="icon" class="size-4" />
+              }
+              {{ offer.id === chosenId() ? text.chosen : text.choose }}
+            </ht-button>
+          </ht-room-offer-card>
+        </li>
+      }
+    </ht-room-list>
+  }
+}

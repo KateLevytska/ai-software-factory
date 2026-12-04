@@ -1,0 +1,15 @@
+<div class="group flex flex-col gap-4">
+  <ng-content select="[slot=notice]" />
+  <ht-code-field
+    [(value)]="value"
+    [label]="label()"
+    [hint]="hint()"
+    [errors]="errors()"
+    [touched]="touched()"
+    [disabled]="disabled()"
+    [required]="required()"
+    (touch)="touch.emit()"
+  />
+  <ng-content select="[slot=action]" />
+  <ht-code-resend [busy]="resending()" (resendRequested)="resendRequested.emit()" />
+</div>

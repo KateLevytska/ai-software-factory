@@ -1,0 +1,50 @@
+<section class="flex flex-col gap-2 text-body-sm" [attr.data-experiment-code]="experimentId()">
+  <div class="flex flex-wrap items-center gap-2">
+    <p-button
+      type="button"
+      size="small"
+      [label]="text.serve"
+      [attr.title]="text.serveHint"
+      (onClick)="served.emit(true)"
+    />
+    <p-button
+      type="button"
+      size="small"
+      severity="secondary"
+      [label]="text.serveMain"
+      (onClick)="served.emit(false)"
+    />
+    <a class="text-link" [routerLink]="preview">{{ text.openPreview }}</a>
+  </div>
+  <p class="text-text-secondary" [class.hidden]="!loading()">{{ text.loading }}</p>
+  @if (changes(); as branch) {
+    <p class="text-text-secondary">
+      {{ branch.files.length }} {{ text.files }} · +{{ branch.insertions }} −{{ branch.deletions }}
+    </p>
+    <ul class="flex flex-col">
+      @for (file of branch.files; track file.path) {
+        <li>
+          <button
+            type="button"
+            class="w-full rounded px-1 text-left hover:bg-canvas-muted"
+            [class.font-medium]="file.path === path()"
+            [attr.aria-pressed]="file.path === path()"
+            (click)="path.set(file.path)"
+          >
+            <span class="text-success">+{{ file.insertions }}</span>
+            <span class="text-error">−{{ file.deletions }}</span>
+            {{ file.path }}
+          </button>
+        </li>
+      } @empty {
+        <li class="text-text-secondary">{{ text.empty }}</li>
+      }
+    </ul>
+  } @else {
+    <p class="text-text-secondary" [class.hidden]="loading()">{{ text.noWorktree }}</p>
+  }
+  <pre
+    class="max-h-[32rem] overflow-auto rounded-md bg-canvas-muted p-2 font-mono text-body-sm"
+    [class.hidden]="!diff().length"
+  >@for (line of diff(); track $index){<span class="block" [class.text-success]="line.added" [class.text-error]="line.removed" [class.text-text-tertiary]="line.meta">{{ line.text }}</span>}</pre>
+</section>

@@ -1,0 +1,6 @@
+
+> hotel-booking-backend-sandbox@0.1.0 check:conventions
+> node "../.factory/stacks/fastify-postgres/checks/run.mjs"
+
+
+35 checks, 0 finding(s)

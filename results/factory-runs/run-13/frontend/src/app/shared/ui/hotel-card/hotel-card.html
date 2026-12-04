@@ -1,0 +1,80 @@
+@switch (variant()) {
+  @case (photoVariant) {
+    <article
+      class="group relative isolate flex h-full min-h-72 w-full flex-col justify-end overflow-hidden bg-scrim on-scrim"
+    >
+      <div class="absolute inset-0 -z-10 [&_img]:size-full [&_img]:object-cover">
+        @if (state.image(); as shown) {
+          <img
+            [ngSrc]="shown.src"
+            [attr.srcset]="shown.srcset"
+            [attr.sizes]="shown.sizes"
+            fill
+            [alt]="photoAlt()"
+            (error)="state.fail()"
+          />
+        } @else if (state.placeholder(); as defaultSrc) {
+          <img [ngSrc]="defaultSrc" fill [alt]="photoAlt()" (error)="state.failPlaceholder()" />
+        }
+      </div>
+      <div
+        class="absolute inset-0 -z-10 bg-linear-to-t from-scrim/90 via-scrim/60 to-scrim/10"
+      ></div>
+      <div class="flex items-end justify-between gap-3 p-4">
+        <div class="flex min-w-0 flex-col gap-1">
+          <ng-container [ngTemplateOutlet]="stars" />
+          <ng-container [ngTemplateOutlet]="title" />
+          <p class="flex flex-wrap items-center gap-x-1.5 text-body-sm text-text-secondary">
+            <span class="inline-flex items-center gap-1.5"
+              ><ht-icon name="map-marker" class="size-4" /><ng-content select="[slot=city]"
+            /></span>
+            <span aria-hidden="true">{{ separator }}</span>
+            <ng-content select="[slot=rooms]" />
+          </p>
+        </div>
+        <a
+          [id]="linkId"
+          [routerLink]="link()"
+          [attr.aria-label]="text.open"
+          [attr.aria-labelledby]="linkId + ' ' + titleId"
+          class="grid size-control shrink-0 place-items-center bg-primary text-text-inverse hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          ><ht-icon name="arrow-right" class="size-5"
+        /></a>
+      </div>
+    </article>
+  }
+  @default {
+    <article class="flex h-full flex-col overflow-hidden glass-card on-glass sm:flex-row">
+      <ht-photo
+        class="sm:w-60 sm:shrink-0"
+        [photo]="photo()"
+        [alt]="photoAlt()"
+        [origin]="origin()"
+      />
+      <div class="flex min-w-0 flex-1 flex-col gap-2 p-4">
+        <div class="flex items-start justify-between gap-2">
+          <ng-container [ngTemplateOutlet]="title" />
+          <ng-container [ngTemplateOutlet]="stars" />
+        </div>
+        <p class="flex items-start gap-1.5 text-body-sm text-text-secondary">
+          <ht-icon name="map-marker" class="mt-0.5 size-4 shrink-0" /><span
+            ><ng-content select="[slot=place]"
+          /></span>
+        </p>
+        <ng-content select="[slot=score]" />
+        <ng-content select="[slot=amenities]" />
+        <div class="mt-auto flex flex-wrap items-end justify-between gap-3 pt-2">
+          <p class="text-body text-text-secondary">
+            {{ priceText.from }} <ng-content select="[slot=price]" /> {{ priceText.perNight }}
+          </p>
+          <ng-content select="[slot=action]" />
+        </div>
+      </div>
+    </article>
+  }
+}
+<ng-template #title
+  ><h3 [id]="titleId" class="font-heading text-lead text-text">
+    <ng-content select="[slot=title]" /></h3
+></ng-template>
+<ng-template #stars><ng-content select="[slot=stars]" /></ng-template>

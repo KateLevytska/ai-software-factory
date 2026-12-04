@@ -1,0 +1,86 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [header]="heading()"
+  [dismissableMask]="true"
+  styleClass="w-full max-w-2xl"
+  appendTo="body"
+>
+  <form
+    class="flex flex-col gap-5 bg-canvas on-canvas"
+    novalidate
+    (submit)="$event.preventDefault(); save()"
+  >
+    <div class="grid gap-4 md:grid-cols-2 md:items-start">
+      <ht-text-field [formField]="roomForm.name" [label]="text.name" [labels]="labels" />
+      <ht-text-field [formField]="roomForm.category" [label]="text.category" [labels]="labels" />
+    </div>
+    <div class="grid gap-4 md:grid-cols-3 md:items-start">
+      <ht-field-frame [label]="text.rooms" inputId="room-rooms" [labels]="labels">
+        <p-inputnumber
+          inputId="room-rooms"
+          class="w-full"
+          [formField]="roomForm.rooms"
+          [showButtons]="true"
+        />
+      </ht-field-frame>
+      <ht-field-frame [label]="text.capacity" inputId="room-capacity" [labels]="labels">
+        <p-inputnumber
+          inputId="room-capacity"
+          class="w-full"
+          [formField]="roomForm.capacity"
+          [showButtons]="true"
+        />
+      </ht-field-frame>
+      <ht-field-frame [label]="text.size" inputId="room-size" [labels]="labels">
+        <p-inputnumber inputId="room-size" class="w-full" [formField]="roomForm.size" />
+      </ht-field-frame>
+    </div>
+    <ht-field-frame [label]="text.features" inputId="room-features" [labels]="labels">
+      <p-multiselect
+        inputId="room-features"
+        class="w-full"
+        [formField]="roomForm.features"
+        [options]="featureChoices"
+        optionLabel="label"
+        optionValue="value"
+        display="chip"
+        [maxSelectedLabels]="null"
+        appendTo="body"
+      />
+    </ht-field-frame>
+    <ht-field-frame [label]="text.description" inputId="room-description" [labels]="labels">
+      <textarea
+        pTextarea
+        id="room-description"
+        rows="3"
+        class="w-full"
+        [formField]="roomForm.description"
+      ></textarea>
+    </ht-field-frame>
+    <ht-field-frame [label]="text.price" inputId="room-price" [labels]="labels">
+      <p-inputnumber
+        inputId="room-price"
+        class="w-full"
+        [formField]="roomForm.price"
+        mode="currency"
+        [currency]="currency"
+        [locale]="locale"
+      />
+    </ht-field-frame>
+    <ht-photo-list-editor
+      [photos]="photos.photos()"
+      (added)="addPhotos($event)"
+      (moved)="photos.move($event)"
+      (removed)="photos.remove($event)"
+    />
+    <ht-dialog-footer
+      [submitLabel]="text.save"
+      [closeLabel]="text.close"
+      [ready]="ready()"
+      [busy]="busy()"
+      [message]="message()"
+      (closed)="visible.set(false)"
+    />
+  </form>
+</p-dialog>

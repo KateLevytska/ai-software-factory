@@ -1,0 +1,14 @@
+@if (state.image(); as shown) {
+  <span [class]="parts.photo"
+    ><img
+      [ngSrc]="shown.src"
+      [attr.srcset]="shown.srcset"
+      [attr.sizes]="shown.sizes"
+      alt=""
+      [width]="size.sizePx"
+      [height]="size.sizePx"
+      (error)="state.fail()"
+  /></span>
+} @else {
+  <span [class]="parts.initials">{{ initials() }}</span>
+}

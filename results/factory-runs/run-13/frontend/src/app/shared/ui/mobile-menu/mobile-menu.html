@@ -1,0 +1,21 @@
+<p-drawer
+  [(visible)]="open"
+  position="right"
+  [appendTo]="inFlow() ? 'self' : 'body'"
+  [modal]="!inFlow()"
+  [dismissible]="true"
+  [blockScroll]="!inFlow()"
+  [closeOnEscape]="!inFlow()"
+  [showCloseIcon]="false"
+  (onShow)="focusFirstControl()"
+  [pt]="parts()"
+>
+  <ng-template #header>
+    <ht-brand-logo-image />
+    <ht-button [variant]="iconVariant" [ariaLabel]="text.close" (click)="close()"
+      ><ht-icon name="times" slot="icon" class="size-5"
+    /></ht-button>
+  </ng-template>
+  <ng-content />
+  <ng-template #footer><ng-content select="[slot=actions]" /></ng-template>
+</p-drawer>

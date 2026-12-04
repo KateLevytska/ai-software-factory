@@ -1,0 +1,9 @@
+<div class="flex min-h-dvh flex-col bg-background on-page">
+  @if (framed()) {
+    <ng-content select="[slot=header]" />
+  }
+  <main class="flex flex-1 flex-col"><ng-content /></main>
+  @if (framed()) {
+    <ht-footer />
+  }
+</div>

@@ -1,0 +1,944 @@
+{
+ "url": "http://localhost:4556/",
+ "viewport": "mobile",
+ "violations": [],
+ "incomplete": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "cat.color",
+    "wcag2aa",
+    "wcag143",
+    "TTv5",
+    "TT13.c",
+    "EN-301-549",
+    "EN-9.1.4.3",
+    "ACT",
+    "RGAAv4",
+    "RGAA-3.2.1"
+   ],
+   "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 200ms;\">М</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(1) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 245ms;\">і</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(1) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 290ms;\">с</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(1) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(3)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 335ms;\">ц</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(1) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(4)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 380ms;\">е</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(1) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(5)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 470ms;\">д</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(2) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 515ms;\">е</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(2) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 560ms;\">х</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(3) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 605ms;\">о</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(3) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 650ms;\">ч</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(3) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(3)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 695ms;\">е</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(3) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(4)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 740ms;\">т</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(3) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(5)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 785ms;\">ь</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(3) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(6)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 830ms;\">с</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(3) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(7)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 875ms;\">я</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(3) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(8)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 920ms;\">з</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(4) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 965ms;\">а</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(4) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1010ms;\">л</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(4) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(3)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1055ms;\">и</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(4) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(4)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1100ms;\">ш</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(4) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(5)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1145ms;\">и</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(4) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(6)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1190ms;\">т</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(4) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(7)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1235ms;\">и</span>",
+     "target": [
+      ".whitespace-nowrap.inline-flex:nth-child(4) > .animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(8)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1280ms;\">с</span>",
+     "target": [
+      ".animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(9)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1325ms;\">ь</span>",
+     "target": [
+      ".animate-rise-in.inline-block.motion-reduce\\:animate-none:nth-child(10)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "13.5pt (18px)",
+        "fontWeight": "normal",
+        "messageKey": "bgGradient",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-linear-to-r from-scrim/80 via-scrim/40 to-transparent\"></div>",
+         "target": [
+          ".bg-linear-to-r"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined due to a background gradient"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"max-w-xl animate-fade-up text-lead motion-reduce:animate-none\" style=\"animation-delay: 1800ms;\"> Від тихих ранків у Карпатах до вечорів у серці міста. Ваша наступна подорож починається з правильного місця. </p>",
+     "target": [
+      ".max-w-xl"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background gradient"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "messageKey": "nonBmp"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element content contains only non-text characters"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span aria-label=\"4 зірок\">★★★★</span>",
+     "target": [
+      "a[href$=\"hotels/4\"] > .content > .justify-between.items-center.flex > span[aria-label=\"4 зірок\"] > ht-hotel-stars > span[aria-label=\"4 зірок\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "messageKey": "nonBmp"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element content contains only non-text characters"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span aria-label=\"4 зірок\">★★★★</span>",
+     "target": [
+      "a[href$=\"hotels/3\"] > .content > .justify-between.items-center.flex > span[aria-label=\"4 зірок\"] > ht-hotel-stars > span[aria-label=\"4 зірок\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "messageKey": "nonBmp"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element content contains only non-text characters"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span aria-label=\"4 зірок\">★★★★</span>",
+     "target": [
+      "a[href$=\"hotels/2\"] > .content > .justify-between.items-center.flex > span[aria-label=\"4 зірок\"] > ht-hotel-stars > span[aria-label=\"4 зірок\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "messageKey": "nonBmp"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element content contains only non-text characters"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span aria-label=\"4 зірок\">★★★★</span>",
+     "target": [
+      "a[href$=\"hotels/1\"] > .content > .justify-between.items-center.flex > span[aria-label=\"4 зірок\"] > ht-hotel-stars > span[aria-label=\"4 зірок\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+    }
+   ]
+  }
+ ]
+}

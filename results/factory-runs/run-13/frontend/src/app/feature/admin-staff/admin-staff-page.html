@@ -1,0 +1,89 @@
+<ht-admin-page [heading]="text.title" [lead]="text.lead">
+  @switch (view()) {
+    @case (views.Error) {
+      <ht-error-state>
+        <span slot="title">{{ text.errorTitle }}</span>
+        {{ text.errorHint }}
+        <ht-button slot="action" [variant]="secondary" (click)="retry()">{{
+          text.retry
+        }}</ht-button>
+      </ht-error-state>
+    }
+    @default {
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p role="status" class="min-h-control content-center text-lead text-text">
+          {{ countText() }}
+        </p>
+        @if (isStaffTab()) {
+          <ht-button (click)="openAdd()"
+            ><ht-icon name="plus" slot="icon" class="size-4" />{{ text.add }}</ht-button
+          >
+        }
+      </div>
+      <ht-tabs [tabs]="tabs" [(value)]="tab" [label]="text.tabsLabel">
+        <div class="flex flex-col gap-3 pt-2">
+          @if (showFilter()) {
+            <ht-list-filter [variant]="filterVariant()">
+              <ht-text-field slot="search" [formField]="filterForm.search" [label]="text.search" />
+              <ht-select-field
+                slot="status"
+                [formField]="filterForm.status"
+                [label]="text.allStatuses"
+                [options]="statusOptions"
+              />
+            </ht-list-filter>
+          }
+          @switch (view()) {
+            @case (views.Empty) {
+              <ht-empty-state>
+                <span slot="title">{{ emptyCopy().title }}</span>
+                {{ emptyCopy().hint }}
+                @if (isFiltered()) {
+                  <ht-button slot="action" [variant]="secondary" (click)="resetFilter()">{{
+                    text.reset
+                  }}</ht-button>
+                }
+              </ht-empty-state>
+            }
+            @default {
+              <ht-staff-table
+                [variant]="tableVariant()"
+                [rows]="rows()"
+                [total]="list()?.total ?? 0"
+                [pageCount]="list()?.pageCount ?? 1"
+                [allowed]="allowed()"
+                [(selected)]="selected"
+                [(sortedBy)]="sort"
+                [(page)]="page"
+                (asked)="actions.ask($event)"
+              />
+            }
+          }
+        </div>
+      </ht-tabs>
+    }
+  }
+</ht-admin-page>
+
+@if (adding()) {
+  <ht-add-staff-dialog
+    [hotels]="hotelOptions()"
+    [hotelsFailed]="hotelsFailed()"
+    [busy]="invitation.busy()"
+    [refusals]="inviteRefusals()"
+    (submitted)="sendInvitation($event)"
+    (closed)="closeAdd()"
+  />
+}
+
+<ht-confirm-dialog
+  [variant]="actions.variant()"
+  [open]="actions.asking()"
+  [busy]="actions.request.busy()"
+  (openChange)="actions.close($event)"
+  (confirmed)="actions.confirm()"
+>
+  <span slot="title">{{ actions.question().title }}</span>
+  {{ actions.question().text }}
+  <span slot="confirm">{{ actions.question().word }}</span>
+</ht-confirm-dialog>

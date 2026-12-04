@@ -1,0 +1,45 @@
+# Project layer, local part (C_local). Selects reusable stack profiles (C_stack)
+# and the domain package (C_domain). The product's own values (its name, locale, currency and look)
+# start in product.variables.yaml beside this file, their one home: none is repeated here. Its roles
+# are the specification's own; the contract's `Role` carries them.
+id: hotel-booking
+version: 0.1.0
+description: Hotel room booking web application — search availability, book a stay, manage bookings; roles guest, customer, receptionist, admin.
+
+domain:
+  id: booking
+  version: 0.1.0 # pinned per Run for reproducibility (thesis 3.4)
+  mapping: domain-mapping.md # domain terms and rule settings for this product
+
+brief: brief.md # product idea: input of the product analyst (thesis 2.5.1)
+
+# Roles of the Factory core this project uses besides the stack-bound executors
+# (thesis 2.4.1: the orchestrator runs only the roles a project needs).
+agents:
+  - product-analyst
+  - solution-architect
+  - designer # brand: logo, favicon, palette, fonts (gate brand) before the theme
+  - frontend-reviewer # one reviewer per stack (Q_agent); review-agent is the generic fallback
+  - backend-reviewer
+  - qa-reviewer
+
+stackProfiles:
+  frontend: angular22-primeng-tailwind@0.1.0
+  backend: fastify-postgres@0.1.0
+  qa: qa-playwright@0.1.0 # black-box API and browser tests of the running product
+
+frontend:
+  prefix: ht # selectors ht-*, directives [htSomething]; init-workspace adds it as identity.prefix
+
+repository:
+  workspace: workspace/hotel-booking-app # generated product repo, relative to the factory root
+  contract: contracts/openapi.yaml # owned by solution-architect
+  defaultBranch: main
+  # Task branches are published as pull requests when the product repository has a
+  # GitHub origin and the GitHub CLI is signed in (npm run workspace:init -- --github).
+  remote: github
+brandAssets: assets/ # logo, favicon, photos of the product owner; copied to frontend/public/brand/
+
+policies:
+  agentsMayInstallPackages: false
+  agentsMayAccessNetwork: false

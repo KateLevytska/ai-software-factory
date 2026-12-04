@@ -1,0 +1,75 @@
+# Gates the Quality Service runs (independently of the agent's self-check)
+# before a frontend task may leave VALIDATING. Commands are resolved from the
+# project's frontend stack profile (stack.yaml -> commands).
+# `needs` skips a gate when a gate it depends on did not pass.
+version: 0.1.0
+role: frontend-agent
+
+# A run that passes these gates goes to the frontend reviewer (Q_agent) before TESTING;
+# Task.review: false skips it for a small local change (thesis 2.4.1).
+review: true
+
+gates:
+  - id: output-contract
+    kind: schema
+    description: Agent result is valid against io-contract.json#/output
+    blocking: true
+
+  - id: build
+    kind: command
+    command: ${stack.commands.build}
+    blocking: true
+
+  - id: lint
+    kind: command
+    command: ${stack.commands.lint}
+    blocking: true
+
+  - id: format
+    kind: command
+    command: ${stack.commands.formatCheck}
+    blocking: true
+
+  - id: tests
+    kind: command
+    command: ${stack.commands.test}
+    needs: [build]
+    blocking: true
+
+  - id: coverage-new-files
+    kind: coverage
+    description: Line coverage of files added or modified by this run
+    threshold: ${stack.qualityGates.coverageNewFiles}
+    needs: [tests]
+    blocking: true
+
+  - id: conventions
+    kind: command
+    command: ${stack.commands.checkConventions}
+    description: Deterministic convention checks of the stack profile (checks/)
+    blocking: true
+
+  - id: design-system
+    kind: command
+    command: ${stack.commands.checkDesignSystem}
+    description: Every component of components.html a screen's mockup uses has an Angular component with its tag as the selector
+    kinds: [Design system build]
+    blocking: true
+
+  - id: ac-trace
+    kind: trace
+    description: Every AC id of the task is in acTrace with status covered and an existing test; an AC marked verifiedBy qa may be partial and without a test (QA verifies it); every code path exists
+    blocking: true
+
+  - id: domain-trace
+    kind: trace
+    description: Every domain rule of the task is reported in domainRules and named by at least one test (e.g. "BKG-INV-003 …")
+    blocking: true
+
+  - id: scope
+    kind: diff
+    description: Changed files stay inside the stack's frontend root; no edits to contract, domain, stack or checks
+    blocking: true
+
+onFailure:
+  maxAutoRework: 2 # after that the task becomes BLOCKED

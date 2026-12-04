@@ -1,0 +1,76 @@
+<ht-gallery-section tag="ht-hotel-header">
+  <ht-gallery-cell name="default">
+    <ht-photo-backdrop>
+      <div class="p-4">
+        <ht-hotel-header [crumbs]="crumbs">
+          <h3 slot="title" class="font-heading text-title text-text">{{ text.hotel }}</h3>
+          <ht-stars slot="stars" [count]="starCount" />
+          <span slot="place">{{ text.place }}</span>
+        </ht-hotel-header>
+      </div>
+    </ht-photo-backdrop>
+  </ht-gallery-cell>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-hotel-info">
+  <div class="grid grid-cols-1 items-start gap-4">
+    <ht-gallery-cell [name]="pageText.withScore">
+      <ht-photo-backdrop>
+        <div class="p-4">
+          <ht-hotel-info [mapLink]="map.link" [location]="map.location">
+            <span slot="description">{{ pageText.description }}</span>
+            <ht-amenity-list slot="amenities" [variant]="tiles" [amenities]="amenities" />
+            <ht-score slot="score">
+              <span slot="value">{{ text.score }}</span>
+              <span slot="word">{{ text.scoreWord }}</span>
+              <span slot="count">{{ text.reviews }}</span>
+            </ht-score>
+          </ht-hotel-info>
+        </div>
+      </ht-photo-backdrop>
+    </ht-gallery-cell>
+    <ht-gallery-cell [name]="pageText.withoutScore">
+      <ht-photo-backdrop>
+        <div class="p-4">
+          <ht-hotel-info [mapLink]="map.link" [location]="map.location">
+            <span slot="description">{{ pageText.description }}</span>
+            <ht-amenity-list slot="amenities" [variant]="tiles" [amenities]="amenities" />
+          </ht-hotel-info>
+        </div>
+      </ht-photo-backdrop>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-room-list">
+  <ht-gallery-cell name="default">
+    <ht-photo-backdrop>
+      <div class="p-4">
+        <ht-room-list>
+          <li><ht-skeleton-card [variant]="skeletonRoom" /></li>
+          <li><ht-skeleton-card [variant]="skeletonRoom" /></li>
+        </ht-room-list>
+      </div>
+    </ht-photo-backdrop>
+  </ht-gallery-cell>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-rooms-section">
+  <ht-gallery-cell name="default">
+    <ht-photo-backdrop>
+      <div class="p-4">
+        <ht-rooms-section>
+          <ht-search-panel slot="search" [variant]="roomSearch">
+            <ht-button slot="action" class="w-full lg:w-auto">
+              <ht-icon name="search" slot="icon" class="size-4" />{{ search }}
+            </ht-button>
+          </ht-search-panel>
+          <ht-empty-state>
+            <span slot="title">{{ text.hotel }}</span>
+            {{ pageText.found }}
+          </ht-empty-state>
+        </ht-rooms-section>
+      </div>
+    </ht-photo-backdrop>
+  </ht-gallery-cell>
+</ht-gallery-section>

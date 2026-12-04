@@ -1,0 +1,12 @@
+{
+  "description": "Filter form + list + card trio of presentational components with shared models.",
+  "variants": { "feature": "feature/__feature__" },
+  "forbiddenNameSuffixes": ["-list", "-card", "-filter"],
+  "checkReservedClassName": true,
+  "requires": ["shared/ui/text-field/text-field.ts"],
+  "next": [
+    "In the page: <__prefix__-__name__-filter [value]=\"filter()\" (applied)=\"filter.set($event)\" /> and <__prefix__-__name__-list [items]=\"list\" [loading]=\"res.isLoading()\" (selected)=\"open($event)\" />",
+    "Replace the example fields of __Name__Item and __Name__FilterValue in models/__name__-list.model.ts",
+    "Feed items from a tpl-feature-service resource; the list renders loading and empty states itself, the page renders the error state (FE-ERR-02)"
+  ]
+}

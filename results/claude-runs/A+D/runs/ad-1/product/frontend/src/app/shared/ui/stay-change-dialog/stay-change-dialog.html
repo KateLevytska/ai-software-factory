@@ -1,0 +1,61 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [header]="heading()"
+  [dismissableMask]="true"
+  styleClass="w-full max-w-xl"
+  appendTo="body"
+>
+  <form
+    class="flex flex-col gap-5 bg-canvas on-canvas"
+    novalidate
+    (submit)="$event.preventDefault(); save()"
+  >
+    @if (withLocation()) {
+      <ht-cascade-step [label]="text.city" [open]="true">
+        <p-select
+          class="w-full"
+          [formField]="changeForm.city"
+          [options]="cityOptions()"
+          optionLabel="label"
+          optionValue="value"
+          [placeholder]="text.chooseCity"
+          [ariaLabel]="text.city"
+          [filter]="true"
+        />
+      </ht-cascade-step>
+    }
+    <ht-stay-room-steps
+      [stay]="changeForm.stay"
+      [guests]="changeForm.guests"
+      [room]="changeForm.roomId"
+      [rooms]="rooms()"
+      [limits]="limits()"
+      [stayOpen]="stayOpen()"
+      [roomOpen]="roomOpen()"
+    >
+      @if (withLocation()) {
+        <ht-cascade-step [label]="text.hotel" [open]="hotelOpen()">
+          <p-select
+            class="w-full"
+            [formField]="changeForm.hotelId"
+            [options]="hotelOptions()"
+            optionLabel="label"
+            optionValue="value"
+            [placeholder]="text.chooseHotel"
+            [emptyMessage]="text.noHotels"
+            [ariaLabel]="text.hotel"
+          />
+        </ht-cascade-step>
+      }
+    </ht-stay-room-steps>
+    <ht-dialog-footer
+      [submitLabel]="text.save"
+      [closeLabel]="text.close"
+      [ready]="ready()"
+      [busy]="busy()"
+      [message]="message()"
+      (closed)="visible.set(false)"
+    />
+  </form>
+</p-dialog>

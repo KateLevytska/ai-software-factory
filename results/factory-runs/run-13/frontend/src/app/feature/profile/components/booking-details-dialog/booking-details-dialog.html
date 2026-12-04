@@ -1,0 +1,55 @@
+<ht-dialog [(open)]="open" [variant]="dialogVariant()">
+  <span slot="title">{{ heading() }}</span>
+  @switch (view()) {
+    @case (views.Loaded) {
+      @if (booking(); as shown) {
+        <ht-booking-details
+          [photo]="shown.photo"
+          [createdAt]="shown.createdAt"
+          [timeZone]="shown.timeZone"
+          [hotelLink]="shown.hotelLink"
+        >
+          <span slot="title">{{ shown.hotelName }}</span>
+          <span slot="place">{{ shown.place }}</span>
+          <span slot="room">{{ shown.room }}</span>
+          <ht-badge slot="state" [variant]="shown.badge">{{ shown.stateText }}</ht-badge>
+          <ht-rejection-reason slot="reason" [reason]="shown.rejectionReason" />
+          <ht-stay-summary
+            slot="summary"
+            [checkIn]="shown.stay.checkIn"
+            [checkInTime]="shown.stay.checkInTime"
+            [checkOut]="shown.stay.checkOut"
+            [guests]="shown.stay.guests"
+            [nights]="shown.stay.nights"
+            [pricePerNight]="shown.stay.pricePerNight"
+            [priceForStay]="shown.stay.priceForStay"
+          />
+        </ht-booking-details>
+      }
+    }
+    @case (views.Loading) {
+      <div role="status" aria-busy="true">
+        <span class="sr-only">{{ loadingLabel }}</span>
+        <ht-skeleton-card />
+      </div>
+    }
+    @case (views.NotFound) {
+      <ht-alert>
+        <span slot="title">{{ text.notFoundAlert }}</span>
+        {{ text.notFoundHint }}
+      </ht-alert>
+    }
+    @case (views.Failed) {
+      <ht-alert>
+        <span slot="title">{{ text.loadFailedTitle }}</span>
+        {{ text.loadFailedHint }}
+      </ht-alert>
+    }
+  }
+  @if (view() === views.Failed) {
+    <ht-button slot="footer" [variant]="secondary" (click)="retried.emit()">{{
+      text.retry
+    }}</ht-button>
+  }
+  <ht-button slot="footer" [variant]="secondary" (click)="close()">{{ text.close }}</ht-button>
+</ht-dialog>

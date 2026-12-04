@@ -1,0 +1,85 @@
+@switch (variant()) {
+  @case (variants.Loading) {
+    <div role="status" aria-busy="true" [class]="skeleton.root">
+      <span class="sr-only">{{ loadingLabel() }}</span>
+      <div aria-hidden="true" [class]="skeleton.tableContainer">
+        <div [class]="skeleton.rows">
+          @for (bars of skeleton.bars; track $index) {
+            <div [class]="skeleton.row" [class.border-b]="!$last" [class.border-border]="!$last">
+              <div [class]="skeleton.box"></div>
+              @for (bar of bars; track bar) {
+                <div [class]="bar"></div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+  @default {
+    <div [class]="common.root">
+      <ng-content select="[slot=bar]" />
+      <div [class]="common.tableContainer">
+        <table [class]="parts().table">
+          <thead>
+            <tr [class]="common.headerRow">
+              @if (selectable()) {
+                <th scope="col" [class]="common.selectHeader">
+                  <ht-checkbox [checked]="allChosen()" (checkedChange)="toggle(allKeys(), $event)"
+                    ><span class="sr-only">{{ text.selectAll }}</span></ht-checkbox
+                  >
+                </th>
+              }
+              @for (header of headers(); track header.column.key) {
+                <th scope="col" [class]="common.columnHeader" [attr.aria-sort]="header.ariaSort">
+                  @if (header.column.sortable) {
+                    <button
+                      type="button"
+                      [class]="common.sortButton"
+                      (click)="changeSort(header.column)"
+                    >
+                      {{ header.column.header }}
+                      @for (icon of header.icons; track icon) {
+                        <ht-icon [name]="icon" [class]="common.sortIcon" />
+                      }
+                    </button>
+                  } @else {
+                    {{ header.column.header }}
+                  }
+                </th>
+              }
+            </tr>
+          </thead>
+          <tbody>
+            @for (view of views(); track view.key) {
+              <tr [class]="parts().row" [attr.aria-selected]="selectable() ? view.chosen : null">
+                @if (selectable()) {
+                  <td [class]="common.selectCell">
+                    <ht-checkbox
+                      [checked]="view.chosen"
+                      (checkedChange)="toggle([view.key], $event)"
+                      ><span class="sr-only">{{ text.selectRow(view.label) }}</span></ht-checkbox
+                    >
+                  </td>
+                }
+                @for (column of columns(); track column.key) {
+                  <td [class]="view.cellClasses[$index]">
+                    <ng-container
+                      [ngTemplateOutlet]="cell()"
+                      [ngTemplateOutletContext]="{ $implicit: view.row, column }"
+                    />
+                  </td>
+                }
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      @if (pageCount() > 1) {
+        <div [class]="common.pager">
+          <ht-pager [(page)]="page" [pageCount]="pageCount()" />
+        </div>
+      }
+    </div>
+  }
+}

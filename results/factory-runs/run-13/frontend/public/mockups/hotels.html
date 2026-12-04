@@ -1,0 +1,290 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Усі готелі</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. Loaded: the search, the count with the sort, the filters, the cards and the pages -->
+          <section id="loaded" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · готелі завантажено
+            </p>
+            <header class="flex flex-col gap-2">
+              <p class="text-body text-text-secondary">Знайдіть місце для відпочинку</p>
+              <h1 class="font-heading text-title text-text">Усі готелі</h1>
+            </header>
+            <ht-search-panel></ht-search-panel>
+
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <p role="status" class="min-h-control content-center text-lead text-text">
+                Знайдено <data value="foundHotels">24 готелі</data>
+              </p>
+              <div class="w-full sm:w-64">
+                <ht-select-field><span slot="label">За популярністю</span></ht-select-field>
+              </div>
+            </div>
+            <ht-filter-bar>
+              <ht-price-filter></ht-price-filter>
+              <div class="min-w-0 sm:w-56"><ht-multiselect-field></ht-multiselect-field></div>
+              <ht-button variant="text">Скинути</ht-button>
+            </ht-filter-bar>
+
+            <ht-hotel-list>
+              <li>
+                <ht-hotel-card>
+                  <img
+                    slot="photo"
+                    src="/samples/cards/card-1.webp"
+                    alt=""
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <data slot="title" value="hotelName">Forest Lodge</data>
+                  <ht-stars slot="stars" variant="4"></ht-stars>
+                  <span slot="place"
+                    ><data value="city">Яремче</data>, <data value="country">Україна</data></span
+                  >
+                  <ht-score slot="score">
+                    <data slot="value" value="score">4,6</data>
+                    <data slot="word" value="scoreWord">Чудово</data>
+                    <data slot="count" value="reviewCount">128 відгуків</data>
+                  </ht-score>
+                  <ht-amenity-list slot="amenities">
+                    <li><ht-icon name="wifi" class="size-4"></ht-icon>Wi-Fi</li>
+                    <li><ht-icon name="car" class="size-4"></ht-icon>Паркінг</li>
+                  </ht-amenity-list>
+                  <data slot="price" value="priceFrom" class="font-heading text-lead text-text"
+                    >3 200 ₴</data
+                  >
+                  <ht-link-button slot="action" variant="secondary" href="#"
+                    >Переглянути</ht-link-button
+                  >
+                </ht-hotel-card>
+              </li>
+              <li>
+                <ht-hotel-card>
+                  <img
+                    slot="photo"
+                    src="/samples/cards/card-2.webp"
+                    alt=""
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <data slot="title" value="hotelName">City Garden</data>
+                  <ht-stars slot="stars" variant="4"></ht-stars>
+                  <span slot="place"
+                    ><data value="city">Львів</data>, <data value="country">Україна</data></span
+                  >
+                  <ht-score slot="score">
+                    <data slot="value" value="score">4,5</data>
+                    <data slot="word" value="scoreWord">Чудово</data>
+                    <data slot="count" value="reviewCount">57 відгуків</data>
+                  </ht-score>
+                  <ht-amenity-list slot="amenities">
+                    <li><ht-icon name="wifi" class="size-4"></ht-icon>Wi-Fi</li>
+                    <li>
+                      <ht-icon name="room-feature-breakfast" class="size-4"></ht-icon>Сніданок
+                    </li>
+                  </ht-amenity-list>
+                  <data slot="price" value="priceFrom" class="font-heading text-lead text-text"
+                    >2 450 ₴</data
+                  >
+                  <ht-link-button slot="action" variant="secondary" href="#"
+                    >Переглянути</ht-link-button
+                  >
+                </ht-hotel-card>
+              </li>
+              <li>
+                <ht-hotel-card>
+                  <img
+                    slot="photo"
+                    src="/samples/cards/card-3.webp"
+                    alt=""
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                  />
+                  <data slot="title" value="hotelName">Black Sea Pearl</data>
+                  <ht-stars slot="stars" variant="5"></ht-stars>
+                  <span slot="place"
+                    ><data value="city">Одеса</data>, <data value="country">Україна</data></span
+                  >
+                  <ht-amenity-list slot="amenities">
+                    <li><ht-icon name="amenity-pool" class="size-4"></ht-icon>Басейн</li>
+                    <li><ht-icon name="amenity-spa" class="size-4"></ht-icon>Спа</li>
+                  </ht-amenity-list>
+                  <data slot="price" value="priceFrom" class="font-heading text-lead text-text"
+                    >4 800 ₴</data
+                  >
+                  <ht-link-button slot="action" variant="secondary" href="#"
+                    >Переглянути</ht-link-button
+                  >
+                </ht-hotel-card>
+              </li>
+              <li>
+                <ht-hotel-card>
+                  <img
+                    slot="photo"
+                    src="/brand/placeholder.svg"
+                    alt=""
+                    width="400"
+                    height="300"
+                    loading="lazy"
+                  />
+                  <data slot="title" value="hotelName">Hotel Carpathia</data>
+                  <ht-stars slot="stars" variant="3"></ht-stars>
+                  <span slot="place"
+                    ><data value="city">Коломия</data>, <data value="country">Україна</data></span
+                  >
+                  <ht-amenity-list slot="amenities">
+                    <li><ht-icon name="car" class="size-4"></ht-icon>Паркінг</li>
+                    <li><ht-icon name="amenity-pets" class="size-4"></ht-icon>З тваринами</li>
+                  </ht-amenity-list>
+                  <data slot="price" value="priceFrom" class="font-heading text-lead text-text"
+                    >1 600 ₴</data
+                  >
+                  <ht-link-button slot="action" variant="secondary" href="#"
+                    >Переглянути</ht-link-button
+                  >
+                </ht-hotel-card>
+              </li>
+            </ht-hotel-list>
+            <ht-pager></ht-pager>
+          </section>
+
+          <!-- 2. Loading: «Знайти» is busy, skeleton cards in the cards' places -->
+          <section id="loading" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · завантаження
+            </p>
+            <ht-search-panel>
+              <ht-button
+                slot="action"
+                variant="primary"
+                aria-busy="true"
+                disabled
+                class="w-full lg:w-auto"
+                ><ht-icon name="spinner" slot="icon" class="size-4"></ht-icon>Знайти</ht-button
+              >
+            </ht-search-panel>
+            <div role="status">
+              <span class="sr-only">Шукаємо готелі</span>
+              <ht-hotel-list>
+                <li><ht-skeleton-card></ht-skeleton-card></li>
+                <li><ht-skeleton-card></ht-skeleton-card></li>
+                <li><ht-skeleton-card></ht-skeleton-card></li>
+                <li><ht-skeleton-card></ht-skeleton-card></li>
+              </ht-hotel-list>
+            </div>
+          </section>
+
+          <!-- 3. Empty: nothing found; what to change, and the reset of every condition -->
+          <section id="empty" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · нічого не знайдено
+            </p>
+            <ht-search-panel></ht-search-panel>
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <p role="status" class="min-h-control content-center text-lead text-text">
+                Знайдено <data value="foundHotels">0 готелів</data>
+              </p>
+              <div class="w-full sm:w-64">
+                <ht-select-field><span slot="label">За популярністю</span></ht-select-field>
+              </div>
+            </div>
+            <ht-filter-bar>
+              <ht-price-filter></ht-price-filter>
+              <div class="min-w-0 sm:w-56"><ht-multiselect-field></ht-multiselect-field></div>
+              <ht-button variant="text">Скинути</ht-button>
+            </ht-filter-bar>
+            <ht-empty-state>
+              <span slot="title">Готелів не знайдено</span>
+              Змініть місто, дати, кількість гостей або фільтри — чи скиньте всі умови пошуку.
+              <ht-button slot="action" variant="secondary">Скинути</ht-button>
+            </ht-empty-state>
+          </section>
+
+          <!-- 4. Failed request: a message and a retry -->
+          <section id="error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · запит не виконано
+            </p>
+            <ht-search-panel></ht-search-panel>
+            <ht-error-state>
+              <span slot="title">Не вдалося завантажити готелі</span>
+              Перевірте з'єднання й повторіть спробу. Умови пошуку збережено.
+            </ht-error-state>
+          </section>
+
+          <!-- 5. An error at the dates: outside the booking window or too long; no request is sent -->
+          <section id="dates-error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · помилка в датах (запит не надсилається)
+            </p>
+            <ht-search-panel>
+              <ht-date-range-field slot="dates" aria-invalid="true">
+                <span slot="error"
+                  >Заїзд — не пізніше ніж за <data value="windowDays">365</data> днів від сьогодні;
+                  проживання — до <data value="maxNights">30</data> ночей</span
+                >
+              </ht-date-range-field>
+            </ht-search-panel>
+          </section>
+
+          <!-- 6. The calendar open: one month, the summary on its own line, then Очистити and Застосувати -->
+          <section id="calendar-open" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · відкритий календар
+            </p>
+            <ht-search-panel>
+              <ht-date-range-field slot="dates" variant="open"></ht-date-range-field>
+            </ht-search-panel>
+          </section>
+
+          <!-- 7. The destination open: the cities first, then the hotels, with a search -->
+          <section id="destination-open" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · відкритий вибір міста або готелю
+            </p>
+            <ht-search-panel>
+              <ht-select-field slot="destination" variant="search"></ht-select-field>
+            </ht-search-panel>
+          </section>
+
+          <!-- 8. The filters open (on phones behind «Фільтри»): the amenities' panel -->
+          <section id="filters-open" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · відкриті фільтри
+            </p>
+            <ht-filter-bar variant="open">
+              <ht-price-filter></ht-price-filter>
+              <div class="min-w-0 sm:w-56">
+                <ht-multiselect-field variant="open"></ht-multiselect-field>
+              </div>
+              <ht-button variant="text">Скинути</ht-button>
+            </ht-filter-bar>
+          </section>
+
+          <!-- 9. A wrong price range: the popover stays open with the reason -->
+          <section id="price-wrong" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · неправильний діапазон ціни (у прототипі обидва поля з одним зразком)
+            </p>
+            <ht-filter-bar variant="open">
+              <ht-price-filter variant="open" aria-invalid="true"></ht-price-filter>
+            </ht-filter-bar>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

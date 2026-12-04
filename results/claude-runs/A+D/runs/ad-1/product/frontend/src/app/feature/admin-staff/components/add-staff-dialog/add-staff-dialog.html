@@ -1,0 +1,55 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [header]="text.title"
+  [dismissableMask]="true"
+  styleClass="w-full max-w-lg"
+  appendTo="body"
+>
+  <form
+    class="flex flex-col gap-4 bg-canvas on-canvas"
+    novalidate
+    (submit)="$event.preventDefault(); save()"
+  >
+    <p class="text-body-sm text-text-secondary">{{ text.hint }}</p>
+    <ht-text-field
+      [formField]="staffForm.email"
+      [label]="text.email"
+      [type]="emailType"
+      [labels]="labels"
+      autocomplete="off"
+    />
+    <ht-field-frame [label]="text.role" inputId="staff-role" [labels]="labels">
+      <p-select
+        inputId="staff-role"
+        class="w-full"
+        [formField]="staffForm.role"
+        [options]="roleChoices"
+        optionLabel="label"
+        optionValue="value"
+      />
+    </ht-field-frame>
+    @if (needsHotel()) {
+      <ht-field-frame [label]="text.hotel" inputId="staff-hotel" [labels]="labels">
+        <p-select
+          inputId="staff-hotel"
+          class="w-full"
+          [formField]="staffForm.hotelId"
+          [options]="hotelChoices()"
+          optionLabel="label"
+          optionValue="value"
+          [placeholder]="text.chooseHotel"
+          [filter]="true"
+        />
+      </ht-field-frame>
+    }
+    <ht-dialog-footer
+      [submitLabel]="text.save"
+      [closeLabel]="text.close"
+      [ready]="staffForm().valid()"
+      [busy]="busy()"
+      [message]="message()"
+      (closed)="visible.set(false)"
+    />
+  </form>
+</p-dialog>

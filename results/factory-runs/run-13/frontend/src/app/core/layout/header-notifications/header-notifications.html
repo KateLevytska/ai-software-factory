@@ -1,0 +1,76 @@
+<ht-notification-bell
+  [unreadCount]="unreadCount()"
+  [expanded]="expanded()"
+  (pressed)="toggle($event)"
+/>
+<p-popover
+  appendTo="body"
+  [unstyled]="true"
+  [pt]="popoverPt"
+  (onShow)="markShown()"
+  (onHide)="markHidden()"
+>
+  <ht-notification-panel>
+    <ht-button
+      slot="actions"
+      [variant]="textVariant"
+      [disabled]="!hasUnread()"
+      [busy]="readingAll()"
+      [ariaLabel]="text.readAllName"
+      (click)="readAll()"
+      >{{ text.readAll }}</ht-button
+    >
+    @switch (view()) {
+      @case (views.Loading) {
+        <div slot="body" role="status">
+          <span class="sr-only">{{ text.loading }}</span>
+          <ul>
+            @for (skeleton of skeletons; track skeleton) {
+              <ht-notification-item [variant]="skeletonVariant" />
+            }
+          </ul>
+        </div>
+      }
+      @case (views.Error) {
+        <div
+          slot="body"
+          role="alert"
+          class="flex flex-col items-center gap-2 px-4 py-8 text-center"
+        >
+          <ht-icon name="exclamation-triangle" class="size-8 text-danger" />
+          <p class="text-body font-semibold text-text">{{ text.errorTitle }}</p>
+          <p class="text-body-sm text-text-secondary">{{ text.errorHint }}</p>
+          <ht-button [variant]="secondary" (click)="retry()">{{ text.retry }}</ht-button>
+        </div>
+      }
+      @case (views.Empty) {
+        <div slot="body" class="flex flex-col items-center gap-2 px-4 py-8 text-center">
+          <ht-icon name="bell" class="size-8 text-text-secondary" />
+          <p class="text-body font-semibold text-text">{{ text.emptyTitle }}</p>
+          <p class="text-body-sm text-text-secondary">{{ text.emptyHint }}</p>
+        </div>
+      }
+      @default {
+        <ul slot="body">
+          @for (item of items(); track item.id) {
+            <ht-notification-item
+              [variant]="item.unread ? unreadVariant : readVariant"
+              [link]="item.link"
+              [queryParams]="item.queryParams"
+              (opened)="open(item)"
+            >
+              <span slot="title">{{ item.title }}</span>
+              {{ item.details }}
+              <span slot="time">{{ item.time }}</span>
+            </ht-notification-item>
+          }
+        </ul>
+      }
+    }
+    @if (view() === views.Loaded && hasMore()) {
+      <div slot="footer" class="flex justify-center border-t border-border p-2">
+        <ht-button [variant]="textVariant" (click)="loadMore()">{{ text.more }}</ht-button>
+      </div>
+    }
+  </ht-notification-panel>
+</p-popover>

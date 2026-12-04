@@ -1,0 +1,19 @@
+<form novalidate (submit)="$event.preventDefault(); onSubmit()">
+  <ht-code-step
+    [formField]="codeForm.code"
+    [label]="text.label"
+    [hint]="hint()"
+    [resending]="resending()"
+    (resendRequested)="onResend()"
+  >
+    <ht-notice-alert slot="notice" [notice]="notice()" />
+    <ht-button
+      slot="action"
+      [type]="submitType"
+      [disabled]="codeForm().invalid()"
+      [busy]="pending()"
+      class="w-full"
+      >{{ text.submit }}</ht-button
+    >
+  </ht-code-step>
+</form>

@@ -1,0 +1,22 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/Users/Kateryna/codex-experiment-runs-13/codex-a-run13-20261202-1554/product/backend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+[90mstdout[2m | test/release.test.ts
+[22m[39m[INSTALLATION ADMIN] admin@yourchoice.ua (пароль із ADMIN_PASSWORD)
+
+ [32m✓[39m test/release.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 855[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m15 passed[39m[22m[90m (15)[39m
+[2m   Start at [22m 22:34:37
+[2m   Duration [22m 1.26s[2m (transform 70ms, setup 0ms, import 274ms, tests 855ms, environment 0ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+
+=============================== Coverage summary ===============================
+Statements   : 76.33% ( 487/638 )
+Branches     : 67.29% ( 321/477 )
+Functions    : 80.46% ( 103/128 )
+Lines        : 78.73% ( 474/602 )
+================================================================================

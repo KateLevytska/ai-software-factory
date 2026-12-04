@@ -1,0 +1,98 @@
+<form class="flex flex-col gap-5" novalidate (submit)="$event.preventDefault(); save()">
+  <div class="grid gap-4 md:grid-cols-2 md:items-start">
+    <ht-text-field [formField]="hotelForm.name" [label]="text.name" [labels]="labels" />
+    <ht-field-frame [label]="text.stars" inputId="hotel-stars" [labels]="labels">
+      <p-select
+        inputId="hotel-stars"
+        class="w-full"
+        [formField]="hotelForm.stars"
+        [options]="starChoices"
+        optionLabel="label"
+        optionValue="value"
+      />
+    </ht-field-frame>
+    <ht-text-field [formField]="hotelForm.city" [label]="text.city" [labels]="labels" />
+    <ht-text-field [formField]="hotelForm.country" [label]="text.country" [labels]="labels" />
+  </div>
+  <ht-field-frame
+    [label]="text.description"
+    inputId="hotel-description"
+    [labels]="labels"
+    [messages]="descriptionMessages()"
+  >
+    <textarea
+      pTextarea
+      id="hotel-description"
+      rows="4"
+      class="w-full"
+      [formField]="hotelForm.description"
+    ></textarea>
+  </ht-field-frame>
+  <ht-field-frame [label]="text.amenities" inputId="hotel-amenities" [labels]="labels">
+    <p-multiselect
+      inputId="hotel-amenities"
+      class="w-full"
+      [formField]="hotelForm.amenities"
+      [options]="amenityChoices"
+      optionLabel="label"
+      optionValue="value"
+      display="chip"
+      [maxSelectedLabels]="null"
+    />
+  </ht-field-frame>
+  <div class="grid gap-4 md:grid-cols-2 md:items-start">
+    <ht-field-frame [label]="text.timeZone" inputId="hotel-zone" [labels]="labels">
+      <p-select
+        inputId="hotel-zone"
+        class="w-full"
+        [formField]="hotelForm.timeZone"
+        [options]="zoneChoices()"
+        [filter]="true"
+      />
+    </ht-field-frame>
+    <ht-field-frame [label]="text.checkInHour" inputId="hotel-check-in" [labels]="labels">
+      <input
+        pInputText
+        id="hotel-check-in"
+        type="time"
+        class="w-full"
+        [formField]="hotelForm.checkInTime"
+      />
+    </ht-field-frame>
+  </div>
+  <ht-text-field
+    [formField]="hotelForm.mapLink"
+    [label]="text.mapLink"
+    [hint]="text.mapLinkHint"
+    [labels]="labels"
+  />
+  <ht-field-frame
+    [label]="text.receptionists"
+    inputId="hotel-receptionists"
+    [labels]="labels"
+    [hint]="receptionistChoices().length ? undefined : text.noReceptionists"
+  >
+    <p-multiselect
+      inputId="hotel-receptionists"
+      class="w-full"
+      [formField]="hotelForm.receptionistIds"
+      [options]="receptionistChoices()"
+      optionLabel="label"
+      optionValue="value"
+      display="chip"
+      [maxSelectedLabels]="null"
+      [filter]="true"
+    />
+  </ht-field-frame>
+  <ng-content select="[formPhotos]" />
+  <ht-alert-message [text]="message()" />
+  <button
+    pButton
+    type="submit"
+    class="self-start"
+    [loading]="busy()"
+    [disabled]="busy() || photosBusy() || hotelForm().invalid()"
+  >
+    {{ text.save }}
+  </button>
+</form>

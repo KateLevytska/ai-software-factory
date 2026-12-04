@@ -1,0 +1,4 @@
+
+> hotel-booking-qa-sandbox@0.1.0 lint
+> eslint . && tsc --noEmit
+

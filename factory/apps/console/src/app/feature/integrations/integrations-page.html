@@ -1,0 +1,335 @@
+<header class="flex flex-col gap-1">
+  <h1 class="text-title font-medium">{{ text.title }}</h1>
+  <p class="text-text-secondary">{{ text.lead }}</p>
+</header>
+
+@if (status.isLoading()) {
+  <p class="text-text-secondary">{{ text.loading }}</p>
+} @else if (status.error()) {
+  <p class="text-text-secondary">{{ text.failed }}</p>
+} @else if (status.value(); as s) {
+  <div class="grid grid-cols-1 gap-4 md:grid-cols-2" data-integrations>
+    @for (key of keys; track key) {
+      <section
+        class="flex flex-col gap-2 rounded-lg border border-border bg-canvas p-4"
+        [attr.data-integration]="key"
+      >
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-lead font-medium">{{ text.cards[key].name }}</h2>
+          <span class="flex items-center gap-2">
+          @if (key !== 'repository') {
+            <p-button [label]="text.settings.open" severity="secondary" size="small" [text]="true" [attr.data-settings-for]="key" (onClick)="openSettings(key)" />
+          }
+          <span
+            class="rounded-md border px-2 py-0.5 text-body-sm"
+            [class.border-accent]="enabled(key)"
+            [class.border-border]="!enabled(key)"
+            [class.text-text-secondary]="!enabled(key)"
+            >{{ enabled(key) ? text.on : text.off }}</span
+          >
+          </span>
+        </div>
+        <p class="text-body-sm">{{ text.cards[key].what }}</p>
+        <p class="text-body-sm text-text-secondary">{{ text.cards[key].how }}</p>
+
+        @switch (key) {
+          @case ('repository') {
+            <dl class="grid grid-cols-[auto_1fr] gap-x-3 text-body-sm">
+              <dt class="text-text-secondary">{{ text.repository.origin }}</dt>
+              <dd>
+                @if (s.repository.url) {
+                  <a class="text-brand underline" [href]="s.repository.url" target="_blank" rel="noopener">{{ s.repository.url }}</a>
+                } @else {
+                  {{ s.repository.origin || '—' }}
+                }
+              </dd>
+              <dt class="text-text-secondary">{{ text.repository.cli }}</dt>
+              <dd>{{ s.repository.cliSignedIn ? text.repository.signedIn : text.repository.signedOut }}</dd>
+            </dl>
+            @if (s.repository.note) {
+              <p class="text-body-sm text-text-secondary">{{ s.repository.note }}</p>
+            }
+            <form class="flex flex-col gap-2 md:flex-row md:items-end" (submit)="$event.preventDefault(); setRepository()">
+              <label class="flex grow flex-col gap-1 text-body-sm" for="github-remote">
+                <span class="font-medium">{{ text.repository.remote }}</span>
+                <input
+                  #remoteField
+                  id="github-remote"
+                  type="text"
+                  class="rounded-md border border-border bg-canvas p-2"
+                  placeholder="owner/hotel-booking-app"
+                  [value]="remote()"
+                  (input)="remote.set(remoteField.value)"
+                />
+              </label>
+              <p-button type="submit" [label]="settingRemote() ? text.repository.setting : text.repository.set" severity="secondary" size="small" [disabled]="settingRemote() || !remote() || !s.repository.workspace" />
+            </form>
+          }
+          @case ('email') {
+            <dl class="grid grid-cols-[auto_1fr] gap-x-3 text-body-sm">
+              <dt class="text-text-secondary">{{ text.email.transport }}</dt>
+              <dd>{{ s.email.transport }} → {{ s.email.to.join(', ') || '—' }}</dd>
+              <dt class="text-text-secondary">{{ text.email.messages }}</dt>
+              <dd>{{ s.email.sent }}</dd>
+              @if (s.email.lastError) {
+                <dt class="text-text-secondary">{{ text.email.lastError }}</dt>
+                <dd>{{ s.email.lastError }}</dd>
+              }
+            </dl>
+            <div>
+              <p-button [label]="text.email.test" severity="secondary" size="small" (onClick)="sendTestMail()" />
+            </div>
+          }
+          @case ('telegram') {
+            @if (s.telegram; as telegram) {
+            <dl class="grid grid-cols-[auto_1fr] gap-x-3 text-body-sm">
+              <dt class="text-text-secondary">{{ text.telegram.chat }}</dt>
+              <dd>{{ telegram.chatId || '—' }}</dd>
+              <dt class="text-text-secondary">{{ text.telegram.messages }}</dt>
+              <dd>{{ telegram.sent }}</dd>
+              @if (telegram.lastError) {
+                <dt class="text-text-secondary">{{ text.telegram.lastError }}</dt>
+                <dd>{{ telegram.lastError }}</dd>
+              }
+            </dl>
+            } @else {
+              <p class="text-body-sm text-text-secondary">{{ text.restart }}</p>
+            }
+            <div>
+              <p-button [label]="text.telegram.test" severity="secondary" size="small" [disabled]="!enabled('telegram')" (onClick)="sendTestTelegram()" />
+            </div>
+          }
+          @case ('jira') {
+            <dl class="grid grid-cols-[auto_1fr] gap-x-3 text-body-sm">
+              <dt class="text-text-secondary">{{ text.jira.site }}</dt>
+              <dd>{{ s.jira.site || '—' }}</dd>
+              <dt class="text-text-secondary">{{ text.jira.project }}</dt>
+              <dd>{{ s.jira.projectKey || '—' }}</dd>
+              <dt class="text-text-secondary">{{ text.jira.count }}</dt>
+              <dd>{{ s.jira.imported }}</dd>
+            </dl>
+            <form class="flex flex-col gap-2 md:flex-row md:items-end" (submit)="$event.preventDefault(); previewJira()">
+              <label class="flex grow flex-col gap-1 text-body-sm" for="jira-jql">
+                <span class="font-medium">{{ text.jira.jql }}</span>
+                <input
+                  #jqlField
+                  id="jira-jql"
+                  type="text"
+                  class="rounded-md border border-border bg-canvas p-2"
+                  [placeholder]="s.jira.projectKey ? 'project = ' + s.jira.projectKey + ' AND statusCategory != Done' : ''"
+                  [value]="jql()"
+                  (input)="jql.set(jqlField.value)"
+                />
+              </label>
+              <p-button type="submit" [label]="previewing() ? text.jira.previewing : text.jira.preview" severity="secondary" size="small" [disabled]="previewing() || !enabled('jira')" />
+            </form>
+          }
+          @case ('figma') {
+            <form class="flex flex-col gap-2 md:flex-row md:items-end" (submit)="$event.preventDefault(); fetchFrame()">
+              <label class="flex grow flex-col gap-1 text-body-sm" for="figma-url">
+                <span class="font-medium">{{ text.figma.url }}</span>
+                <input
+                  #urlField
+                  id="figma-url"
+                  type="url"
+                  class="rounded-md border border-border bg-canvas p-2"
+                  [placeholder]="text.figma.placeholder"
+                  [value]="frameUrl()"
+                  (input)="frameUrl.set(urlField.value)"
+                />
+              </label>
+              <p-button type="submit" [label]="fetching() ? text.figma.fetching : text.figma.fetch" severity="secondary" size="small" [disabled]="fetching() || !frameUrl() || !enabled('figma')" />
+            </form>
+          }
+        }
+      </section>
+    }
+  </div>
+
+
+  @if (preview(); as items) {
+    <section class="flex flex-col gap-3" data-jira-preview>
+      @if (!items.length) {
+        <p class="text-text-secondary">{{ text.jira.none }}</p>
+      } @else {
+        <table class="w-full border-collapse text-body-sm">
+          <thead>
+            <tr class="border-b border-border text-left text-text-secondary">
+              <th class="py-1 pr-2"></th>
+              <th class="py-1 pr-2">{{ text.jira.issue }}</th>
+              <th class="py-1 pr-2">{{ text.jira.task }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of items; track item.issue.key) {
+              <tr class="border-b border-border align-top">
+                <td class="py-2 pr-2">
+                  <input type="checkbox" [attr.aria-label]="item.issue.key" [checked]="selected().has(item.issue.key)" [disabled]="!!item.importedAs" (change)="toggle(item.issue.key)" />
+                </td>
+                <td class="py-2 pr-2">
+                  <a class="font-medium text-brand underline" [href]="item.issue.url" target="_blank" rel="noopener">{{ item.issue.key }}</a>
+                  {{ item.issue.summary }}
+                  <span class="text-text-secondary"> · {{ item.issue.type }}, {{ item.issue.status }}</span>
+                </td>
+                <td class="py-2 pr-2">
+                  @if (item.importedAs) {
+                    <span class="text-text-secondary">{{ text.jira.already }} {{ item.importedAs }}</span>
+                  } @else {
+                    {{ item.task.role }} · {{ item.task.kind }}
+                    <span class="text-text-secondary"> · {{ item.task.acceptanceCriteria.length }} {{ text.jira.criteria }}</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+        <div>
+          <p-button [label]="text.jira.importSelected + ' (' + importable().length + ')'" size="small" [disabled]="!importable().length" (onClick)="importJira()" />
+        </div>
+      }
+      @if (importResult(); as result) {
+        <p class="text-body-sm text-text-secondary">
+          {{ text.jira.imported }}: {{ result.created.length }} · {{ text.jira.skipped }}: {{ result.skipped.length }} · {{ text.jira.errors }}: {{ result.errors.length }}
+        </p>
+      }
+    </section>
+  }
+
+  @if (frames().length) {
+    <section class="flex flex-col gap-3" data-figma-frames>
+      <h2 class="font-medium">{{ text.figma.frames }}</h2>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        @for (frame of frames(); track frame.id) {
+          <article class="flex flex-col gap-2 rounded-lg border border-border bg-canvas p-4">
+            <a [href]="frame.ref.url" target="_blank" rel="noopener" class="font-medium text-brand underline">{{ frame.name }}</a>
+            <img
+              [ngSrc]="imageUrl(frame)"
+              [width]="frame.width"
+              [height]="frame.height"
+              [alt]="frame.name"
+              class="h-auto max-h-96 w-auto self-start rounded-md border border-border"
+            />
+            <p class="text-body-sm text-text-secondary">{{ frame.width }} × {{ frame.height }}</p>
+            <div class="flex flex-wrap gap-1">
+              @for (colour of frame.colours; track colour) {
+                <span class="rounded-md border border-border px-2 py-0.5 font-mono text-body-sm">{{ colour }}</span>
+              }
+            </div>
+            @if (frame.fonts.length) {
+              <p class="text-body-sm"><span class="text-text-secondary">{{ text.figma.type }}:</span> {{ frame.fonts.join('; ') }}</p>
+            }
+            @if (frame.texts.length) {
+              <p class="text-body-sm"><span class="text-text-secondary">{{ text.figma.texts }}:</span> {{ frame.texts.join(' · ') }}</p>
+            }
+          </article>
+        }
+      </div>
+    </section>
+  }
+}
+
+  <p-dialog
+    [visible]="editing() !== null"
+    (visibleChange)="$event || closeSettings()"
+    [modal]="true"
+    [draggable]="false"
+    [header]="dialogTitle()"
+    styleClass="w-[36rem] max-w-[95vw]"
+    data-settings-dialog
+  >
+    @if (editing(); as key) {
+      <form class="flex flex-col gap-3" (submit)="$event.preventDefault(); saveSettings()">
+        <p class="text-body-sm text-text-secondary">{{ text.settings.lead }}</p>
+        @switch (key) {
+          @case ('email') {
+          <label class="flex items-center gap-2 text-body-sm">
+            <input #emailEnabled type="checkbox" [checked]="form().emailEnabled" (change)="setField('emailEnabled', emailEnabled.checked)" />
+            {{ text.settings.emailEnabled }}
+          </label>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.emailFrom }}</span>
+            <input #emailFrom type="text" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().emailFrom" (input)="setField('emailFrom', emailFrom.value)" />
+          </label>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.emailTo }}</span>
+            <input #emailTo type="text" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().emailTo" (input)="setField('emailTo', emailTo.value)" />
+          </label>
+          <p class="text-body-sm text-text-secondary">{{ text.settings.smtp }}</p>
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-[1fr_6rem]">
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.smtpHost }}</span>
+            <input #smtpHost type="text" autocomplete="off" placeholder="smtp.gmail.com" class="rounded-md border border-border bg-canvas p-2" [value]="form().smtpHost" (input)="setField('smtpHost', smtpHost.value)" />
+          </label>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.smtpPort }}</span>
+            <input #smtpPort type="text" inputmode="numeric" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().smtpPort" (input)="setField('smtpPort', smtpPort.value)" />
+          </label>
+          </div>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.smtpUser }}</span>
+            <input #smtpUser type="text" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().smtpUser" (input)="setField('smtpUser', smtpUser.value)" />
+          </label>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.smtpPassword }} <span class="text-text-secondary">({{ secretState('smtpPassword') }})</span></span>
+            <input #smtpPassword type="password" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().smtpPassword" (input)="setField('smtpPassword', smtpPassword.value)" />
+          </label>
+          <p class="text-body-sm text-text-secondary">{{ text.settings.resend }}</p>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.resendApiKey }} <span class="text-text-secondary">({{ secretState('resendApiKey') }})</span></span>
+            <input #resendApiKey type="password" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().resendApiKey" (input)="setField('resendApiKey', resendApiKey.value)" />
+          </label>
+          }
+          @case ('jira') {
+          <label class="flex items-center gap-2 text-body-sm">
+            <input #jiraEnabled type="checkbox" [checked]="form().jiraEnabled" (change)="setField('jiraEnabled', jiraEnabled.checked)" />
+            {{ text.settings.jiraEnabled }}
+          </label>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.jiraSite }}</span>
+            <input #jiraSite type="url" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().jiraSite" (input)="setField('jiraSite', jiraSite.value)" />
+          </label>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.jiraProjectKey }}</span>
+            <input #jiraProjectKey type="text" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().jiraProjectKey" (input)="setField('jiraProjectKey', jiraProjectKey.value)" />
+          </label>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.jiraJql }}</span>
+            <input #jiraJql type="text" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().jiraJql" (input)="setField('jiraJql', jiraJql.value)" />
+          </label>
+            <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.jiraDefaultRole }}</span>
+            <input #jiraDefaultRole type="text" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().jiraDefaultRole" (input)="setField('jiraDefaultRole', jiraDefaultRole.value)" />
+          </label>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.jiraDefaultKind }}</span>
+            <input #jiraDefaultKind type="text" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().jiraDefaultKind" (input)="setField('jiraDefaultKind', jiraDefaultKind.value)" />
+          </label>
+            </div>
+          <label class="flex items-center gap-2 text-body-sm">
+            <input #jiraWriteBack type="checkbox" [checked]="form().jiraWriteBack" (change)="setField('jiraWriteBack', jiraWriteBack.checked)" />
+            {{ text.settings.jiraWriteBack }}
+          </label>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.jiraEmail }} <span class="text-text-secondary">({{ secretState('jiraEmail') }})</span></span>
+            <input #jiraEmail type="email" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().jiraEmail" (input)="setField('jiraEmail', jiraEmail.value)" />
+          </label>
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.jiraApiToken }} <span class="text-text-secondary">({{ secretState('jiraApiToken') }})</span></span>
+            <input #jiraApiToken type="password" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().jiraApiToken" (input)="setField('jiraApiToken', jiraApiToken.value)" />
+          </label>
+          }
+          @case ('figma') {
+          <label class="flex flex-col gap-1 text-body-sm">
+            <span>{{ text.settings.figmaToken }} <span class="text-text-secondary">({{ secretState('figmaToken') }})</span></span>
+            <input #figmaToken type="password" autocomplete="off" class="rounded-md border border-border bg-canvas p-2" [value]="form().figmaToken" (input)="setField('figmaToken', figmaToken.value)" />
+          </label>
+          }
+        }
+        <div class="flex justify-end gap-2">
+          <p-button type="button" [label]="text.settings.cancel" severity="secondary" size="small" [text]="true" (onClick)="closeSettings()" />
+          <p-button type="submit" [label]="saving() ? text.settings.saving : text.settings.save" size="small" [disabled]="saving()" />
+        </div>
+      </form>
+    }
+  </p-dialog>

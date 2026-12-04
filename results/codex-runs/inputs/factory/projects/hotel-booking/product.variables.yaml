@@ -1,0 +1,21 @@
+# The product's start values: the one home of what the owner chose before the run (level 3 of 3,
+# over the domain's defaults). tools/init-workspace.mjs copies this file into the product repository
+# as its product.variables.yaml and adds identity.prefix (project.yaml → frontend.prefix); from then
+# on the Factory changes the product's copy at a gate (brand, specification) or by a fix agreed with
+# the owner. No agent reads this seed, and no other file of the project repeats its values.
+version: 1
+identity:
+  name: Hotel Booking # until the brand card renames it
+  locale: uk-UA
+  currency: UAH # the owner's choice (22.11, DEF-PRC-01)
+# The owner's choices of the look (DEF-DS-02…04; run-8 BUG-12, BUG-24, REQ-37): the brand card shows them.
+brand:
+  corners: rounded
+  backdropBlurPx: 1
+  fieldLabels: hidden
+# The owner's choices of the domain over its defaults (30.11): a receptionist works at one hotel
+# (the domain's default is many).
+overrides:
+  domain:
+    staff:
+      hotelsPerReceptionist: one

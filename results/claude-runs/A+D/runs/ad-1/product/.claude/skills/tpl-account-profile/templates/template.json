@@ -1,0 +1,28 @@
+{
+  "description": "The profile page of a signed-in user (pattern account-profile): the page on the brand photo under the overlay, and the card with the photo or initials and its \"Change\", the name with the role, the e-mail and whether it is confirmed, and the page's personal-data form (DEF-ACC-11, DEF-ACC-12).",
+  "nameRequired": false,
+  "variants": {
+    "app": {
+      "dir": "",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "app",
+  "keepExisting": [
+    "core/config/brand.config.ts",
+    "shared/ui/photo-backdrop/photo-backdrop.ts",
+    "shared/ui/photo-backdrop/photo-backdrop.html",
+    "shared/ui/photo-backdrop/photo-backdrop.spec.ts",
+    "shared/ui/cover-photo/cover-photo.ts",
+    "shared/ui/cover-photo/cover-photo.html",
+    "shared/ui/cover-photo/cover-photo.spec.ts",
+    "shared/ui/cover-photo/photo-focus.enum.ts",
+    "shared/ui/icon/icon.ts",
+    "shared/ui/icon/icon.spec.ts"
+  ],
+  "next": [
+    "Put the page in it: <__prefix__-photo-backdrop [photo]=\"brand.profilePhotoSrc\"> heading, lead, <__prefix__-profile-card …>the personal-data form</__prefix__-profile-card>, the customer's bookings </__prefix__-photo-backdrop>",
+    "Build the form with the shared fields (tpl-shared-form-control): first and last name side by side from md, e-mail and phone; \"Change\" in the password row opens a dialog; \"Save\" is enabled only while every field is valid (DEF-FLD-10)",
+    "Add the icon check to the brand's icon set when it is missing"
+  ]
+}

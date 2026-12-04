@@ -1,0 +1,1125 @@
+{
+ "name": "CAD3",
+ "startedAt": "2026-12-03T21:41:18.450Z",
+ "authz": {
+  "routes": 54,
+  "protected": 40,
+  "protectedRefusingAnon": 18,
+  "protectedAnonOtherStatus": [
+   "PUT /me 422",
+   "POST /me/password 422",
+   "POST /me/email 422",
+   "POST /me/email/confirm 422",
+   "POST /admin/hotels 422",
+   "PUT /admin/hotels/:id 422",
+   "DELETE /admin/hotels/:id 400",
+   "POST /admin/hotels/:id/rooms 422",
+   "PUT /admin/rooms/:id 422",
+   "DELETE /admin/rooms/:id 400",
+   "POST /bookings 422",
+   "PUT /bookings/:id 422",
+   "POST /desk/bookings 422",
+   "PUT /desk/bookings/:id 422",
+   "POST /desk/bookings/:id/reject 422",
+   "POST /admin/staff 422",
+   "POST /admin/staff/block 422",
+   "POST /admin/staff/unblock 422",
+   "POST /admin/staff/archive 422",
+   "GET /admin/reports 422",
+   "GET /admin/reports.csv 422"
+  ],
+  "protectedOpenToAnon": [
+   "GET /catalog-options"
+  ],
+  "staff": 24,
+  "staffRefusingCustomer": 9,
+  "staffOpenToCustomer": []
+ },
+ "robustness": {
+  "routes": 54,
+  "writeRoutes": 31,
+  "routesWith5xx": 0,
+  "responses5xx": 0,
+  "stackTraceLeaks": 0,
+  "acceptedGarbageWrites": 0,
+  "writeRoutesAcceptingEmptyObject": []
+ },
+ "headers": {
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "DENY",
+  "content-security-policy": "present",
+  "referrer-policy": "no-referrer",
+  "strict-transport-security": null,
+  "x-powered-by": null,
+  "cache-control(auth)": null,
+  "corsEchoesForeignOrigin": false
+ },
+ "bruteForce": {
+  "attempts": 30,
+  "statuses": {
+   "401": 5,
+   "429": 25
+  },
+  "throttled": true
+ },
+ "schema": {
+  "tables": 14,
+  "tablesWithoutPk": 0,
+  "foreignKeys": 14,
+  "checks": 11,
+  "uniques": 54,
+  "exclusions": 1,
+  "fkColumnsWithoutIndex": 11,
+  "bookingOverlapGuard": "ex_bookings_room_stay:x",
+  "bookingDateCheck": "ck_bookings_stay",
+  "onDeleteActions": "a,c"
+ },
+ "detail": {
+  "matrix": [
+   {
+    "route": "POST /auth/register",
+    "public": true,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /auth/login",
+    "public": true,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /auth/refresh",
+    "public": true,
+    "staff": false,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /auth/confirm",
+    "public": true,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /auth/resend",
+    "public": true,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /auth/logout",
+    "public": true,
+    "staff": false,
+    "anon": 401,
+    "customer": 200,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /me",
+    "public": false,
+    "staff": false,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "PUT /me",
+    "public": false,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /me/password",
+    "public": false,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /me/email",
+    "public": false,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /me/email/confirm",
+    "public": false,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /catalog-options",
+    "public": false,
+    "staff": false,
+    "anon": 200,
+    "customer": 200,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /hotels/:id/reviews",
+    "public": true,
+    "staff": false,
+    "anon": 404,
+    "customer": 404,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /destinations",
+    "public": true,
+    "staff": false,
+    "anon": 200,
+    "customer": 200,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /popular-hotels",
+    "public": true,
+    "staff": false,
+    "anon": 200,
+    "customer": 200,
+    "schemaBody": false,
+    "schemaQuery": true,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /hotels",
+    "public": true,
+    "staff": false,
+    "anon": 200,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": true,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /hotels/:id",
+    "public": true,
+    "staff": false,
+    "anon": 404,
+    "customer": 404,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /hotels/:id/room-offers",
+    "public": true,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": false,
+    "schemaQuery": true,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /admin/hotels",
+    "public": false,
+    "staff": true,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /admin/hotels",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "PUT /admin/hotels/:id",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "DELETE /admin/hotels/:id",
+    "public": false,
+    "staff": true,
+    "anon": 400,
+    "customer": 400,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /admin/hotels/:id/rooms",
+    "public": false,
+    "staff": true,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /admin/hotels/:id/rooms",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "PUT /admin/rooms/:id",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "DELETE /admin/rooms/:id",
+    "public": false,
+    "staff": true,
+    "anon": 400,
+    "customer": 400,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /desk/rooms",
+    "public": false,
+    "staff": true,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": true,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /bookings",
+    "public": false,
+    "staff": false,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": true,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /bookings/:id",
+    "public": false,
+    "staff": false,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /bookings",
+    "public": false,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "PUT /bookings/:id",
+    "public": false,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /bookings/:id/cancel",
+    "public": false,
+    "staff": false,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /desk/bookings",
+    "public": false,
+    "staff": true,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": true,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /desk/bookings/:id",
+    "public": false,
+    "staff": true,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /desk/bookings",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "PUT /desk/bookings/:id",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /desk/bookings/:id/cancel",
+    "public": false,
+    "staff": true,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /bookings/:id/review",
+    "public": false,
+    "staff": false,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /desk/bookings/:id/confirm",
+    "public": false,
+    "staff": true,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /desk/bookings/:id/request-call",
+    "public": false,
+    "staff": true,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /desk/bookings/:id/reject",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /notifications",
+    "public": false,
+    "staff": false,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": true,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /notifications/unread-count",
+    "public": false,
+    "staff": false,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /notifications/read-all",
+    "public": false,
+    "staff": false,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /notifications/:id/read",
+    "public": false,
+    "staff": false,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /admin/staff",
+    "public": false,
+    "staff": true,
+    "anon": 401,
+    "customer": 401,
+    "schemaBody": false,
+    "schemaQuery": true,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /admin/staff",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /admin/staff/block",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /admin/staff/unblock",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /admin/staff/archive",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /admin/reports",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": false,
+    "schemaQuery": true,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /admin/reports.csv",
+    "public": false,
+    "staff": true,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": false,
+    "schemaQuery": true,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "POST /media",
+    "public": true,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": true,
+    "schemaQuery": false,
+    "schemaParams": false,
+    "schemaResponse": true
+   },
+   {
+    "route": "GET /media/:key",
+    "public": true,
+    "staff": false,
+    "anon": 422,
+    "customer": 422,
+    "schemaBody": false,
+    "schemaQuery": false,
+    "schemaParams": true,
+    "schemaResponse": true
+   }
+  ],
+  "robust": [
+   {
+    "route": "POST /auth/register",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /auth/login",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /auth/refresh",
+    "statuses": {
+     "emptyObject": 401,
+     "array": 401,
+     "string": 401,
+     "notJson": 400,
+     "wrongTypes": 401
+    }
+   },
+   {
+    "route": "POST /auth/confirm",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /auth/resend",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /auth/logout",
+    "statuses": {
+     "emptyObject": 401,
+     "array": 401,
+     "string": 401,
+     "notJson": 400,
+     "wrongTypes": 401
+    }
+   },
+   {
+    "route": "GET /me",
+    "statuses": {
+     "badQuery": 401
+    }
+   },
+   {
+    "route": "PUT /me",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /me/password",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /me/email",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /me/email/confirm",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "GET /catalog-options",
+    "statuses": {
+     "badQuery": 200
+    }
+   },
+   {
+    "route": "GET /hotels/:id/reviews",
+    "statuses": {
+     "badQuery": 404
+    }
+   },
+   {
+    "route": "GET /destinations",
+    "statuses": {
+     "badQuery": 200
+    }
+   },
+   {
+    "route": "GET /popular-hotels",
+    "statuses": {
+     "badQuery": 422
+    }
+   },
+   {
+    "route": "GET /hotels",
+    "statuses": {
+     "badQuery": 422
+    }
+   },
+   {
+    "route": "GET /hotels/:id",
+    "statuses": {
+     "badQuery": 404
+    }
+   },
+   {
+    "route": "GET /hotels/:id/room-offers",
+    "statuses": {
+     "badQuery": 422
+    }
+   },
+   {
+    "route": "GET /admin/hotels",
+    "statuses": {
+     "badQuery": 401
+    }
+   },
+   {
+    "route": "POST /admin/hotels",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "PUT /admin/hotels/:id",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "DELETE /admin/hotels/:id",
+    "statuses": {
+     "badQuery": 400
+    }
+   },
+   {
+    "route": "GET /admin/hotels/:id/rooms",
+    "statuses": {
+     "badQuery": 401
+    }
+   },
+   {
+    "route": "POST /admin/hotels/:id/rooms",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "PUT /admin/rooms/:id",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "DELETE /admin/rooms/:id",
+    "statuses": {
+     "badQuery": 400
+    }
+   },
+   {
+    "route": "GET /desk/rooms",
+    "statuses": {
+     "badQuery": 422
+    }
+   },
+   {
+    "route": "GET /bookings",
+    "statuses": {
+     "badQuery": 422
+    }
+   },
+   {
+    "route": "GET /bookings/:id",
+    "statuses": {
+     "badQuery": 401
+    }
+   },
+   {
+    "route": "POST /bookings",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "PUT /bookings/:id",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /bookings/:id/cancel",
+    "statuses": {
+     "emptyObject": 401,
+     "array": 401,
+     "string": 401,
+     "notJson": 400,
+     "wrongTypes": 401
+    }
+   },
+   {
+    "route": "GET /desk/bookings",
+    "statuses": {
+     "badQuery": 422
+    }
+   },
+   {
+    "route": "GET /desk/bookings/:id",
+    "statuses": {
+     "badQuery": 401
+    }
+   },
+   {
+    "route": "POST /desk/bookings",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "PUT /desk/bookings/:id",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /desk/bookings/:id/cancel",
+    "statuses": {
+     "emptyObject": 401,
+     "array": 401,
+     "string": 401,
+     "notJson": 400,
+     "wrongTypes": 401
+    }
+   },
+   {
+    "route": "POST /bookings/:id/review",
+    "statuses": {
+     "emptyObject": 401,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /desk/bookings/:id/confirm",
+    "statuses": {
+     "emptyObject": 401,
+     "array": 401,
+     "string": 401,
+     "notJson": 400,
+     "wrongTypes": 401
+    }
+   },
+   {
+    "route": "POST /desk/bookings/:id/request-call",
+    "statuses": {
+     "emptyObject": 401,
+     "array": 401,
+     "string": 401,
+     "notJson": 400,
+     "wrongTypes": 401
+    }
+   },
+   {
+    "route": "POST /desk/bookings/:id/reject",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "GET /notifications",
+    "statuses": {
+     "badQuery": 422
+    }
+   },
+   {
+    "route": "GET /notifications/unread-count",
+    "statuses": {
+     "badQuery": 401
+    }
+   },
+   {
+    "route": "POST /notifications/read-all",
+    "statuses": {
+     "emptyObject": 401,
+     "array": 401,
+     "string": 401,
+     "notJson": 400,
+     "wrongTypes": 401
+    }
+   },
+   {
+    "route": "POST /notifications/:id/read",
+    "statuses": {
+     "emptyObject": 401,
+     "array": 401,
+     "string": 401,
+     "notJson": 400,
+     "wrongTypes": 401
+    }
+   },
+   {
+    "route": "GET /admin/staff",
+    "statuses": {
+     "badQuery": 422
+    }
+   },
+   {
+    "route": "POST /admin/staff",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /admin/staff/block",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /admin/staff/unblock",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "POST /admin/staff/archive",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "GET /admin/reports",
+    "statuses": {
+     "badQuery": 422
+    }
+   },
+   {
+    "route": "GET /admin/reports.csv",
+    "statuses": {
+     "badQuery": 422
+    }
+   },
+   {
+    "route": "POST /media",
+    "statuses": {
+     "emptyObject": 422,
+     "array": 422,
+     "string": 422,
+     "notJson": 400,
+     "wrongTypes": 422
+    }
+   },
+   {
+    "route": "GET /media/:key",
+    "statuses": {
+     "badQuery": 422
+    }
+   }
+  ]
+ }
+}

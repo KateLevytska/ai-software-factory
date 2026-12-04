@@ -1,0 +1,12 @@
+@if (logoSrc(); as src) {
+  <img
+    [ngSrc]="src"
+    [width]="brand.logoSize.width"
+    [height]="brand.logoSize.height"
+    [alt]="brand.productName"
+    class="h-8 w-auto"
+    (error)="hideLogo()"
+  />
+} @else {
+  <span class="font-heading text-lead font-medium">{{ brand.productName }}</span>
+}

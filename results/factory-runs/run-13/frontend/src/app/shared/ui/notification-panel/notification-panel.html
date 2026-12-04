@@ -1,0 +1,13 @@
+<section
+  [attr.aria-label]="text.title"
+  class="w-80 max-w-full border border-border bg-canvas on-canvas shadow-lg"
+>
+  <div class="flex items-center justify-between gap-2 border-b border-border px-4 py-2">
+    <h2 class="font-heading text-body font-medium text-text">{{ text.title }}</h2>
+    <ng-content select="[slot=actions]" />
+  </div>
+  <div class="max-h-80 overflow-auto">
+    <ng-content select="[slot=body]" />
+  </div>
+  <ng-content select="[slot=footer]" />
+</section>

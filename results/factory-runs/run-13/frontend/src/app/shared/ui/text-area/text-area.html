@@ -1,0 +1,32 @@
+<div
+  [class]="parts.root"
+  [attr.aria-invalid]="isInvalid() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+>
+  <label [class]="parts.label">
+    <textarea
+      pTextarea
+      [pTextareaUnstyled]="true"
+      [class]="parts.control"
+      rows="4"
+      placeholder=" "
+      [id]="ids.input"
+      [maxLength]="limit()"
+      [value]="value()"
+      [disabled]="disabled()"
+      [required]="required()"
+      [attr.aria-label]="label()"
+      [attr.aria-invalid]="isInvalid()"
+      [attr.aria-describedby]="describedBy()"
+      (input)="onInput($event)"
+      (blur)="touch.emit()"
+    ></textarea>
+    <span [class]="parts.srLabel">{{ label() }}</span>
+    <span [class]="parts.overlay" aria-hidden="true">{{ label() }}</span>
+  </label>
+  <div [class]="parts.line">
+    <p [class]="parts.hint" [id]="ids.hint">{{ hint() }}</p>
+    <p [class]="parts.error" role="alert" [id]="ids.error">{{ errorText() }}</p>
+    <p [class]="parts.count">{{ value().length }} / {{ limit() }}</p>
+  </div>
+</div>

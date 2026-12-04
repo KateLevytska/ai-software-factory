@@ -1,0 +1,107 @@
+@let taskView = task();
+<header class="flex flex-col gap-2">
+  <div class="flex flex-wrap items-center gap-3">
+    <h1 class="text-title font-medium">{{ taskView.id }} · {{ taskView.title }}</h1>
+    <fc-task-state-badge [state]="taskView.state" />
+    @if (prioritizable()) {
+      <fc-priority-picker
+        [taskId]="taskView.id"
+        [priority]="taskView.priority"
+        (changed)="prioritized.emit($event)"
+      />
+    }
+    @if (taskView.createdBy) {
+      <span class="text-body-sm text-text-tertiary">{{ text.manual }}</span>
+    }
+    @if (standing()?.hold; as hold) {
+      <span class="rounded-full bg-warning-soft px-2.5 py-0.5 text-body-sm" data-hold>{{
+        hold.label
+      }}</span>
+    }
+  </div>
+  <p class="text-body-sm text-text-secondary">
+    {{ taskView.role }} · {{ taskView.kind }} · {{ text.dependsOn }}:
+    {{ taskView.dependsOn.length ? taskView.dependsOn.join(', ') : text.none }}
+    @if (standing(); as currentStanding) {
+      · {{ currentStanding.counters }}
+    }
+  </p>
+  @if (standing()?.hold; as hold) {
+    <p class="text-body-sm text-text-secondary">{{ hold.detail }}</p>
+  }
+  <p class="max-w-3xl" [class.text-text-tertiary]="!taskView.description">
+    {{ taskView.description ?? text.noDescription }}
+  </p>
+  <dl class="flex flex-wrap gap-x-6 gap-y-1 text-body-sm">
+    @if (taskView.covers?.length) {
+      <div class="flex gap-1.5">
+        <dt class="text-text-secondary">{{ text.covers }}:</dt>
+        <dd class="flex flex-wrap gap-x-2">
+          @for (useCase of taskView.covers; track useCase) {
+            <fc-doc-link [id]="useCase" />
+          }
+        </dd>
+      </div>
+    }
+    @if (taskView.operations?.length) {
+      <div class="flex gap-1.5">
+        <dt class="text-text-secondary">{{ text.operations }}:</dt>
+        <dd class="font-mono">{{ taskView.operations.join(', ') }}</dd>
+      </div>
+    }
+    @if (taskView.verifies?.length) {
+      <div class="flex gap-1.5">
+        <dt class="text-text-secondary">{{ text.verifies }}:</dt>
+        <dd>{{ taskView.verifies.join(', ') }}</dd>
+      </div>
+    }
+    @if (taskView.origin) {
+      <div class="flex gap-1.5">
+        <dt class="text-text-secondary">{{ text.origin }}:</dt>
+        <dd>{{ taskView.origin }}</dd>
+      </div>
+    }
+    @if (pullRequest(); as pr) {
+      <div class="flex gap-1.5" data-pr>
+        <dd><fc-maybe-link [url]="pr.url" [label]="pr.label" /></dd>
+      </div>
+    }
+    @if (time(); as time) {
+      <div class="flex gap-1.5" data-time>
+        <dt class="text-text-secondary">{{ text.time.title }}:</dt>
+        <dd>
+          {{ time.elapsed }} {{ text.time.elapsed }} · {{ text.time.agents }} {{ time.agents }} ·
+          {{ text.time.checks }} {{ time.checks }} · {{ text.time.human }} {{ time.human }}
+        </dd>
+      </div>
+    }
+  </dl>
+  @if (lastReason(); as reason) {
+    <div class="flex flex-col gap-1 rounded-lg bg-warning-soft p-3" data-last-reason>
+      <h2 class="text-body-sm font-medium">{{ text.lastReason }}</h2>
+      <p class="text-body-sm break-words whitespace-pre-wrap">{{ reason }}</p>
+    </div>
+  }
+  @if (blocked(); as blocker) {
+    <div class="flex flex-col gap-2 rounded-lg bg-error-soft p-3" data-blocked>
+      <p class="text-body-sm font-medium">{{ blocker.what }}</p>
+      <div
+        class="flex flex-col gap-1 rounded-md bg-canvas p-3"
+        [class.hidden]="!blocker.explanation"
+        data-explanation
+      >
+        <h2 class="text-body-sm font-medium">{{ text.blocked.agentSays }}</h2>
+        <p class="text-body-sm break-words whitespace-pre-wrap">{{ blocker.explanation }}</p>
+      </div>
+      <p class="text-body-sm">
+        <span class="font-medium">{{ text.blocked.whatToDo }}:</span> {{ blocker.advice }}
+      </p>
+      <details>
+        <summary class="cursor-pointer text-body-sm font-medium">
+          {{ text.blocked.details }}
+        </summary>
+        <p class="mt-1 text-body-sm break-words whitespace-pre-wrap">{{ blocker.detail }}</p>
+      </details>
+    </div>
+  }
+</header>

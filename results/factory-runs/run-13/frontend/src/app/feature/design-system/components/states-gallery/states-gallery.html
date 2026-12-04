@@ -1,0 +1,49 @@
+<ht-gallery-section tag="ht-empty-state">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    <ht-gallery-cell name="default">
+      <ht-empty-state>
+        <span slot="title">{{ text.emptyTitle }}</span>
+        {{ text.emptyHint }}
+      </ht-empty-state>
+    </ht-gallery-cell>
+    <ht-gallery-cell name="with-action">
+      <ht-empty-state>
+        <span slot="title">{{ text.emptyTitle }}</span>
+        {{ text.emptyHint }}
+        <ht-button slot="action" [variant]="secondary">{{ text.emptyAction }}</ht-button>
+      </ht-empty-state>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-error-state">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    <ht-gallery-cell name="default">
+      <ht-error-state>
+        <span slot="title">{{ text.errorTitle }}</span>
+        {{ text.errorHint }}
+        <ht-button slot="action" [variant]="secondary">{{ text.errorAction }}</ht-button>
+      </ht-error-state>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-preloader">
+  <div class="grid grid-cols-1 items-start gap-4">
+    <ht-gallery-cell name="loading">
+      <ht-preloader [loading]="true"
+        ><p>{{ text.preloaderContent }}</p></ht-preloader
+      >
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-skeleton-card">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    @for (sample of skeletons; track sample.name) {
+      <ht-gallery-cell [name]="sample.name">
+        <ht-skeleton-card [variant]="sample.variant" />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>

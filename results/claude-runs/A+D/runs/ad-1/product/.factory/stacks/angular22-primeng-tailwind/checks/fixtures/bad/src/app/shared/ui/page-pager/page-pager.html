@@ -1,0 +1,22 @@
+<nav aria-label="Pages">
+  @for (pagerPage of pages(); track pagerPage.index) {
+    <button
+      type="button"
+      class="size-10 rounded-lg bg-canvas font-medium text-text"
+      [class.bg-primary]="pagerPage.current"
+      [class.text-text-inverse]="pagerPage.current"
+    >
+      {{ pagerPage.index + 1 }}
+    </button>
+  }
+</nav>
+<!-- FE-PRIME-07: a danger look written as classes over an outlined button (run-8 BUG-06) -->
+<button pButton type="button" [outlined]="true" class="h-11 border-error text-error w-full">Скасувати</button>
+<!-- FE-CQ-03: a component that is not a page has no page guard (run-8 F8: score.html, hotel-amenity.html) -->
+@if (pages()) {
+  @if (pages().length) {
+    <span>{{ pages().length }}</span>
+  }
+}
+<!-- FE-CQ-12: a number in a template (run-8: openSteps() > 3) -->
+<span [hidden]="pages().length > 5"></span>

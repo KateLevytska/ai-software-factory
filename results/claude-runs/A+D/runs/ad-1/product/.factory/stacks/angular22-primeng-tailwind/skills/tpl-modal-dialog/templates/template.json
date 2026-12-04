@@ -1,0 +1,17 @@
+{
+  "description": "Presentational dialog wrapping p-dialog over the page: two-way visible, projected content, one confirming action (danger when it destroys), closed by ×, Escape or a click outside.",
+  "variants": {
+    "feature": "feature/__feature__/components/__name__-dialog",
+    "shared": "shared/ui/__name__-dialog"
+  },
+  "defaultVariant": "feature",
+  "forbiddenNameSuffixes": [
+    "-dialog",
+    "-modal"
+  ],
+  "checkReservedClassName": true,
+  "next": [
+    "In the page: protected readonly __nameCamel__Open = signal(false); then <__prefix__-__name__-dialog [(visible)]=\"__nameCamel__Open\" [header]=\"text.x\" [confirmLabel]=\"text.y\" [cancelLabel]=\"text.cancel\" [closeLabel]=\"text.close\" [destructive]=\"true\" (confirmed)=\"onConfirmed()\">…</__prefix__-__name__-dialog>; both buttons' texts are one word, the cancel one «Скасувати» or «Назад» when the action itself is «Скасувати» (DEF-UI-14)",
+    "The page performs the action in its (confirmed) handler and shows the toast (FE-SPLIT-04, FE-PRIME-04)"
+  ]
+}

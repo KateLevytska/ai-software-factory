@@ -1,0 +1,572 @@
+{
+ "url": "http://localhost:4543/hotels",
+ "viewport": "desktop",
+ "violations": [
+  {
+   "id": "aria-allowed-attr",
+   "impact": "critical",
+   "tags": [
+    "cat.aria",
+    "wcag2a",
+    "wcag412",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "RGAAv4",
+    "RGAA-7.1.1"
+   ],
+   "description": "Ensure an element's role supports its ARIA attributes",
+   "help": "Elements must only use supported ARIA attributes",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-allowed-attr?application=axeAPI",
+   "nodes": [
+    {
+     "any": [],
+     "all": [
+      {
+       "id": "aria-allowed-attr",
+       "data": {
+        "messageKey": "singular",
+        "values": [
+         "aria-expanded=\"false\""
+        ]
+       },
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "ARIA attribute is not allowed: aria-expanded=\"false\""
+      }
+     ],
+     "none": [],
+     "impact": "critical",
+     "html": "<input type=\"text\" readonly=\"\" aria-haspopup=\"dialog\" class=\"bg-canvas border bor...\" id=\"ht-field-1\" placeholder=\"Заїзд — виїзд\" aria-label=\"Заїзд — виїзд\" aria-invalid=\"false\" aria-expanded=\"false\" aria-controls=\"ht-field-1-panel\">",
+     "target": [
+      "#ht-field-1"
+     ],
+     "failureSummary": "Fix all of the following:\n  ARIA attribute is not allowed: aria-expanded=\"false\""
+    }
+   ]
+  },
+  {
+   "id": "heading-order",
+   "impact": "moderate",
+   "tags": [
+    "cat.semantics",
+    "best-practice"
+   ],
+   "description": "Ensure the order of headings is semantically correct",
+   "help": "Heading levels should only increase by one",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/heading-order?application=axeAPI",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "heading-order",
+       "data": null,
+       "relatedNodes": [
+        {
+         "html": "<h1 class=\"font-heading text-title text-text\">Усі готелі</h1>",
+         "target": [
+          "h1"
+         ]
+        }
+       ],
+       "impact": "moderate",
+       "message": "Heading order invalid"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "moderate",
+     "html": "<h3 class=\"font-heading text-lead text-text\" id=\"hotel-card-title-0\"><span slot=\"title\">YourChoice Київ Центр</span></h3>",
+     "target": [
+      "#hotel-card-title-0"
+     ],
+     "failureSummary": "Fix any of the following:\n  Heading order invalid"
+    }
+   ]
+  }
+ ],
+ "incomplete": [
+  {
+   "id": "aria-valid-attr-value",
+   "impact": "critical",
+   "tags": [
+    "cat.aria",
+    "wcag2a",
+    "wcag412",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "RGAAv4",
+    "RGAA-7.1.1"
+   ],
+   "description": "Ensure all ARIA attributes have valid values",
+   "help": "ARIA attributes must conform to valid values",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr-value?application=axeAPI",
+   "nodes": [
+    {
+     "any": [],
+     "all": [
+      {
+       "id": "aria-valid-attr-value",
+       "data": {
+        "messageKey": "controlsWithinPopup",
+        "needsReview": "aria-controls=\"ht-field-1-panel\""
+       },
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"ht-field-1-panel\""
+      }
+     ],
+     "none": [],
+     "impact": "critical",
+     "html": "<input type=\"text\" readonly=\"\" aria-haspopup=\"dialog\" class=\"bg-canvas border bor...\" id=\"ht-field-1\" placeholder=\"Заїзд — виїзд\" aria-label=\"Заїзд — виїзд\" aria-invalid=\"false\" aria-expanded=\"false\" aria-controls=\"ht-field-1-panel\">",
+     "target": [
+      "#ht-field-1"
+     ],
+     "failureSummary": "Fix all of the following:\n  Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\"ht-field-1-panel\""
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "cat.color",
+    "wcag2aa",
+    "wcag143",
+    "TTv5",
+    "TT13.c",
+    "EN-301-549",
+    "EN-9.1.4.3",
+    "ACT",
+    "RGAAv4",
+    "RGAA-3.2.1"
+   ],
+   "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img fill=\"\" alt=\"\" loading=\"lazy\" fetchpriority=\"auto\" decoding=\"auto\" ng-img=\"true\" src=\"/brand/resource-background.webp\" sizes=\"auto, 100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[fill=\"\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"text-body text-text-secondary\">Знайдіть місце для відпочинку</p>",
+     "target": [
+      "header > .text-text-secondary.text-body"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img fill=\"\" alt=\"\" loading=\"lazy\" fetchpriority=\"auto\" decoding=\"auto\" ng-img=\"true\" src=\"/brand/resource-background.webp\" sizes=\"auto, 100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[fill=\"\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<h1 class=\"font-heading text-title text-text\">Усі готелі</h1>",
+     "target": [
+      "h1"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "13.5pt (18px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img fill=\"\" alt=\"\" loading=\"lazy\" fetchpriority=\"auto\" decoding=\"auto\" ng-img=\"true\" src=\"/brand/resource-background.webp\" sizes=\"auto, 100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[fill=\"\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p role=\"status\" class=\"min-h-control content-center text-lead text-text\"> Знайдено 1 готель </p>",
+     "target": [
+      ".min-h-control"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "13.5pt (18px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"flex h-full flex-col overflow-hidden glass-card on-glass sm:flex-row\">",
+         "target": [
+          "article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img fill=\"\" alt=\"\" loading=\"lazy\" fetchpriority=\"auto\" decoding=\"auto\" ng-img=\"true\" src=\"/brand/resource-background.webp\" sizes=\"auto, 100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[fill=\"\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span slot=\"title\">YourChoice Київ Центр</span>",
+     "target": [
+      "span[slot=\"title\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"flex h-full flex-col overflow-hidden glass-card on-glass sm:flex-row\">",
+         "target": [
+          "article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img fill=\"\" alt=\"\" loading=\"lazy\" fetchpriority=\"auto\" decoding=\"auto\" ng-img=\"true\" src=\"/brand/resource-background.webp\" sizes=\"auto, 100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[fill=\"\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span slot=\"place\">Київ, Україна</span>",
+     "target": [
+      "span[slot=\"place\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"flex h-full flex-col overflow-hidden glass-card on-glass sm:flex-row\">",
+         "target": [
+          "article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img fill=\"\" alt=\"\" loading=\"lazy\" fetchpriority=\"auto\" decoding=\"auto\" ng-img=\"true\" src=\"/brand/resource-background.webp\" sizes=\"auto, 100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[fill=\"\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li><ht-icon class=\"inline-block shrink-0 [:where(&amp;)]:size-[1em] size-4\"><svg class=\"size-full\" aria-hidden=\"true\"><use href=\"/brand/icons/wifi.svg#icon\"></use></svg></ht-icon>Wi-Fi </li>",
+     "target": [
+      ".\\[\\&\\>li\\]\\:gap-1\\.5 > li:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"flex h-full flex-col overflow-hidden glass-card on-glass sm:flex-row\">",
+         "target": [
+          "article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img fill=\"\" alt=\"\" loading=\"lazy\" fetchpriority=\"auto\" decoding=\"auto\" ng-img=\"true\" src=\"/brand/resource-background.webp\" sizes=\"auto, 100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[fill=\"\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<li><ht-icon class=\"inline-block shrink-0 [:where(&amp;)]:size-[1em] size-4\"><svg class=\"size-full\" aria-hidden=\"true\"><use href=\"/brand/icons/room-feature-breakfast.svg#icon\"></use></svg></ht-icon>Сніданок </li>",
+     "target": [
+      "li:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"flex h-full flex-col overflow-hidden glass-card on-glass sm:flex-row\">",
+         "target": [
+          "article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img fill=\"\" alt=\"\" loading=\"lazy\" fetchpriority=\"auto\" decoding=\"auto\" ng-img=\"true\" src=\"/brand/resource-background.webp\" sizes=\"auto, 100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[fill=\"\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"text-body text-text-secondary\"> від <span slot=\"price\" class=\"font-heading text-lead text-text\">2&nbsp;200&nbsp;грн</span> / ніч </p>",
+     "target": [
+      ".mt-auto > .text-text-secondary.text-body"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "13.5pt (18px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"flex h-full flex-col overflow-hidden glass-card on-glass sm:flex-row\">",
+         "target": [
+          "article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img fill=\"\" alt=\"\" loading=\"lazy\" fetchpriority=\"auto\" decoding=\"auto\" ng-img=\"true\" src=\"/brand/resource-background.webp\" sizes=\"auto, 100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[fill=\"\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span slot=\"price\" class=\"font-heading text-lead text-text\">2&nbsp;200&nbsp;грн</span>",
+     "target": [
+      "span[slot=\"price\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<article class=\"flex h-full flex-col overflow-hidden glass-card on-glass sm:flex-row\">",
+         "target": [
+          "article"
+         ]
+        },
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img fill=\"\" alt=\"\" loading=\"lazy\" fetchpriority=\"auto\" decoding=\"auto\" ng-img=\"true\" src=\"/brand/resource-background.webp\" sizes=\"auto, 100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[fill=\"\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<a class=\"active:bg-primary/20...\" aria-label=\"Переглянути YourChoi...\" href=\"/hotels/01322339-a5e...\">",
+     "target": [
+      ".mt-auto > ht-link-button > .text-primary.bg-transparent.border-primary"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    }
+   ]
+  }
+ ]
+}

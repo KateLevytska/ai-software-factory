@@ -1,0 +1,101 @@
+<ht-gallery-section tag="ht-select-field">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    @for (state of states; track state.id) {
+      <ht-gallery-cell [name]="state.id" [class]="state.look">
+        <ht-select-field
+          [label]="samples.select.label"
+          [options]="samples.select.options"
+          [value]="state.filled ? samples.select.value : null"
+          [disabled]="state.disabled"
+          [touched]="state.invalid"
+          [errors]="state.invalid ? samples.select.errors : []"
+        />
+      </ht-gallery-cell>
+    }
+    <ht-gallery-cell name="open">
+      <ht-select-field
+        [label]="samples.select.label"
+        [options]="samples.select.options"
+        [value]="samples.select.value"
+        [startOpen]="true"
+      />
+    </ht-gallery-cell>
+    <ht-gallery-cell name="search">
+      <ht-select-field
+        [label]="samples.search.label"
+        [searchLabel]="samples.search.searchLabel"
+        [options]="samples.search.options"
+        [filter]="true"
+        [startOpen]="true"
+      />
+    </ht-gallery-cell>
+    <ht-gallery-cell name="search-plain">
+      <ht-select-field
+        [label]="samples.searchPlain.label"
+        [searchLabel]="samples.searchPlain.searchLabel"
+        [options]="samples.searchPlain.options"
+        [filter]="true"
+        [startOpen]="true"
+      />
+    </ht-gallery-cell>
+    <ht-gallery-cell name="search-empty">
+      <ht-select-field
+        [label]="samples.searchEmpty.label"
+        [searchLabel]="samples.searchEmpty.searchLabel"
+        [options]="samples.searchEmpty.options"
+        [filter]="true"
+        [startOpen]="true"
+      />
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-multiselect-field">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    @for (state of states; track state.id) {
+      <ht-gallery-cell [name]="state.id" [class]="state.look">
+        <ht-multiselect-field
+          [label]="samples.multiselect.label"
+          [options]="samples.multiselect.options"
+          [value]="state.filled ? samples.multiselect.value : []"
+          [disabled]="state.disabled"
+          [touched]="state.invalid"
+          [errors]="state.invalid ? samples.multiselect.errors : []"
+        />
+      </ht-gallery-cell>
+    }
+    <ht-gallery-cell name="open">
+      <ht-multiselect-field
+        [label]="samples.multiselect.label"
+        [options]="samples.multiselect.options"
+        [value]="samples.multiselect.value"
+        [startOpen]="true"
+      />
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-date-range-field">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    @for (state of states; track state.id) {
+      <ht-gallery-cell [name]="state.id" [class]="state.look">
+        <ht-date-range-field
+          [label]="samples.dateRange.label"
+          [value]="state.filled ? samples.dateRange.value : null"
+          [disabled]="state.disabled"
+          [touched]="state.invalid"
+          [errors]="state.invalid ? samples.dateRange.errors : []"
+        />
+      </ht-gallery-cell>
+    }
+    <ht-gallery-cell name="open">
+      <ht-date-range-field
+        [label]="samples.dateRange.label"
+        [value]="samples.dateRange.value"
+        [minDate]="samples.dateRange.minDate"
+        [inFlow]="true"
+        [startOpen]="true"
+      />
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>

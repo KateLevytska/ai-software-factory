@@ -1,0 +1,60 @@
+<ht-auth-layout [eyebrow]="text.eyebrow" [heading]="text.title">
+  <p>{{ text.lead }}</p>
+  <form class="flex flex-col gap-4" novalidate (submit)="$event.preventDefault(); accept()">
+    <ht-text-field
+      [formField]="invitationForm.email"
+      [type]="fieldType.Email"
+      [label]="text.email"
+      [hint]="emailHint"
+      autocomplete="email"
+    />
+    <ht-text-field
+      [formField]="invitationForm.code"
+      [label]="text.code"
+      autocomplete="one-time-code"
+    />
+    <div class="grid gap-4 md:grid-cols-2 md:items-start">
+      <ht-text-field
+        [formField]="invitationForm.firstName"
+        [label]="text.firstName"
+        autocomplete="given-name"
+      />
+      <ht-text-field
+        [formField]="invitationForm.lastName"
+        [label]="text.lastName"
+        autocomplete="family-name"
+      />
+    </div>
+    <ht-password-field
+      [formField]="invitationForm.password"
+      [label]="text.password"
+      [showRequirements]="true"
+      autocomplete="new-password"
+    />
+    <ht-password-field
+      [formField]="invitationForm.confirmPassword"
+      [label]="text.confirmPassword"
+      [showMatch]="true"
+      autocomplete="new-password"
+    />
+    <ht-form-alert [request]="request" />
+    @if (resent()) {
+      <p role="status">{{ text.resent }}</p>
+    }
+    <p-button
+      type="submit"
+      [label]="text.submit"
+      [loading]="request.busy()"
+      [disabled]="invitationForm().invalid() || request.busy()"
+      styleClass="w-full"
+    />
+  </form>
+  <p-button
+    type="button"
+    [text]="true"
+    [label]="text.resend"
+    [disabled]="invitationForm.email().invalid()"
+    [loading]="resendRequest.busy()"
+    (onClick)="sendCodeAgain()"
+  />
+</ht-auth-layout>

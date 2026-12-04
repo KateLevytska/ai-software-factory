@@ -1,0 +1,34 @@
+<div class="overflow-x-auto border border-border bg-canvas on-canvas">
+  <table class="w-full min-w-160 border-collapse text-left text-body">
+    <caption class="sr-only">
+      {{
+        text().caption
+      }}
+    </caption>
+    <thead>
+      <tr class="border-b border-border">
+        @for (column of text().columns; track column; let first = $first) {
+          <th scope="col" class="px-4 py-2 font-semibold text-text" [class.text-right]="!first">
+            {{ column }}
+          </th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows(); track row.key) {
+        <tr class="border-b border-border hover:bg-info-soft">
+          <th scope="row" class="px-4 py-2 font-normal text-text">{{ row.name }}</th>
+          @for (cell of row.cells; track $index) {
+            <td
+              class="px-4 py-2 text-right"
+              [class.text-text]="!cell.muted"
+              [class.text-text-secondary]="cell.muted"
+            >
+              {{ cell.text }}
+            </td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

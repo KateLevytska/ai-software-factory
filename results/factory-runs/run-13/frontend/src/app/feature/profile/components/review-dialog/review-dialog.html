@@ -1,0 +1,53 @@
+<ht-dialog [(open)]="open" [dismissable]="!busy()">
+  <span slot="title">{{ heading() }}</span>
+  @switch (view()) {
+    @case (views.Conflict) {
+      <ht-alert>
+        <span slot="title">{{ text.conflictTitle }}</span>
+        {{ text.conflictHint }}
+      </ht-alert>
+    }
+    @case (views.Form) {
+      <ht-review-form [photo]="photo()">
+        <span slot="title">{{ hotelName() }}</span>
+        <span slot="place">{{ place() }}</span>
+        @if (score(); as shown) {
+          <ht-score slot="score" [variant]="compactScore">
+            <span slot="value">{{ shown.valueText }}</span>
+          </ht-score>
+        }
+        @if (failure(); as message) {
+          <ht-alert slot="notice">
+            <span slot="title">{{ text.failedTitle }}</span>
+            {{ message }}
+          </ht-alert>
+        }
+        <ht-rating-field
+          slot="rating"
+          [formField]="reviewForm.rating"
+          [label]="text.rating"
+          [hint]="apology()"
+        />
+        <ht-text-area
+          slot="comment"
+          [formField]="reviewForm.comment"
+          [label]="text.comment"
+          [hint]="limitHint()"
+        />
+      </ht-review-form>
+    }
+  }
+  @if (view() === views.Conflict) {
+    <ht-button slot="footer" [variant]="secondary" (click)="close()">{{ text.close }}</ht-button>
+  }
+  @if (view() === views.Form) {
+    <ht-button slot="footer" [variant]="secondary" [disabled]="busy()" (click)="close()">{{
+      text.cancel
+    }}</ht-button>
+  }
+  @if (view() === views.Form) {
+    <ht-button slot="footer" [disabled]="!canSend()" [busy]="busy()" (click)="onSubmit()">{{
+      text.send
+    }}</ht-button>
+  }
+</ht-dialog>

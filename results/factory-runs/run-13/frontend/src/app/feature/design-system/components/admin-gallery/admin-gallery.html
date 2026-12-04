@@ -1,0 +1,70 @@
+<ng-template #sampleRow>
+  <ht-admin-row>
+    <ht-photo slot="photo" />
+    <span slot="title">{{ text.name }}</span>
+    <span slot="place">{{ text.place }}</span>
+    @for (fact of text.facts; track fact) {
+      <li slot="facts">{{ fact }}</li>
+    }
+    <div slot="actions" class="contents">
+      <ht-button [variant]="secondary">{{ text.actions.rooms }}</ht-button>
+      <ht-button [variant]="secondary">{{ text.actions.edit }}</ht-button>
+      <ht-button [variant]="danger">{{ text.actions.remove }}</ht-button>
+    </div>
+  </ht-admin-row>
+</ng-template>
+
+<ht-gallery-section tag="ht-admin-list">
+  <div class="grid grid-cols-1 items-start gap-4">
+    <ht-gallery-cell name="rows">
+      <ht-admin-list>
+        @for (row of rows; track row) {
+          <li><ng-container [ngTemplateOutlet]="sampleRow" /></li>
+        }
+      </ht-admin-list>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-admin-row">
+  <div class="grid grid-cols-1 items-start gap-4">
+    <ht-gallery-cell name="default">
+      <ng-container [ngTemplateOutlet]="sampleRow" />
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-form-section">
+  <div class="grid grid-cols-1 items-start gap-4">
+    <ht-gallery-cell name="default">
+      <ht-form-section>
+        <span slot="title">{{ text.sectionTitle }}</span>
+        <ht-text-field [label]="text.fieldLabel" [hint]="text.fieldHint" />
+        <ht-text-field [label]="text.secondFieldLabel" />
+      </ht-form-section>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-form-actions">
+  <div class="grid grid-cols-1 items-start gap-4">
+    <ht-gallery-cell name="default">
+      <ht-form-actions>
+        <ht-button [variant]="secondary">{{ text.back }}</ht-button>
+        <ht-button>{{ text.save }}</ht-button>
+      </ht-form-actions>
+    </ht-gallery-cell>
+    <ht-gallery-cell name="disabled">
+      <ht-form-actions>
+        <ht-button [variant]="secondary">{{ text.back }}</ht-button>
+        <ht-button [disabled]="true">{{ text.save }}</ht-button>
+      </ht-form-actions>
+    </ht-gallery-cell>
+    <ht-gallery-cell name="busy">
+      <ht-form-actions>
+        <ht-button [variant]="secondary">{{ text.back }}</ht-button>
+        <ht-button [busy]="true">{{ text.save }}</ht-button>
+      </ht-form-actions>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>

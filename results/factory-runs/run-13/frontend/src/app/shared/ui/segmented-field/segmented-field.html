@@ -1,0 +1,18 @@
+<div role="group" [attr.aria-label]="label()" class="flex">
+  <button
+    type="button"
+    [attr.aria-pressed]="value() === firstValue()"
+    [class]="parts.first"
+    (click)="choose(firstValue())"
+  >
+    <ng-content select="[slot=first]" />
+  </button>
+  <button
+    type="button"
+    [attr.aria-pressed]="value() === secondValue()"
+    [class]="parts.second"
+    (click)="choose(secondValue())"
+  >
+    <ng-content select="[slot=second]" />
+  </button>
+</div>

@@ -1,0 +1,53 @@
+<ht-header (menuRequested)="openMenu()">
+  @for (item of navItems(); track item.label) {
+    <ht-nav-link slot="nav" [link]="item.link">{{ item.label }}</ht-nav-link>
+  }
+  @if (receivesNotifications()) {
+    <ht-header-notifications slot="actions" />
+  }
+  @if (user(); as signedIn) {
+    <ht-user-menu
+      slot="actions"
+      class="max-nav:hidden"
+      [fullName]="fullName()"
+      [role]="signedIn.roleLabel"
+      [email]="signedIn.email"
+      (signOutRequested)="signOut()"
+    />
+  } @else {
+    <ht-link-button
+      slot="actions"
+      [variant]="secondary"
+      [link]="links.signIn"
+      class="max-nav:hidden"
+      ><ht-icon name="sign-in" slot="icon" class="size-4" />{{ text.signIn }}</ht-link-button
+    >
+  }
+</ht-header>
+<ht-mobile-menu [(open)]="menuOpen">
+  @for (item of navItems(); track item.label) {
+    <a
+      [routerLink]="item.link"
+      routerLinkActive
+      [routerLinkActiveOptions]="activeOptions"
+      ariaCurrentWhenActive="page"
+      (click)="menuOpen.set(false)"
+      >{{ item.label }}</a
+    >
+  }
+  @if (user(); as signedIn) {
+    <ht-user-menu-panel
+      slot="actions"
+      [variant]="inlinePanel"
+      [fullName]="fullName()"
+      [role]="signedIn.roleLabel"
+      [email]="signedIn.email"
+      (profileOpened)="menuOpen.set(false)"
+      (signOutRequested)="signOut()"
+    />
+  } @else {
+    <ht-link-button slot="actions" [variant]="primary" [link]="links.signIn" class="w-full">{{
+      text.signIn
+    }}</ht-link-button>
+  }
+</ht-mobile-menu>

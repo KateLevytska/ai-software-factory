@@ -1,0 +1,155 @@
+{
+  "$comment": "Who enforces each 'auto' rule. by: checks (checks/run.mjs, same id), ruff, mypy, quality-gate (a gate of core/agents/backend-agent/validation.yaml). check:skills verifies every auto rule is listed and every 'checks' entry exists.",
+  "rules": {
+    "BE-STRUCT-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-STRUCT-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-STRUCT-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-API-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-API-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-API-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-API-04": [
+      {
+        "by": "quality-gate",
+        "rule": "api-contract (checks/api_contract.py)"
+      }
+    ],
+    "BE-DATA-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-DATA-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-DATA-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-DATA-05": [
+      {
+        "by": "checks"
+      },
+      {
+        "by": "ruff",
+        "rule": "DTZ (flake8-datetimez)"
+      }
+    ],
+    "BE-DATA-07": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-MIG-01": [
+      {
+        "by": "quality-gate",
+        "rule": "migrations (alembic upgrade head && alembic check)"
+      }
+    ],
+    "BE-MIG-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-ERR-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-ERR-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-SEC-01": [
+      {
+        "by": "checks"
+      },
+      {
+        "by": "ruff",
+        "rule": "S105, S106 (hard-coded passwords)"
+      }
+    ],
+    "BE-SEC-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-TEST-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-TEST-02": [
+      {
+        "by": "quality-gate",
+        "rule": "ac-trace, domain-trace"
+      }
+    ],
+    "BE-TEST-04": [
+      {
+        "by": "quality-gate",
+        "rule": "coverage-new-files"
+      }
+    ],
+    "BE-TEST-06": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-CODE-01": [
+      {
+        "by": "ruff",
+        "rule": "ruff check"
+      }
+    ],
+    "BE-CODE-02": [
+      {
+        "by": "ruff",
+        "rule": "ruff format --check"
+      }
+    ],
+    "BE-CODE-03": [
+      {
+        "by": "mypy",
+        "rule": "mypy app (strict)"
+      }
+    ],
+    "BE-CODE-04": [
+      {
+        "by": "checks"
+      }
+    ],
+    "BE-CODE-05": [
+      {
+        "by": "checks"
+      }
+    ]
+  }
+}

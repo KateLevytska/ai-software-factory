@@ -1,0 +1,97 @@
+<ht-gallery-section tag="ht-code-resend">
+  <ht-gallery-cell name="default">
+    <ht-code-resend />
+  </ht-gallery-cell>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-code-step">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
+    <ht-gallery-cell name="default">
+      <div class="bg-scrim p-6 on-scrim">
+        <ht-code-step [label]="codeText.label" [hint]="samples.codeHint">
+          <ht-button slot="action" [type]="submitType" [disabled]="true" class="w-full">{{
+            codeText.submit
+          }}</ht-button>
+        </ht-code-step>
+      </div>
+    </ht-gallery-cell>
+    <ht-gallery-cell name="error">
+      <div class="bg-scrim p-6 on-scrim">
+        <ht-code-step
+          [label]="codeText.label"
+          [hint]="samples.codeHint"
+          [errors]="samples.codeErrors"
+          [touched]="true"
+        >
+          <ht-button slot="action" [type]="submitType" class="w-full">{{
+            codeText.submit
+          }}</ht-button>
+        </ht-code-step>
+      </div>
+    </ht-gallery-cell>
+    <ht-gallery-cell name="notice">
+      <div class="bg-scrim p-6 on-scrim">
+        <ht-code-step [label]="codeText.label" [hint]="samples.codeHint">
+          <ht-alert slot="notice" [variant]="info">
+            <span slot="title">{{ samples.noticeTitle }}</span>
+            {{ samples.noticeText }}
+          </ht-alert>
+          <ht-button slot="action" [type]="submitType" [disabled]="true" class="w-full">{{
+            codeText.submit
+          }}</ht-button>
+        </ht-code-step>
+      </div>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-name-fields">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    <ht-gallery-cell name="default">
+      <div class="bg-scrim p-6 on-scrim">
+        <ht-name-fields [firstName]="emptyNames.firstName" [lastName]="emptyNames.lastName" />
+      </div>
+    </ht-gallery-cell>
+    <ht-gallery-cell name="first-invalid">
+      <div class="bg-scrim p-6 on-scrim">
+        <ht-name-fields [firstName]="invalidNames.firstName" [lastName]="invalidNames.lastName" />
+      </div>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-new-password">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-3">
+    <ht-gallery-cell name="default">
+      <div class="bg-scrim p-6 on-scrim">
+        <ht-new-password
+          [password]="emptyPasswords.password"
+          [confirmation]="emptyPasswords.confirmation"
+        />
+      </div>
+    </ht-gallery-cell>
+    <ht-gallery-cell name="weak">
+      <div class="bg-scrim p-6 on-scrim">
+        <ht-new-password
+          [password]="weakPasswords.password"
+          [confirmation]="weakPasswords.confirmation"
+        >
+          <ht-password-strength slot="strength" [password]="weakPasswords.password().value()" />
+        </ht-new-password>
+      </div>
+    </ht-gallery-cell>
+    <ht-gallery-cell name="mismatch">
+      <div class="bg-scrim p-6 on-scrim">
+        <ht-new-password
+          [password]="differentPasswords.password"
+          [confirmation]="differentPasswords.confirmation"
+        >
+          <ht-password-strength
+            slot="strength"
+            [password]="differentPasswords.password().value()"
+          />
+        </ht-new-password>
+      </div>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>

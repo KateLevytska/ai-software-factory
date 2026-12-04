@@ -1,0 +1,173 @@
+# ApiContract of the hotel-booking stack sandboxes (owned by solution-architect).
+# The frontend sandbox calls GET /room-offers, the backend sandbox implements it,
+# and the QA sandbox verifies the implementation against it.
+openapi: 3.1.0
+info:
+  title: Product API
+  version: 0.1.0
+  description: >-
+    Room offers for a stay and conflict-free booking (domain package booking v0.1.0:
+    BKG-INV-001 … BKG-INV-004, BKG-LC-001). Dates are hotel-local calendar dates
+    (YYYY-MM-DD); a stay is [checkIn, checkOut). Errors are RFC 9457 problem details.
+servers:
+  - url: http://localhost:3000
+
+tags:
+  - name: room-offers
+  - name: bookings
+  - name: auth
+  - name: test-support
+    description: Only registered when the backend runs with ENABLE_TEST_SUPPORT=1 (tests and QA).
+
+paths:
+  /room-offers:
+    get:
+      tags: [room-offers]
+      operationId: listRoomOffers
+      summary: Rooms free for the whole stay with capacity for the party (S-01).
+      parameters:
+        - { in: query, name: checkIn, required: true, schema: { type: string, format: date } }
+        - { in: query, name: checkOut, required: true, schema: { type: string, format: date } }
+        - { in: query, name: guests, required: true, schema: { type: integer, minimum: 1 } }
+      responses:
+        '200':
+          description: Free rooms, cheapest first.
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/RoomOffer' } }
+        '422':
+          $ref: '#/components/responses/Problem'
+
+  /bookings:
+    post:
+      tags: [bookings]
+      operationId: createBooking
+      summary: Book a free room for a stay (S-02). Confirmed immediately.
+      security: [{ bearer: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BookingRequest' }
+      responses:
+        '201':
+          description: The booking.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '401': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+
+  /auth/guest-token:
+    post:
+      tags: [auth]
+      operationId: createGuestToken
+      summary: Sandbox identity - registers a new customer and returns a bearer token.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name]
+              properties:
+                name: { type: string, minLength: 1, maxLength: 100 }
+      responses:
+        '201':
+          description: Token of the new customer.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [customerId, token]
+                properties:
+                  customerId: { type: string }
+                  token: { type: string }
+        '422': { $ref: '#/components/responses/Problem' }
+
+  /test-support/rooms:
+    post:
+      tags: [test-support]
+      operationId: createRoom
+      summary: Creates a room for one test (unique data per test, QA-DATA-02).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RoomRequest' }
+      responses:
+        '201':
+          description: The room.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RoomOffer' }
+        '422': { $ref: '#/components/responses/Problem' }
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer }
+
+  responses:
+    Problem:
+      description: RFC 9457 problem details.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+
+  schemas:
+    RoomOffer:
+      type: object
+      additionalProperties: false
+      required: [roomId, roomType, capacity, pricePerNight, currency]
+      properties:
+        roomId: { type: string }
+        roomType: { type: string }
+        capacity: { type: integer, minimum: 1 }
+        pricePerNight: { type: number, description: 'Display price; billing uses Booking.total' }
+        currency: { type: string, minLength: 3, maxLength: 3 }
+
+    RoomRequest:
+      type: object
+      additionalProperties: false
+      required: [roomType, capacity, pricePerNight]
+      properties:
+        roomType: { type: string, minLength: 1 }
+        capacity: { type: integer, minimum: 1, maximum: 10 }
+        pricePerNight: { type: string, pattern: '^[0-9]+(\.[0-9]{1,2})?$' }
+
+    BookingRequest:
+      type: object
+      additionalProperties: false
+      required: [roomId, checkIn, checkOut, guests]
+      properties:
+        roomId: { type: string }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        guests: { type: integer, minimum: 1 }
+
+    Booking:
+      type: object
+      additionalProperties: false
+      required: [id, roomId, checkIn, checkOut, guests, status, total, currency]
+      properties:
+        id: { type: string }
+        roomId: { type: string }
+        checkIn: { type: string, format: date }
+        checkOut: { type: string, format: date }
+        guests: { type: integer }
+        status: { type: string, enum: [CONFIRMED, CANCELLED] }
+        total: { type: string, description: 'Decimal amount for the whole stay' }
+        currency: { type: string }
+
+    Problem:
+      type: object
+      required: [title, status]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        rule: { type: string, description: 'Domain rule id, e.g. BKG-INV-001' }

@@ -1,0 +1,10 @@
+@if (open()) {
+  <fc-new-task-form
+    [roles]="roles()"
+    [tasks]="tasks()"
+    (created)="created.emit($event)"
+    (cancelled)="open.set(false)"
+  />
+} @else {
+  <p-button type="button" severity="secondary" [label]="text.open" (onClick)="start()" />
+}

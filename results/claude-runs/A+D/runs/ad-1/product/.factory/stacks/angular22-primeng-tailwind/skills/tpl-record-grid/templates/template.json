@@ -1,0 +1,15 @@
+{
+  "description": "Records of a work list on a photo page (pattern staff-desk: a receptionist's bookings, reference-frontend reservation-card): a record card on a 70 % opaque surface — its heading, its state in the corner, fact lines with an icon each and its actions at the foot — for a grid of one column on phones, two from md and three from xl.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "A grid of cards: <div class=\"grid gap-4 md:grid-cols-2 xl:grid-cols-3\"> one <__prefix__-record-card [heading]=\"…\"> per record; its state marked cardState, its facts as <__prefix__-fact-line> (an icon marked factIcon, then the words), its actions marked cardActions",
+    "Actions by the record's state come from a computed view model, never from comparing a state string in the template; a secondary action list is a p-menu behind a ⋯ button"
+  ]
+}

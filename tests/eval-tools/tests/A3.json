@@ -1,0 +1,848 @@
+[
+{
+"level": "BE unit",
+"file": "backend/test/unit/rules.test.ts",
+"title": "asks for the length, a letter and a digit",
+"describe": "the e-mail format > the password rules",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/unit/rules.test.ts",
+"title": "accepts a stay from today",
+"describe": "the e-mail format > the password rules > the stay rules",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/unit/rules.test.ts",
+"title": "refuses a stay in the past, too far ahead, too long or without nights",
+"describe": "the e-mail format > the password rules > the stay rules",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/unit/rules.test.ts",
+"title": "closes changes ${PRODUCT_CONFIG.domain.stay.changeWindowHours} hours before the check-in time",
+"describe": "the e-mail format > the password rules > the stay rules",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/unit/rules.test.ts",
+"title": "counts the nights and revenue of a stay in the period of the stay",
+"describe": "the e-mail format > the password rules > the stay rules > reports",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/unit/rules.test.ts",
+"title": "writes CSV with a byte order mark and quotes where needed",
+"describe": "the e-mail format > the password rules > the stay rules > reports",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/unit/rules.test.ts",
+"title": "name the field that failed",
+"describe": "the e-mail format > the password rules > the stay rules > reports > validation errors",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/unit/dates.test.ts",
+"title": "validates ISO dates, including impossible days",
+"describe": "calendar dates",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/unit/dates.test.ts",
+"title": "adds days and counts nights across months and years",
+"describe": "calendar dates",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/unit/dates.test.ts",
+"title": "knows the hotel's today in its own time zone",
+"describe": "calendar dates",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/unit/dates.test.ts",
+"title": "turns a wall-clock time of a hotel into an instant, also across daylight saving",
+"describe": "calendar dates",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/unit/dates.test.ts",
+"title": "counts the nights of a stay that fall inside a period",
+"describe": "calendar dates",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "returns the role of the account and ignores a role the client sends",
+"describe": "sign-in",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "refuses a wrong password without telling whether the account exists",
+"describe": "sign-in",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "signs out: the token stops working",
+"describe": "sign-in",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "needs the e-mail confirmed with a code before the customer can sign in",
+"describe": "sign-in > registration",
+"expects": 7,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "checks the password rules and its confirmation",
+"describe": "sign-in > registration",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "refuses an e-mail that already has an account",
+"describe": "sign-in > registration",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "rejects a malformed e-mail at registration",
+"describe": "sign-in > registration",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "changes names and phone, and the e-mail only after the code from the new address",
+"describe": "sign-in > registration > the profile",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "changes the password with the current one",
+"describe": "sign-in > registration > the profile",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "keeps a photo through the storage and refuses files that are not images",
+"describe": "sign-in > registration > the profile",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "is only for signed-in people",
+"describe": "sign-in > registration > the profile",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "lets an admin add a receptionist who sets a password with the code from the invitation",
+"describe": "sign-in > registration > the profile > staff accounts",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "blocks, unblocks and archives staff; a blocked person cannot sign in",
+"describe": "sign-in > registration > the profile > staff accounts",
+"expects": 9,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "needs a hotel for a receptionist and refuses an admin blocking themself",
+"describe": "sign-in > registration > the profile > staff accounts",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "adds another admin",
+"describe": "sign-in > registration > the profile > staff accounts",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/auth.test.ts",
+"title": "the API enforces the role of the account on every protected operation",
+"describe": "sign-in > registration > the profile > staff accounts > permissions",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/bookings.test.ts",
+"title": "creates a booking that waits for the hotel, at the price of the room",
+"describe": "booking a room",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/bookings.test.ts",
+"title": "never gives one room to two guests for the same night",
+"describe": "booking a room",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/bookings.test.ts",
+"title": "lets exactly one of many simultaneous requests win the room",
+"describe": "booking a room",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/bookings.test.ts",
+"title": "asks a customer without a phone for one and keeps it in the profile",
+"describe": "booking a room",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/bookings.test.ts",
+"title": "keeps the stay rules: from today, within the window, up to the maximum nights, for the room capacity",
+"describe": "booking a room",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/bookings.test.ts",
+"title": "is for customers only, and a guest must sign in",
+"describe": "booking a room",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/bookings.test.ts",
+"title": "a change waits for the hotel again; another customer cannot see or touch the booking",
+"describe": "booking a room > changing and cancelling",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/bookings.test.ts",
+"title": "a change may overlap the booking’s own nights",
+"describe": "booking a room > changing and cancelling",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/bookings.test.ts",
+"title": "closes changes and cancellation ${PRODUCT_CONFIG.domain.stay.changeWindowHours} hours before check-in",
+"describe": "booking a room > changing and cancelling",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/bookings.test.ts",
+"title": "tell the desk what the customer did and the customer what the desk did, in the app and by e-mail",
+"describe": "booking a room > changing and cancelling > notifications",
+"expects": 9,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/bookings.test.ts",
+"title": "after check-out a customer leaves one review that cannot be changed, and it forms the hotel score",
+"describe": "booking a room > changing and cancelling > notifications > reviews",
+"expects": 8,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/catalog-admin.test.ts",
+"title": "shows every hotel with its price from, sorted by price",
+"describe": "the hotel list",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/catalog-admin.test.ts",
+"title": "searches by a city or a hotel name, guests, price and amenities",
+"describe": "the hotel list",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/catalog-admin.test.ts",
+"title": "with dates, leaves out hotels without a free room",
+"describe": "the hotel list",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/catalog-admin.test.ts",
+"title": "lists every hotel by city and name for the selects",
+"describe": "the hotel list",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/catalog-admin.test.ts",
+"title": "sorts by popularity: the most booked first",
+"describe": "the hotel list",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/catalog-admin.test.ts",
+"title": "shows the hotel and searches its free rooms with the price per night and for the stay",
+"describe": "the hotel list > a hotel page",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/catalog-admin.test.ts",
+"title": "answers 404 for an unknown hotel",
+"describe": "the hotel list > a hotel page",
+"expects": 1,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/catalog-admin.test.ts",
+"title": "creates and edits a hotel, validating the time zone and amenities",
+"describe": "the hotel list > a hotel page > hotels and rooms in the admin area",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/catalog-admin.test.ts",
+"title": "adds photos to hotels and rooms through the storage and removes them",
+"describe": "the hotel list > a hotel page > hotels and rooms in the admin area",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/catalog-admin.test.ts",
+"title": "refuses a duplicate room number and hides an inactive room from guests",
+"describe": "the hotel list > a hotel page > hotels and rooms in the admin area",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE integration (API/DB)",
+"file": "backend/test/api/catalog-admin.test.ts",
+"title": "count the nights and revenue of confirmed stays by the stay, per hotel and per receptionist, also as CSV",
+"describe": "the hotel list > a hotel page > hotels and rooms in the admin area > reports",
+"expects": 8,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/desk.test.ts",
+"title": "sees the bookings of its own hotel only",
+"describe": "the front desk",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/desk.test.ts",
+"title": "filters by dates, room, state and guest",
+"describe": "the front desk",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/desk.test.ts",
+"title": "confirms, asks for a call and rejects only with a reason",
+"describe": "the front desk",
+"expects": 8,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/desk.test.ts",
+"title": "changes a confirmed booking and it stays confirmed; cancels it and tells the customer",
+"describe": "the front desk",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/desk.test.ts",
+"title": "cannot move a booking to another hotel",
+"describe": "the front desk",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "BE unit",
+"file": "backend/test/api/desk.test.ts",
+"title": "books a room for a visitor without an account and for a customer, confirmed at once",
+"describe": "the front desk",
+"expects": 8,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/return-url.spec.ts",
+"title": "keeps a path within the role's area",
+"describe": "the return address after sign-in",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/auth/return-url.spec.ts",
+"title": "drops other areas and other sites",
+"describe": "the return address after sign-in",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/format/format.spec.ts",
+"title": "shows numbers with their unit in words, in the Ukrainian plural forms",
+"describe": "formats of the product",
+"expects": 7,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/format/format.spec.ts",
+"title": "shows prices in hryvnias with grouped thousands",
+"describe": "formats of the product",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/core/format/format.spec.ts",
+"title": "works with calendar dates without time-zone shifts",
+"describe": "formats of the product",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/features/auth/register.page.spec.ts",
+"title": "checks the e-mail format, the password rules and the confirmation before sending anything",
+"describe": "RegisterPage",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/features/auth/register.page.spec.ts",
+"title": "registers with the names, the e-mail and the password with its confirmation",
+"describe": "RegisterPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/features/auth/register.page.spec.ts",
+"title": "shows the error the server gives for a field",
+"describe": "RegisterPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/features/auth/login.page.spec.ts",
+"title": "shows a field error for a malformed e-mail and sends no request",
+"describe": "LoginPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/features/auth/login.page.spec.ts",
+"title": "sends only the e-mail and the password, and opens the area of the role the server returns",
+"describe": "LoginPage",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/features/auth/login.page.spec.ts",
+"title": "shows the message of the server for wrong credentials",
+"describe": "LoginPage",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/booking-card.spec.ts",
+"title": "shows the state, the reason of a rejection and the price with units",
+"describe": "BookingCard",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "FE unit/component",
+"file": "frontend/src/app/shared/booking-card.spec.ts",
+"title": "shows the desk whom the booking is for",
+"describe": "BookingCard",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/auth.spec.ts",
+"title": "sign-in rejects ${JSON.stringify(email)} with 422 and an email field error",
+"describe": "the e-mail format is enforced by the API",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/auth.spec.ts",
+"title": "registration, password recovery and staff invitations reject a malformed e-mail too",
+"describe": "the e-mail format is enforced by the API",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/auth.spec.ts",
+"title": "the server determines the role from the account and ignores a role sent by the client",
+"describe": "the e-mail format is enforced by the API > one sign-in for every role",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/auth.spec.ts",
+"title": "a customer confirms the e-mail with a code before signing in, and signs out",
+"describe": "the e-mail format is enforced by the API > one sign-in for every role",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/auth.spec.ts",
+"title": "each area refuses guests and other roles",
+"describe": "the e-mail format is enforced by the API > one sign-in for every role > protected operations enforce the permissions of the authenticated account",
+"expects": 10,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/auth.spec.ts",
+"title": "a blocked receptionist loses the session and cannot sign in",
+"describe": "the e-mail format is enforced by the API > one sign-in for every role > protected operations enforce the permissions of the authenticated account",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/bookings.spec.ts",
+"title": "one room never goes to two guests for the same night, even with simultaneous requests",
+"describe": "bookings through the API",
+"expects": 2,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/bookings.spec.ts",
+"title": "the hotel confirms, asks for a call or rejects with a reason; the customer is told in the app and by e-mail",
+"describe": "bookings through the API",
+"expects": 10,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/bookings.spec.ts",
+"title": "a change by the customer waits for the hotel again; a change by the desk stays confirmed",
+"describe": "bookings through the API",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/bookings.spec.ts",
+"title": "the desk books for a visitor without an account; another hotel’s desk cannot touch it",
+"describe": "bookings through the API",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/bookings.spec.ts",
+"title": "the hotel list searches by name and dates and keeps the price per night and for the stay",
+"describe": "bookings through the API",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA API (black box)",
+"file": "qa/api/bookings.spec.ts",
+"title": "reports for a period come as CSV built by the server",
+"describe": "bookings through the API",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/booking.spec.ts",
+"title": "a visitor finds a hotel, books a room after signing in and comes back to the same hotel and dates; the desk confirms it",
+"describe": "finding and booking a room",
+"expects": 17,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/booking.spec.ts",
+"title": "a customer without a phone is asked for one when booking",
+"describe": "finding and booking a room",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/booking.spec.ts",
+"title": "a rejected booking shows the reason; a customer cancels an upcoming booking",
+"describe": "finding and booking a room",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/desk-admin.spec.ts",
+"title": "asks for a call and rejects with a reason from the menu of a new booking",
+"describe": "the front desk",
+"expects": 5,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/desk-admin.spec.ts",
+"title": "books a room for a visitor who called, and filters bookings by state and guest",
+"describe": "the front desk",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/desk-admin.spec.ts",
+"title": "adds a receptionist to a hotel, blocks and unblocks them",
+"describe": "the front desk > the admin area",
+"expects": 6,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/desk-admin.spec.ts",
+"title": "builds reports for a period and downloads them as CSV",
+"describe": "the front desk > the admin area",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/desk-admin.spec.ts",
+"title": "creates a hotel with a room that guests can then find",
+"describe": "the front desk > the admin area",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/sign-in.spec.ts",
+"title": "a malformed e-mail shows a field error and sends no request",
+"describe": "one sign-in page for every role",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/sign-in.spec.ts",
+"title": "each role signs in at /login with only an e-mail and a password, and the response role opens its area",
+"describe": "one sign-in page for every role",
+"expects": 4,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/sign-in.spec.ts",
+"title": "a person of one role cannot open the area of another",
+"describe": "one sign-in page for every role",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/sign-in.spec.ts",
+"title": "a visitor registers, confirms the e-mail with the code and lands in their bookings",
+"describe": "one sign-in page for every role",
+"expects": 3,
+"trivial": false,
+"skipped": false
+},
+{
+"level": "QA e2e (browser)",
+"file": "qa/e2e/mobile.spec.ts",
+"title": "the menu opens from the button and leads to the hotels and sign-in",
+"describe": "on a phone",
+"expects": 4,
+"trivial": false,
+"skipped": false
+}
+]

@@ -1,0 +1,970 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Відповіді, зміна й нове бронювання</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <img slot="photo" src="/brand/profile-background.webp" alt="" />
+        <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <header data-showcase class="flex flex-col gap-2">
+            <h1 class="font-heading text-title text-text">Відповіді, зміна й нове бронювання</h1>
+            <p class="text-body text-text-secondary">
+              Питання й стани сторінки «Бронювання готелю» (<a
+                href="/mockups/reception.html"
+                class="text-link underline"
+                >reception.html</a
+              >): підтвердити, зателефонувати, відхилити, скасувати, змінити, створити.
+            </p>
+          </header>
+
+          <!-- 1. Confirm -->
+          <section id="dialog-confirm" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед підтвердженням (закриття нічого не надсилає)
+            </p>
+            <ht-confirm-dialog>
+              <span slot="title">Підтвердити бронювання?</span>
+              Бронювання <data value="guestName">Олена Іваненко</data> на
+              <data value="stayRange">4 гру – 6 гру</data>,
+              <data value="roomName">Стандарт 101</data>, буде підтверджено. Клієнт отримає
+              сповіщення.
+              <span slot="cancel">Скасувати</span>
+              <span slot="confirm">Підтвердити</span>
+            </ht-confirm-dialog>
+          </section>
+
+          <section id="dialog-confirm-busy" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · відповідь надсилається: дія зайнята й вимкнена, повторне натискання нічого не
+              шле
+            </p>
+            <ht-dialog>
+              <span slot="title">Підтвердити бронювання?</span>
+              Бронювання <data value="guestName">Олена Іваненко</data> на
+              <data value="stayRange">4 гру – 6 гру</data>,
+              <data value="roomName">Стандарт 101</data>, буде підтверджено. Клієнт отримає
+              сповіщення.
+              <ht-button slot="footer" variant="secondary" disabled>Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" aria-busy="true" disabled
+                >Підтвердити</ht-button
+              >
+            </ht-dialog>
+          </section>
+
+          <!-- 2. Ask to call -->
+          <section id="dialog-call" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед проханням зателефонувати
+            </p>
+            <ht-confirm-dialog>
+              <span slot="title">Попросити зателефонувати?</span>
+              Бронювання <data value="guestName">Олена Іваненко</data> отримає стан «Потрібен
+              дзвінок», а клієнт — сповіщення, що готель просить зателефонувати.
+              <span slot="cancel">Скасувати</span>
+              <span slot="confirm">Попросити</span>
+            </ht-confirm-dialog>
+          </section>
+
+          <!-- 3. Reject with a reason -->
+          <section id="dialog-reject" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · відхилення: причина порожня — дія вимкнена
+            </p>
+            <ht-dialog>
+              <span slot="title">Відхилити бронювання?</span>
+              <p>
+                Бронювання <data value="guestName">Олена Іваненко</data> на
+                <data value="stayRange">4 гру – 6 гру</data> буде відхилено, а клієнт побачить
+                причину.
+              </p>
+              <ht-text-area>
+                <span slot="label">Причина відмови</span>
+                <span slot="hint"></span>
+              </ht-text-area>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="danger" disabled>Відхилити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-reject-error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · поле причини залишили порожнім: помилка біля поля, дія вимкнена
+            </p>
+            <ht-dialog>
+              <span slot="title">Відхилити бронювання?</span>
+              <p>
+                Бронювання <data value="guestName">Олена Іваненко</data> на
+                <data value="stayRange">4 гру – 6 гру</data> буде відхилено, а клієнт побачить
+                причину.
+              </p>
+              <ht-text-area aria-invalid="true">
+                <span slot="label">Причина відмови</span>
+                <span slot="error"
+                  >Вкажіть причину — до <data value="maxLength">500</data> символів</span
+                >
+              </ht-text-area>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="danger" disabled>Відхилити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-reject-ready" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · причину вказано: лічильник і дія ввімкнена (у прототипі поле не показує
+              введений текст)
+            </p>
+            <ht-dialog>
+              <span slot="title">Відхилити бронювання?</span>
+              <p>
+                Бронювання <data value="guestName">Олена Іваненко</data> на
+                <data value="stayRange">4 гру – 6 гру</data> буде відхилено, а клієнт побачить
+                причину.
+              </p>
+              <ht-text-area>
+                <span slot="label">Причина відмови</span>
+                <span slot="hint"></span>
+                <span slot="count"
+                  ><data value="length">38</data> / <data value="maxLength">500</data></span
+                >
+              </ht-text-area>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="danger">Відхилити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-reject-busy" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · відхилення надсилається: дія зайнята
+            </p>
+            <ht-dialog>
+              <span slot="title">Відхилити бронювання?</span>
+              <p>
+                Бронювання <data value="guestName">Олена Іваненко</data> на
+                <data value="stayRange">4 гру – 6 гру</data> буде відхилено, а клієнт побачить
+                причину.
+              </p>
+              <ht-text-area aria-disabled="true">
+                <span slot="label">Причина відмови</span>
+                <span slot="hint"></span>
+                <span slot="count"
+                  ><data value="length">38</data> / <data value="maxLength">500</data></span
+                >
+              </ht-text-area>
+              <ht-button slot="footer" variant="secondary" disabled>Скасувати</ht-button>
+              <ht-button slot="footer" variant="danger" aria-busy="true" disabled
+                >Відхилити</ht-button
+              >
+            </ht-dialog>
+          </section>
+
+          <!-- 4. Answered, and answered by someone else -->
+          <section id="answered" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · відповідь надіслано: тост і картка з новим станом
+            </p>
+            <ht-toast>
+              <span slot="title">Бронювання підтверджено</span>
+              Клієнт <data value="guestName">Олена Іваненко</data> отримає сповіщення.
+            </ht-toast>
+            <ht-booking-grid>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="success"
+                    ><data value="state">Підтверджено</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">4 гру – 6 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 101</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Олена Іваненко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671234567</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button variant="secondary" href="#change">Змінити</ht-link-button>
+                    <ht-link-button variant="danger" href="#dialog-cancel"
+                      >Скасувати</ht-link-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+            </ht-booking-grid>
+          </section>
+
+          <section id="conflict" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · хтось відповів раніше (409): повідомлення, діалог закрито, картка прочитана
+              знову
+            </p>
+            <ht-toast variant="error">
+              <span slot="title">Бронювання вже змінилося</span>
+              Хтось відповів на нього раніше. Показано його поточний стан.
+            </ht-toast>
+            <ht-booking-grid>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state"><data value="state">Скасовано</data></ht-badge>
+                  <data slot="dates" value="stayRange">4 гру – 6 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 101</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Олена Іваненко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671234567</data>
+                  </li>
+                  <div slot="actions" class="contents"></div>
+                </ht-booking-card>
+              </li>
+            </ht-booking-grid>
+          </section>
+
+          <!-- 5. Cancel -->
+          <section id="dialog-cancel" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед скасуванням: «Назад» закриває, «Скасувати» скасовує
+            </p>
+            <ht-confirm-dialog variant="danger">
+              <span slot="title">Скасувати бронювання?</span>
+              Бронювання <data value="guestName">Ірина Коваль</data> на
+              <data value="stayRange">10 гру – 13 гру</data> буде скасовано, а номер звільниться.
+              Клієнт отримає сповіщення. Цю дію не можна відмінити.
+              <span slot="cancel">Назад</span>
+              <span slot="confirm">Скасувати</span>
+            </ht-confirm-dialog>
+          </section>
+
+          <section id="cancelled" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · скасовано: тост і картка зі станом «Скасовано» без дій
+            </p>
+            <ht-toast>
+              <span slot="title">Бронювання скасовано</span>
+              Номер <data value="roomName">Стандарт 101</data> вільний на ці дати.
+            </ht-toast>
+            <ht-booking-grid>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state"><data value="state">Скасовано</data></ht-badge>
+                  <data slot="dates" value="stayRange">10 гру – 13 гру</data>
+                  <data slot="nights" value="nights">3 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 101</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Ірина Коваль</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671234568</data>
+                  </li>
+                  <div slot="actions" class="contents"></div>
+                </ht-booking-card>
+              </li>
+            </ht-booking-grid>
+          </section>
+
+          <!-- 6. Change: the customer's cascade with the hotel fixed -->
+          <section id="change" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · зміна: форма відкрита зі значеннями бронювання, готель закріплено
+            </p>
+            <ht-page-head>
+              <h2 slot="title" class="font-heading text-title text-text">Зміна бронювання</h2>
+              <span slot="lead"
+                >Бронювання <data value="guestName">Ірина Коваль</data> у «<data value="hotelName"
+                  >Forest Lodge</data
+                >», <data value="stayRange">10 гру – 13 гру</data></span
+              >
+            </ht-page-head>
+            <ht-cascade-form>
+              <ht-step variant="done">
+                <span slot="title">Готель</span>
+                <data value="hotelName">Forest Lodge</data>
+                <span
+                  slot="action"
+                  class="inline-flex items-center gap-1.5 text-body-sm text-text-secondary"
+                  ><ht-icon name="lock" class="size-4"></ht-icon>Закріплено</span
+                >
+              </ht-step>
+              <ht-step variant="done">
+                <span slot="title">Гості та дати</span>
+                <data value="guests">2 гості</data> · <data value="stayRange">10 гру – 13 гру</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити гостей і дати"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step variant="done">
+                <span slot="title">Номер</span>
+                <data value="roomName">Стандарт 101</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити номер"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-alert slot="notice" variant="info">
+                <span slot="title">Стан бронювання не зміниться</span>
+                Клієнт отримає сповіщення про зміну.
+              </ht-alert>
+              <ht-link-button slot="back" variant="secondary" href="/mockups/reception.html"
+                >Назад</ht-link-button
+              >
+              <ht-button slot="actions" variant="primary" disabled>Змінити</ht-button>
+            </ht-cascade-form>
+          </section>
+
+          <section id="change-step" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · відкрито крок «Гості та дати» (у прототипі поле не показує введене значення)
+            </p>
+            <ht-cascade-form>
+              <ht-step variant="done">
+                <span slot="title">Готель</span>
+                <data value="hotelName">Forest Lodge</data>
+                <span
+                  slot="action"
+                  class="inline-flex items-center gap-1.5 text-body-sm text-text-secondary"
+                  ><ht-icon name="lock" class="size-4"></ht-icon>Закріплено</span
+                >
+              </ht-step>
+              <ht-step>
+                <span slot="number">2</span>
+                <span slot="title">Гості та дати</span>
+                <div class="grid items-start gap-x-3 sm:grid-cols-[1fr_14rem]">
+                  <ht-date-range-field></ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+              </ht-step>
+              <ht-step variant="closed">
+                <span slot="number">3</span>
+                <span slot="title">Номер</span>
+                Відкриється, коли ви оберете гостей і дати
+              </ht-step>
+              <ht-alert slot="notice" variant="info">
+                <span slot="title">Нову вартість покажемо після вибору номера</span>
+                Стан бронювання не зміниться.
+              </ht-alert>
+              <ht-link-button slot="back" variant="secondary" href="/mockups/reception.html"
+                >Назад</ht-link-button
+              >
+              <ht-button slot="actions" variant="primary" disabled>Змінити</ht-button>
+            </ht-cascade-form>
+          </section>
+
+          <section id="change-error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · помилка біля полів: заїзд поза вікном бронювання, запит не надсилається
+            </p>
+            <ht-cascade-form>
+              <ht-step variant="done">
+                <span slot="title">Готель</span>
+                <data value="hotelName">Forest Lodge</data>
+                <span
+                  slot="action"
+                  class="inline-flex items-center gap-1.5 text-body-sm text-text-secondary"
+                  ><ht-icon name="lock" class="size-4"></ht-icon>Закріплено</span
+                >
+              </ht-step>
+              <ht-step>
+                <span slot="number">2</span>
+                <span slot="title">Гості та дати</span>
+                <div class="grid items-start gap-x-3 sm:grid-cols-[1fr_14rem]">
+                  <ht-date-range-field aria-invalid="true">
+                    <span slot="error"
+                      >Заїзд — не пізніше ніж за <data value="windowDays">365</data> днів, до
+                      <data value="maxNights">30</data> ночей</span
+                    >
+                  </ht-date-range-field>
+                  <ht-stepper-field aria-invalid="true">
+                    <span slot="error">Гостей: від 1 до 4 у цьому номері</span>
+                  </ht-stepper-field>
+                </div>
+              </ht-step>
+              <ht-step variant="closed">
+                <span slot="number">3</span>
+                <span slot="title">Номер</span>
+                Відкриється, коли ви оберете гостей і дати
+              </ht-step>
+              <ht-link-button slot="back" variant="secondary" href="/mockups/reception.html"
+                >Назад</ht-link-button
+              >
+              <ht-button slot="actions" variant="primary" disabled>Змінити</ht-button>
+            </ht-cascade-form>
+          </section>
+
+          <section id="change-nothing" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · на кроці «Номер» нічого немає для цих дат
+            </p>
+            <ht-cascade-form>
+              <ht-step variant="done">
+                <span slot="title">Готель</span>
+                <data value="hotelName">Forest Lodge</data>
+                <span
+                  slot="action"
+                  class="inline-flex items-center gap-1.5 text-body-sm text-text-secondary"
+                  ><ht-icon name="lock" class="size-4"></ht-icon>Закріплено</span
+                >
+              </ht-step>
+              <ht-step variant="done">
+                <span slot="title">Гості та дати</span>
+                <data value="guests">4 гості</data> · <data value="stayRange">20 гру – 27 гру</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити гостей і дати"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step>
+                <span slot="number">3</span>
+                <span slot="title">Номер</span>
+                <ht-empty-state>
+                  <span slot="title">Немає вільних номерів</span>
+                  У «<data value="hotelName">Forest Lodge</data>» немає вільних номерів на ці дати
+                  для цієї кількості гостей. Змініть дати або гостей.
+                </ht-empty-state>
+              </ht-step>
+              <ht-link-button slot="back" variant="secondary" href="/mockups/reception.html"
+                >Назад</ht-link-button
+              >
+              <ht-button slot="actions" variant="primary" disabled>Змінити</ht-button>
+            </ht-cascade-form>
+          </section>
+
+          <section id="change-room" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · крок «Номер»: номер обрано, нова вартість поруч, «Змінити» ввімкнено
+            </p>
+            <ht-cascade-form>
+              <ht-step variant="done">
+                <span slot="title">Гості та дати</span>
+                <data value="guests">2 гості</data> · <data value="stayRange">12 гру – 15 гру</data>
+                <ht-button slot="action" variant="text" aria-label="Змінити гостей і дати"
+                  >Змінити</ht-button
+                >
+              </ht-step>
+              <ht-step>
+                <span slot="number">3</span>
+                <span slot="title">Номер</span>
+                <ht-room-list>
+                  <li>
+                    <ht-room-card>
+                      <img
+                        slot="photo"
+                        src="/samples/cards/card-2.webp"
+                        alt=""
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                      />
+                      <data slot="title" value="roomName">Стандарт 101</data>
+                      <data slot="category" value="category">Двомісний</data>
+                      <span slot="facts"
+                        ><data value="rooms">1 кімната</data> ·
+                        <data value="guests">2 гості</data> · <data value="area">22 м²</data></span
+                      >
+                      <data slot="night" value="pricePerNight" class="font-heading text-lead"
+                        >3 200 ₴</data
+                      >
+                      <data slot="stay" value="priceForStay">9 600 ₴</data>
+                      <data slot="nights" value="nights">3 ночі</data>
+                      <ht-button slot="action" variant="secondary" aria-pressed="true"
+                        ><ht-icon name="check" slot="icon" class="size-4"></ht-icon
+                        >Обрано</ht-button
+                      >
+                    </ht-room-card>
+                  </li>
+                  <li>
+                    <ht-room-card>
+                      <img
+                        slot="photo"
+                        src="/samples/cards/card-3.webp"
+                        alt=""
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                      />
+                      <data slot="title" value="roomName">Комфорт 112</data>
+                      <data slot="category" value="category">Двомісний</data>
+                      <span slot="facts"
+                        ><data value="rooms">1 кімната</data> ·
+                        <data value="guests">3 гості</data> · <data value="area">28 м²</data></span
+                      >
+                      <data slot="night" value="pricePerNight" class="font-heading text-lead"
+                        >3 900 ₴</data
+                      >
+                      <data slot="stay" value="priceForStay">11 700 ₴</data>
+                      <data slot="nights" value="nights">3 ночі</data>
+                      <ht-button slot="action" variant="secondary">Обрати</ht-button>
+                    </ht-room-card>
+                  </li>
+                </ht-room-list>
+              </ht-step>
+              <ht-alert slot="notice" variant="info">
+                <span slot="title">Стан бронювання не зміниться</span>
+                Клієнт отримає сповіщення про зміну.
+              </ht-alert>
+              <ht-link-button slot="back" variant="secondary" href="/mockups/reception.html"
+                >Назад</ht-link-button
+              >
+              <ht-link-button slot="actions" variant="primary" href="#dialog-change"
+                >Змінити</ht-link-button
+              >
+            </ht-cascade-form>
+          </section>
+
+          <section id="dialog-change" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед збереженням зміни (закриття нічого не надсилає)
+            </p>
+            <ht-confirm-dialog>
+              <span slot="title">Змінити бронювання?</span>
+              Нові значення замінять поточні, стан бронювання не зміниться. Нова вартість —
+              <data value="priceForStay">9 600 ₴</data>.
+              <span slot="cancel">Скасувати</span>
+              <span slot="confirm">Змінити</span>
+            </ht-confirm-dialog>
+          </section>
+
+          <section id="change-taken" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · номер зайняли, поки ви змінювали (409): повідомлення й вибір номерів знову
+            </p>
+            <ht-cascade-form>
+              <ht-step>
+                <span slot="number">3</span>
+                <span slot="title">Номер</span>
+                <ht-alert>
+                  <span slot="title"
+                    >Номер «<data value="roomName">Стандарт 101</data>» щойно зайняли</span
+                  >
+                  Оберіть інший із вільних на ці дати.
+                </ht-alert>
+                <ht-room-list>
+                  <li>
+                    <ht-room-card>
+                      <img
+                        slot="photo"
+                        src="/samples/cards/card-3.webp"
+                        alt=""
+                        width="800"
+                        height="600"
+                        loading="lazy"
+                      />
+                      <data slot="title" value="roomName">Комфорт 112</data>
+                      <data slot="category" value="category">Двомісний</data>
+                      <span slot="facts"
+                        ><data value="rooms">1 кімната</data> ·
+                        <data value="guests">3 гості</data> · <data value="area">28 м²</data></span
+                      >
+                      <data slot="night" value="pricePerNight" class="font-heading text-lead"
+                        >3 900 ₴</data
+                      >
+                      <data slot="stay" value="priceForStay">11 700 ₴</data>
+                      <data slot="nights" value="nights">3 ночі</data>
+                      <ht-button slot="action" variant="secondary">Обрати</ht-button>
+                    </ht-room-card>
+                  </li>
+                </ht-room-list>
+              </ht-step>
+              <ht-link-button slot="back" variant="secondary" href="/mockups/reception.html"
+                >Назад</ht-link-button
+              >
+              <ht-button slot="actions" variant="primary" disabled>Змінити</ht-button>
+            </ht-cascade-form>
+          </section>
+
+          <section id="change-closed" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · вікно зміни закрито (409, BKG-LC-002): запит не надсилається, картку прочитано
+              знову
+            </p>
+            <ht-error-state>
+              <span slot="title">Бронювання вже не можна змінити</span>
+              До заїзду менше <data value="changeWindowHours">2</data> год або стан бронювання
+              змінився.
+              <ht-link-button slot="action" variant="secondary" href="/mockups/reception.html"
+                >Назад</ht-link-button
+              >
+            </ht-error-state>
+          </section>
+
+          <section id="saved" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · збережено: тост, картка з новими значеннями й тим самим станом
+            </p>
+            <ht-toast>
+              <span slot="title">Бронювання змінено</span>
+              Стан бронювання не змінився.
+            </ht-toast>
+            <ht-booking-grid>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="success"
+                    ><data value="state">Підтверджено</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">12 гру – 15 гру</data>
+                  <data slot="nights" value="nights">3 ночі</data>
+                  <data slot="room" value="roomName">Комфорт 112</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Клієнт
+                    <data value="guestName">Ірина Коваль</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380671234568</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button variant="secondary" href="#change">Змінити</ht-link-button>
+                    <ht-link-button variant="danger" href="#dialog-cancel"
+                      >Скасувати</ht-link-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+            </ht-booking-grid>
+          </section>
+
+          <section id="change-loading" class="flex min-h-64 flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · завантаження бронювання для зміни
+            </p>
+            <ht-preloader></ht-preloader>
+          </section>
+
+          <!-- 7. A new booking: a visitor, a customer, with their errors -->
+          <section id="dialog-new-visitor" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · нове бронювання для відвідувача (один готель: готель не питаємо); «Створити»
+              вимкнено, поки поля не заповнено
+            </p>
+            <ht-dialog>
+              <span slot="title">Нове бронювання</span>
+              <ht-new-booking-form>
+                <ht-segmented-field slot="kind"></ht-segmented-field>
+                <div slot="guest">
+                  <ht-name-fields></ht-name-fields>
+                  <ht-text-field type="tel">
+                    <span slot="label">Телефон</span>
+                    <span slot="hint">наприклад, +380671234567</span>
+                  </ht-text-field>
+                </div>
+                <div slot="stay" class="contents">
+                  <ht-date-range-field></ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+                <ht-select-field slot="room"
+                  ><span slot="label">Вільний номер</span></ht-select-field
+                >
+              </ht-new-booking-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Створити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-new-customer" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · нове бронювання для клієнта: його e-mail замість імені й телефону
+            </p>
+            <ht-dialog>
+              <span slot="title">Нове бронювання</span>
+              <ht-new-booking-form>
+                <ht-segmented-field slot="kind" variant="second"></ht-segmented-field>
+                <div slot="guest">
+                  <ht-text-field>
+                    <span slot="label">Електронна пошта клієнта</span>
+                  </ht-text-field>
+                </div>
+                <div slot="stay" class="contents">
+                  <ht-date-range-field></ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+                <ht-select-field slot="room"
+                  ><span slot="label">Вільний номер</span></ht-select-field
+                >
+              </ht-new-booking-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Створити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-new-hotel" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · рецепціоніст кількох готелів: спершу готель, номери — вільні в обраному
+            </p>
+            <ht-dialog>
+              <span slot="title">Нове бронювання</span>
+              <ht-new-booking-form>
+                <ht-segmented-field slot="kind"></ht-segmented-field>
+                <ht-select-field slot="hotel"><span slot="label">Готель</span></ht-select-field>
+                <div slot="guest">
+                  <ht-name-fields></ht-name-fields>
+                  <ht-text-field type="tel">
+                    <span slot="label">Телефон</span>
+                    <span slot="hint">наприклад, +380671234567</span>
+                  </ht-text-field>
+                </div>
+                <div slot="stay" class="contents">
+                  <ht-date-range-field></ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+                <ht-select-field slot="room"
+                  ><span slot="label">Вільний номер</span></ht-select-field
+                >
+              </ht-new-booking-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Створити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-new-room" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · номер обрано: його ціна й сума за ночі, «Створити» ввімкнено (у прототипі
+              поля не показують введене)
+            </p>
+            <ht-dialog>
+              <span slot="title">Нове бронювання</span>
+              <ht-new-booking-form>
+                <ht-segmented-field slot="kind"></ht-segmented-field>
+                <div slot="guest">
+                  <ht-name-fields></ht-name-fields>
+                  <ht-text-field type="tel">
+                    <span slot="label">Телефон</span>
+                    <span slot="hint">наприклад, +380671234567</span>
+                  </ht-text-field>
+                </div>
+                <div slot="stay" class="contents">
+                  <ht-date-range-field></ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+                <ht-select-field slot="room">
+                  <span slot="label"
+                    ><data value="roomName">Стандарт 101</data> ·
+                    <data value="pricePerNight">3 200 ₴</data> за ніч</span
+                  >
+                </ht-select-field>
+                <ht-stay-summary slot="summary"></ht-stay-summary>
+              </ht-new-booking-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary">Створити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-new-errors" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · помилки біля полів (відвідувач): ім'я, телефон і заїзд поза вікном
+              бронювання; запит не надсилається
+            </p>
+            <ht-dialog>
+              <span slot="title">Нове бронювання</span>
+              <ht-new-booking-form>
+                <ht-segmented-field slot="kind"></ht-segmented-field>
+                <div slot="guest">
+                  <ht-name-fields variant="first-invalid"></ht-name-fields>
+                  <ht-text-field type="tel" aria-invalid="true">
+                    <span slot="label">Телефон</span>
+                    <span slot="error">Телефон у форматі +380XXXXXXXXX</span>
+                  </ht-text-field>
+                </div>
+                <div slot="stay" class="contents">
+                  <ht-date-range-field aria-invalid="true">
+                    <span slot="error"
+                      >Заїзд — не пізніше ніж за <data value="windowDays">365</data> днів, до
+                      <data value="maxNights">30</data> ночей</span
+                    >
+                  </ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+                <ht-select-field slot="room" aria-disabled="true"
+                  ><span slot="label">Вільний номер</span></ht-select-field
+                >
+              </ht-new-booking-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Створити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-new-email" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · e-mail без акаунта клієнта: причина біля e-mail; неправильний формат показує
+              текст за замовчуванням
+            </p>
+            <ht-dialog>
+              <span slot="title">Нове бронювання</span>
+              <ht-new-booking-form>
+                <ht-segmented-field slot="kind" variant="second"></ht-segmented-field>
+                <div slot="guest">
+                  <ht-text-field aria-invalid="true">
+                    <span slot="label">Електронна пошта клієнта</span>
+                    <span slot="error"
+                      >Клієнта з поштою <data value="email">olena@mail.com</data> немає — перевірте
+                      адресу або створіть бронювання для відвідувача</span
+                    >
+                  </ht-text-field>
+                </div>
+                <div slot="stay" class="contents">
+                  <ht-date-range-field></ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+                <ht-select-field slot="room"
+                  ><span slot="label">Вільний номер</span></ht-select-field
+                >
+              </ht-new-booking-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Створити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-new-none" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · на ці дати немає вільних номерів: каже про це, «Створити» вимкнено
+            </p>
+            <ht-dialog>
+              <span slot="title">Нове бронювання</span>
+              <ht-new-booking-form>
+                <ht-segmented-field slot="kind"></ht-segmented-field>
+                <div slot="guest">
+                  <ht-name-fields></ht-name-fields>
+                  <ht-text-field type="tel">
+                    <span slot="label">Телефон</span>
+                    <span slot="hint">наприклад, +380671234567</span>
+                  </ht-text-field>
+                </div>
+                <div slot="stay" class="contents">
+                  <ht-date-range-field></ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+                <ht-select-field slot="room" aria-disabled="true"
+                  ><span slot="label">Вільний номер</span></ht-select-field
+                >
+                <ht-alert slot="notice" variant="info">
+                  <span slot="title">Немає вільних номерів</span>
+                  У «<data value="hotelName">Forest Lodge</data>» усі номери на ці дати для цієї
+                  кількості гостей зайняті. Змініть дати або гостей.
+                </ht-alert>
+              </ht-new-booking-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Створити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-new-taken" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · номер зайняли, поки ви створювали (409): повідомлення й вибір номерів знову
+            </p>
+            <ht-dialog>
+              <span slot="title">Нове бронювання</span>
+              <ht-new-booking-form>
+                <ht-segmented-field slot="kind"></ht-segmented-field>
+                <div slot="guest">
+                  <ht-name-fields></ht-name-fields>
+                  <ht-text-field type="tel">
+                    <span slot="label">Телефон</span>
+                    <span slot="hint">наприклад, +380671234567</span>
+                  </ht-text-field>
+                </div>
+                <div slot="stay" class="contents">
+                  <ht-date-range-field></ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+                <ht-select-field slot="room"
+                  ><span slot="label">Вільний номер</span></ht-select-field
+                >
+                <ht-alert slot="notice">
+                  <span slot="title"
+                    >Номер «<data value="roomName">Стандарт 101</data>» щойно зайняли</span
+                  >
+                  Оберіть інший із вільних на ці дати.
+                </ht-alert>
+              </ht-new-booking-form>
+              <ht-button slot="footer" variant="secondary">Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" disabled>Створити</ht-button>
+            </ht-dialog>
+          </section>
+
+          <section id="dialog-new-busy" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · бронювання створюється: дія зайнята
+            </p>
+            <ht-dialog>
+              <span slot="title">Нове бронювання</span>
+              <ht-new-booking-form>
+                <ht-segmented-field slot="kind"></ht-segmented-field>
+                <div slot="guest">
+                  <ht-name-fields></ht-name-fields>
+                  <ht-text-field type="tel">
+                    <span slot="label">Телефон</span>
+                    <span slot="hint">наприклад, +380671234567</span>
+                  </ht-text-field>
+                </div>
+                <div slot="stay" class="contents">
+                  <ht-date-range-field></ht-date-range-field>
+                  <ht-stepper-field></ht-stepper-field>
+                </div>
+                <ht-select-field slot="room">
+                  <span slot="label"
+                    ><data value="roomName">Стандарт 101</data> ·
+                    <data value="pricePerNight">3 200 ₴</data> за ніч</span
+                  >
+                </ht-select-field>
+                <ht-stay-summary slot="summary"></ht-stay-summary>
+              </ht-new-booking-form>
+              <ht-button slot="footer" variant="secondary" disabled>Скасувати</ht-button>
+              <ht-button slot="footer" variant="primary" aria-busy="true" disabled
+                >Створити</ht-button
+              >
+            </ht-dialog>
+          </section>
+
+          <section id="created" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · створено: тост і бронювання в списку зі станом «Підтверджено»
+            </p>
+            <ht-toast>
+              <span slot="title">Бронювання створено</span>
+              Бронювання <data value="guestName">Марія Шевченко</data> підтверджено.
+            </ht-toast>
+            <ht-booking-grid>
+              <li>
+                <ht-booking-card variant="desk">
+                  <ht-badge slot="state" variant="success"
+                    ><data value="state">Підтверджено</data></ht-badge
+                  >
+                  <data slot="dates" value="stayRange">20 гру – 22 гру</data>
+                  <data slot="nights" value="nights">2 ночі</data>
+                  <data slot="room" value="roomName">Стандарт 101</data>
+                  <data slot="guests" value="guests">2 гості</data>
+                  <li slot="guest" class="flex items-center gap-2">
+                    <ht-icon name="user" class="size-4"></ht-icon>Відвідувач
+                    <data value="guestName">Марія Шевченко</data>
+                  </li>
+                  <li slot="phone" class="flex items-center gap-2">
+                    <ht-icon name="phone" class="size-4"></ht-icon
+                    ><data value="phone">+380501112233</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button variant="secondary" href="#change">Змінити</ht-link-button>
+                    <ht-link-button variant="danger" href="#dialog-cancel"
+                      >Скасувати</ht-link-button
+                    >
+                  </div>
+                </ht-booking-card>
+              </li>
+            </ht-booking-grid>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

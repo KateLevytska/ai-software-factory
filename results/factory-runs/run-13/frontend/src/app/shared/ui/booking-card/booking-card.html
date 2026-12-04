@@ -1,0 +1,54 @@
+@if (isDesk()) {
+  <article class="flex h-full flex-col gap-3 glass-card p-4 on-glass">
+    <div class="flex"><ng-container [ngTemplateOutlet]="state" /></div>
+    <h3 class="font-heading text-lead text-text">
+      <ng-container [ngTemplateOutlet]="dates" /> {{ separator }}
+      <ng-container [ngTemplateOutlet]="nights" />
+    </h3>
+    <ul class="flex flex-col gap-1.5 text-body text-text">
+      <ng-content select="[slot=hotel]" />
+      <li class="flex items-center gap-2">
+        <ht-icon name="building" class="size-4" /><ng-content select="[slot=room]" />
+      </li>
+      <li class="flex items-center gap-2">
+        <ht-icon name="users" class="size-4" /><ng-container [ngTemplateOutlet]="guests" />
+      </li>
+      <ng-content select="[slot=guest]" />
+      <ng-content select="[slot=phone]" />
+    </ul>
+    <div class="mt-auto flex flex-col gap-2 pt-2 sm:flex-row sm:flex-wrap sm:justify-end">
+      <ng-container [ngTemplateOutlet]="actions" />
+    </div>
+  </article>
+} @else {
+  <article class="grid h-full overflow-hidden glass-card on-glass sm:grid-cols-[12rem_1fr_auto]">
+    <ht-photo [photo]="photo()" [alt]="photoAlt()" [origin]="origin()" />
+    <div class="flex min-w-0 flex-col gap-1 p-4">
+      <h3 class="font-heading text-lead text-text"><ng-content select="[slot=title]" /></h3>
+      <p class="flex items-center gap-1.5 text-body-sm text-text-secondary">
+        <ht-icon name="map-marker" class="size-4" /><ng-content select="[slot=place]" />
+      </p>
+      <p class="text-body text-text">
+        <ng-container [ngTemplateOutlet]="dates" /> {{ separator }}
+        <ng-container [ngTemplateOutlet]="nights" />
+      </p>
+      <p class="text-body-sm text-text-secondary"><ng-container [ngTemplateOutlet]="guests" /></p>
+    </div>
+    <div
+      class="flex flex-col justify-between gap-3 border-t border-border p-4 sm:items-end sm:border-t-0 sm:border-l"
+    >
+      <div class="flex flex-col gap-2 sm:items-end">
+        <ng-container [ngTemplateOutlet]="state" />
+        <p class="font-heading text-lead text-text"><ng-content select="[slot=price]" /></p>
+      </div>
+      <div class="flex flex-col gap-2 sm:items-end lg:flex-row">
+        <ng-container [ngTemplateOutlet]="actions" />
+      </div>
+    </div>
+  </article>
+}
+<ng-template #state><ng-content select="[slot=state]" /></ng-template>
+<ng-template #dates><ng-content select="[slot=dates]" /></ng-template>
+<ng-template #nights><ng-content select="[slot=nights]" /></ng-template>
+<ng-template #guests><ng-content select="[slot=guests]" /></ng-template>
+<ng-template #actions><ng-content select="[slot=actions]" /></ng-template>

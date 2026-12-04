@@ -1,0 +1,70 @@
+<ht-gallery-section tag="ht-stepper-field">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    @for (state of stepperStates; track state.id) {
+      <ht-gallery-cell [name]="state.id">
+        <ht-stepper-field
+          [label]="samples.stepper.label"
+          [min]="samples.stepper.min"
+          [max]="samples.stepper.max"
+          [units]="samples.stepper.units"
+          [value]="state.value"
+          [disabled]="state.disabled"
+          [touched]="state.invalid"
+          [errors]="state.invalid ? samples.stepper.errors : []"
+        />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-number-field">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    @for (state of states; track state.id) {
+      <ht-gallery-cell [name]="state.id" [class]="state.look">
+        <ht-number-field
+          [label]="samples.number.label"
+          [units]="samples.number.units"
+          [value]="state.filled ? samples.number.value : null"
+          [disabled]="state.disabled"
+          [touched]="state.invalid"
+          [errors]="state.invalid ? samples.number.errors : []"
+        />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-code-field">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    @for (state of states; track state.id) {
+      <ht-gallery-cell [name]="state.id" [class]="state.look">
+        <ht-code-field
+          [label]="samples.code.label"
+          [hint]="samples.code.hint"
+          [value]="state.filled ? samples.code.value : ''"
+          [disabled]="state.disabled"
+          [touched]="state.invalid"
+          [errors]="state.invalid ? samples.code.errors : []"
+        />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-rating-field">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ht-gallery-cell name="none">
+      <ht-rating-field [label]="samples.rating.label" />
+    </ht-gallery-cell>
+    <ht-gallery-cell name="low">
+      <ht-rating-field
+        [label]="samples.rating.label"
+        [value]="samples.rating.low"
+        [hint]="samples.rating.lowHint"
+      />
+    </ht-gallery-cell>
+    <ht-gallery-cell name="chosen">
+      <ht-rating-field [label]="samples.rating.label" [value]="samples.rating.chosen" />
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>

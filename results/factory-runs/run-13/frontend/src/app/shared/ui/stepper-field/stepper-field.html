@@ -1,0 +1,38 @@
+<div
+  [class]="parts.root"
+  [attr.aria-invalid]="isInvalid() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+>
+  <div
+    role="group"
+    [class]="parts.group"
+    [attr.aria-label]="label()"
+    [attr.aria-describedby]="describedBy()"
+  >
+    <button
+      type="button"
+      [class]="parts.button"
+      [attr.aria-label]="text.less"
+      [disabled]="atMin()"
+      (click)="changeValue(-1)"
+      (blur)="touch.emit()"
+    >
+      <ht-icon name="minus" [class]="parts.icon" />
+    </button>
+    <output [class]="parts.value"
+      ><ng-content>{{ valueText() }}</ng-content></output
+    >
+    <button
+      type="button"
+      [class]="parts.button"
+      [attr.aria-label]="text.more"
+      [disabled]="atMax()"
+      (click)="changeValue(1)"
+      (blur)="touch.emit()"
+    >
+      <ht-icon name="plus" [class]="parts.icon" />
+    </button>
+  </div>
+  <p [class]="parts.hint" [id]="ids.hint">{{ hint() }}</p>
+  <p [class]="parts.error" role="alert" [id]="ids.error">{{ errorText() }}</p>
+</div>

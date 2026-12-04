@@ -1,0 +1,1 @@
+Ignoring 7 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/Users/Kateryna/experiment-runs-03/a-2/product"].hasTrustDialogAccepted: true in /Users/Kateryna/.claude.json.

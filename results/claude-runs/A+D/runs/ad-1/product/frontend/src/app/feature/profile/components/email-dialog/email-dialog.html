@@ -1,0 +1,49 @@
+<p-dialog
+  [(visible)]="visible"
+  [modal]="true"
+  [header]="text.emailTitle"
+  styleClass="w-full max-w-md"
+  appendTo="body"
+>
+  <div class="flex flex-col gap-4 bg-canvas on-canvas">
+    @if (sentTo(); as address) {
+      <p role="status">{{ text.codeSent(address) }}</p>
+      <form class="flex flex-col gap-4" novalidate (submit)="$event.preventDefault(); confirm()">
+        <ht-text-field
+          [formField]="codeForm.code"
+          [label]="text.code"
+          autocomplete="one-time-code"
+        />
+        <ht-alert-message [text]="message()" />
+        <button
+          pButton
+          type="submit"
+          [loading]="busy()"
+          [disabled]="busy() || codeForm().invalid()"
+        >
+          {{ text.confirm }}
+        </button>
+      </form>
+    } @else {
+      <p>{{ text.emailLead }}</p>
+      <form class="flex flex-col gap-4" novalidate (submit)="$event.preventDefault(); askForCode()">
+        <ht-text-field
+          [formField]="emailForm.email"
+          [type]="fieldType.Email"
+          [label]="text.email"
+          [hint]="emailHint"
+          autocomplete="email"
+        />
+        <ht-alert-message [text]="message()" />
+        <button
+          pButton
+          type="submit"
+          [loading]="busy()"
+          [disabled]="busy() || emailForm().invalid()"
+        >
+          {{ text.sendCode }}
+        </button>
+      </form>
+    }
+  </div>
+</p-dialog>

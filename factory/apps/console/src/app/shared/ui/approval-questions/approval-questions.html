@@ -1,0 +1,64 @@
+<section class="flex flex-col gap-3 rounded-md bg-warning-soft p-3" data-questions>
+  <div class="flex flex-col gap-0.5">
+    <h4 class="text-body-sm font-medium">{{ text.questions }} ({{ questions().length }})</h4>
+    <p class="text-body-sm text-text-secondary">
+      {{ waiver() ? text.waiverHint : text.questionsHint }}
+    </p>
+  </div>
+  @for (question of questions(); track question.id) {
+    <fieldset class="flex flex-col gap-1.5" [attr.data-question]="question.id">
+      <legend class="text-body-sm font-medium">{{ question.id }} · {{ question.text }}</legend>
+      @if (question.mentions.length) {
+        <ul
+          class="flex list-disc flex-col gap-0.5 pl-5 text-body-sm text-text-secondary"
+          data-mentions
+        >
+          @for (mention of question.mentions; track mention) {
+            <li>{{ mention }}</li>
+          }
+        </ul>
+      }
+      @if (waiver()) {
+        <div class="flex flex-wrap gap-2" data-waiver>
+          @for (option of question.options; track option.option) {
+            <p-button
+              type="button"
+              [severity]="$first ? 'primary' : 'secondary'"
+              [outlined]="!option.chosen"
+              [label]="$first ? text.waive : text.keepCheck"
+              [attr.aria-pressed]="option.chosen"
+              (onClick)="waived.emit({ questionId: question.id, value: option.option })"
+            />
+          }
+        </div>
+      } @else {
+        @for (option of question.options; track option.option) {
+          <label class="flex items-start gap-2 text-body-sm">
+            <input
+              type="radio"
+              class="mt-1"
+              [name]="name() + '-' + question.id"
+              [checked]="option.chosen"
+              (change)="answered.emit({ questionId: question.id, value: option.option })"
+            />
+            <span>{{ option.option }}</span>
+          </label>
+        }
+        <label
+          class="flex flex-col gap-1 text-body-sm"
+          [for]="'answer-' + name() + '-' + question.id"
+        >
+          <span class="text-text-secondary">{{ text.ownAnswer }}</span>
+          <textarea
+            #own
+            rows="3"
+            class="rounded-md border border-border bg-canvas p-2"
+            [id]="'answer-' + name() + '-' + question.id"
+            [value]="question.answer"
+            (input)="answered.emit({ questionId: question.id, value: own.value })"
+          ></textarea>
+        </label>
+      }
+    </fieldset>
+  }
+</section>

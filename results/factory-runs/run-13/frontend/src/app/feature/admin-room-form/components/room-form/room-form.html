@@ -1,0 +1,61 @@
+<form novalidate class="flex flex-col gap-6" (submit)="$event.preventDefault(); onSubmit()">
+  <ht-form-section>
+    <span slot="title">{{ text.sectionMain }}</span>
+    <ht-text-field [formField]="roomForm.name" [label]="text.name" [hint]="text.nameHint" />
+    <ht-select-field
+      [formField]="roomForm.category"
+      [label]="text.category"
+      [options]="options.categories"
+    />
+    <ht-number-field
+      [formField]="roomForm.roomsCount"
+      [label]="text.roomsCount"
+      [hint]="text.roomsCountHint"
+      [units]="roomCountWords"
+    />
+    <ht-number-field
+      [formField]="roomForm.capacity"
+      [label]="text.capacity"
+      [hint]="text.capacityHint"
+      [units]="guestWords"
+    />
+    <ht-number-field
+      [formField]="roomForm.area"
+      [label]="text.area"
+      [hint]="text.areaHint"
+      [fractionDigits]="config.fractionDigits"
+      [units]="areaUnit"
+    />
+    <ht-number-field
+      [formField]="roomForm.pricePerNight"
+      [label]="text.price"
+      [hint]="text.priceHint"
+      [fractionDigits]="config.fractionDigits"
+      [units]="priceUnit"
+    />
+  </ht-form-section>
+  <ht-form-section>
+    <span slot="title">{{ text.sectionDescription }}</span>
+    <div class="sm:col-span-2">
+      <ht-text-area [formField]="roomForm.description" [label]="text.description" />
+    </div>
+    <div class="sm:col-span-2">
+      <ht-multiselect-field
+        [formField]="roomForm.features"
+        [label]="text.features"
+        [options]="options.features"
+      />
+    </div>
+  </ht-form-section>
+  <ht-form-section>
+    <span slot="title">{{ text.sectionPhotos }}</span>
+    <div class="sm:col-span-2"><ng-content select="[slot=photos]" /></div>
+  </ht-form-section>
+  <ht-form-footer
+    [status]="saveStatus()"
+    [disabled]="invalid() || photosBusy()"
+    [errorTitle]="text.errorTitle"
+    [backLink]="backLink()"
+    (retry)="onSubmit()"
+  />
+</form>

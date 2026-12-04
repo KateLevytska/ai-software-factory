@@ -1,0 +1,45 @@
+<ht-gallery-section tag="ht-page-head">
+  <div class="grid grid-cols-1 items-start gap-4">
+    <ht-gallery-cell name="default">
+      <ht-page-head>
+        <h2 slot="title" class="font-heading text-title text-text">{{ samples.heading }}</h2>
+        <span slot="lead">{{ samples.lead }}</span>
+      </ht-page-head>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-desk-filter">
+  <div class="grid grid-cols-1 items-start gap-4">
+    @for (filter of filters; track filter.name) {
+      <ht-gallery-cell [name]="filter.name">
+        <ht-desk-filter>
+          <ht-date-range-field slot="dates" [label]="samples.dates" />
+          @if (filter.withHotel) {
+            <div slot="hotel" class="min-w-0 lg:flex-1 lg:basis-40">
+              <ht-select-field [label]="samples.hotel" [options]="[]" />
+            </div>
+          }
+          <ht-select-field slot="room" [label]="samples.room" [options]="[]" />
+          <ht-multiselect-field slot="states" [label]="samples.states" [options]="[]" />
+          <ht-text-field slot="guest" [label]="samples.guest" />
+          <ht-button slot="action" [type]="submit" [variant]="secondary" class="w-full lg:w-auto">
+            <ht-icon name="search" slot="icon" class="size-4" />{{ samples.search }}
+          </ht-button>
+        </ht-desk-filter>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-booking-grid">
+  <div class="grid grid-cols-1 items-start gap-4">
+    <ht-gallery-cell name="default">
+      <ht-booking-grid>
+        @for (card of samples.gridCards; track card) {
+          <li><ht-skeleton-card [variant]="deskSkeleton" /></li>
+        }
+      </ht-booking-grid>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>

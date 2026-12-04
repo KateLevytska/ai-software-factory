@@ -1,0 +1,107 @@
+@let cardView = card();
+<article
+  class="flex flex-col gap-2 rounded-md border border-border bg-canvas p-3"
+  [attr.data-task]="cardView.id"
+>
+  <div class="flex items-center justify-between gap-2">
+    <span class="text-body-sm font-medium text-text-secondary"
+      >{{ cardView.id }}
+      @if (cardView.manual) {
+        <span class="font-normal text-text-tertiary">· {{ text.manual }}</span>
+      }
+    </span>
+    <fc-task-state-badge [state]="cardView.state" />
+  </div>
+  @if (cardView.prioritizable) {
+    <fc-priority-picker
+      class="self-start"
+      [taskId]="cardView.id"
+      [priority]="cardView.priority"
+      (changed)="prioritized.emit($event)"
+    />
+  }
+  <a class="text-body-sm font-medium hover:text-link" [routerLink]="cardView.url">{{
+    cardView.title
+  }}</a>
+  @if (cardView.description) {
+    <p class="line-clamp-3 text-body-sm text-text-tertiary" [attr.title]="cardView.description">
+      {{ cardView.description }}
+    </p>
+  }
+  @if (cardView.hold; as hold) {
+    <p
+      class="self-start rounded-full bg-warning-soft px-2 py-0.5 text-body-sm"
+      data-hold
+      [attr.title]="hold.detail"
+    >
+      {{ hold.label }}
+    </p>
+    <p class="text-body-sm text-text-tertiary">{{ hold.detail }}</p>
+  }
+  @if (cardView.lastReason) {
+    <p class="line-clamp-3 text-body-sm text-error" [attr.title]="cardView.lastReason">
+      {{ text.previous }} {{ cardView.lastReason }}
+    </p>
+  }
+  <p class="flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-text-tertiary">
+    <span>{{ cardView.counters }}</span>
+    @if (cardView.elapsed) {
+      <span>· {{ text.took }} {{ cardView.elapsed }}</span>
+    }
+  </p>
+  @if (cardView.active; as active) {
+    <p class="flex items-center gap-1.5 text-body-sm text-text-secondary" data-active>
+      <span class="size-2 animate-pulse rounded-full bg-accent" aria-hidden="true"></span>
+      <fc-agent-mark [role]="active.role" />
+      {{ active.label }} · {{ active.elapsed }}
+    </p>
+  }
+  @if (cardView.tests; as tests) {
+    <p class="flex items-center gap-1.5 text-body-sm text-text-secondary" role="status" data-tests>
+      <span class="size-2 animate-pulse rounded-full bg-accent" aria-hidden="true"></span>
+      <fc-agent-mark [role]="tests.role" />
+      {{ text.testsRunning }} · {{ tests.by }}
+    </p>
+  }
+  @if (cardView.pullRequest; as pr) {
+    <p class="truncate text-body-sm text-text-tertiary" [attr.title]="pr.label">
+      <fc-maybe-link [url]="pr.url" [label]="pr.label" />
+    </p>
+  }
+  @if (cardView.actions.length) {
+    <button
+      type="button"
+      class="self-start text-body-sm text-link"
+      [attr.aria-expanded]="commenting()"
+      (click)="toggled.emit()"
+    >
+      {{ commenting() ? text.cancel : text.comment }}
+    </button>
+  }
+  @if (commenting()) {
+    <label class="flex flex-col gap-1 text-body-sm" [for]="'card-comment-' + cardView.id">
+      <span>{{ text.commentLabel }}</span>
+      <textarea
+        #field
+        rows="3"
+        class="rounded-md border border-border bg-canvas p-2"
+        [id]="'card-comment-' + cardView.id"
+        [placeholder]="text.commentPlaceholder"
+      ></textarea>
+    </label>
+    <p class="text-body-sm text-text-secondary" [class.hidden]="!cardView.dependants">
+      {{ text.reopenWarning }} {{ cardView.dependants }}
+    </p>
+    <div class="flex flex-col items-start gap-1">
+      @for (action of cardView.actions; track action.kind) {
+        <p-button
+          type="button"
+          size="small"
+          [severity]="action.secondary ? 'secondary' : 'primary'"
+          [label]="action.label"
+          (onClick)="decide(action.kind, field)"
+        />
+      }
+    </div>
+  }
+</article>

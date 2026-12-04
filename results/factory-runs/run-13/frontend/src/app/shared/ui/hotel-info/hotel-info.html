@@ -1,0 +1,29 @@
+<div class="grid items-stretch gap-4 lg:grid-cols-3">
+  <ht-card [variant]="glass" class="flex flex-col gap-4 lg:col-span-2">
+    <h2 class="font-heading text-lead text-text">{{ text.about }}</h2>
+    <p class="text-body text-text"><ng-content select="[slot=description]" /></p>
+    <ng-content select="[slot=amenities]" />
+  </ht-card>
+  <ht-card [variant]="glass" class="flex flex-col gap-4">
+    <h2 class="sr-only">{{ text.scoreAndPlace }}</h2>
+    <ng-content select="[slot=score]" />
+    <div
+      class="grid min-h-44 flex-1 place-items-center border border-border bg-background on-page text-text-secondary"
+    >
+      @defer (on idle) {
+        <iframe
+          [src]="mapSrc()"
+          [title]="text.mapTitle"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          class="size-full min-h-44 border-0"
+        ></iframe>
+      } @placeholder {
+        <ht-icon name="map-marker" class="size-8" />
+      }
+    </div>
+    <ht-link-button [variant]="secondary" [href]="mapLink()" [ariaLabel]="text.mapLinkName"
+      ><ht-icon name="map-marker" slot="icon" class="size-4" />{{ text.map }}</ht-link-button
+    >
+  </ht-card>
+</div>

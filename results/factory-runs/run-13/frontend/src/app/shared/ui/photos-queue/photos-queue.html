@@ -1,0 +1,107 @@
+<ng-template #thumbnail let-item>
+  @if (!failedPreviews()[item.id]) {
+    <img
+      [htLocalSrc]="item.previewUrl"
+      [width]="thumbnailSizePx"
+      [height]="thumbnailSizePx"
+      alt=""
+      class="size-16 shrink-0 object-cover"
+      (error)="failPreview(item.id)"
+    />
+  }
+</ng-template>
+<ng-template #remove let-item>
+  <ht-button [variant]="icon" [ariaLabel]="text.remove(item.name)" (click)="removed.emit(item.id)"
+    ><ht-icon name="trash" slot="icon" class="size-4"
+  /></ht-button>
+</ng-template>
+
+<div class="flex flex-col gap-3">
+  <label [class]="parts.add">
+    <ht-icon name="upload" class="size-6" />
+    <span>{{ text.add }}</span>
+    <span class="text-body-sm text-text-secondary">{{ formats }}, {{ text.limit(limit) }}</span>
+    <input type="file" multiple [accept]="accept" class="sr-only" (change)="choose($event)" />
+  </label>
+  @if (rows().length === 0) {
+    <p class="text-body-sm text-text-secondary">{{ text.empty }}</p>
+  } @else {
+    <ul class="flex flex-col gap-2">
+      @for (row of rows(); track row.item.id) {
+        @switch (row.status) {
+          @case (statuses.Ready) {
+            <li [class]="parts.ready">
+              <ng-container
+                [ngTemplateOutlet]="thumbnail"
+                [ngTemplateOutletContext]="{ $implicit: row.item }"
+              />
+              <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+                <p class="truncate text-body text-text">{{ row.item.name }}</p>
+                <p class="text-body-sm text-text-secondary">
+                  {{ row.sizeText
+                  }}{{ row.isMain ? (row.sizeText ? text.mainSuffix : text.main) : '' }}
+                </p>
+              </div>
+              <ht-button
+                [variant]="icon"
+                [ariaLabel]="text.up(row.item.name)"
+                [disabled]="row.isMain"
+                (click)="movedUp.emit(row.item.id)"
+                ><ht-icon name="chevron-up" slot="icon" class="size-4"
+              /></ht-button>
+              <ht-button
+                [variant]="icon"
+                [ariaLabel]="text.down(row.item.name)"
+                [disabled]="row.isLast"
+                (click)="movedDown.emit(row.item.id)"
+                ><ht-icon name="chevron-down" slot="icon" class="size-4"
+              /></ht-button>
+              <ng-container
+                [ngTemplateOutlet]="remove"
+                [ngTemplateOutletContext]="{ $implicit: row.item }"
+              />
+            </li>
+          }
+          @case (statuses.Uploading) {
+            <li [class]="parts.ready">
+              <ng-container
+                [ngTemplateOutlet]="thumbnail"
+                [ngTemplateOutletContext]="{ $implicit: row.item }"
+              />
+              <div class="flex min-w-0 flex-1 flex-col gap-1">
+                <p class="truncate text-body text-text">{{ row.item.name }}</p>
+                <div
+                  role="progressbar"
+                  [attr.aria-label]="text.uploading"
+                  aria-valuemin="0"
+                  aria-valuemax="100"
+                  [attr.aria-valuenow]="row.item.progress"
+                  class="h-1 bg-border/40"
+                >
+                  <div class="h-full bg-primary" [htPercentWidth]="row.item.progress ?? 0"></div>
+                </div>
+              </div>
+              <ng-container
+                [ngTemplateOutlet]="remove"
+                [ngTemplateOutletContext]="{ $implicit: row.item }"
+              />
+            </li>
+          }
+          @case (statuses.Failed) {
+            <li [class]="parts.failed">
+              <ht-icon name="exclamation-triangle" class="size-16 shrink-0 p-4 text-danger" />
+              <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+                <p class="truncate text-body text-text">{{ row.item.name }}</p>
+                <p class="text-body-sm text-danger" role="alert">{{ row.item.error }}</p>
+              </div>
+              <ng-container
+                [ngTemplateOutlet]="remove"
+                [ngTemplateOutletContext]="{ $implicit: row.item }"
+              />
+            </li>
+          }
+        }
+      }
+    </ul>
+  }
+</div>

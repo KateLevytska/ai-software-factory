@@ -1,0 +1,78 @@
+{
+  "$comment": "Who enforces each 'auto' rule. by: checks (checks/run.mjs, same id), quality-gate (a gate of core/agents/qa-agent/validation.yaml). check:skills verifies every auto rule is listed and every 'checks' entry exists.",
+  "rules": {
+    "QA-STRUCT-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-STRUCT-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-BOX-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-BOX-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-BOX-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-TRACE-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-TRACE-02": [
+      {
+        "by": "quality-gate",
+        "rule": "domain-trace"
+      }
+    ],
+    "QA-TRACE-03": [
+      {
+        "by": "quality-gate",
+        "rule": "verification-trace"
+      }
+    ],
+    "QA-DATA-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-DATA-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-UI-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-UI-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-API-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "QA-DEF-01": [
+      {
+        "by": "quality-gate",
+        "rule": "defect-evidence (JUnit reports of api-suite and e2e-suite)"
+      }
+    ]
+  }
+}

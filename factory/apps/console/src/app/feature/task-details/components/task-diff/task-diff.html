@@ -1,0 +1,32 @@
+<div class="flex flex-wrap gap-2" role="group" [attr.aria-label]="text.ownersLabel">
+  @for (option of owners(); track option.owner) {
+    <button
+      type="button"
+      class="rounded-md border px-3 py-1 text-body-sm"
+      [class.border-accent]="option.selected"
+      [class.border-border]="!option.selected"
+      [attr.aria-pressed]="option.selected"
+      [attr.data-owner]="option.owner"
+      (click)="owner.set(option.owner)"
+    >
+      {{ option.label }}
+    </button>
+  }
+</div>
+<p class="text-body-sm text-text-tertiary">{{ text.hint }}</p>
+<p class="text-body-sm text-text-secondary" [class.hidden]="!message()">{{ message() }}</p>
+@for (round of rounds(); track round.key) {
+  <section class="flex flex-col gap-2" [attr.data-round]="round.key">
+    <h3 class="text-body-sm font-medium">{{ round.label }}</h3>
+    @for (entry of round.files; track entry.file.path) {
+      <fc-diff-file
+        [file]="entry.file"
+        [findings]="entry.findings"
+        [remarks]="remarks()"
+        (commented)="commented.emit($event)"
+        (removed)="removed.emit($event)"
+        (skipped)="skipped.emit($event)"
+      />
+    }
+  </section>
+}

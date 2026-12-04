@@ -1,0 +1,12 @@
+<section class="grid gap-6 glass-card p-4 on-glass sm:p-6 lg:grid-cols-[1fr_22rem]">
+  <div class="flex min-w-0 flex-col gap-6"><ng-content /></div>
+  <aside class="flex flex-col gap-4 lg:border-l lg:border-border lg:pl-6">
+    <h2 class="font-heading text-lead text-text">{{ text.summaryHeading }}</h2>
+    <ng-content select="[slot=summary]" />
+    <ng-content select="[slot=notice]" />
+    <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+      <ng-content select="[slot=back]" />
+      <ng-content select="[slot=actions]" />
+    </div>
+  </aside>
+</section>

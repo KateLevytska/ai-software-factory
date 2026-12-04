@@ -1,0 +1,44 @@
+<ht-gallery-section tag="ht-dialog">
+  <div class="grid grid-cols-1 items-start gap-4">
+    @for (sample of dialogs; track sample.variant) {
+      <ht-gallery-cell [name]="sample.variant">
+        <ht-dialog [(open)]="open" [variant]="sample.variant" [inFlow]="true">
+          <span slot="title">{{ text.title }}</span>
+          <p>{{ text.content }}</p>
+          @for (paragraph of sample.paragraphs; track paragraph) {
+            <p>{{ text.more }}</p>
+          }
+          <ht-button slot="footer" [variant]="secondary">{{ cancelText }}</ht-button>
+          <ht-button slot="footer" [variant]="primary">{{ text.save }}</ht-button>
+        </ht-dialog>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-confirm-dialog">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    @for (sample of confirmations; track sample.variant) {
+      <ht-gallery-cell [name]="sample.variant">
+        <ht-confirm-dialog [(open)]="open" [variant]="sample.variant" [inFlow]="true">
+          <span slot="title">{{ sample.title }}</span>
+          {{ sample.question }}
+          <span slot="cancel">{{ sample.cancel }}</span>
+          <span slot="confirm">{{ sample.confirm }}</span>
+        </ht-confirm-dialog>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-toast">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    @for (sample of toastSamples; track sample.key) {
+      <ht-gallery-cell [name]="sample.name">
+        <div class="relative h-32 transform-gpu">
+          <ht-toast [key]="sample.key" />
+        </div>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>

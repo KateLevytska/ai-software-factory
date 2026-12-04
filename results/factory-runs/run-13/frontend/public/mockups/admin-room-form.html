@@ -1,0 +1,292 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Номер</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <img slot="photo" src="/brand/profile-background.webp" alt="" />
+        <div class="mx-auto flex w-full max-w-4xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. New -->
+          <section id="new" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · новий номер: усі поля порожні, «Зберегти» вимкнено
+            </p>
+            <ht-page-head>
+              <h1 slot="title" class="font-heading text-title text-text">Новий номер</h1>
+              <span slot="lead"><data value="hotelName">Forest Lodge</data></span>
+            </ht-page-head>
+            <form class="flex flex-col gap-6">
+              <ht-form-section>
+                <span slot="title">Основне</span>
+                <ht-text-field>
+                  <span slot="label">Назва номера</span>
+                  <span slot="hint">наприклад, Стандарт 101</span>
+                </ht-text-field>
+                <ht-select-field>
+                  <span slot="label">Категорія</span>
+                  <span slot="hint"></span>
+                </ht-select-field>
+                <ht-number-field variant="empty">
+                  <span slot="label">Кількість кімнат</span>
+                  <span slot="hint">кімнат у номері</span>
+                </ht-number-field>
+                <ht-number-field variant="empty">
+                  <span slot="label">Скільки гостей</span>
+                  <span slot="hint">найбільше гостей</span>
+                </ht-number-field>
+                <ht-number-field variant="empty">
+                  <span slot="label">Площа, м²</span>
+                  <span slot="hint">у квадратних метрах</span>
+                </ht-number-field>
+                <ht-number-field variant="empty">
+                  <span slot="label">Ціна за ніч</span>
+                  <span slot="hint">у валюті продукту</span>
+                </ht-number-field>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Опис і зручності</span>
+                <div class="sm:col-span-2">
+                  <ht-text-area>
+                    <span slot="label">Короткий опис</span>
+                    <span slot="hint"></span>
+                    <span slot="count"
+                      ><data value="length">0</data> / <data value="maxLength">300</data></span
+                    >
+                  </ht-text-area>
+                </div>
+                <div class="sm:col-span-2">
+                  <ht-multiselect-field>
+                    <span slot="label">Особливості номера</span>
+                    <span slot="hint"></span>
+                  </ht-multiselect-field>
+                </div>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Фото</span>
+                <div class="sm:col-span-2"><ht-photos-queue variant="empty"></ht-photos-queue></div>
+              </ht-form-section>
+              <ht-form-actions>
+                <ht-link-button variant="secondary" href="/mockups/admin-rooms.html"
+                  >Назад</ht-link-button
+                >
+                <ht-button variant="primary" disabled>Зберегти</ht-button>
+              </ht-form-actions>
+            </form>
+          </section>
+
+          <!-- 2. Filled -->
+          <section id="filled" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · форма номера відкрита з його значеннями; числа зі своїми одиницями
+            </p>
+            <ht-page-head>
+              <h1 slot="title" class="font-heading text-title text-text">Змінити номер</h1>
+              <span slot="lead"
+                ><data value="roomName">Стандарт 101</data> ·
+                <data value="hotelName">Forest Lodge</data></span
+              >
+            </ht-page-head>
+            <form class="flex flex-col gap-6">
+              <ht-form-section>
+                <span slot="title">Основне</span>
+                <ht-text-field variant="filled">
+                  <span slot="label">Назва номера</span>
+                  <data slot="value" value="roomName">Стандарт 101</data>
+                  <span slot="hint">наприклад, Стандарт 101</span>
+                </ht-text-field>
+                <ht-select-field variant="filled">
+                  <span slot="label"><data value="category">Стандарт</data></span>
+                  <span slot="hint"></span>
+                </ht-select-field>
+                <ht-number-field variant="filled">
+                  <span slot="label">Кількість кімнат</span>
+                  <data slot="value" value="rooms">1 кімната</data>
+                  <span slot="hint">кімнат у номері</span>
+                </ht-number-field>
+                <ht-number-field variant="filled">
+                  <span slot="label">Скільки гостей</span>
+                  <data slot="value" value="guests">2 гості</data>
+                  <span slot="hint">найбільше гостей</span>
+                </ht-number-field>
+                <ht-number-field variant="filled">
+                  <span slot="label">Площа, м²</span>
+                  <data slot="value" value="area">25 м²</data>
+                  <span slot="hint">у квадратних метрах</span>
+                </ht-number-field>
+                <ht-number-field variant="filled">
+                  <span slot="label">Ціна за ніч</span>
+                  <data slot="value" value="pricePerNight">2 200 ₴ за ніч</data>
+                  <span slot="hint">у валюті продукту</span>
+                </ht-number-field>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Опис і зручності</span>
+                <div class="sm:col-span-2">
+                  <ht-text-area variant="filled">
+                    <span slot="label">Короткий опис</span>
+                    <data slot="value" value="roomDescription">Світлий номер із балконом.</data>
+                    <span slot="hint"></span>
+                    <span slot="count"
+                      ><data value="length">27</data> / <data value="maxLength">300</data></span
+                    >
+                  </ht-text-area>
+                </div>
+                <div class="sm:col-span-2">
+                  <ht-multiselect-field variant="filled">
+                    <span slot="label"><data value="features">Wi-Fi, Балкон, Телевізор</data></span>
+                    <span slot="hint"></span>
+                  </ht-multiselect-field>
+                </div>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Фото</span>
+                <div class="sm:col-span-2"><ht-photos-queue></ht-photos-queue></div>
+              </ht-form-section>
+              <ht-form-actions>
+                <ht-link-button variant="secondary" href="#dialog-leave">Назад</ht-link-button>
+                <ht-button variant="primary">Зберегти</ht-button>
+              </ht-form-actions>
+            </form>
+          </section>
+
+          <!-- 3. Field errors -->
+          <section id="errors" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · помилки біля полів: назва, гості, ціна, опис; «Зберегти» вимкнено
+            </p>
+            <form class="flex flex-col gap-6">
+              <ht-form-section>
+                <span slot="title">Основне</span>
+                <ht-text-field aria-invalid="true">
+                  <span slot="label">Назва номера</span>
+                  <span slot="error">Вкажіть назву номера</span>
+                </ht-text-field>
+                <ht-select-field variant="filled">
+                  <span slot="label"><data value="category">Стандарт</data></span>
+                  <span slot="hint"></span>
+                </ht-select-field>
+                <ht-number-field variant="filled" aria-invalid="true">
+                  <span slot="label">Скільки гостей</span>
+                  <data slot="value" value="guests">0 гостей</data>
+                  <span slot="error">Місткість — щонайменше 1 гість</span>
+                </ht-number-field>
+                <ht-number-field variant="empty" aria-invalid="true">
+                  <span slot="label">Ціна за ніч</span>
+                  <span slot="error">Вкажіть ціну числом, більшою за нуль</span>
+                </ht-number-field>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Опис і зручності</span>
+                <div class="sm:col-span-2">
+                  <ht-text-area variant="filled" aria-invalid="true">
+                    <span slot="label">Короткий опис</span>
+                    <data slot="value" value="roomDescription">Світлий номер із балконом…</data>
+                    <span slot="error">Опис — до 300 символів, зараз на 12 більше</span>
+                    <span slot="count"
+                      ><data value="length">312</data> / <data value="maxLength">300</data></span
+                    >
+                  </ht-text-area>
+                </div>
+              </ht-form-section>
+              <ht-form-actions>
+                <ht-link-button variant="secondary" href="/mockups/admin-rooms.html"
+                  >Назад</ht-link-button
+                >
+                <ht-button variant="primary" disabled>Зберегти</ht-button>
+              </ht-form-actions>
+            </form>
+          </section>
+
+          <!-- 4. A photo with an error -->
+          <section id="photos" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · фото: головне, одне вантажиться, одне з помилкою (завелике), решта додані
+            </p>
+            <ht-form-section>
+              <span slot="title">Фото</span>
+              <div class="sm:col-span-2"><ht-photos-queue></ht-photos-queue></div>
+            </ht-form-section>
+          </section>
+
+          <!-- 5. Busy -->
+          <section id="busy" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · зберігається: «Зберегти» зайнята й вимкнена
+            </p>
+            <ht-form-actions>
+              <ht-link-button variant="secondary" href="/mockups/admin-rooms.html"
+                >Назад</ht-link-button
+              >
+              <ht-button variant="primary" disabled aria-busy="true">Зберегти</ht-button>
+            </ht-form-actions>
+          </section>
+
+          <!-- 6. Saved -->
+          <section id="saved" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · збережено: тост; номер пропонується на сторінці свого готелю
+            </p>
+            <ht-toast>
+              <span slot="title">Номер збережено</span>
+              <data value="roomName">Стандарт 101</data> тепер на сторінці готелю
+              <data value="hotelName">Forest Lodge</data>.
+            </ht-toast>
+          </section>
+
+          <!-- 7. The question before leaving -->
+          <section id="dialog-leave" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед виходом із незбереженими змінами
+            </p>
+            <ht-confirm-dialog variant="danger">
+              <span slot="title">Вийти без збереження?</span>
+              Зміни номера <data value="roomName">Стандарт 101</data> і додані фото не збережено.
+              <span slot="cancel">Залишитись</span>
+              <span slot="confirm">Вийти</span>
+            </ht-confirm-dialog>
+          </section>
+
+          <!-- 8. Loading -->
+          <section id="loading" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · форму номера завантажується
+            </p>
+            <ht-preloader>Завантаження номера</ht-preloader>
+          </section>
+
+          <!-- 9. Not found -->
+          <section id="not-found" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · номер не знайдено (404)
+            </p>
+            <ht-empty-state>
+              <span slot="title">Номер не знайдено</span>
+              Його, мабуть, уже видалено. Поверніться до списку номерів.
+              <ht-link-button slot="action" variant="secondary" href="/mockups/admin-rooms.html"
+                >До списку</ht-link-button
+              >
+            </ht-empty-state>
+          </section>
+
+          <!-- 10. Failed request -->
+          <section id="error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · запит не виконано: значення й фото лишаються у формі
+            </p>
+            <ht-error-state>
+              <span slot="title">Не вдалося зберегти номер</span>
+              Значення й фото збережено у формі. Повторіть спробу.
+              <ht-button slot="action" variant="secondary">Повторити</ht-button>
+            </ht-error-state>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

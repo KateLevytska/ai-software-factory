@@ -1,0 +1,9 @@
+<section [attr.aria-label]="heading()" class="flex flex-col gap-6">
+  <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+    <h2 class="font-heading text-subtitle text-text">{{ heading() }}</h2>
+    <ht-link [link]="link()"
+      >{{ linkText() }}<ht-icon name="arrow-right" class="ml-2 size-4"
+    /></ht-link>
+  </div>
+  <ng-content />
+</section>

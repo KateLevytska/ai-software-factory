@@ -1,0 +1,24 @@
+<form novalidate class="flex flex-col gap-4" (submit)="$event.preventDefault(); onSubmit()">
+  <ht-notice-alert [notice]="failure()" />
+  <div class="flex flex-col">
+    <ht-name-fields [firstName]="registerForm.firstName" [lastName]="registerForm.lastName" />
+    <ht-text-field
+      [formField]="registerForm.email"
+      [label]="text.emailLabel"
+      [hint]="text.emailHint"
+      autocomplete="email"
+    />
+  </div>
+  <ht-new-password [password]="registerForm.password" [confirmation]="registerForm.confirmPassword">
+    @if (model().password !== '') {
+      <ht-password-strength slot="strength" [password]="model().password" />
+    }
+  </ht-new-password>
+  <ht-button
+    [type]="submitType"
+    [disabled]="registerForm().invalid()"
+    [busy]="pending()"
+    class="w-full"
+    >{{ text.submit }}</ht-button
+  >
+</form>

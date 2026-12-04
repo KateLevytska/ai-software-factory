@@ -1,0 +1,11 @@
+<p-popover
+  appendTo="body"
+  [unstyled]="true"
+  [dismissable]="dismissable()"
+  [ariaLabel]="ariaLabel()"
+  [pt]="pt"
+  (onShow)="markShown()"
+  (onHide)="markHidden()"
+>
+  <ng-content />
+</p-popover>

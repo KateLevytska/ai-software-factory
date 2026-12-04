@@ -1,0 +1,215 @@
+{
+ "url": "http://localhost:4541/login",
+ "viewport": "desktop",
+ "violations": [
+  {
+   "id": "aria-dialog-name",
+   "impact": "serious",
+   "tags": [
+    "cat.aria",
+    "best-practice"
+   ],
+   "description": "Ensure every ARIA dialog and alertdialog node has an accessible name",
+   "help": "ARIA dialog and alertdialog nodes should have an accessible name",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-dialog-name?application=axeAPI",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "aria-label",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "aria-label attribute does not exist or is empty"
+      },
+      {
+       "id": "aria-labelledby",
+       "data": null,
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty"
+      },
+      {
+       "id": "non-empty-title",
+       "data": {
+        "messageKey": "noAttr"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element has no title attribute"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p-dialog role=\"alertdialog\" data-pc-id=\"pc3\" pc3=\"\" data-pc-section=\"host\"><!----></p-dialog>",
+     "target": [
+      "p-dialog"
+     ],
+     "failureSummary": "Fix any of the following:\n  aria-label attribute does not exist or is empty\n  aria-labelledby attribute does not exist, references elements that do not exist or references elements that are empty\n  Element has no title attribute"
+    }
+   ]
+  }
+ ],
+ "incomplete": [
+  {
+   "id": "aria-valid-attr-value",
+   "impact": "critical",
+   "tags": [
+    "cat.aria",
+    "wcag2a",
+    "wcag412",
+    "EN-301-549",
+    "EN-9.4.1.2",
+    "RGAAv4",
+    "RGAA-7.1.1"
+   ],
+   "description": "Ensure all ARIA attributes have valid values",
+   "help": "ARIA attributes must conform to valid values",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/aria-valid-attr-value?application=axeAPI",
+   "nodes": [
+    {
+     "any": [],
+     "all": [
+      {
+       "id": "aria-valid-attr-value",
+       "data": {
+        "messageKey": "noId",
+        "needsReview": "aria-describedby=\"login-email-error\""
+       },
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "ARIA attribute element ID does not exist on the page: aria-describedby=\"login-email-error\""
+      }
+     ],
+     "none": [],
+     "impact": "critical",
+     "html": "<input id=\"login-email\" type=\"email\" autocomplete=\"email\" placeholder=\"E-mail\" aria-label=\"E-mail\" aria-describedby=\"login-email-error\" class=\"yc-input\" aria-invalid=\"false\" maxlength=\"254\" name=\"ng.form0.email\" required=\"\">",
+     "target": [
+      "#login-email"
+     ],
+     "failureSummary": "Fix all of the following:\n  ARIA attribute element ID does not exist on the page: aria-describedby=\"login-email-error\""
+    },
+    {
+     "any": [],
+     "all": [
+      {
+       "id": "aria-valid-attr-value",
+       "data": {
+        "messageKey": "noId",
+        "needsReview": "aria-describedby=\"login-password-error\""
+       },
+       "relatedNodes": [],
+       "impact": "critical",
+       "message": "ARIA attribute element ID does not exist on the page: aria-describedby=\"login-password-error\""
+      }
+     ],
+     "none": [],
+     "impact": "critical",
+     "html": "<input class=\"yc-input pr-11\" id=\"login-password\" type=\"password\" placeholder=\"Пароль\" aria-label=\"Пароль\" aria-invalid=\"false\" aria-describedby=\"login-password-error\" autocomplete=\"current-password\" name=\"ng.form0.password\" required=\"\">",
+     "target": [
+      "#login-password"
+     ],
+     "failureSummary": "Fix all of the following:\n  ARIA attribute element ID does not exist on the page: aria-describedby=\"login-password-error\""
+    }
+   ]
+  },
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "cat.color",
+    "wcag2aa",
+    "wcag143",
+    "TTv5",
+    "TT13.c",
+    "EN-301-549",
+    "EN-9.1.4.3",
+    "ACT",
+    "RGAAv4",
+    "RGAA-3.2.1"
+   ],
+   "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "bold",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"yc-blur bg-ink/55 text-paper absolute inset-x-0 bottom-0 p-10\"><p class=\"text-2xl font-bold\">Ваш вибір — ваш відпочинок.</p><p class=\"mt-2 text-sm text-neutral-200\">Готелі мережі YourChoice: бронюйте номер на свої дати без подвійних бронювань.</p></div>",
+         "target": [
+          ".bg-ink\\/55"
+         ]
+        },
+        {
+         "html": "<img src=\"/brand/auth-background.webp\" alt=\"\" class=\"absolute inset-0 h-full w-full object-cover\">",
+         "target": [
+          ".inset-0"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"text-2xl font-bold\">Ваш вибір — ваш відпочинок.</p>",
+     "target": [
+      ".text-2xl"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"yc-blur bg-ink/55 text-paper absolute inset-x-0 bottom-0 p-10\"><p class=\"text-2xl font-bold\">Ваш вибір — ваш відпочинок.</p><p class=\"mt-2 text-sm text-neutral-200\">Готелі мережі YourChoice: бронюйте номер на свої дати без подвійних бронювань.</p></div>",
+         "target": [
+          ".bg-ink\\/55"
+         ]
+        },
+        {
+         "html": "<img src=\"/brand/auth-background.webp\" alt=\"\" class=\"absolute inset-0 h-full w-full object-cover\">",
+         "target": [
+          ".inset-0"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<p class=\"mt-2 text-sm text-neutral-200\">Готелі мережі YourChoice: бронюйте номер на свої дати без подвійних бронювань.</p>",
+     "target": [
+      ".text-neutral-200"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    }
+   ]
+  }
+ ]
+}

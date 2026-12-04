@@ -1,0 +1,30 @@
+<div
+  [class]="parts.root"
+  [attr.aria-invalid]="isInvalid() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+>
+  <label [class]="parts.label" [for]="ids.input">
+    <span [class]="parts.frame">
+      <p-inputnumber
+        [unstyled]="true"
+        [formField]="innerForm"
+        [inputId]="ids.input"
+        [min]="min()"
+        [max]="max()"
+        [suffix]="suffix()"
+        [locale]="locale"
+        [maxFractionDigits]="fractionDigits()"
+        placeholder=" "
+        [ariaLabel]="label()"
+        [pt]="pt()"
+        (onBlur)="touch.emit()"
+      />
+      <span [class]="parts.srLabel">{{ label() }}</span>
+      @if (value() === null) {
+        <span [class]="parts.overlay" aria-hidden="true">{{ label() }}</span>
+      }
+    </span>
+  </label>
+  <p [class]="parts.hint" [id]="ids.hint">{{ hint() }}</p>
+  <p [class]="parts.error" role="alert" [id]="ids.error">{{ errorText() }}</p>
+</div>

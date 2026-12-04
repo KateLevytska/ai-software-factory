@@ -1,0 +1,75 @@
+<div
+  [class]="parts.frame"
+  [attr.aria-invalid]="isInvalid() ? 'true' : null"
+  [attr.aria-disabled]="disabled() ? 'true' : null"
+>
+  <div [class]="parts.root">
+    <input
+      type="text"
+      readonly
+      [class]="inputLook()"
+      [id]="ids.input"
+      [placeholder]="placeholder()"
+      [value]="shownRange()"
+      [disabled]="disabled()"
+      [attr.aria-label]="label()"
+      [attr.aria-invalid]="isInvalid()"
+      [attr.aria-describedby]="describedBy()"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="open()"
+      [attr.aria-controls]="panelId"
+      (click)="toggle()"
+      (blur)="onBlur()"
+      (keydown.enter)="toggle()"
+      (keydown.space)="toggle(); $event.preventDefault()"
+      (keydown.arrowdown)="open() || toggle()"
+    />
+    <span [class]="parts.inputIconContainer"><ht-icon name="calendar" class="size-5" /></span>
+  </div>
+  @if (open()) {
+    <div [class]="panelLook()" [id]="panelId" role="dialog" [attr.aria-label]="text.calendarLabel">
+      <p-datepicker
+        [unstyled]="true"
+        [formField]="draftForm"
+        selectionMode="range"
+        [inline]="true"
+        [readonlyInput]="true"
+        [numberOfMonths]="months"
+        [defaultDate]="shownMonth()"
+        [minDate]="minDate()"
+        [maxDate]="maxDate()"
+        [firstDayOfWeek]="firstDayOfWeek"
+        [showOtherMonths]="false"
+        [pt]="calendarPt()"
+        (onSelect)="pickDay()"
+      >
+        <ng-template #previousicon>
+          <ht-icon name="chevron-left" class="size-4" />
+        </ng-template>
+        <ng-template #nexticon>
+          <ht-icon name="chevron-right" class="size-4" />
+        </ng-template>
+      </p-datepicker>
+      <p [class]="parts.summary">{{ summary() }}</p>
+      <div [class]="parts.buttonbar">
+        <ht-button
+          [variant]="buttonVariant.Secondary"
+          [class]="parts.buttonbarButton"
+          (click)="clear()"
+        >
+          {{ text.clear }}
+        </ht-button>
+        <ht-button
+          [variant]="buttonVariant.Primary"
+          [class]="parts.buttonbarButton"
+          [disabled]="!draftStay()"
+          (click)="apply()"
+        >
+          {{ text.apply }}
+        </ht-button>
+      </div>
+    </div>
+  }
+  <p [class]="parts.hint" [id]="ids.hint">{{ hint() }}</p>
+  <p [class]="parts.error" role="alert" [id]="ids.error">{{ errorText() }}</p>
+</div>

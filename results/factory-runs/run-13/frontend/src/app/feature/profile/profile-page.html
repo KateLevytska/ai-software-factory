@@ -1,0 +1,99 @@
+<ht-account-frame>
+  <section class="flex flex-col gap-6">
+    <ht-page-head>
+      <h1 slot="title" class="font-heading text-title text-text">{{ text.title }}</h1>
+      <span slot="lead">{{ view()?.lead ?? text.lead }}</span>
+    </ht-page-head>
+    <ht-preloader [loading]="profile.isLoading()">
+      @if (profile.error()) {
+        <ht-error-state>
+          <span slot="title">{{ text.loadFailedTitle }}</span>
+          {{ text.loadFailedHint }}
+          <ht-button slot="action" [variant]="secondary" (click)="profile.reload()">{{
+            text.retry
+          }}</ht-button>
+        </ht-error-state>
+      } @else if (view(); as person) {
+        <ht-profile-card
+          [name]="person.fullName"
+          [role]="person.roleLabel"
+          [photoHint]="photoHint"
+          [photoError]="photoMessage()"
+        >
+          <ht-avatar slot="photo" [photo]="person.photo" [initials]="person.initials" />
+          <ht-button
+            slot="photo-action"
+            [variant]="secondary"
+            [ariaLabel]="text.changePhotoAria"
+            [busy]="photoRequest.busy()"
+            (click)="photoInput.click()"
+            >{{ text.changePhoto }}</ht-button
+          >
+          <input
+            #photoInput
+            type="file"
+            class="hidden"
+            tabindex="-1"
+            [attr.aria-label]="text.changePhotoAria"
+            [accept]="photoAccept"
+            (change)="choosePhoto($event)"
+          />
+          <ht-account-row>
+            <span slot="label">{{ text.emailLabel }}</span>
+            {{ person.email }}
+            <ht-badge slot="state" [variant]="person.emailStateVariant">{{
+              person.emailStateText
+            }}</ht-badge>
+            <ht-button
+              slot="action"
+              [variant]="secondary"
+              [ariaLabel]="text.changeEmailAria"
+              (click)="emailChange.open()"
+              >{{ text.changeEmail }}</ht-button
+            >
+          </ht-account-row>
+          <ht-profile-form
+            [initialValue]="formValue() ?? person.formValue"
+            [pending]="save.busy()"
+            [refusals]="profileRefusals()"
+            (submitted)="saveProfile($event)"
+            (passwordChangeRequested)="passwordOpen.set(true)"
+          />
+        </ht-profile-card>
+      }
+    </ht-preloader>
+  </section>
+  @if (isCustomer()) {
+    <ht-my-bookings-page [tab]="tab()" [page]="page()" [bookingId]="bookingId()" />
+  }
+</ht-account-frame>
+@if (passwordOpen()) {
+  <ht-password-change-form
+    [pending]="passwordRequest.busy()"
+    [refusals]="passwordRefusals()"
+    (submitted)="changePassword($event)"
+    (closed)="closePasswordDialog()"
+  />
+}
+@switch (emailChange.step()) {
+  @case (emailStep.Email) {
+    <ht-email-change-form
+      [pending]="emailChange.request().busy()"
+      [refusal]="emailChange.emailRefusal()"
+      (submitted)="emailChange.sendCode($event)"
+      (closed)="emailChange.close()"
+    />
+  }
+  @case (emailStep.Code) {
+    <ht-email-change-code-form
+      [email]="emailChange.newEmail()"
+      [pending]="emailChange.codeStep().confirmation.busy()"
+      [resending]="emailChange.codeStep().resending.busy()"
+      [refused]="emailChange.codeStep().refused()"
+      [notice]="emailChange.codeStep().notice()"
+      (submitted)="confirmEmail($event)"
+      (resendRequested)="emailChange.sendNewCode()"
+      (closed)="emailChange.close()"
+    />
+  }
+}

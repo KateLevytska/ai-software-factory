@@ -1,0 +1,62 @@
+<ht-admin-page [heading]="text.title" [lead]="text.lead">
+  <ht-admin-list-states [view]="view()" [texts]="text" [addLink]="newLink" (retry)="retry()">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p role="status" class="min-h-control content-center text-lead text-text">
+        {{ countText() }}
+      </p>
+      <ht-link-button [link]="newLink"
+        ><ht-icon name="plus" slot="icon" class="size-4" />{{ text.add }}</ht-link-button
+      >
+    </div>
+    <ht-admin-list>
+      @for (hotel of list()?.items; track hotel.id) {
+        <li>
+          <ht-admin-row>
+            <ht-photo slot="photo" [photo]="hotel.photo" />
+            <span slot="title">{{ hotel.name }}</span>
+            <span slot="place">{{ hotel.place }}</span>
+            <li slot="facts">{{ hotel.starsText }}</li>
+            <li slot="facts">{{ hotel.roomsText }}</li>
+            <div slot="actions" class="contents">
+              <ht-link-button
+                [variant]="secondary"
+                [link]="hotel.roomsLink"
+                [ariaLabel]="text.roomsOf(hotel.name)"
+                >{{ text.rooms }}</ht-link-button
+              >
+              <ht-link-button
+                [variant]="secondary"
+                [link]="hotel.editLink"
+                [ariaLabel]="text.editOf(hotel.name)"
+                >{{ text.edit }}</ht-link-button
+              >
+              <ht-button
+                [variant]="danger"
+                [ariaLabel]="text.removeOf(hotel.name)"
+                (click)="removal.ask(hotel)"
+                >{{ text.remove }}</ht-button
+              >
+            </div>
+          </ht-admin-row>
+        </li>
+      }
+    </ht-admin-list>
+    <ht-pager
+      [page]="currentPage()"
+      [pageCount]="list()?.pageCount ?? 1"
+      (pageChange)="openPage($event)"
+    />
+  </ht-admin-list-states>
+</ht-admin-page>
+
+<ht-confirm-dialog
+  [variant]="dangerDialog"
+  [open]="removal.asking()"
+  [busy]="removal.request.busy()"
+  (openChange)="removal.close($event)"
+  (confirmed)="confirmRemoval()"
+>
+  <span slot="title">{{ text.questionTitle }}</span>
+  {{ text.question(removal.pending()?.name ?? '') }}
+  <span slot="confirm">{{ text.remove }}</span>
+</ht-confirm-dialog>

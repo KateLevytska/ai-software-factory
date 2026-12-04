@@ -1,0 +1,132 @@
+<ng-template #starIcons>
+  @for (star of stars; track star) {
+    <ht-icon name="star-fill" class="size-4" />
+  }
+</ng-template>
+
+<ht-gallery-section tag="ht-hotel-card">
+  <div class="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+    @for (sample of hotelSamples; track sample.name) {
+      <ht-gallery-cell [name]="sample.name">
+        <ht-photo-backdrop>
+          <ul class="grid grid-cols-1 p-4">
+            <li class="min-w-0">
+              <ht-hotel-card [photo]="photo" origin="" [photoAlt]="text.hotel">
+                <span slot="title">{{ text.hotel }}</span>
+                <span slot="stars" class="flex items-center gap-0.5 text-text">
+                  <ng-container [ngTemplateOutlet]="starIcons" />
+                  <span class="sr-only">{{ text.stars }}</span>
+                </span>
+                <span slot="place">{{ text.place }}</span>
+                @if (sample.hasScore) {
+                  <ht-score slot="score">
+                    <span slot="value">{{ text.score }}</span>
+                    <span slot="word">{{ text.scoreWord }}</span>
+                    <span slot="count">{{ text.reviews }}</span>
+                  </ht-score>
+                }
+                <ht-amenity-list slot="amenities" [amenities]="amenities" />
+                <span slot="price" class="font-heading text-lead text-text">{{
+                  values.night
+                }}</span>
+                <ht-link-button slot="action" [variant]="secondary" [link]="link">{{
+                  text.view
+                }}</ht-link-button>
+              </ht-hotel-card>
+            </li>
+          </ul>
+        </ht-photo-backdrop>
+      </ht-gallery-cell>
+    }
+    @for (sample of photoSamples; track sample.name) {
+      <ht-gallery-cell [name]="photoVariant + ', ' + sample.name">
+        <ht-photo-backdrop>
+          <ul class="grid grid-cols-1 p-4 sm:mx-auto sm:max-w-md">
+            <li class="min-w-0">
+              <ht-hotel-card
+                [variant]="photoVariant"
+                [photo]="sample.hasPhoto ? photo : null"
+                origin=""
+                [link]="link"
+              >
+                <span slot="stars" class="flex items-center gap-0.5 text-text">
+                  <ng-container [ngTemplateOutlet]="starIcons" />
+                  <span class="sr-only">{{ text.stars }}</span>
+                </span>
+                <span slot="title">{{ text.hotel }}</span>
+                <span slot="city">{{ text.city }}</span>
+                <span slot="rooms">{{ text.freeRooms }}</span>
+              </ht-hotel-card>
+            </li>
+          </ul>
+        </ht-photo-backdrop>
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-room-card">
+  <ht-gallery-cell name="default">
+    <ht-photo-backdrop>
+      <div class="p-4">
+        <ht-room-card [photo]="photo" origin="" [photoAlt]="text.room">
+          <span slot="title">{{ text.room }}</span>
+          <span slot="category">{{ text.category }}</span>
+          <span slot="facts">{{ text.facts }}</span>
+          <ht-amenity-list slot="features" [variant]="featuresVariant" [features]="features" />
+          <span slot="night" class="font-heading text-lead">{{ values.night }}</span>
+          <span slot="stay">{{ values.stay }}</span>
+          <span slot="nights">{{ values.nights }}</span>
+          <ht-button slot="action" [variant]="secondary">{{ text.book }}</ht-button>
+        </ht-room-card>
+      </div>
+    </ht-photo-backdrop>
+  </ht-gallery-cell>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-booking-card">
+  <div class="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
+    <ht-gallery-cell name="default">
+      <ht-photo-backdrop>
+        <ul class="grid grid-cols-1 p-4">
+          <li class="min-w-0">
+            <ht-booking-card [photo]="photo" origin="" [photoAlt]="text.hotel">
+              <span slot="title">{{ text.hotel }}</span>
+              <span slot="place">{{ text.city }}</span>
+              <span slot="dates">{{ text.dates }}</span>
+              <span slot="nights">{{ values.nights }}</span>
+              <span slot="guests">{{ text.guests }}</span>
+              <ht-badge slot="state" [variant]="warning">{{ text.state }}</ht-badge>
+              <span slot="price">{{ values.stay }}</span>
+              <ht-link-button slot="actions" [variant]="primary" [link]="link">{{
+                text.details
+              }}</ht-link-button>
+            </ht-booking-card>
+          </li>
+        </ul>
+      </ht-photo-backdrop>
+    </ht-gallery-cell>
+    <ht-gallery-cell [name]="deskVariant">
+      <ht-photo-backdrop>
+        <ul class="grid grid-cols-1 p-4 sm:mx-auto sm:max-w-md">
+          <li class="min-w-0">
+            <ht-booking-card [variant]="deskVariant">
+              <ht-badge slot="state" [variant]="warning">{{ text.state }}</ht-badge>
+              <span slot="dates">{{ text.dates }}</span>
+              <span slot="nights">{{ values.nights }}</span>
+              <span slot="room">{{ text.roomNumber }}</span>
+              <span slot="guests">{{ text.guests }}</span>
+              <li slot="guest" class="flex items-center gap-2">
+                <ht-icon name="user" class="size-4" />{{ text.client }} {{ text.guest }}
+              </li>
+              <li slot="phone" class="flex items-center gap-2">
+                <ht-icon name="phone" class="size-4" />{{ text.phone }}
+              </li>
+              <ht-button slot="actions" [variant]="primary">{{ text.confirm }}</ht-button>
+            </ht-booking-card>
+          </li>
+        </ul>
+      </ht-photo-backdrop>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>

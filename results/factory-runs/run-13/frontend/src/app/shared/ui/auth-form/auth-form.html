@@ -1,0 +1,10 @@
+<div class="flex w-full max-w-md flex-col gap-6">
+  <header class="flex flex-col gap-2">
+    <p class="text-body-sm font-semibold tracking-wide text-text-secondary uppercase">
+      <ng-content select="[slot=eyebrow]" />
+    </p>
+    <ng-content select="[slot=title]" />
+    <p class="text-body text-text-secondary empty:hidden"><ng-content select="[slot=lead]" /></p>
+  </header>
+  <ng-content />
+</div>

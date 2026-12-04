@@ -1,0 +1,129 @@
+<div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-2" role="group" [attr.aria-label]="text.filterLabel">
+    <div class="flex items-center justify-between gap-2">
+      <p class="text-body-sm text-text-secondary">{{ text.filterLabel }}</p>
+      <button
+        type="button"
+        class="rounded-md border px-3 py-1 text-body-sm"
+        [class.border-accent]="agent() === null"
+        [class.border-border]="!(agent() === null)"
+        [attr.aria-pressed]="agent() === null"
+        (click)="choose(null)"
+      >
+        {{ text.all }}
+      </button>
+    </div>
+    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-4">
+      @for (chip of chips(); track chip.role) {
+        <button
+          type="button"
+          class="flex items-start gap-3 rounded-lg border bg-canvas p-3 text-left"
+          [class.border-accent]="chip.selected"
+          [class.border-border]="!chip.selected"
+          [attr.aria-pressed]="chip.selected"
+          [attr.data-agent]="chip.role"
+          (click)="choose(chip.role)"
+        >
+          <fc-agent-mark [role]="chip.role" />
+          <span class="flex min-w-0 flex-col gap-0.5">
+            <span class="flex items-center gap-2 font-medium">
+              {{ chip.label }}
+              @if (chip.working) {
+                <span class="size-2 animate-pulse rounded-full bg-accent" aria-hidden="true"></span>
+              }
+            </span>
+            <span class="text-body-sm" [class.text-text-secondary]="!chip.working">{{
+              chip.status
+            }}</span>
+            <span class="truncate text-body-sm text-text-tertiary" [attr.title]="chip.lastAction">{{
+              chip.lastAction
+            }}</span>
+            <span class="text-body-sm text-text-tertiary">{{ chip.totals }}</span>
+          </span>
+        </button>
+      }
+    </div>
+  </div>
+
+  <label class="flex flex-col gap-1 text-body-sm md:flex-row md:items-center md:gap-3">
+    <span class="text-text-secondary">{{ text.search }}</span>
+    <input
+      #searchField
+      type="search"
+      class="w-full rounded-md border border-border bg-canvas px-2 py-1 md:max-w-md"
+      data-search
+      [placeholder]="text.searchPlaceholder"
+      [value]="query()"
+      (input)="query.set(searchField.value)"
+    />
+  </label>
+
+  <div class="flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="text.stateFilter">
+    <span class="text-body-sm text-text-secondary">{{ text.stateFilter }}</span>
+    <button
+      type="button"
+      class="rounded-md border px-3 py-1 text-body-sm"
+      [class.border-accent]="states().length === 0"
+      [class.border-border]="!(states().length === 0)"
+      [attr.aria-pressed]="states().length === 0"
+      (click)="toggleState(null)"
+    >
+      {{ text.allStates }}
+    </button>
+    @for (chip of stateChips(); track chip.state) {
+      <button
+        type="button"
+        class="rounded-md border px-3 py-1 text-body-sm"
+        [class.border-accent]="chip.selected"
+        [class.border-border]="!chip.selected"
+        [attr.aria-pressed]="chip.selected"
+        [attr.data-state]="chip.state"
+        [disabled]="chip.disabled"
+        [class.opacity-50]="chip.disabled"
+        [class.cursor-not-allowed]="chip.disabled"
+        (click)="toggleState(chip.state)"
+      >
+        {{ chip.label }} <span class="text-text-tertiary">{{ chip.count }}</span>
+      </button>
+    }
+  </div>
+
+  @if (backlog() > 0) {
+    <p class="text-body-sm text-text-secondary">
+      <a class="text-link" [routerLink]="backlogLink">{{ text.backlog }} · {{ backlog() }}</a>
+      {{ text.backlogHint }}
+    </p>
+  }
+
+  <!-- One column under another on a narrow screen, a row of columns from md (run-3, case 24). -->
+  <div class="flex flex-col gap-3 md:flex-row md:overflow-x-auto md:pb-2">
+    @for (column of columns(); track column.id) {
+      <section
+        class="flex w-full flex-col gap-2 rounded-lg border border-border p-2 md:w-64 md:shrink-0"
+      >
+        <h3 class="flex items-center justify-between px-1 text-body-sm font-medium">
+          {{ column.label }}
+          <span class="text-text-tertiary">{{ column.cards.length + column.archived }}</span>
+        </h3>
+        @for (card of column.cards; track card.id) {
+          <fc-board-card
+            [card]="card"
+            [commenting]="commenting() === card.id"
+            (toggled)="toggleComment(card.id)"
+            (decided)="decide(card.id, $event)"
+            (prioritized)="prioritized.emit({ taskId: card.id, priority: $event })"
+          />
+        } @empty {
+          <p class="px-1 text-body-sm text-text-tertiary">{{ text.empty }}</p>
+        }
+        <a
+          class="px-1 text-body-sm text-link"
+          data-archive
+          [class.hidden]="!column.archived"
+          [routerLink]="archiveLink"
+          >{{ text.archive(column.archived) }}</a
+        >
+      </section>
+    }
+  </div>
+</div>

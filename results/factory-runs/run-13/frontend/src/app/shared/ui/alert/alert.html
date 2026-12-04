@@ -1,0 +1,7 @@
+<div [attr.role]="parts().role" [class]="parts().root">
+  <ht-icon [name]="parts().icon" [class]="parts().iconClass" />
+  <div class="min-w-0 flex-1">
+    <p class="font-semibold"><ng-content select="[slot=title]" /></p>
+    <p class="text-text-secondary"><ng-content /></p>
+  </div>
+</div>

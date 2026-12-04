@@ -1,0 +1,568 @@
+{
+  "$comment": "Who enforces each 'auto' rule. by: checks (checks/run.mjs, same id), eslint (sandbox/eslint.config.js), compiler, prettier, quality-gate. check:skills verifies every auto rule is listed and every 'checks' entry exists.",
+  "rules": {
+    "FE-STRUCT-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-STRUCT-04": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-STRUCT-06": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-STRUCT-07": [
+      {
+        "by": "checks"
+      },
+      {
+        "by": "eslint",
+        "rule": "ignores: shared/api/generated"
+      }
+    ],
+    "FE-STRUCT-08": [
+      {
+        "by": "eslint",
+        "rule": "no-restricted-imports: relative import into core/shared/environments"
+      }
+    ],
+    "FE-STRUCT-09": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-STRUCT-10": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-STRUCT-11": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-NAME-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-NAME-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-NAME-03": [
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/component-selector"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/directive-selector"
+      }
+    ],
+    "FE-NAME-04": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-NAME-05": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-NAME-07": [
+      {
+        "by": "eslint",
+        "rule": "@typescript-eslint/naming-convention: enum, enumMember (closed sets: FE-CQ-01)"
+      }
+    ],
+    "FE-NAME-08": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-NAME-09": [
+      {
+        "by": "checks"
+      },
+      {
+        "by": "eslint",
+        "rule": "no-restricted-syntax: ExportDefaultDeclaration"
+      }
+    ],
+    "FE-COMP-01": [
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/prefer-standalone"
+      },
+      {
+        "by": "eslint",
+        "rule": "no-restricted-syntax: standalone true"
+      }
+    ],
+    "FE-COMP-02": [
+      {
+        "by": "eslint",
+        "rule": "no-restricted-syntax: ChangeDetectionStrategy.Eager"
+      },
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-COMP-03": [
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/prefer-signals"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/prefer-output-emitter-ref"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/prefer-signal-model"
+      },
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-COMP-05": [
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/prefer-inject"
+      }
+    ],
+    "FE-COMP-06": [
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/prefer-control-flow"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/prefer-class-binding"
+      },
+      {
+        "by": "compiler",
+        "rule": "@for requires track"
+      }
+    ],
+    "FE-COMP-07": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-COMP-08": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-COMP-10": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-SPLIT-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-STATE-02": [
+      {
+        "by": "eslint",
+        "rule": "no-restricted-imports: @ngrx/*, rxjs BehaviorSubject"
+      }
+    ],
+    "FE-STATE-03": [
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/no-implicit-take-until-destroyed"
+      },
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-DATA-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-DATA-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-DATA-03": [
+      {
+        "by": "eslint",
+        "rule": "@typescript-eslint/no-explicit-any"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/no-any"
+      }
+    ],
+    "FE-DATA-04": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-HTTP-05": [
+      {
+        "by": "eslint",
+        "rule": "no-console"
+      }
+    ],
+    "FE-TW-01": [
+      {
+        "by": "checks"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/no-inline-styles"
+      }
+    ],
+    "FE-TW-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-TW-07": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-TW-08": [
+      {
+        "by": "prettier",
+        "rule": "prettier-plugin-tailwindcss"
+      },
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-TW-09": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-TW-10": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-FORM-01": [
+      {
+        "by": "eslint",
+        "rule": "no-restricted-imports: @angular/forms"
+      }
+    ],
+    "FE-FORM-04": [
+      {
+        "by": "eslint",
+        "rule": "no-restricted-imports: @angular/forms"
+      },
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-ROUTE-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-ROUTE-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-ROUTE-03": [
+      {
+        "by": "eslint",
+        "rule": "no-restricted-imports: @angular/router ActivatedRoute"
+      }
+    ],
+    "FE-ROUTE-04": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-TEST-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-TEST-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-TEST-06": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-TEST-07": [
+      {
+        "by": "quality-gate",
+        "rule": "stack.yaml qualityGates.coverageNewFiles / coverageGlobal"
+      }
+    ],
+    "FE-AUTH-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-AUTH-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-PRIME-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-PRIME-03": [
+      {
+        "by": "eslint",
+        "rule": "no-restricted-syntax: re-export from primeng/*"
+      }
+    ],
+    "FE-CODE-01": [
+      {
+        "by": "checks"
+      },
+      {
+        "by": "compiler",
+        "rule": "tsconfig strict + strictTemplates"
+      }
+    ],
+    "FE-CODE-02": [
+      {
+        "by": "eslint",
+        "rule": "@typescript-eslint/no-explicit-any"
+      },
+      {
+        "by": "eslint",
+        "rule": "@typescript-eslint/no-non-null-assertion"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/no-non-null-assertion"
+      }
+    ],
+    "FE-CODE-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CODE-05": [
+      {
+        "by": "gate",
+        "rule": "ng lint + prettier --check"
+      },
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CODE-06": [
+      {
+        "by": "eslint",
+        "rule": "@typescript-eslint/no-floating-promises, no-misused-promises, no-unsafe-assignment, no-unsafe-return (type-checked)"
+      }
+    ],
+    "FE-CQ-01": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CQ-02": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CQ-03": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CQ-04": [
+      {
+        "by": "eslint",
+        "rule": "max-depth 2, max-nested-callbacks 2 (3 in tests), no-nested-ternary, max-params 3, complexity 10"
+      }
+    ],
+    "FE-CQ-08": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CQ-09": [
+      {
+        "by": "checks"
+      },
+      {
+        "by": "eslint",
+        "rule": "id-length min 2 (exceptions _, i, j, x, y)"
+      }
+    ],
+    "FE-CQ-10": [
+      {
+        "by": "checks"
+      },
+      {
+        "by": "eslint",
+        "rule": "no-param-reassign (props)"
+      }
+    ],
+    "FE-CQ-11": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CQ-12": [
+      {
+        "by": "eslint",
+        "rule": "@typescript-eslint/no-magic-numbers (ignore -1, 0, 1, 2, enums, indexes, defaults; off in tests)"
+      },
+      {
+        "by": "checks",
+        "rule": "FE-CQ-12 (numbers in templates)"
+      }
+    ],
+    "FE-CQ-13": [
+      {
+        "by": "checks"
+      },
+      {
+        "by": "eslint",
+        "rule": "explicit-member-accessibility no-public, prefer-readonly"
+      }
+    ],
+    "FE-CQ-15": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CQ-16": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CQ-17": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CQ-18": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CQ-19": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-PERF-01": [
+      {
+        "by": "checks",
+        "rule": "method calls with arguments, or calls of component methods, in templates outside event bindings"
+      }
+    ],
+    "FE-PERF-03": [
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/prefer-ngsrc"
+      }
+    ],
+    "FE-PERF-05": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-TEXT-04": [
+      {
+        "by": "eslint",
+        "rule": "factory-html/image-alt"
+      },
+      {
+        "by": "eslint",
+        "rule": "factory-html/anchor-target"
+      },
+      {
+        "by": "eslint",
+        "rule": "factory-html/native-heading"
+      },
+      {
+        "by": "eslint",
+        "rule": "factory-html/heading-content"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/button-has-type"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/alt-text"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/elements-content"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/click-events-have-key-events"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/interactive-supports-focus"
+      },
+      {
+        "by": "eslint",
+        "rule": "@angular-eslint/template/label-has-associated-control"
+      }
+    ],
+    "FE-TEXT-06": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-DATA-06": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-PRIME-06": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-UI-06": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-UI-07": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-PRIME-07": [
+      {
+        "by": "checks"
+      }
+    ],
+    "FE-CQ-20": [
+      {
+        "by": "checks"
+      }
+    ]
+  }
+}

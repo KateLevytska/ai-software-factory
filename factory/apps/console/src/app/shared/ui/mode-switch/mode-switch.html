@@ -1,0 +1,18 @@
+<div class="flex items-center gap-2 text-body-sm" data-mode-switch>
+  <span class="text-text-secondary">{{ text.label }}</span>
+  <div class="flex rounded-md border border-border" role="group" [attr.aria-label]="text.label">
+    @for (option of options; track option.mode) {
+      <button
+        type="button"
+        class="px-3 py-1"
+        [class.bg-canvas-muted]="option.mode === mode()"
+        [class.font-medium]="option.mode === mode()"
+        [attr.aria-pressed]="option.mode === mode()"
+        [attr.title]="option.hint"
+        (click)="choose(option.mode)"
+      >
+        {{ option.label }}
+      </button>
+    }
+  </div>
+</div>

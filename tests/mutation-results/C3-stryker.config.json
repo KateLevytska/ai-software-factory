@@ -1,0 +1,41 @@
+{
+ "testRunner": "vitest",
+ "plugins": [
+  "/Users/Kateryna/experiment-runs-03/eval-tools/stryker/node_modules/@stryker-mutator/vitest-runner/dist/src/index.js"
+ ],
+ "vitest": {
+  "configFile": "vitest.config.ts",
+  "dir": "."
+ },
+ "mutate": [
+  "src/**/*.ts",
+  "!src/server.ts",
+  "!src/**/product.config.ts",
+  "!src/**/rule-id.ts",
+  "!src/**/test-support/**",
+  "!src/**/*.d.ts"
+ ],
+ "coverageAnalysis": "perTest",
+ "concurrency": 1,
+ "timeoutMS": 60000,
+ "timeoutFactor": 3,
+ "ignoreStatic": true,
+ "disableTypeChecks": true,
+ "checkers": [],
+ "tempDirName": "/Users/Kateryna/experiment-runs-03/mutation-results/C3-tmp",
+ "cleanTempDir": false,
+ "reporters": [
+  "json",
+  "progress",
+  "clear-text"
+ ],
+ "jsonReporter": {
+  "fileName": "/Users/Kateryna/experiment-runs-03/mutation-results/C3.json"
+ },
+ "clearTextReporter": {
+  "logTests": false,
+  "reportMutants": false
+ },
+ "logLevel": "info",
+ "allowConsoleColors": false
+}

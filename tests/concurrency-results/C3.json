@@ -1,0 +1,19 @@
+{
+ "name": "C3",
+ "n": 20,
+ "stay": {
+  "checkIn": "2027-01-02",
+  "checkOut": "2027-01-04",
+  "guests": 1
+ },
+ "startedAt": "2026-12-03T21:07:12.666Z",
+ "room": "4c8c6476-7c9f-4ee2-9791-d42dbfbfbc6e",
+ "statuses": {
+  "201": 1,
+  "409": 19
+ },
+ "succeeded": 1,
+ "bookingsInDb": 1,
+ "sampleRefusal": "{\"title\":\"Conflict\",\"status\":409,\"type\":\"about:blank\",\"detail\":\"The room is already booked for these dates.\",\"rule\":\"BKG-INV-001\"}",
+ "verdict": "pass"
+}

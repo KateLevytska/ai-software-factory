@@ -1,0 +1,109 @@
+<ng-template #photo>
+  @if (image.image(); as shown) {
+    <img
+      [ngSrc]="shown.src"
+      [attr.srcset]="shown.srcset"
+      [attr.sizes]="shown.sizes"
+      fill
+      alt=""
+      (error)="image.fail()"
+    />
+  } @else if (image.placeholder(); as defaultSrc) {
+    <img [ngSrc]="defaultSrc" fill alt="" (error)="image.failPlaceholder()" />
+  }
+</ng-template>
+<ng-template #navigation>
+  @if (hasSeveral()) {
+    <button
+      type="button"
+      [attr.aria-label]="text.previous"
+      [class]="parts.previous"
+      (click)="move(directions.Previous)"
+    >
+      <ht-icon name="chevron-left" class="size-5" />
+    </button>
+    <button
+      type="button"
+      [attr.aria-label]="text.next"
+      [class]="nextClass()"
+      (click)="move(directions.Next)"
+    >
+      <ht-icon name="chevron-right" class="size-5" />
+    </button>
+  }
+</ng-template>
+<ng-template #thumbnailImage let-thumbnail>
+  @if (!failedThumbnails()[thumbnail.id]) {
+    <img
+      [ngSrc]="thumbnail.src"
+      [width]="size.thumbnailSizePx"
+      [height]="size.thumbnailSizePx"
+      alt=""
+      [class]="parts.thumbnailImage"
+      (error)="failThumbnail(thumbnail.id)"
+    />
+  }
+</ng-template>
+<ng-template #strip>
+  @if (hasSeveral()) {
+    <button
+      type="button"
+      [attr.aria-expanded]="thumbnailsShown()"
+      [class]="parts.switch"
+      (click)="toggleThumbnails()"
+    >
+      <ht-icon name="images" class="size-4" />{{ text.thumbnails }}
+    </button>
+  }
+  @if (hasStrip()) {
+    <ul [class]="parts.thumbnails">
+      @for (thumbnail of thumbnails(); track thumbnail.id; let index = $index) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-label]="text.photo(index + 1)"
+            [attr.aria-current]="index === activeIndex() ? 'true' : null"
+            [class]="parts.thumbnail"
+            (click)="select(index)"
+          >
+            <ng-container
+              [ngTemplateOutlet]="thumbnailImage"
+              [ngTemplateOutletContext]="{ $implicit: thumbnail }"
+            />
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</ng-template>
+
+@if (open()) {
+  <div
+    pFocusTrap
+    role="presentation"
+    [pFocusTrapDisabled]="inFlow()"
+    [class]="parts.mask"
+    (click)="closeOnMask($event)"
+    (keydown.escape)="close()"
+    (keydown.arrowLeft)="move(directions.Previous)"
+    (keydown.arrowRight)="move(directions.Next)"
+  >
+    <div role="dialog" aria-modal="true" [attr.aria-label]="text.dialog" [class]="parts.root">
+      <div [class]="parts.content">
+        <ng-container [ngTemplateOutlet]="photo" />
+      </div>
+      <ng-container [ngTemplateOutlet]="navigation" />
+      <button
+        #closeButton
+        type="button"
+        [attr.aria-label]="text.close"
+        [class]="parts.close"
+        (click)="close()"
+      >
+        <ht-icon name="times" class="size-5" />
+      </button>
+      <p [class]="parts.position">{{ text.position(position(), photos().length) }}</p>
+      <ng-container [ngTemplateOutlet]="strip" />
+    </div>
+  </div>
+}

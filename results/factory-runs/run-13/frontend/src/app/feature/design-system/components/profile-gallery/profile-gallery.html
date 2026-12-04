@@ -1,0 +1,67 @@
+<ht-gallery-section tag="ht-avatar">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2">
+    <ht-gallery-cell name="default">
+      <ht-avatar [initials]="samples.initials" />
+    </ht-gallery-cell>
+    <ht-gallery-cell name="photo">
+      <ht-avatar [initials]="samples.initials" [photo]="photo" origin="" />
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-account-row">
+  <div class="grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
+    <ht-gallery-cell name="default">
+      <ht-account-row>
+        <span slot="label">{{ samples.emailLabel }}</span>
+        {{ samples.email }}
+        <ht-badge slot="state" [variant]="success">{{ samples.confirmed }}</ht-badge>
+        <ht-button slot="action" [variant]="secondary" [ariaLabel]="samples.change">{{
+          samples.change
+        }}</ht-button>
+      </ht-account-row>
+    </ht-gallery-cell>
+    <ht-gallery-cell name="no-action">
+      <ht-account-row>
+        <span slot="label">{{ samples.emailLabel }}</span>
+        {{ samples.email }}
+        <ht-badge slot="state">{{ samples.notConfirmed }}</ht-badge>
+      </ht-account-row>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-profile-card">
+  <div class="grid grid-cols-1 items-start gap-4">
+    <ht-gallery-cell name="default">
+      <ht-profile-card
+        [name]="samples.fullName"
+        [role]="samples.role"
+        [photoHint]="samples.photoHint"
+      >
+        <ht-avatar slot="photo" [initials]="samples.initials" [photo]="photo" origin="" />
+        <ht-button slot="photo-action" [variant]="secondary" [ariaLabel]="samples.change">{{
+          samples.change
+        }}</ht-button>
+        <ht-account-row>
+          <span slot="label">{{ samples.emailLabel }}</span>
+          {{ samples.email }}
+          <ht-badge slot="state" [variant]="success">{{ samples.confirmed }}</ht-badge>
+        </ht-account-row>
+      </ht-profile-card>
+    </ht-gallery-cell>
+    <ht-gallery-cell name="photo-error">
+      <ht-profile-card
+        [name]="samples.fullName"
+        [role]="samples.role"
+        [photoHint]="samples.photoHint"
+        [photoError]="samples.photoError"
+      >
+        <ht-avatar slot="photo" [initials]="samples.initials" />
+        <ht-button slot="photo-action" [variant]="secondary" [ariaLabel]="samples.change">{{
+          samples.change
+        }}</ht-button>
+      </ht-profile-card>
+    </ht-gallery-cell>
+  </div>
+</ht-gallery-section>

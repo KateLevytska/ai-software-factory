@@ -1,0 +1,47 @@
+import { COMMON_TEXT } from '@shared/models/common-text.constants';
+import { RoomFormField } from './room-form-field.enum';
+
+/** User-facing text of the room's form (FE-TEXT-01), in the language of `identity.locale`. */
+export const ROOM_FORM_TEXT = {
+  sectionMain: COMMON_TEXT.sectionMain,
+  sectionDescription: 'Опис і зручності',
+  sectionPhotos: COMMON_TEXT.photos,
+  name: 'Назва номера',
+  nameHint: 'наприклад, Стандарт 101',
+  category: COMMON_TEXT.category,
+  roomsCount: 'Кількість кімнат',
+  roomsCountHint: 'кімнат у номері',
+  capacity: 'Скільки гостей',
+  capacityHint: 'найбільше гостей',
+  area: 'Площа, м²',
+  areaHint: 'у квадратних метрах',
+  price: COMMON_TEXT.pricePerNight,
+  priceHint: 'у валюті продукту',
+  perNight: 'за ніч',
+  description: 'Короткий опис',
+  features: 'Особливості номера',
+  back: COMMON_TEXT.back,
+  save: COMMON_TEXT.save,
+  retry: COMMON_TEXT.retry,
+  errorTitle: 'Не вдалося зберегти номер',
+  errorHint: COMMON_TEXT.savedInForm,
+  nameRequired: 'Вкажіть назву номера',
+  categoryRequired: COMMON_TEXT.chooseCategory,
+  roomsCountInvalid: 'Вкажіть, скільки кімнат у номері — щонайменше одну',
+  capacityInvalid: 'Місткість — щонайменше 1 гість',
+  areaInvalid: 'Вкажіть площу — число більше нуля',
+  priceInvalid: 'Вкажіть ціну числом, більшою за нуль',
+  tooLong: (limit: number): string => `Не більше ${limit} символів`,
+  descriptionTooLong: (limit: number): string => `Опис — до ${limit} символів`,
+  /** What each field says when the server refused it (422): in the app's words, never the server's (FE-TEXT-01). */
+  refused: {
+    [RoomFormField.Name]: 'Вкажіть назву номера',
+    [RoomFormField.Category]: COMMON_TEXT.chooseCategory,
+    [RoomFormField.RoomsCount]: 'Вкажіть, скільки кімнат у номері — щонайменше одну',
+    [RoomFormField.Capacity]: 'Місткість — щонайменше 1 гість',
+    [RoomFormField.Area]: 'Вкажіть площу — число більше нуля',
+    [RoomFormField.Features]: 'Оберіть особливості зі списку',
+    [RoomFormField.Description]: 'Скоротіть опис номера',
+    [RoomFormField.PricePerNight]: 'Вкажіть ціну числом, більшою за нуль',
+  },
+} as const;

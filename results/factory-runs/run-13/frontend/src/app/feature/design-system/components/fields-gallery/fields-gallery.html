@@ -1,0 +1,49 @@
+<ht-gallery-section tag="ht-text-field">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    @for (state of states; track state.id) {
+      <ht-gallery-cell [name]="state.id" [class]="state.look">
+        <ht-text-field
+          [type]="fieldType.Email"
+          [label]="samples.email.label"
+          [hint]="samples.email.hint"
+          [value]="state.filled ? samples.email.value : ''"
+          [disabled]="state.disabled"
+          [touched]="state.invalid"
+          [errors]="state.invalid ? samples.email.errors : []"
+        />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-password-field">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    @for (state of states; track state.id) {
+      <ht-gallery-cell [name]="state.id" [class]="state.look">
+        <ht-password-field
+          [label]="samples.password.label"
+          [value]="state.filled ? samples.password.value : ''"
+          [disabled]="state.disabled"
+          [touched]="state.invalid"
+          [errors]="state.invalid ? samples.password.errors : []"
+        />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>
+
+<ht-gallery-section tag="ht-text-area">
+  <div class="grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-5">
+    @for (state of states; track state.id) {
+      <ht-gallery-cell [name]="state.id" [class]="state.look">
+        <ht-text-area
+          [label]="samples.comment.label"
+          [value]="state.filled ? samples.comment.value : ''"
+          [disabled]="state.disabled"
+          [touched]="state.invalid"
+          [errors]="state.invalid ? samples.comment.errors : []"
+        />
+      </ht-gallery-cell>
+    }
+  </div>
+</ht-gallery-section>

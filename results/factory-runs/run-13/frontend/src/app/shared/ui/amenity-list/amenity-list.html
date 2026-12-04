@@ -1,0 +1,7 @@
+<ul [class]="parts().root">
+  @for (entry of entries(); track entry.icon) {
+    <li [class]="parts().item">
+      <ht-icon [name]="entry.icon" [class]="parts().icon" />{{ entry.label }}
+    </li>
+  }
+</ul>

@@ -1,0 +1,147 @@
+<ht-photo-backdrop>
+  @if (photo(); as src) {
+    <img slot="photo" [ngSrc]="src" fill alt="" (error)="hidePhoto()" />
+  }
+  <div class="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-10 lg:px-8">
+    <ht-page-head>
+      <h1 slot="title" class="font-heading text-title text-text">{{ greeting() }}</h1>
+      <span slot="lead">{{ lead() }}</span>
+    </ht-page-head>
+    <ht-desk-filter (searched)="search()">
+      <ht-date-range-field slot="dates" [formField]="filterForm.stay" [label]="text.dates" />
+      @if (serveSeveral()) {
+        <div slot="hotel" class="min-w-0 lg:flex-1 lg:basis-40">
+          <ht-select-field
+            [formField]="filterForm.hotelId"
+            [label]="deskText.hotel"
+            [options]="hotelOptions()"
+          />
+        </div>
+      }
+      <ht-select-field
+        slot="room"
+        [formField]="filterForm.roomId"
+        [label]="deskText.room"
+        [options]="roomOptions()"
+        [hint]="hotelsHint()"
+      />
+      <ht-multiselect-field
+        slot="states"
+        [formField]="filterForm.statuses"
+        [label]="deskText.states"
+        [options]="stateOptions"
+      />
+      <ht-text-field
+        slot="guest"
+        [formField]="filterForm.guest"
+        [type]="guestType"
+        [label]="deskText.guest"
+      />
+      <ht-button
+        slot="action"
+        [type]="submitType"
+        [variant]="secondary"
+        [busy]="searching()"
+        class="w-full lg:w-auto"
+      >
+        <ht-icon name="search" slot="icon" class="size-4" />{{ deskText.search }}
+      </ht-button>
+    </ht-desk-filter>
+
+    @if (showsCount()) {
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <p role="status" class="min-h-control content-center text-lead text-text">
+          {{ countText() }}
+        </p>
+        @switch (opened()) {
+          @case (true) {
+            <ht-link-button [variant]="secondary" [link]="receptionLink">{{
+              text.openedAll
+            }}</ht-link-button>
+          }
+          @default {
+            <ht-button [variant]="primary" (click)="newBooking.open()"
+              ><ht-icon name="plus" slot="icon" class="size-4" />{{ text.create }}</ht-button
+            >
+          }
+        }
+      </div>
+    }
+
+    @switch (view()) {
+      @case (views.Loading) {
+        <ht-booking-grid [busy]="true">
+          @for (skeleton of skeletons; track skeleton) {
+            <li><ht-skeleton-card [variant]="deskSkeleton" /></li>
+          }
+        </ht-booking-grid>
+      }
+      @case (views.Error) {
+        <ht-error-state>
+          <ht-button slot="action" (click)="retry()" [variant]="secondary">{{
+            text.retry
+          }}</ht-button>
+          <span slot="title">{{ text.errorTitle }}</span>
+          {{ errorHint() }}
+        </ht-error-state>
+      }
+      @case (views.Empty) {
+        <ht-empty-state>
+          <ht-button slot="action" (click)="reset()" [variant]="secondary">{{
+            text.reset
+          }}</ht-button>
+          <span slot="title">{{ text.emptyTitle }}</span>
+          {{ text.emptyHint }}
+        </ht-empty-state>
+      }
+      @case (views.Loaded) {
+        <ht-booking-grid>
+          @for (booking of list()?.items; track booking.id) {
+            <li>
+              <ht-reception-card
+                [booking]="booking"
+                [showHotel]="serveSeveral()"
+                (actionRequested)="handleAction($event)"
+              />
+            </li>
+          }
+        </ht-booking-grid>
+        @if (!opened()) {
+          <ht-pager
+            [page]="criteria().page"
+            [pageCount]="list()?.pageCount ?? 1"
+            (pageChange)="showPage($event)"
+          />
+        }
+      }
+    }
+  </div>
+</ht-photo-backdrop>
+
+@if (answers.asking(); as asked) {
+  <ht-answer-dialog
+    [action]="asked.action"
+    [booking]="asked.card"
+    [busy]="answers.busy()"
+    [refusedReason]="answers.refusedReason()"
+    (answered)="answers.send($event)"
+    (closed)="answers.close()"
+  />
+}
+
+@if (newBooking.isOpen()) {
+  <ht-new-booking-dialog
+    [hotels]="hotelOptions()"
+    [serveSeveral]="serveSeveral()"
+    [offers]="newBooking.offers()"
+    [roomsView]="newBooking.roomsView()"
+    [busy]="newBooking.busy()"
+    [fieldErrors]="newBooking.fieldErrors()"
+    [sent]="newBooking.sent()"
+    [takenRoom]="newBooking.takenRoom()"
+    [failure]="newBooking.failure()"
+    (searched)="newBooking.searchRooms($event)"
+    (submitted)="newBooking.send($event)"
+    (closed)="newBooking.close()"
+  />
+}

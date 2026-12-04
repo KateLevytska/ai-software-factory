@@ -1,0 +1,111 @@
+<div class="flex flex-col gap-2 text-body-sm" [attr.data-run-details]="row().runId">
+  <details [class.hidden]="!lines().length">
+    <summary class="cursor-pointer text-text-tertiary">{{ text.analytics }}</summary>
+    <dl class="mt-2 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1">
+      @for (line of lines(); track $index) {
+        <dt class="text-text-secondary">{{ line.label }}</dt>
+        <dd class="break-words">{{ line.value }}</dd>
+      }
+    </dl>
+  </details>
+
+  <details #promptDetails (toggle)="openPrompt(promptDetails.open)">
+    <summary class="cursor-pointer text-text-tertiary">
+      {{ text.prompt }}
+      <span class="text-warning" [class.hidden]="!row().promptEdited">· {{ text.edited }}</span>
+    </summary>
+    <p class="mt-2 text-text-secondary" [class.hidden]="!promptLoading()">
+      {{ text.loadingPrompt }}
+    </p>
+    <p
+      class="mt-2 text-text-secondary"
+      [class.hidden]="promptLoading() || prompt() !== null || !promptDetails.open"
+    >
+      {{ text.noPrompt }}
+    </p>
+    @if (prompt(); as shown) {
+      <div class="mt-2 flex flex-col gap-2">
+        <span class="font-medium">{{ text.system }}</span>
+        <pre
+          class="max-h-80 overflow-auto rounded-md bg-canvas-muted p-2 text-body-sm whitespace-pre-wrap"
+          >{{ shown.system }}</pre>
+        <span class="font-medium">{{ text.task }}</span>
+        <pre
+          class="max-h-80 overflow-auto rounded-md bg-canvas-muted p-2 text-body-sm whitespace-pre-wrap"
+          >{{ shown.task }}</pre>
+      </div>
+    }
+  </details>
+
+  @if (row().findings; as findings) {
+    <details open>
+      <summary class="cursor-pointer text-text-tertiary">
+        {{ text.report }} · {{ findings.length }}
+      </summary>
+      <p class="mt-1 text-text-tertiary">{{ text.incorrectHint }}</p>
+      <table class="mt-2 w-full text-left">
+        <thead class="text-text-secondary">
+          <tr>
+            <th class="p-1 font-medium" scope="col">{{ text.columns.severity }}</th>
+            <th class="p-1 font-medium" scope="col">{{ text.columns.rule }}</th>
+            <th class="p-1 font-medium" scope="col">{{ text.columns.file }}</th>
+            <th class="p-1 font-medium" scope="col">{{ text.columns.message }}</th>
+            <th class="p-1 font-medium" scope="col">{{ text.columns.case }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (finding of findings; track finding.index) {
+            <tr class="border-t border-border align-top" [attr.data-finding]="finding.index">
+              <td class="p-1">{{ finding.severity }}</td>
+              <td class="p-1">
+                <code>{{ finding.rule }}</code>
+              </td>
+              <td class="p-1 break-all">{{ finding.file }}</td>
+              <td class="p-1">{{ finding.message }}</td>
+              <td class="p-1">
+                <span [class.hidden]="!finding.caseId">{{ finding.caseId }}</span>
+                <p-button
+                  type="button"
+                  size="small"
+                  severity="secondary"
+                  [outlined]="true"
+                  [label]="text.incorrect"
+                  [class.hidden]="finding.caseId || judging() === finding.index"
+                  (onClick)="startJudging(finding.index)"
+                />
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="p-1 text-text-secondary" colspan="5">{{ text.noFindings }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <form
+        class="mt-2 flex flex-wrap items-end gap-2"
+        [class.hidden]="judging() === null"
+        (submit)="$event.preventDefault(); saveJudgement()"
+      >
+        <label class="flex grow flex-col gap-1" [attr.for]="'incorrect-reason-' + row().runId">
+          <span class="font-medium">{{ text.reason }} #{{ judging() }}</span>
+          <input
+            #reasonInput
+            [id]="'incorrect-reason-' + row().runId"
+            type="text"
+            class="rounded-md border border-border bg-canvas p-2"
+            [value]="reason()"
+            (input)="reason.set(reasonInput.value)"
+          />
+        </label>
+        <p-button type="submit" [label]="text.save" [disabled]="!reason().trim()" />
+        <p-button
+          type="button"
+          severity="secondary"
+          [label]="text.cancel"
+          (onClick)="judging.set(null)"
+        />
+      </form>
+    </details>
+  }
+</div>

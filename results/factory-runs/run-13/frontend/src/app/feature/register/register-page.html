@@ -1,0 +1,31 @@
+<ht-auth-page>
+  <section class="w-full max-w-md">
+    <ht-auth-form>
+      <span slot="eyebrow">{{ text.eyebrow }}</span>
+      <h1 slot="title" class="font-heading text-title text-text">{{ heading().title }}</h1>
+      <span slot="lead">{{ heading().lead }}</span>
+      @if (confirmingEmail(); as email) {
+        <ht-email-code-form
+          [email]="email"
+          [pending]="codeState.confirmation.busy()"
+          [resending]="codeState.resending.busy()"
+          [refused]="codeState.refused()"
+          [notice]="codeState.notice()"
+          (submitted)="codeState.confirm(email, $event, enter)"
+          (resendRequested)="codeState.sendNewCode(email)"
+        />
+      } @else {
+        <ht-register-form
+          [pending]="request.busy()"
+          [failure]="failure()"
+          [refusals]="refusals()"
+          (submitted)="register($event)"
+        />
+        <p class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+          {{ text.haveAccount }}
+          <ht-link [link]="signInLink" [queryParams]="linkQuery()">{{ text.signIn }}</ht-link>
+        </p>
+      }
+    </ht-auth-form>
+  </section>
+</ht-auth-page>

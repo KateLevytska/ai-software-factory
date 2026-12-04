@@ -1,0 +1,75 @@
+# The product's variables: the single home of the product's name and every value the brief
+# names by its path. The backend loads this file (backend/src/core/product.ts) and serves the
+# public part to the frontend at GET /api/config.
+
+identity:
+  name: YourChoice
+  locale: uk-UA
+  currency: UAH
+  currencySymbol: '₴'
+
+domain:
+  staff:
+    # A receptionist works at one hotel (decision sheet).
+    hotelsPerReceptionist: 1
+  stay:
+    # A customer may change or cancel a booking until this many hours before check-in.
+    changeWindowHours: 24
+    # A stay starts today or later and at most this many days ahead.
+    windowDays: 365
+    # A stay lasts at most this many nights.
+    maxNights: 30
+    maxGuestsPerRoom: 8
+  pages:
+    # Hotels per page of the hotel list.
+    hotels: 12
+    # Bookings per page of the front desk.
+    bookings: 20
+  home:
+    # Popular hotels shown on the home page.
+    popularHotels: 6
+  notifications:
+    # How often the bell asks the server for the unread count, seconds.
+    pollSeconds: 30
+
+fields:
+  ratingMin: 1
+  ratingMax: 5
+  reviewCommentMax: 2000
+  rejectionReasonMax: 500
+  nameMax: 60
+  phonePattern: '^\+?[0-9 ()-]{10,20}$'
+
+accounts:
+  # DEF-ACC-07: a person proves the e-mail is theirs with a code of this many digits.
+  confirmationCodeDigits: 6
+  confirmationCodeTtlMinutes: 15
+  confirmationCodeMaxAttempts: 5
+  password:
+    minLength: 8
+    maxLength: 72
+  sessionTtlDays: 7
+  photoMaxBytes: 5242880
+
+catalog:
+  # Amenities a hotel can offer; the hotel list filters by them.
+  amenities:
+    - { code: wifi, label: 'Wi-Fi' }
+    - { code: parking, label: 'Парковка' }
+    - { code: breakfast, label: 'Сніданок' }
+    - { code: pool, label: 'Басейн' }
+    - { code: spa, label: 'СПА' }
+    - { code: gym, label: 'Тренажерний зал' }
+    - { code: restaurant, label: 'Ресторан' }
+    - { code: pets, label: 'Можна з тваринами' }
+    - { code: shelter, label: 'Укриття' }
+    - { code: generator, label: 'Генератор' }
+    - { code: transfer, label: 'Трансфер' }
+    - { code: conditioner, label: 'Кондиціонер' }
+  # Room categories: the hotel page searches its rooms by them.
+  roomCategories:
+    - { code: standard, label: 'Стандарт' }
+    - { code: superior, label: 'Покращений' }
+    - { code: family, label: 'Сімейний' }
+    - { code: deluxe, label: 'Делюкс' }
+    - { code: suite, label: 'Люкс' }

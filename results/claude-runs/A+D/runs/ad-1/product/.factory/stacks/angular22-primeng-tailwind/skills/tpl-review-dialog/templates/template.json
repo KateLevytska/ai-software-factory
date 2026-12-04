@@ -1,0 +1,24 @@
+{
+  "description": "A review of what a user experienced (pattern account-profile: a completed stay, reference-frontend feedback dialog): a dialog with the reviewed item — round photo, name, place, its score —, `fields.ratingMax` stars with \"N/max\", an apology at a low rating, an optional comment with its counter and Send, enabled once there are stars or a comment.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "<__prefix__-review-dialog [(visible)]=\"reviewOpen\" [subject]=\"reviewed()\" [texts]=\"text.review\" [sending]=\"sending()\" (submitted)=\"sendReview($event)\" /> once in the page; the card's \"Review\" opens it for its booking",
+    "The page sends the review (POST), shows the toast, closes the dialog and reloads the card, which then says Review left instead of the action (FE-PRIME-04)",
+    "Texts of the dialog (ReviewDialogTexts) in the page's constants (FE-TEXT-01)"
+  ],
+  "keepExisting": [
+    "shared/ui/cover-photo/cover-photo.ts",
+    "shared/ui/cover-photo/cover-photo.html",
+    "shared/ui/cover-photo/cover-photo.spec.ts",
+    "shared/ui/cover-photo/photo-focus.enum.ts",
+    "shared/ui/icon/icon.ts",
+    "shared/ui/icon/icon.spec.ts"
+  ]
+}

@@ -1,0 +1,126 @@
+<ht-dialog [open]="true" [variant]="size()" (openChange)="closed.emit()">
+  <span slot="title">{{ title() }}</span>
+
+  @switch (content()) {
+    @case (steps.Room) {
+      <ht-room-details [room]="selection().room" [stay]="summary()" />
+    }
+    @case (steps.SignIn) {
+      <p>{{ text.signInHint }}</p>
+    }
+    @case (steps.Phone) {
+      <p>{{ text.phoneHint }}</p>
+      <form novalidate (submit)="$event.preventDefault(); submitPhone()">
+        <ht-text-field
+          [formField]="phoneForm.phone"
+          [type]="telType"
+          [label]="text.phone"
+          [hint]="text.phoneExample"
+          autocomplete="tel"
+        />
+      </form>
+    }
+    @case (steps.Taken) {
+      <ht-alert>
+        <span slot="title">{{ text.taken(selection().room.name) }}</span>
+        {{ text.takenHint }}
+      </ht-alert>
+    }
+    @case (steps.Failed) {
+      <ht-alert>
+        <span slot="title">{{ text.failedAlert }}</span>
+        {{ failure() ?? text.failedHint }}
+      </ht-alert>
+    }
+    @case (steps.Refused) {
+      <ht-alert>
+        <span slot="title">{{ text.failedAlert }}</span>
+        {{ failure() ?? text.refusedHint }}
+      </ht-alert>
+    }
+    @case (steps.Booked) {
+      <ht-alert [variant]="infoAlert">
+        <span slot="title">{{ text.bookedAlert }}</span>
+        {{ text.bookedHint }}
+      </ht-alert>
+      <ht-stay-summary
+        [checkIn]="summary().checkIn"
+        [checkInTime]="summary().checkInTime"
+        [checkOut]="summary().checkOut"
+        [guests]="summary().guests"
+        [nights]="summary().nights"
+        [pricePerNight]="summary().pricePerNight"
+        [priceForStay]="summary().total"
+      />
+    }
+  }
+
+  @switch (step()) {
+    @case (steps.Room) {
+      <ht-button
+        ngProjectAs="[slot=footer]"
+        [variant]="primary"
+        [busy]="busy()"
+        (click)="bookRequested.emit()"
+        >{{ text.book }}</ht-button
+      >
+    }
+    @case (steps.Details) {
+      <ht-button ngProjectAs="[slot=footer]" [variant]="secondary" (click)="closed.emit()">{{
+        text.close
+      }}</ht-button>
+    }
+    @case (steps.SignIn) {
+      <ng-container ngProjectAs="[slot=footer]">
+        <ht-link-button [variant]="secondary" [link]="homeLink">{{ text.home }}</ht-link-button>
+        <ht-link-button [variant]="secondary" [link]="registerLink" [queryParams]="returnQuery()">{{
+          text.register
+        }}</ht-link-button>
+        <ht-link-button [variant]="primary" [link]="loginLink" [queryParams]="returnQuery()">{{
+          text.signIn
+        }}</ht-link-button>
+      </ng-container>
+    }
+    @case (steps.Phone) {
+      <ng-container ngProjectAs="[slot=footer]">
+        <ht-button [variant]="secondary" (click)="backRequested.emit()">{{ text.back }}</ht-button>
+        <ht-button
+          [variant]="primary"
+          [disabled]="phoneForm().invalid()"
+          [busy]="busy()"
+          (click)="submitPhone()"
+          >{{ text.book }}</ht-button
+        >
+      </ng-container>
+    }
+    @case (steps.Taken) {
+      <ng-container ngProjectAs="[slot=footer]">
+        <ht-button [variant]="secondary" (click)="closed.emit()">{{ text.close }}</ht-button>
+        <ht-button [variant]="primary" (click)="closed.emit()"
+          ><ht-icon name="search" slot="icon" class="size-4" />{{ text.search }}</ht-button
+        >
+      </ng-container>
+    }
+    @case (steps.Failed) {
+      <ng-container ngProjectAs="[slot=footer]">
+        <ht-button [variant]="secondary" (click)="closed.emit()">{{ text.close }}</ht-button>
+        <ht-button [variant]="primary" [busy]="busy()" (click)="retryRequested.emit()">{{
+          text.retry
+        }}</ht-button>
+      </ng-container>
+    }
+    @case (steps.Refused) {
+      <ht-button ngProjectAs="[slot=footer]" [variant]="primary" (click)="closed.emit()">{{
+        text.close
+      }}</ht-button>
+    }
+    @case (steps.Booked) {
+      <ng-container ngProjectAs="[slot=footer]">
+        <ht-button [variant]="secondary" (click)="closed.emit()">{{ text.close }}</ht-button>
+        <ht-link-button [variant]="primary" [link]="bookingsLink">{{
+          text.bookings
+        }}</ht-link-button>
+      </ng-container>
+    }
+  }
+</ht-dialog>

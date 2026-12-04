@@ -1,0 +1,61 @@
+<section class="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 py-10">
+  <a class="flex items-center gap-2 self-start underline" [routerLink]="backLink">
+    <ht-icon name="arrow-left" />{{ text.back }}
+  </a>
+  <h1 class="font-heading text-title">{{ heading() }}</h1>
+  @switch (status()) {
+    @case (loadStatus.Loading) {
+      <div class="h-96 animate-pulse bg-border motion-reduce:animate-none" role="status"></div>
+    }
+    @case (loadStatus.Failed) {
+      <div class="flex items-center gap-4" role="alert">
+        <p>{{ text.loadFailed }}</p>
+        <button pButton type="button" [outlined]="true" (click)="hotel.reload()">
+          {{ text.retry }}
+        </button>
+      </div>
+    }
+    @default {
+      <ht-hotel-form
+        [initial]="formValue()"
+        [timeZones]="timeZones()"
+        [receptionists]="receptionists()"
+        [busy]="request.busy()"
+        [photosBusy]="photos.busy()"
+        [message]="message()"
+        (saved)="save($event)"
+      >
+        <ht-photo-list-editor
+          formPhotos
+          [photos]="photos.photos()"
+          (added)="addPhotos($event)"
+          (moved)="photos.move($event)"
+          (removed)="photos.remove($event)"
+        />
+      </ht-hotel-form>
+      <section class="flex flex-col gap-4 border-t border-border pt-6" aria-labelledby="rooms">
+        <h2 id="rooms" class="font-heading text-subtitle">{{ text.roomsTitle }}</h2>
+        @if (id()) {
+          <ht-room-list
+            [rooms]="rooms()"
+            (addRequested)="openRoom(null)"
+            (editRequested)="openRoom($event)"
+            (deleteRequested)="deleteRoom($event)"
+          />
+        } @else {
+          <p class="text-text-secondary">{{ text.roomsAfterSave }}</p>
+        }
+        <ht-alert-message [text]="roomRequest.message()" />
+      </section>
+    }
+  }
+</section>
+@if (roomOpen()) {
+  <ht-room-form-dialog
+    [(visible)]="roomOpen"
+    [room]="chosenRoom()"
+    [busy]="roomRequest.busy()"
+    [message]="roomRequest.message()"
+    (saved)="saveRoom($event)"
+  />
+}

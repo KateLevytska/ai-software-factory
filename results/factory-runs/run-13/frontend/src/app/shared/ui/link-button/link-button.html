@@ -1,0 +1,19 @@
+@if (href(); as url) {
+  <a
+    [attr.href]="url"
+    target="_blank"
+    rel="noopener"
+    [attr.aria-label]="ariaLabel()"
+    [class]="rootClass()"
+    ><ng-container [ngTemplateOutlet]="content"
+  /></a>
+} @else {
+  <a
+    [routerLink]="link()"
+    [queryParams]="queryParams()"
+    [attr.aria-label]="ariaLabel()"
+    [class]="rootClass()"
+    ><ng-container [ngTemplateOutlet]="content"
+  /></a>
+}
+<ng-template #content><ng-content select="[slot=icon]" /><ng-content /></ng-template>

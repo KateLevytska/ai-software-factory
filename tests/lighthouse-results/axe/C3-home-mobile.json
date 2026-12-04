@@ -1,0 +1,1230 @@
+{
+ "url": "http://localhost:4543/",
+ "viewport": "mobile",
+ "violations": [],
+ "incomplete": [
+  {
+   "id": "color-contrast",
+   "impact": "serious",
+   "tags": [
+    "cat.color",
+    "wcag2aa",
+    "wcag143",
+    "TTv5",
+    "TT13.c",
+    "EN-301-549",
+    "EN-9.1.4.3",
+    "ACT",
+    "RGAAv4",
+    "RGAA-3.2.1"
+   ],
+   "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+   "help": "Elements must meet minimum color contrast ratio thresholds",
+   "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=axeAPI",
+   "nodes": [
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 0ms;\">З</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(1) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 40ms;\">н</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(1) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 80ms;\">а</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(1) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(3)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 120ms;\">й</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(1) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(4)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 160ms;\">д</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(1) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(5)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 200ms;\">і</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(1) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(6)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 240ms;\">т</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(1) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(7)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 280ms;\">ь</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(1) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(8)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 360ms;\">г</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(2) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 400ms;\">о</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(2) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 440ms;\">т</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(2) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(3)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 480ms;\">е</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(2) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(4)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 520ms;\">л</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(2) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(5)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 560ms;\">ь</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(2) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(6)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 640ms;\">д</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(3) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 680ms;\">л</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(3) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 720ms;\">я</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(3) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(3)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 800ms;\">в</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(4) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(1)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 840ms;\">і</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(4) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(2)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 880ms;\">д</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(4) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(3)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 920ms;\">п</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(4) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(4)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 960ms;\">о</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(4) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(5)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1000ms;\">ч</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(4) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(6)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1040ms;\">и</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(4) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(7)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1080ms;\">н</span>",
+     "target": [
+      ".whitespace-nowrap:nth-child(4) > .animate-rise-in.motion-reduce\\:animate-none:nth-child(8)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1120ms;\">к</span>",
+     "target": [
+      ".animate-rise-in.motion-reduce\\:animate-none:nth-child(9)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "18.0pt (24px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "3:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span class=\"inline-block animate-rise-in motion-reduce:animate-none\" style=\"animation-delay: 1160ms;\">у</span>",
+     "target": [
+      ".animate-rise-in.motion-reduce\\:animate-none:nth-child(10)"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "13.5pt (18px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span slot=\"lead\">Порівняйте ціни, оберіть вільний номер на свої дати й забронюйте — готель підтвердить бронювання.</span>",
+     "target": [
+      "span[slot=\"lead\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "10.5pt (14px)",
+        "fontWeight": "normal",
+        "messageKey": "imgNode",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [
+        {
+         "html": "<div class=\"absolute inset-0 -z-10 bg-scrim/70\"></div>",
+         "target": [
+          ".bg-scrim\\/70"
+         ]
+        },
+        {
+         "html": "<img slot=\"photo\" fill=\"\" priority=\"\" alt=\"\" loading=\"eager\" fetchpriority=\"high\" decoding=\"sync\" ng-img=\"true\" src=\"/brand/hero-background.webp\" sizes=\"100vw\" style=\"position: absolute; width: 100%; height: 100%; inset: 0px;\">",
+         "target": [
+          "img[slot=\"photo\"]"
+         ]
+        }
+       ],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because element contains an image node"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<a class=\"active:bg-primary/20...\" href=\"/hotels\">",
+     "target": [
+      "ht-link-button:nth-child(2) > .text-primary.active\\:bg-primary\\/20.bg-transparent"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because element contains an image node"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "13.5pt (18px)",
+        "fontWeight": "normal",
+        "messageKey": "bgOverlap",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it is overlapped by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span slot=\"title\">YourChoice Київ Центр</span>",
+     "target": [
+      "span[slot=\"title\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgOverlap",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it is overlapped by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span slot=\"city\">Київ</span>",
+     "target": [
+      "span[slot=\"city\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "shortTextContent",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element content is too short to determine if it is actual text content"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span aria-hidden=\"true\">·</span>",
+     "target": [
+      ".gap-x-1\\.5 > span[aria-hidden=\"true\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+    },
+    {
+     "any": [
+      {
+       "id": "color-contrast",
+       "data": {
+        "contrastRatio": 0,
+        "fontSize": "9.0pt (12px)",
+        "fontWeight": "normal",
+        "messageKey": "bgOverlap",
+        "expectedContrastRatio": "4.5:1"
+       },
+       "relatedNodes": [],
+       "impact": "serious",
+       "message": "Element's background color could not be determined because it is overlapped by another element"
+      }
+     ],
+     "all": [],
+     "none": [],
+     "impact": "serious",
+     "html": "<span slot=\"rooms\">1 вільний номер сьогодні</span>",
+     "target": [
+      "span[slot=\"rooms\"]"
+     ],
+     "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+    }
+   ]
+  }
+ ]
+}

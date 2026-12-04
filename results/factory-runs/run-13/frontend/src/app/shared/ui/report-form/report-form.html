@@ -1,0 +1,10 @@
+<form
+  novalidate
+  class="panel-host flex flex-col gap-1 glass-card p-4 on-glass sm:p-6 lg:flex-row lg:items-start lg:gap-3"
+  (submit)="submit($event)"
+>
+  <div class="min-w-0 lg:flex-1"><ng-content select="[slot=type]" /></div>
+  <div class="min-w-0 lg:flex-1"><ng-content select="[slot=hotel]" /></div>
+  <div class="min-w-0 lg:flex-[1.4]"><ng-content select="[slot=period]" /></div>
+  <div class="lg:shrink-0"><ng-content select="[slot=action]" /></div>
+</form>

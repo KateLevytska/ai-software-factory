@@ -1,0 +1,220 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Запрошення</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-auth-page>
+      <!-- 1. Empty -->
+      <section id="empty" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · порожня форма
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Запрошення</span>
+          <h1 slot="title" class="font-heading text-title text-text">Прийміть запрошення</h1>
+          <span slot="lead">Введіть пошту й код із листа та задайте ім'я й пароль.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <div class="flex flex-col">
+              <ht-text-field></ht-text-field>
+              <ht-code-step>
+                <span slot="hint">Код із листа-запрошення, 6 цифр</span>
+              </ht-code-step>
+            </div>
+            <div class="flex flex-col">
+              <ht-name-fields></ht-name-fields>
+              <ht-new-password></ht-new-password>
+            </div>
+            <ht-button variant="primary" type="submit" disabled class="w-full">Прийняти</ht-button>
+          </form>
+          <div class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+            <ht-link href="/mockups/login.html">Назад до входу</ht-link>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 2. Field errors -->
+      <section id="field-errors" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · помилки в полях
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Запрошення</span>
+          <h2 slot="title" class="font-heading text-title text-text">Прийміть запрошення</h2>
+          <span slot="lead">Введіть пошту й код із листа та задайте ім'я й пароль.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <div class="flex flex-col">
+              <ht-text-field aria-invalid="true"></ht-text-field>
+              <ht-code-step>
+                <span slot="hint">Код із листа-запрошення, 6 цифр</span>
+              </ht-code-step>
+            </div>
+            <div class="flex flex-col">
+              <ht-name-fields variant="first-invalid"></ht-name-fields>
+              <ht-new-password variant="weak"></ht-new-password>
+            </div>
+            <ht-button variant="primary" type="submit" disabled class="w-full">Прийняти</ht-button>
+          </form>
+          <div class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+            <ht-link href="/mockups/login.html">Назад до входу</ht-link>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 3. The confirmation differs from the password -->
+      <section id="password-mismatch" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · підтвердження не збігається
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Запрошення</span>
+          <h2 slot="title" class="font-heading text-title text-text">Прийміть запрошення</h2>
+          <span slot="lead">Введіть пошту й код із листа та задайте ім'я й пароль.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <div class="flex flex-col">
+              <ht-text-field></ht-text-field>
+              <ht-code-step>
+                <span slot="hint">Код із листа-запрошення, 6 цифр</span>
+              </ht-code-step>
+            </div>
+            <div class="flex flex-col">
+              <ht-name-fields></ht-name-fields>
+              <ht-new-password variant="mismatch"></ht-new-password>
+            </div>
+            <ht-button variant="primary" type="submit" disabled class="w-full">Прийняти</ht-button>
+          </form>
+          <div class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+            <ht-link href="/mockups/login.html">Назад до входу</ht-link>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 4. Wrong or expired code (422) -->
+      <section id="code-wrong" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · невірний або застарілий код (422)
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Запрошення</span>
+          <h2 slot="title" class="font-heading text-title text-text">Прийміть запрошення</h2>
+          <span slot="lead">Введіть пошту й код із листа та задайте ім'я й пароль.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <div class="flex flex-col">
+              <ht-text-field></ht-text-field>
+              <ht-code-step aria-invalid="true">
+                <span slot="error">Код невірний або застарілий — запросіть новий</span>
+              </ht-code-step>
+            </div>
+            <div class="flex flex-col">
+              <ht-name-fields></ht-name-fields>
+              <ht-new-password></ht-new-password>
+            </div>
+            <ht-button variant="primary" type="submit" class="w-full">Прийняти</ht-button>
+          </form>
+          <div class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+            <ht-link href="/mockups/login.html">Назад до входу</ht-link>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 5. A new code sent: the notice names the e-mail -->
+      <section id="code-resent" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · надіслано новий код
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Запрошення</span>
+          <h2 slot="title" class="font-heading text-title text-text">Прийміть запрошення</h2>
+          <span slot="lead">Введіть пошту й код із листа та задайте ім'я й пароль.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <div class="flex flex-col">
+              <ht-text-field></ht-text-field>
+              <ht-code-step>
+                <ht-alert slot="notice" variant="info">
+                  <span slot="title">Новий код надіслано</span>
+                  Лист із новим кодом надіслано на <data value="email">olena@mail.com</data>.
+                  Попередній код більше не діє.
+                </ht-alert>
+                <span slot="hint">Код із листа-запрошення, 6 цифр</span>
+              </ht-code-step>
+            </div>
+            <div class="flex flex-col">
+              <ht-name-fields></ht-name-fields>
+              <ht-new-password></ht-new-password>
+            </div>
+            <ht-button variant="primary" type="submit" disabled class="w-full">Прийняти</ht-button>
+          </form>
+          <div class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+            <ht-link href="/mockups/login.html">Назад до входу</ht-link>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 6. Busy -->
+      <section id="busy" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · запит виконується
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Запрошення</span>
+          <h2 slot="title" class="font-heading text-title text-text">Прийміть запрошення</h2>
+          <span slot="lead">Введіть пошту й код із листа та задайте ім'я й пароль.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <div class="flex flex-col">
+              <ht-text-field></ht-text-field>
+              <ht-code-step>
+                <span slot="hint">Код із листа-запрошення, 6 цифр</span>
+              </ht-code-step>
+            </div>
+            <div class="flex flex-col">
+              <ht-name-fields></ht-name-fields>
+              <ht-new-password></ht-new-password>
+            </div>
+            <ht-button variant="primary" type="submit" disabled aria-busy="true" class="w-full"
+              >Прийняти</ht-button
+            >
+          </form>
+          <div class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+            <ht-link href="/mockups/login.html">Назад до входу</ht-link>
+          </div>
+        </ht-auth-form>
+      </section>
+
+      <!-- 7. Failed request: a message, the form and its values are kept -->
+      <section id="failed" class="w-full max-w-md">
+        <p data-showcase class="mb-4 text-body-sm font-semibold text-text-secondary">
+          Стан · запит не виконано
+        </p>
+        <ht-auth-form>
+          <span slot="eyebrow">Запрошення</span>
+          <h2 slot="title" class="font-heading text-title text-text">Прийміть запрошення</h2>
+          <span slot="lead">Введіть пошту й код із листа та задайте ім'я й пароль.</span>
+          <form novalidate class="flex flex-col gap-4">
+            <ht-alert>
+              <span slot="title">Не вдалося прийняти запрошення</span>
+              Запит не виконано. Перевірте з'єднання й спробуйте ще раз — введені дані збережено.
+            </ht-alert>
+            <div class="flex flex-col">
+              <ht-text-field></ht-text-field>
+              <ht-code-step>
+                <span slot="hint">Код із листа-запрошення, 6 цифр</span>
+              </ht-code-step>
+            </div>
+            <div class="flex flex-col">
+              <ht-name-fields></ht-name-fields>
+              <ht-new-password></ht-new-password>
+            </div>
+            <ht-button variant="primary" type="submit" class="w-full">Прийняти</ht-button>
+          </form>
+          <div class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+            <ht-link href="/mockups/login.html">Назад до входу</ht-link>
+          </div>
+        </ht-auth-form>
+      </section>
+    </ht-auth-page>
+  </body>
+</html>

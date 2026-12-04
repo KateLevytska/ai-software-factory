@@ -1,0 +1,66 @@
+@let summary = project();
+<header class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+  <div class="flex flex-col gap-1">
+    <h1 class="text-title font-medium">{{ summary.name }}</h1>
+    <p class="text-text-secondary">{{ summary.description }}</p>
+    <p class="flex flex-wrap gap-2 text-body-sm text-text-tertiary">
+      <span>{{ summary.stack }}</span>
+      <span>· {{ summary.domain }}</span>
+      <span>· provider {{ summary.provider }}</span>
+      @if (summary.concurrency; as parallel) {
+        <span>· {{ parallel.total }} {{ text.parallel }}</span>
+      }
+      @if (repository(); as repo) {
+        <span>· <fc-maybe-link [url]="repo.url" [label]="repo.label" /></span>
+      }
+      <span [class.text-success]="isLive()" [class.text-warning]="!isLive()">
+        · {{ text.connection[connection()] }}
+      </span>
+    </p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <fc-mode-switch [mode]="mode()" (changed)="modeChanged.emit($event)" />
+    <span class="text-body-sm font-medium">{{ summary.running ? text.running : text.paused }}</span>
+    <p-button
+      type="button"
+      severity="secondary"
+      [class.hidden]="!summary.running"
+      [label]="text.pause"
+      (onClick)="paused.emit()"
+    />
+    <p-button
+      type="button"
+      [class.hidden]="summary.running"
+      [label]="text.start"
+      [disabled]="isManual()"
+      (onClick)="started.emit()"
+    />
+    <p-button
+      type="button"
+      severity="secondary"
+      [class.hidden]="!isFake()"
+      [text]="true"
+      [label]="text.reset"
+      (onClick)="resetRequested.emit()"
+    />
+  </div>
+</header>
+
+@if (!summary.running) {
+  <div
+    class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-warning-soft p-4"
+    role="status"
+    data-paused
+  >
+    <p class="text-body-sm">{{ pausedText() }}</p>
+    <a class="text-body-sm text-link" [class.hidden]="!isManual()" [routerLink]="lab">{{
+      text.openLab
+    }}</a>
+    <p-button
+      type="button"
+      [label]="text.start"
+      [class.hidden]="isManual()"
+      (onClick)="started.emit()"
+    />
+  </div>
+}

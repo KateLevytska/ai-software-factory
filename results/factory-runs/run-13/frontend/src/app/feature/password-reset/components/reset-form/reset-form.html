@@ -1,0 +1,24 @@
+<form novalidate class="flex flex-col gap-4" (submit)="$event.preventDefault(); onSubmit()">
+  <ht-notice-alert [notice]="failure()" />
+  <ht-code-step
+    [formField]="resetForm.code"
+    [label]="codeLabel"
+    [hint]="hint()"
+    [resending]="resending()"
+    (resendRequested)="resendRequested.emit()"
+  >
+    <ht-notice-alert slot="notice" [notice]="notice()" />
+  </ht-code-step>
+  <ht-new-password
+    [password]="resetForm.password"
+    [confirmation]="resetForm.confirmPassword"
+    [label]="passwordLabel"
+  />
+  <ht-button
+    [type]="submitType"
+    [disabled]="resetForm().invalid()"
+    [busy]="pending()"
+    class="w-full"
+    >{{ text.save }}</ht-button
+  >
+</form>

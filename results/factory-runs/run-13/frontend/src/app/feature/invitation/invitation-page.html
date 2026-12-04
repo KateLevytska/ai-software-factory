@@ -1,0 +1,22 @@
+<ht-auth-page>
+  <section class="w-full max-w-md">
+    <ht-auth-form>
+      <span slot="eyebrow">{{ text.eyebrow }}</span>
+      <h1 slot="title" class="font-heading text-title text-text">{{ text.title }}</h1>
+      <span slot="lead">{{ text.lead }}</span>
+      <ht-invitation-form
+        [pending]="codeState.confirmation.busy()"
+        [resending]="codeState.resending.busy()"
+        [failure]="failure()"
+        [codeRefused]="codeState.refused()"
+        [codeNotice]="codeState.resendNotice()"
+        [refusals]="refusals()"
+        (submitted)="accept($event)"
+        (resendRequested)="codeState.sendNewCode($event)"
+      />
+      <div class="flex flex-wrap items-center gap-x-2 text-body text-text-secondary">
+        <ht-link [link]="signInLink">{{ text.backToSignIn }}</ht-link>
+      </div>
+    </ht-auth-form>
+  </section>
+</ht-auth-page>

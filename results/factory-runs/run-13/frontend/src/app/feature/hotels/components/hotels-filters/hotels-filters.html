@@ -1,0 +1,18 @@
+<ht-filter-bar>
+  <ht-price-filter
+    [value]="price()"
+    [refused]="priceRefused()"
+    (applied)="priceApplied.emit($event)"
+  />
+  <div class="min-w-0 sm:w-56">
+    <ht-multiselect-field
+      [label]="text.amenities"
+      [options]="amenityOptions"
+      [value]="amenityValues()"
+      (valueChange)="amenitiesChanged.emit($event)"
+    />
+  </div>
+  @if (hasFilters()) {
+    <ht-button [variant]="textVariant" (click)="resetRequested.emit()">{{ text.reset }}</ht-button>
+  }
+</ht-filter-bar>

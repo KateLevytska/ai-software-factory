@@ -1,0 +1,32 @@
+❯ Building...
+✔ Building...
+Initial chunk files | Names              |  Raw size | Estimated transfer size
+main-KUDDNK7R.js    | main               | 275.07 kB |                48.22 kB
+chunk-KhcFqCYD.js   | -                  | 252.37 kB |                73.56 kB
+chunk-CfMeTDQb.js   | -                  | 131.34 kB |                36.84 kB
+styles-C5AU5SL6.css | styles             |  37.71 kB |                 6.95 kB
+
+                    | Initial total      | 696.49 kB |               165.57 kB
+
+Lazy chunk files    | Names              |  Raw size | Estimated transfer size
+chunk-DpyEskkk.js   | -                  | 253.63 kB |                40.55 kB
+chunk-BDYpeypq.js   | -                  | 130.60 kB |                26.34 kB
+chunk-exfMAdg3.js   | -                  | 113.38 kB |                20.09 kB
+chunk-CriX1c0g.js   | admin-hotels-page  |  91.51 kB |                20.38 kB
+chunk-6ZkIex8z.js   | hotel-details-page |  77.86 kB |                16.79 kB
+chunk-L-e7JbSe.js   | -                  |  77.66 kB |                18.84 kB
+chunk-DyCxclnD.js   | -                  |  46.30 kB |                 7.67 kB
+chunk-DVGNigp7.js   | shell-layout       |  45.56 kB |                10.73 kB
+chunk-BRDDjRv-.js   | profile-page       |  39.27 kB |                 9.87 kB
+chunk-BqgfGvyI.js   | -                  |  34.46 kB |                 8.07 kB
+chunk-DKqBKc9h.js   | -                  |  15.24 kB |                 4.00 kB
+chunk-Bb77w1Nz.js   | -                  |  12.36 kB |                 3.68 kB
+chunk-DvbDccU-.js   | reception-page     |  11.74 kB |                 3.86 kB
+chunk-BEoPBZ3J.js   | hotel-list-page    |  10.45 kB |                 3.71 kB
+chunk-BCcwwoJD.js   | admin-staff-page   |   9.71 kB |                 3.24 kB
+...and 38 more lazy chunks files. Use "--verbose" to show all the files.
+
+Application bundle generation complete. [2.575 seconds] - 2026-12-03T20:45:41.209Z
+
+Output location: /Users/Kateryna/codex-experiment-runs-13/codex-ad-run13-20261202-1552/product/frontend/dist/sandbox
+

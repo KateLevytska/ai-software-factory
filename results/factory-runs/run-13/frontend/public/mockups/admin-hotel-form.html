@@ -1,0 +1,330 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Готель</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <img slot="photo" src="/brand/profile-background.webp" alt="" />
+        <div class="mx-auto flex w-full max-w-4xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. New: empty, no time zone chosen -->
+          <section id="new" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · новий готель: усі поля порожні, часовий пояс не обрано, «Зберегти» вимкнено
+            </p>
+            <ht-page-head>
+              <h1 slot="title" class="font-heading text-title text-text">Новий готель</h1>
+              <span slot="lead">Заповніть дані, оберіть зі списків і додайте фото</span>
+            </ht-page-head>
+            <form class="flex flex-col gap-6">
+              <ht-form-section>
+                <span slot="title">Назва й місце</span>
+                <ht-text-field>
+                  <span slot="label">Назва готелю</span>
+                  <span slot="hint">наприклад, Forest Lodge</span>
+                </ht-text-field>
+                <ht-text-field>
+                  <span slot="label">Місто</span>
+                  <span slot="hint">наприклад, Яремче</span>
+                </ht-text-field>
+                <ht-select-field>
+                  <span slot="label">Країна</span>
+                  <span slot="hint"></span>
+                </ht-select-field>
+                <ht-select-field>
+                  <span slot="label">Зірки</span>
+                  <span slot="hint"></span>
+                </ht-select-field>
+                <div class="sm:col-span-2">
+                  <ht-text-area>
+                    <span slot="label">Опис готелю</span>
+                    <span slot="hint"></span>
+                  </ht-text-area>
+                </div>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Час і мапа</span>
+                <ht-select-field>
+                  <span slot="label">Часовий пояс</span>
+                  <span slot="hint">Дати бронювань — за часом готелю</span>
+                </ht-select-field>
+                <ht-text-field>
+                  <span slot="label">Час заїзду</span>
+                  <span slot="hint">за замовчуванням <data value="checkInTime">14:00</data></span>
+                </ht-text-field>
+                <div class="sm:col-span-2">
+                  <ht-text-field>
+                    <span slot="label">Посилання на Google Maps</span>
+                    <span slot="hint">Вставте посилання на місце з Google Maps</span>
+                  </ht-text-field>
+                </div>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Зручності й персонал</span>
+                <ht-multiselect-field>
+                  <span slot="label">Зручності</span>
+                  <span slot="hint"></span>
+                </ht-multiselect-field>
+                <ht-multiselect-field>
+                  <span slot="label">Рецепціоністи</span>
+                  <span slot="hint">Можна додати пізніше</span>
+                </ht-multiselect-field>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Фото</span>
+                <div class="sm:col-span-2"><ht-photos-queue variant="empty"></ht-photos-queue></div>
+              </ht-form-section>
+              <ht-form-actions>
+                <ht-link-button variant="secondary" href="/mockups/admin-hotels.html"
+                  >Назад</ht-link-button
+                >
+                <ht-button variant="primary" disabled>Зберегти</ht-button>
+              </ht-form-actions>
+            </form>
+          </section>
+
+          <!-- 2. Filled -->
+          <section id="filled" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · форма готелю відкрита з його значеннями; перше фото — головне
+            </p>
+            <ht-page-head>
+              <h1 slot="title" class="font-heading text-title text-text">Змінити готель</h1>
+              <span slot="lead"><data value="hotelName">Forest Lodge</data></span>
+            </ht-page-head>
+            <form class="flex flex-col gap-6">
+              <ht-form-section>
+                <span slot="title">Назва й місце</span>
+                <ht-text-field variant="filled">
+                  <span slot="label">Назва готелю</span>
+                  <data slot="value" value="hotelName">Forest Lodge</data>
+                  <span slot="hint">наприклад, Forest Lodge</span>
+                </ht-text-field>
+                <ht-text-field variant="filled">
+                  <span slot="label">Місто</span>
+                  <data slot="value" value="city">Яремче</data>
+                  <span slot="hint">наприклад, Яремче</span>
+                </ht-text-field>
+                <ht-select-field variant="filled">
+                  <span slot="label"><data value="country">Україна</data></span>
+                  <span slot="hint"></span>
+                </ht-select-field>
+                <ht-select-field variant="filled">
+                  <span slot="label"><data value="stars">4 зірки</data></span>
+                  <span slot="hint"></span>
+                </ht-select-field>
+                <div class="sm:col-span-2">
+                  <ht-text-area variant="filled">
+                    <span slot="label">Опис готелю</span>
+                    <data slot="value" value="description">Затишний готель у Карпатах.</data>
+                    <span slot="hint"></span>
+                  </ht-text-area>
+                </div>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Час і мапа</span>
+                <ht-select-field variant="filled">
+                  <span slot="label"><data value="timeZone">Europe/Kyiv</data></span>
+                  <span slot="hint">Дати бронювань — за часом готелю</span>
+                </ht-select-field>
+                <ht-text-field variant="filled">
+                  <span slot="label">Час заїзду</span>
+                  <data slot="value" value="checkInTime">14:00</data>
+                  <span slot="hint">за замовчуванням <data value="checkInTime">14:00</data></span>
+                </ht-text-field>
+                <div class="sm:col-span-2">
+                  <ht-text-field variant="filled">
+                    <span slot="label">Посилання на Google Maps</span>
+                    <data slot="value" value="mapLink">https://maps.app.goo.gl/Xy12AbCd</data>
+                    <span slot="hint">Вставте посилання на місце з Google Maps</span>
+                  </ht-text-field>
+                </div>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Зручності й персонал</span>
+                <ht-multiselect-field variant="filled">
+                  <span slot="label"><data value="amenities">Wi-Fi, Паркінг, Сніданок</data></span>
+                  <span slot="hint"></span>
+                </ht-multiselect-field>
+                <ht-multiselect-field variant="filled">
+                  <span slot="label"
+                    ><data value="receptionists">Олена Іваненко, Андрій Бойко</data></span
+                  >
+                  <span slot="hint">Можна додати пізніше</span>
+                </ht-multiselect-field>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Фото</span>
+                <div class="sm:col-span-2"><ht-photos-queue></ht-photos-queue></div>
+              </ht-form-section>
+              <ht-form-actions>
+                <ht-link-button variant="secondary" href="#dialog-leave">Назад</ht-link-button>
+                <ht-button variant="primary">Зберегти</ht-button>
+              </ht-form-actions>
+            </form>
+          </section>
+
+          <!-- 3. Field errors (the server's 422 in words) -->
+          <section id="errors" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · помилки біля полів: посилання, часовий пояс, рецепціоністи; «Зберегти» вимкнено
+            </p>
+            <form class="flex flex-col gap-6">
+              <ht-form-section>
+                <span slot="title">Час і мапа</span>
+                <ht-select-field aria-invalid="true">
+                  <span slot="label">Часовий пояс</span>
+                  <span slot="hint"></span>
+                  <span slot="error">Оберіть часовий пояс зі списку</span>
+                </ht-select-field>
+                <ht-text-field variant="filled" aria-invalid="true">
+                  <span slot="label">Час заїзду</span>
+                  <data slot="value" value="checkInTime">14:00</data>
+                  <span slot="hint"></span>
+                </ht-text-field>
+                <div class="sm:col-span-2">
+                  <ht-text-field variant="filled" aria-invalid="true">
+                    <span slot="label">Посилання на Google Maps</span>
+                    <data slot="value" value="mapLink">https://example.com</data>
+                    <span slot="error"
+                      >Вставте посилання на місце з Google Maps, наприклад
+                      https://maps.app.goo.gl/…</span
+                    >
+                  </ht-text-field>
+                </div>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Зручності й персонал</span>
+                <ht-multiselect-field variant="filled">
+                  <span slot="label"><data value="amenities">Wi-Fi, Паркінг, Сніданок</data></span>
+                  <span slot="hint"></span>
+                </ht-multiselect-field>
+                <ht-multiselect-field variant="filled" aria-invalid="true">
+                  <span slot="label"><data value="receptionists">Олена Іваненко</data></span>
+                  <span slot="error"
+                    >Цього співробітника вже немає серед активних — оберіть інших</span
+                  >
+                </ht-multiselect-field>
+              </ht-form-section>
+              <ht-form-section>
+                <span slot="title">Назва й місце</span>
+                <ht-text-field aria-invalid="true">
+                  <span slot="label">Назва готелю</span>
+                  <span slot="error">Вкажіть назву готелю</span>
+                </ht-text-field>
+              </ht-form-section>
+              <ht-form-actions>
+                <ht-link-button variant="secondary" href="/mockups/admin-hotels.html"
+                  >Назад</ht-link-button
+                >
+                <ht-button variant="primary" disabled>Зберегти</ht-button>
+              </ht-form-actions>
+            </form>
+          </section>
+
+          <!-- 4. The time zone's list, open, none chosen -->
+          <section id="timezone-open" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · список часових поясів: пошук над списком, жоден не обрано
+            </p>
+            <ht-form-section>
+              <span slot="title">Час і мапа</span>
+              <div class="sm:col-span-2 sm:max-w-sm">
+                <ht-select-field variant="search-plain"></ht-select-field>
+              </div>
+            </ht-form-section>
+          </section>
+
+          <!-- 5. Photos: progress, order and an error of one photo -->
+          <section id="photos" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · кілька фото обрано разом: перше готове й головне, друге вантажиться, третє з
+              помилкою; решта додані
+            </p>
+            <ht-form-section>
+              <span slot="title">Фото</span>
+              <div class="sm:col-span-2"><ht-photos-queue></ht-photos-queue></div>
+            </ht-form-section>
+          </section>
+
+          <!-- 6. Busy -->
+          <section id="busy" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · зберігається: «Зберегти» зайнята й вимкнена, повторне натискання нічого не шле
+            </p>
+            <ht-form-actions>
+              <ht-link-button variant="secondary" href="/mockups/admin-hotels.html"
+                >Назад</ht-link-button
+              >
+              <ht-button variant="primary" disabled aria-busy="true">Зберегти</ht-button>
+            </ht-form-actions>
+          </section>
+
+          <!-- 7. Saved -->
+          <section id="saved" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · збережено: тост; сторінка готелю показує нову обкладинку й значення
+            </p>
+            <ht-toast>
+              <span slot="title">Готель збережено</span>
+              Зміни й фото <data value="hotelName">Forest Lodge</data> збережено.
+            </ht-toast>
+          </section>
+
+          <!-- 8. The question before leaving -->
+          <section id="dialog-leave" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед виходом із незбереженими змінами (залишитися — значення
+              лишаються)
+            </p>
+            <ht-confirm-dialog variant="danger">
+              <span slot="title">Вийти без збереження?</span>
+              Зміни готелю <data value="hotelName">Forest Lodge</data> і додані фото не збережено.
+              <span slot="cancel">Залишитись</span>
+              <span slot="confirm">Вийти</span>
+            </ht-confirm-dialog>
+          </section>
+
+          <!-- 9. Loading -->
+          <section id="loading" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · форму готелю завантажується
+            </p>
+            <ht-preloader>Завантаження готелю</ht-preloader>
+          </section>
+
+          <!-- 10. Not found -->
+          <section id="not-found" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · готель не знайдено (404)
+            </p>
+            <ht-empty-state>
+              <span slot="title">Готель не знайдено</span>
+              Його, мабуть, уже видалено. Поверніться до списку готелів.
+              <ht-link-button slot="action" variant="secondary" href="/mockups/admin-hotels.html"
+                >До списку</ht-link-button
+              >
+            </ht-empty-state>
+          </section>
+
+          <!-- 11. Failed request -->
+          <section id="error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · запит не виконано: повідомлення, введені значення й фото лишаються
+            </p>
+            <ht-error-state>
+              <span slot="title">Не вдалося зберегти готель</span>
+              Значення й фото збережено у формі. Повторіть спробу.
+              <ht-button slot="action" variant="secondary">Повторити</ht-button>
+            </ht-error-state>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

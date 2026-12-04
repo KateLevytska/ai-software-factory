@@ -1,0 +1,16 @@
+<form novalidate class="flex flex-col gap-4" (submit)="$event.preventDefault(); onSubmit()">
+  <ht-notice-alert [notice]="failure()" />
+  <ht-text-field
+    [formField]="emailForm.email"
+    [label]="fieldText.email"
+    [hint]="fieldText.emailHint"
+    autocomplete="email"
+  />
+  <ht-button
+    [type]="submitType"
+    [disabled]="emailForm().invalid()"
+    [busy]="pending()"
+    class="w-full"
+    >{{ text.send }}</ht-button
+  >
+</form>

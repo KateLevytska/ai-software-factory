@@ -1,0 +1,75 @@
+<details class="text-body-sm" [attr.data-variants]="item()">
+  <summary class="cursor-pointer text-link">{{ text.variants.ask }}</summary>
+  <div class="mt-2 flex flex-col gap-2">
+    <label class="flex flex-col gap-1" [for]="'prompt-' + item()">
+      <span class="text-text-secondary">{{ text.variants.promptLabel(label()) }}</span>
+      <textarea
+        #field
+        rows="2"
+        class="rounded-md border border-border bg-canvas p-2"
+        [id]="'prompt-' + item()"
+        [placeholder]="text.variants.placeholder"
+        [value]="prompt()"
+        (input)="write(field.value)"
+      ></textarea>
+    </label>
+    <button type="button" class="self-start text-link" (click)="ask()">
+      {{ text.variants.draw }}
+    </button>
+    @for (request of requests(); track request.taskId) {
+      <div
+        class="flex flex-col gap-1 rounded-md bg-canvas-muted p-2"
+        [attr.data-request]="request.taskId"
+      >
+        <span class="text-text-secondary">«{{ request.prompt }}»</span>
+        @if (request.failure; as failure) {
+          <span class="text-error" role="alert" data-failure>{{
+            text.variants.failed(failure)
+          }}</span>
+        } @else if (request.drawing) {
+          <span role="status">{{ text.variants.drawing }}</span>
+        }
+        <ul class="flex flex-wrap gap-2">
+          @for (variant of request.variants; track variant.id) {
+            <li
+              class="flex items-center gap-2 rounded-md border border-border bg-canvas px-2 py-1"
+              [attr.data-variant]="variant.id"
+            >
+              @if (variant.colour; as colour) {
+                <input
+                  type="color"
+                  class="size-6 rounded border border-border p-0"
+                  tabindex="-1"
+                  aria-hidden="true"
+                  disabled
+                  [value]="colour"
+                />
+                <code>{{ colour }}</code>
+              } @else if (isPicture()) {
+                <fc-image-preview
+                  class="h-10 w-28 bg-center"
+                  [url]="variant.url ?? ''"
+                  [label]="variant.note ?? variant.id"
+                />
+              } @else {
+                <fc-brand-icon
+                  class="size-8"
+                  [primeIcon]="variant.primeIcon ?? null"
+                  [url]="variant.url"
+                  [label]="variant.note ?? variant.id"
+                />
+              }
+              <span class="text-text-tertiary">{{ variant.note }}</span>
+              @if (variant.renames; as renames) {
+                <span class="font-medium" data-variant-name>{{ renames }}</span>
+              }
+              <button type="button" class="text-link" (click)="choose(request.taskId, variant.id)">
+                {{ text.variants.use }}
+              </button>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</details>

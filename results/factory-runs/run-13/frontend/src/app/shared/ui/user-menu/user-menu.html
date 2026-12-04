@@ -1,0 +1,32 @@
+<button
+  #trigger
+  type="button"
+  [attr.aria-label]="text.profileMenu"
+  aria-haspopup="menu"
+  [attr.aria-expanded]="expanded()"
+  [class]="triggerClass"
+  (click)="toggle($event)"
+  (pointerenter)="openOnHover($event)"
+  (pointerleave)="scheduleClose($event)"
+  (focusout)="hideWhenFocusLeaves($event)"
+>
+  <ht-icon name="user" class="size-5" />
+</button>
+<p-popover
+  appendTo="body"
+  [unstyled]="true"
+  [pt]="popoverPt"
+  (onShow)="markShown()"
+  (onHide)="markClosed()"
+>
+  <ht-user-menu-panel
+    [fullName]="fullName()"
+    [role]="role()"
+    [email]="email()"
+    (pointerenter)="cancelClose()"
+    (pointerleave)="scheduleClose($event)"
+    (focusout)="hideWhenFocusLeaves($event)"
+    (profileOpened)="popover().hide()"
+    (signOutRequested)="signOut()"
+  />
+</p-popover>

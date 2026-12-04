@@ -1,0 +1,242 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Сповіщення</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <main class="mx-auto flex w-full max-w-7xl flex-col gap-12 px-4 py-8 lg:px-8">
+      <h1 data-showcase class="font-heading text-title text-text">
+        Сповіщення: дзвінок і його список
+      </h1>
+
+      <div class="grid gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
+        <!-- 1. A customer's list: the front desk's answers, newest first; unread ones have a dot and a bold title -->
+        <section id="loaded-customer" aria-label="Сповіщення клієнта" class="flex flex-col gap-3">
+          <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+            Клієнт · список завантажено, усі види сповіщень
+          </p>
+          <div class="flex flex-col items-end gap-2">
+            <ht-notification-bell aria-expanded="true"></ht-notification-bell>
+            <ht-notification-panel>
+              <ul slot="body">
+                <ht-notification-item variant="unread">
+                  <span slot="title">Бронювання підтверджено</span>
+                  <data value="hotelName">Forest Lodge</data> ·
+                  <data value="stayRange">10 гру – 13 гру</data>
+                  <data slot="time" value="timeAgo">5 хв тому</data>
+                </ht-notification-item>
+                <ht-notification-item variant="unread">
+                  <span slot="title">Просимо зателефонувати</span>
+                  <data value="hotelName">City Garden</data> ·
+                  <data value="stayRange">2 січ – 5 січ</data>
+                  <data slot="time" value="timeAgo">1 год тому</data>
+                </ht-notification-item>
+                <ht-notification-item variant="unread">
+                  <span slot="title">Бронювання відхилено</span>
+                  <data value="hotelName">Black Sea Pearl</data> ·
+                  <data value="stayRange">20 гру – 22 гру</data>. Причина:
+                  <data value="reason">на ці дати немає вільних номерів</data>
+                  <data slot="time" value="timeAgo">3 год тому</data>
+                </ht-notification-item>
+                <ht-notification-item>
+                  <span slot="title">Бронювання змінено рецепцією</span>
+                  <data value="hotelName">Forest Lodge</data> ·
+                  <data value="stayRange">14 лют – 16 лют</data>
+                  <data slot="time" value="timeAgo">вчора</data>
+                </ht-notification-item>
+                <ht-notification-item>
+                  <span slot="title">Бронювання скасовано рецепцією</span>
+                  <data value="hotelName">Mountain View</data> ·
+                  <data value="stayRange">3 бер – 6 бер</data>
+                  <data slot="time" value="timeAgo">2 дні тому</data>
+                </ht-notification-item>
+                <ht-notification-item>
+                  <span slot="title">Для вас створено бронювання</span>
+                  <data value="hotelName">City Garden</data> ·
+                  <data value="stayRange">10 бер – 12 бер</data>
+                  <data slot="time" value="timeAgo">3 дні тому</data>
+                </ht-notification-item>
+              </ul>
+              <div slot="footer" class="flex justify-center border-t border-border p-2">
+                <ht-button variant="text">Більше</ht-button>
+              </div>
+            </ht-notification-panel>
+          </div>
+        </section>
+
+        <!-- 2. A receptionist's list: what the customers did -->
+        <section
+          id="loaded-receptionist"
+          aria-label="Сповіщення рецепціоніста"
+          class="flex flex-col gap-3"
+        >
+          <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+            Рецепціоніст · список завантажено, усі види сповіщень
+          </p>
+          <div class="flex flex-col items-end gap-2">
+            <ht-notification-bell aria-expanded="true">
+              <span slot="count" class="sr-only">Сповіщення, непрочитаних:</span>
+              <ht-badge slot="count" variant="count" class="absolute -top-0.5 -right-0.5"
+                ><data value="unreadCount">2</data></ht-badge
+              >
+            </ht-notification-bell>
+            <ht-notification-panel>
+              <ul slot="body">
+                <ht-notification-item variant="unread">
+                  <span slot="title">Нове бронювання</span>
+                  <data value="guestName">Олена Іваненко</data> ·
+                  <data value="hotelName">Forest Lodge</data> ·
+                  <data value="stayRange">10 гру – 13 гру</data>
+                  <data slot="time" value="timeAgo">5 хв тому</data>
+                </ht-notification-item>
+                <ht-notification-item variant="unread">
+                  <span slot="title">Бронювання змінено клієнтом</span>
+                  <data value="guestName">Тарас Шевчук</data> ·
+                  <data value="hotelName">Forest Lodge</data> ·
+                  <data value="stayRange">18 гру – 20 гру</data>
+                  <data slot="time" value="timeAgo">40 хв тому</data>
+                </ht-notification-item>
+                <ht-notification-item>
+                  <span slot="title">Бронювання скасовано клієнтом</span>
+                  <data value="guestName">Ірина Бондар</data> ·
+                  <data value="hotelName">Forest Lodge</data> ·
+                  <data value="stayRange">5 січ – 8 січ</data>
+                  <data slot="time" value="timeAgo">вчора</data>
+                </ht-notification-item>
+              </ul>
+            </ht-notification-panel>
+          </div>
+        </section>
+
+        <!-- 3. Everything is read: no count on the bell, «Прочитати» is off -->
+        <section id="all-read" aria-label="Усе прочитано" class="flex flex-col gap-3">
+          <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+            Усе прочитано · лічильника немає
+          </p>
+          <div class="flex flex-col items-end gap-2">
+            <ht-notification-bell aria-expanded="true">
+              <span slot="count" class="sr-only">Сповіщення, непрочитаних немає</span>
+            </ht-notification-bell>
+            <ht-notification-panel>
+              <ht-button
+                slot="actions"
+                variant="text"
+                disabled
+                aria-label="Прочитати всі сповіщення"
+                >Прочитати</ht-button
+              >
+              <ul slot="body">
+                <ht-notification-item>
+                  <span slot="title">Бронювання підтверджено</span>
+                  <data value="hotelName">Forest Lodge</data> ·
+                  <data value="stayRange">10 гру – 13 гру</data>
+                  <data slot="time" value="timeAgo">вчора</data>
+                </ht-notification-item>
+                <ht-notification-item>
+                  <span slot="title">Бронювання змінено рецепцією</span>
+                  <data value="hotelName">City Garden</data> ·
+                  <data value="stayRange">2 січ – 5 січ</data>
+                  <data slot="time" value="timeAgo">2 дні тому</data>
+                </ht-notification-item>
+              </ul>
+            </ht-notification-panel>
+          </div>
+        </section>
+
+        <!-- 4. Empty: nothing has happened yet -->
+        <section id="empty" aria-label="Сповіщень немає" class="flex flex-col gap-3">
+          <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+            Стан · сповіщень поки немає
+          </p>
+          <div class="flex flex-col items-end gap-2">
+            <ht-notification-bell aria-expanded="true">
+              <span slot="count" class="sr-only">Сповіщення, непрочитаних немає</span>
+            </ht-notification-bell>
+            <ht-notification-panel>
+              <ht-button
+                slot="actions"
+                variant="text"
+                disabled
+                aria-label="Прочитати всі сповіщення"
+                >Прочитати</ht-button
+              >
+              <div slot="body" class="flex flex-col items-center gap-2 px-4 py-8 text-center">
+                <ht-icon name="bell" class="size-8 text-text-secondary"></ht-icon>
+                <p class="text-body font-semibold text-text">Сповіщень поки немає</p>
+                <p class="text-body-sm text-text-secondary">
+                  Тут з'являться новини про ваші бронювання.
+                </p>
+              </div>
+            </ht-notification-panel>
+          </div>
+        </section>
+
+        <!-- 5. Loading: rows in the list's places -->
+        <section id="loading" aria-label="Завантаження сповіщень" class="flex flex-col gap-3">
+          <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+            Стан · завантаження
+          </p>
+          <div class="flex flex-col items-end gap-2">
+            <ht-notification-bell aria-expanded="true">
+              <span slot="count" class="sr-only">Сповіщення</span>
+            </ht-notification-bell>
+            <ht-notification-panel>
+              <ht-button
+                slot="actions"
+                variant="text"
+                disabled
+                aria-label="Прочитати всі сповіщення"
+                >Прочитати</ht-button
+              >
+              <div slot="body" role="status">
+                <span class="sr-only">Завантажуємо сповіщення</span>
+                <ul>
+                  <ht-notification-item variant="skeleton"></ht-notification-item>
+                  <ht-notification-item variant="skeleton"></ht-notification-item>
+                  <ht-notification-item variant="skeleton"></ht-notification-item>
+                </ul>
+              </div>
+            </ht-notification-panel>
+          </div>
+        </section>
+
+        <!-- 6. Error: the list did not load; a message and a retry -->
+        <section id="error" aria-label="Сповіщення не завантажено" class="flex flex-col gap-3">
+          <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+            Стан · запит не виконано
+          </p>
+          <div class="flex flex-col items-end gap-2">
+            <ht-notification-bell aria-expanded="true">
+              <span slot="count" class="sr-only">Сповіщення</span>
+            </ht-notification-bell>
+            <ht-notification-panel>
+              <ht-button
+                slot="actions"
+                variant="text"
+                disabled
+                aria-label="Прочитати всі сповіщення"
+                >Прочитати</ht-button
+              >
+              <div
+                slot="body"
+                role="alert"
+                class="flex flex-col items-center gap-2 px-4 py-8 text-center"
+              >
+                <ht-icon name="exclamation-triangle" class="size-8 text-danger"></ht-icon>
+                <p class="text-body font-semibold text-text">Не вдалося завантажити сповіщення</p>
+                <p class="text-body-sm text-text-secondary">
+                  Перевірте з'єднання й повторіть спробу.
+                </p>
+                <ht-button variant="secondary">Повторити</ht-button>
+              </div>
+            </ht-notification-panel>
+          </div>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

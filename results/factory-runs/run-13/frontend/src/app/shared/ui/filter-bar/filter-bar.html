@@ -1,0 +1,11 @@
+<div class="flex flex-col gap-3">
+  <ht-button
+    [variant]="buttonVariant"
+    [expanded]="open()"
+    class="self-start lg:hidden"
+    (click)="toggle()"
+  >
+    <ht-icon name="filter" slot="icon" class="size-4" />{{ text.filters }}
+  </ht-button>
+  <div [class]="contentClass()"><ng-content /></div>
+</div>

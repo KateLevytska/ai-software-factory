@@ -1,0 +1,56 @@
+@let serverView = server();
+<section
+  class="flex min-w-0 flex-col gap-3 rounded-lg border border-border p-4"
+  [attr.data-service]="serverView.service.name"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-col gap-0.5">
+      <h2 class="font-medium">{{ serverView.label }}</h2>
+      <p class="text-body-sm text-text-tertiary">
+        {{ serverView.service.root }} ·
+        <a class="text-link" [href]="serverView.service.url" target="_blank" rel="noopener">{{
+          serverView.service.url
+        }}</a>
+      </p>
+    </div>
+    <span class="rounded-full px-2.5 py-0.5 text-body-sm" [class]="serverView.tone">{{
+      serverView.state
+    }}</span>
+  </div>
+  @if (serverView.service.detail) {
+    <p class="text-body-sm text-error">{{ serverView.service.detail }}</p>
+  }
+  <div class="flex flex-wrap gap-2">
+    @if (serverView.idle) {
+      <p-button
+        type="button"
+        size="small"
+        [label]="text.start"
+        [disabled]="busy()"
+        (onClick)="commanded.emit(action.Start)"
+      />
+    } @else {
+      <p-button
+        type="button"
+        size="small"
+        severity="secondary"
+        [label]="text.restart"
+        [disabled]="busy()"
+        (onClick)="commanded.emit(action.Restart)"
+      />
+      <p-button
+        type="button"
+        size="small"
+        severity="secondary"
+        [text]="true"
+        [label]="text.stop"
+        [disabled]="busy()"
+        (onClick)="commanded.emit(action.Stop)"
+      />
+    }
+  </div>
+  <h3 class="text-body-sm font-medium">{{ text.log }}</h3>
+  <pre
+    class="max-h-72 overflow-auto rounded-md bg-canvas-muted p-3 text-body-sm break-words whitespace-pre-wrap"
+    >{{ serverView.log }}</pre>
+</section>

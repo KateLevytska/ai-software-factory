@@ -1,0 +1,70 @@
+<ht-data-table
+  [variant]="variant()"
+  [columns]="columns"
+  [rows]="rows()"
+  [rowKey]="rowKey"
+  [rowLabel]="rowLabel"
+  [cellTone]="cellTone"
+  [loadingLabel]="text.loading"
+  [pageCount]="pageCount()"
+  [(selected)]="selected"
+  [(sortedBy)]="sortedBy"
+  [(page)]="page"
+>
+  @if (selected().length > 0) {
+    <ht-selection-bar slot="bar" [selectedCount]="selected().length" [totalCount]="total()">
+      <ht-button
+        [variant]="textButton"
+        [ariaLabel]="text.clearSelectionLabel"
+        (click)="clearSelection()"
+        >{{ text.clearSelection }}</ht-button
+      >
+      <ht-button
+        [variant]="secondary"
+        [disabled]="!allowed()[actions.Block]"
+        (click)="asked.emit(actions.Block)"
+        >{{ actionText[actions.Block].word }}</ht-button
+      >
+      <ht-button
+        [variant]="secondary"
+        [disabled]="!allowed()[actions.Unblock]"
+        (click)="asked.emit(actions.Unblock)"
+        >{{ actionText[actions.Unblock].word }}</ht-button
+      >
+      <ht-button
+        [variant]="danger"
+        [disabled]="!allowed()[actions.Archive]"
+        (click)="asked.emit(actions.Archive)"
+        >{{ actionText[actions.Archive].word }}</ht-button
+      >
+    </ht-selection-bar>
+  }
+  <ng-template #cell let-row let-column="column">
+    @switch (column.key) {
+      @case (columnKey.Name) {
+        {{ row.name }}
+        @if (row.isSelf) {
+          {{ text.you }}
+        }
+      }
+      @case (columnKey.Email) {
+        {{ row.email }}
+      }
+      @case (columnKey.Role) {
+        {{ row.roleText }}
+      }
+      @case (columnKey.Hotel) {
+        {{ row.hotelText }}
+      }
+      @case (columnKey.CreatedAt) {
+        {{ row.createdText }}
+      }
+      @case (columnKey.Status) {
+        <ht-badge [variant]="row.badge">{{ row.statusText }}</ht-badge>
+      }
+      @case (columnKey.LastSignIn) {
+        {{ row.lastSignInText }}
+      }
+    }
+  </ng-template>
+</ht-data-table>

@@ -1,0 +1,57 @@
+<a class="text-body-sm text-link" [routerLink]="home">{{ text.back }}</a>
+<header class="flex flex-col gap-1">
+  <h1 class="text-title font-medium">{{ text.title }}</h1>
+  <p class="text-text-secondary">{{ text.lead }}</p>
+</header>
+
+@if (!loaded()) {
+  <p class="text-text-secondary">{{ text.loading }}</p>
+} @else {
+  <div class="flex flex-col gap-3 md:flex-row md:items-end">
+    <label class="flex flex-col gap-1 text-body-sm">
+      <span class="text-text-secondary">{{ text.search }}</span>
+      <input
+        #searchField
+        type="search"
+        class="rounded-md border border-border bg-canvas px-2 py-1 md:w-80"
+        data-search
+        [placeholder]="text.searchPlaceholder"
+        [value]="query()"
+        (input)="query.set(searchField.value)"
+      />
+    </label>
+    <label class="flex flex-col gap-1 text-body-sm">
+      <span class="text-text-secondary">{{ text.role }}</span>
+      <select
+        #roleField
+        class="rounded-md border border-border bg-canvas px-2 py-1"
+        data-role
+        (change)="chooseRole(roleField.value)"
+      >
+        <option value="">{{ text.allRoles }}</option>
+        @for (option of roles(); track option.role) {
+          <option [value]="option.role">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+    <p class="text-body-sm text-text-tertiary">{{ counter() }}</p>
+  </div>
+
+  <ol class="flex flex-col divide-y divide-border rounded-lg border border-border">
+    @for (row of rows(); track row.id) {
+      <li
+        class="flex flex-wrap items-baseline gap-x-3 gap-y-1 p-3 text-body-sm"
+        [attr.data-task]="row.id"
+      >
+        <a class="font-medium text-link" [routerLink]="row.url">{{ row.id }}</a>
+        <span>{{ row.title }}</span>
+        <span class="text-text-tertiary">{{ row.role }}</span>
+        <span class="ml-auto text-text-tertiary"
+          >{{ text.doneAt }} {{ row.doneAt | date: 'dd.MM.yyyy HH:mm' }}</span
+        >
+      </li>
+    } @empty {
+      <li class="p-4 text-text-secondary">{{ text.empty }}</li>
+    }
+  </ol>
+}

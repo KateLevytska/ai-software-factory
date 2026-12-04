@@ -1,0 +1,70 @@
+<ng-template #place let-index let-classes="classes">
+  <button
+    type="button"
+    [attr.aria-label]="text.open(index + 1)"
+    [class]="classes"
+    (click)="openViewer(index)"
+  >
+    <ht-photo class="aspect-auto! size-full" [photo]="photos()[index]" [origin]="origin()" />
+  </button>
+</ng-template>
+<ng-template #allPhotos>
+  <button
+    type="button"
+    class="absolute right-2 bottom-2 scrim-chip on-scrim focus-visible:outline-2 focus-visible:outline-focus"
+    (click)="openViewer(0)"
+  >
+    <ht-icon name="images" class="size-4" />{{ text.allPhotos(photos().length) }}
+  </button>
+</ng-template>
+
+@switch (variant()) {
+  @case (variants.None) {
+    <div [class]="parts.single">
+      <ht-photo class="aspect-auto! size-full" [origin]="origin()" />
+    </div>
+  }
+  @case (variants.One) {
+    <div [class]="parts.single">
+      <ng-container
+        [ngTemplateOutlet]="place"
+        [ngTemplateOutletContext]="{ $implicit: 0, classes: buttons.fill }"
+      />
+    </div>
+  }
+  @default {
+    <div [class]="parts.mosaic">
+      <ng-container
+        [ngTemplateOutlet]="place"
+        [ngTemplateOutletContext]="{ $implicit: 0, classes: buttons.large }"
+      />
+      @if (variant() === variants.Default) {
+        <ng-container
+          [ngTemplateOutlet]="place"
+          [ngTemplateOutletContext]="{ $implicit: 1, classes: buttons.small }"
+        />
+        <div [class]="parts.lastPlace">
+          <ng-container
+            [ngTemplateOutlet]="place"
+            [ngTemplateOutletContext]="{ $implicit: 2, classes: buttons.fill }"
+          />
+          <ng-container [ngTemplateOutlet]="allPhotos" />
+        </div>
+      } @else {
+        <div [class]="parts.secondPlace">
+          <ng-container
+            [ngTemplateOutlet]="place"
+            [ngTemplateOutletContext]="{ $implicit: 1, classes: buttons.fill }"
+          />
+          <ng-container [ngTemplateOutlet]="allPhotos" />
+        </div>
+      }
+    </div>
+  }
+}
+<ht-photo-viewer
+  [(open)]="viewerOpen"
+  [(activeIndex)]="viewerIndex"
+  [photos]="photos()"
+  [origin]="origin()"
+/>

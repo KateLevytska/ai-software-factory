@@ -1,0 +1,18 @@
+<section class="flex flex-col">
+  <ht-photo-backdrop>
+    @if (photoSrc(); as src) {
+      <img slot="photo" [ngSrc]="src" fill priority alt="" (error)="hidePhoto()" />
+    }
+    <div
+      class="mx-auto flex min-h-112 w-full max-w-7xl flex-1 flex-col justify-center px-4 py-16 lg:min-h-136 lg:px-8"
+    >
+      <div class="flex max-w-3xl flex-col items-start gap-6">
+        <ng-content select="[slot=title]" />
+        <p class="max-w-xl text-lead text-text-secondary"><ng-content select="[slot=lead]" /></p>
+        <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <ng-content select="[slot=actions]" />
+        </div>
+      </div>
+    </div>
+  </ht-photo-backdrop>
+</section>

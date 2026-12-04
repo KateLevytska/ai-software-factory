@@ -1,0 +1,3 @@
+(node:84916) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+Seeded 5 hotels with 6 rooms each, a receptionist per hotel and a customer.

@@ -1,0 +1,165 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Звіти</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <img slot="photo" src="/brand/profile-background.webp" alt="" />
+        <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. Before the first report -->
+          <section id="before" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · до першого звіту: форма заповнена, на місці звіту підказка
+            </p>
+            <ht-page-head>
+              <h1 slot="title" class="font-heading text-title text-text">Звіти</h1>
+              <span slot="lead"
+                >Оберіть тип звіту, готель і період, а потім збережіть звіт як CSV</span
+              >
+            </ht-page-head>
+            <ht-report-form></ht-report-form>
+            <ht-empty-state>
+              <span slot="title">Звіт ще не побудовано</span>
+              Оберіть тип, готель і період та натисніть «Побудувати».
+            </ht-empty-state>
+          </section>
+
+          <!-- 2. Field errors -->
+          <section id="errors" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · помилка біля поля: період не обрано («Побудувати» вимкнено, запиту не
+              надіслано)
+            </p>
+            <ht-report-form>
+              <ht-date-range-field
+                slot="period"
+                variant="empty"
+                aria-invalid="true"
+              ></ht-date-range-field>
+              <ht-button slot="action" variant="primary" disabled class="w-full lg:w-auto"
+                >Побудувати</ht-button
+              >
+            </ht-report-form>
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · відповідь 422: період закінчується в майбутньому — причина словами біля поля
+            </p>
+            <ht-report-form>
+              <ht-date-range-field slot="period" aria-invalid="true"
+                ><span slot="error"
+                  >Період не може закінчуватися пізніше за сьогодні</span
+                ></ht-date-range-field
+              >
+              <ht-button slot="action" variant="primary" disabled class="w-full lg:w-auto"
+                >Побудувати</ht-button
+              >
+            </ht-report-form>
+          </section>
+
+          <!-- 3. Busy -->
+          <section id="busy" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · звіт будується: кнопка зайнята й вимкнена, на місці звіту марка-завантажувач
+            </p>
+            <ht-report-form>
+              <ht-button
+                slot="action"
+                variant="primary"
+                disabled
+                aria-busy="true"
+                class="w-full lg:w-auto"
+                >Будуємо</ht-button
+              >
+            </ht-report-form>
+            <ht-preloader>Звіт будується</ht-preloader>
+          </section>
+
+          <!-- 4. Staff report -->
+          <section id="staff-report" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · звіт про співробітників: кількість на рецепціоніста за період
+            </p>
+            <ht-report-form></ht-report-form>
+            <ht-report-card>
+              <span slot="title">Звіт про співробітників</span>
+              <span slot="period"
+                ><data value="hotelScope">Усі готелі</data> ·
+                <data value="reportPeriod">01.11.2026 – 30.11.2026</data></span
+              >
+              <ht-button slot="action" variant="secondary" aria-label="Завантажити звіт як CSV"
+                ><ht-icon name="download" slot="icon" class="size-4"></ht-icon
+                >Завантажити</ht-button
+              >
+              <ht-report-table></ht-report-table>
+            </ht-report-card>
+          </section>
+
+          <!-- 5. Hotels report -->
+          <section id="hotels-report" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · звіт про готелі: бронювання, ночі, виторг за стан проживання і середня оцінка
+            </p>
+            <ht-report-form>
+              <ht-select-field slot="type" variant="filled"
+                ><span slot="label">Готелі</span></ht-select-field
+              >
+            </ht-report-form>
+            <ht-report-card>
+              <span slot="title">Звіт про готелі</span>
+              <span slot="period"
+                ><data value="hotelScope">Усі готелі</data> ·
+                <data value="reportPeriod">01.11.2026 – 30.11.2026</data></span
+              >
+              <ht-button slot="action" variant="secondary" aria-label="Завантажити звіт як CSV"
+                ><ht-icon name="download" slot="icon" class="size-4"></ht-icon
+                >Завантажити</ht-button
+              >
+              <ht-report-table variant="hotels"></ht-report-table>
+            </ht-report-card>
+          </section>
+
+          <!-- 6. No data -->
+          <section id="no-data" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · немає даних: слова замість таблиці, «Завантажити» вимкнено (навіть коли рядки з
+              нулями є)
+            </p>
+            <ht-report-card variant="empty">
+              <span slot="title">Звіт про готелі</span>
+              <span slot="period"
+                ><data value="hotelScope">Forest Lodge</data> ·
+                <data value="reportPeriod">01.12.2026 – 02.12.2026</data></span
+              >
+              <ht-button
+                slot="action"
+                variant="secondary"
+                disabled
+                aria-label="Завантажити звіт як CSV"
+                ><ht-icon name="download" slot="icon" class="size-4"></ht-icon
+                >Завантажити</ht-button
+              >
+            </ht-report-card>
+          </section>
+
+          <!-- 7. Error -->
+          <section id="error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · запит не виконано: повідомлення і «Повторити», введене в формі збережено
+            </p>
+            <ht-report-form></ht-report-form>
+            <ht-error-state>
+              <span slot="title">Не вдалося побудувати звіт</span>
+              Перевірте з'єднання й повторіть спробу.
+              <ht-button slot="action" variant="secondary">Повторити</ht-button>
+            </ht-error-state>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

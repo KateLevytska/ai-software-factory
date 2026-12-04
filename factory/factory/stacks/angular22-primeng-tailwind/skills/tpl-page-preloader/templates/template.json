@@ -1,0 +1,16 @@
+{
+  "description": "The page-level loading state: the brand's own logo pulsing, shown only when loading lasts longer than a short delay, kept for a minimum, and faded out as the content fades in; reduced motion turns the pulse and the fades off; a status role with a hidden label.",
+  "nameRequired": false,
+  "variants": {
+    "shared": {
+      "dir": "shared",
+      "files": "files"
+    }
+  },
+  "defaultVariant": "shared",
+  "next": [
+    "Write PRELOADER_TEXT.label in models/preloader.constants.ts in the product's language; the logo it pulses is PRODUCT_CONFIG.brand.logo, never copied into code",
+    "Add the animation tokens animate-preloader-pulse and animate-preloader-in to styles.css when they are missing (skill fe-tailwind-theme)",
+    "Wrap what every page reads before it can show in <__prefix__-preloader [loading]=\"isLoading()\"> … </__prefix__-preloader>; a list keeps its skeleton cards instead"
+  ]
+}

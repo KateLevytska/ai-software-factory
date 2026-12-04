@@ -1,0 +1,78 @@
+# Stack Profile: reusable sub-level of the Project layer (C_project = C_stack ∪ C_local).
+# A project enables it in project.yaml; nothing here is product-specific.
+id: angular22-primeng-tailwind
+version: 0.1.0
+layer: frontend
+description: Angular 22 SPA with PrimeNG components and Tailwind CSS v4 utilities, zoneless, signal-based.
+
+versions: # pinned when the sandbox is scaffolded (stage 3); ranges are the accepted line
+  node: '^22.12 || ^24 || ^26' # Angular 22 dropped Node 20
+  angular: '~22.2.0'
+  primeng: '~22.1.0'
+  '@primeuix/themes': '^3.1.0'
+  tailwindcss: '~4.3.0'
+  tailwindcss-primeui: '^0.6.0'
+  typescript: '~6.0.0' # Angular 22 requires >=6.0 <6.1
+  vitest: 'bundled with @angular/build unit-test builder'
+  prettier: '3.10.1'
+  prettier-plugin-tailwindcss: '^0.8.0'
+
+paths:
+  root: frontend # relative to the product repository; run commands from here
+  app: frontend/src/app
+  styles: frontend/src/styles.css
+  environments: frontend/src/environments
+  generatedApi: frontend/src/app/shared/api/generated
+  testFilePattern: '\.spec\.ts$' # matched against repository-relative paths
+  coverageInclude: '^src/.+\.ts$' # relative to paths.root; specs are never measured
+  # Wiring a unit test never loads: the bootstrap, the app's providers, the environments and the
+  # route tables (their pages are lazy imports). run-11: F-02 and F-01 were refused for them.
+  coverageExclude:
+    - '^src/main\.ts$'
+    - '^src/app/app\.config\.ts$'
+    - '^src/environments/'
+    - '\.routes\.ts$'
+
+scope:
+  # Root-relative files the agent must not change: the configuration it is judged by
+  # and the dependency set (project.yaml: agentsMayInstallPackages: false).
+  protected:
+    - eslint.config.js
+    - eslint-rules.cjs
+    - .prettierrc
+    - tsconfig.json
+    - tsconfig.app.json
+    - tsconfig.spec.json
+    - package.json
+    - package-lock.json
+    - src/app/core/config/product.config.ts # generated from product.variables.yaml by the Factory
+    - src/app/core/config/locale.config.ts # generated from identity.locale by the Factory
+    - public/brand/product-values.json # generated for the prototype by the Factory
+
+commands: # run from paths.root
+  install: npm ci
+  build: npx ng build
+  lint: npx ng lint
+  formatCheck: npx prettier --check "src/**/*.{ts,html,css,json}"
+  test: npx ng test --watch=false --coverage --coverage-reporters=json --coverage-reporters=text-summary # json → coverage/**/coverage-final.json for the coverage-new-files gate
+  scaffold: node ${factory.root}/factory/stacks/angular22-primeng-tailwind/scaffold/cli.mjs # + <tpl-*> args, see tpl skills
+  checkConventions: node ${factory.root}/factory/stacks/angular22-primeng-tailwind/checks/run.mjs src/app
+  checkDesignSystem: node ${factory.root}/factory/stacks/angular22-primeng-tailwind/checks/design-system.mjs # Design system build: every ht-* a screen's mockup uses has a component (run-11 R-30)
+  generateApiTypes: node ${factory.root}/factory/stacks/angular22-primeng-tailwind/scaffold/api-models.mjs ${project.contract} -o src/app/shared/api/generated/api-models.ts # run by the Factory in main after the contract changes (run-3, case 54: interfaces and string enums of components.schemas)
+
+qualityGates:
+  coverageNewFiles: 80 # % lines of files added/modified in a run
+  coverageGlobal: 80
+  maxComponentLines: 250 # .ts of a component, excluding imports
+  maxTemplateLines: 150
+  maxSpecLines: 600
+
+conventions: conventions/README.md # index; one file per section
+skillIndex: fe-skill-index
+
+reference:
+  # Engineering reference the conventions were extracted from (documentation only;
+  # agents never read it at runtime).
+  repo: reference-frontend
+  angular: '20.3'
+  note: Restaurant booking app. Structure, naming, signals and grid are kept; smells listed in conventions/ are explicitly forbidden.

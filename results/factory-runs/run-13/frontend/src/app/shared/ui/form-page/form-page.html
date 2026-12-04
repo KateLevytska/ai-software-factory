@@ -1,0 +1,50 @@
+<ht-photo-backdrop>
+  @if (backdropPhoto(); as src) {
+    <img slot="photo" alt="" fill [ngSrc]="src" (error)="hideBackdropPhoto()" />
+  }
+  <div class="mx-auto flex w-full max-w-4xl flex-col gap-6 px-4 py-10 lg:px-8">
+    <ht-preloader [loading]="view() === views.Loading">
+      @switch (view()) {
+        @case (views.NotFound) {
+          <ht-empty-state>
+            <span slot="title">{{ notFoundTitle() }}</span>
+            {{ notFoundHint() }}
+            <ht-link-button slot="action" [variant]="secondary" [link]="listLink()">{{
+              text.toList
+            }}</ht-link-button>
+          </ht-empty-state>
+        }
+        @case (views.Error) {
+          <ht-error-state>
+            <span slot="title">{{ loadFailedTitle() }}</span>
+            {{ text.checkConnection }}
+            <ht-button slot="action" [variant]="secondary" (click)="retry.emit()">{{
+              text.retry
+            }}</ht-button>
+          </ht-error-state>
+        }
+      }
+      @if (view() === views.Form) {
+        <section class="flex flex-col gap-6">
+          <ht-page-head>
+            <h1 slot="title" class="font-heading text-title text-text">{{ title() }}</h1>
+            <span slot="lead">{{ lead() }}</span>
+          </ht-page-head>
+          <ng-content />
+        </section>
+      }
+    </ht-preloader>
+  </div>
+</ht-photo-backdrop>
+
+<ht-confirm-dialog
+  [variant]="dangerDialog"
+  [open]="leave().open()"
+  (openChange)="leave().close($event)"
+  (confirmed)="leave().answer(true)"
+>
+  <span slot="title">{{ text.leaveTitle }}</span>
+  {{ leaveQuestion() }}
+  <span slot="cancel">{{ text.leaveStay }}</span>
+  <span slot="confirm">{{ text.exit }}</span>
+</ht-confirm-dialog>

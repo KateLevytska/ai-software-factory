@@ -1,0 +1,11 @@
+{
+  "projects": {
+    "app": {
+      "architect": {
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma"
+        }
+      }
+    }
+  }
+}

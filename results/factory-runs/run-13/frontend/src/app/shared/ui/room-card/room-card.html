@@ -1,0 +1,25 @@
+<article class="grid overflow-hidden glass-card on-glass sm:grid-cols-[15rem_1fr_auto]">
+  <ht-photo [photo]="photo()" [alt]="photoAlt()" [origin]="origin()" />
+  <div class="flex min-w-0 flex-col gap-2 p-4">
+    <div class="flex flex-wrap items-center gap-2">
+      <h3 class="font-heading text-lead text-text"><ng-content select="[slot=title]" /></h3>
+      <ht-badge><ng-content select="[slot=category]" /></ht-badge>
+    </div>
+    <p class="text-body-sm text-text-secondary"><ng-content select="[slot=facts]" /></p>
+    <ng-content select="[slot=features]" />
+  </div>
+  <div
+    class="flex flex-col justify-between gap-3 border-t border-border p-4 sm:border-t-0 sm:border-l sm:text-right"
+  >
+    <p class="flex flex-col gap-0.5">
+      <span class="text-body text-text"
+        ><ng-content select="[slot=night]" /> {{ priceText.perNight }}</span
+      >
+      <span class="text-body-sm text-text-secondary"
+        ><ng-content select="[slot=stay]" /> {{ priceText.forStay }}
+        <ng-content select="[slot=nights]"
+      /></span>
+    </p>
+    <ng-content select="[slot=action]" />
+  </div>
+</article>

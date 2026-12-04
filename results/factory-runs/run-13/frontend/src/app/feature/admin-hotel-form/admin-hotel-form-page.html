@@ -1,0 +1,35 @@
+<ht-form-page
+  [view]="view()"
+  [title]="title()"
+  [lead]="lead()"
+  [notFoundTitle]="text.notFoundTitle"
+  [notFoundHint]="text.notFoundHint"
+  [loadFailedTitle]="text.loadFailedTitle"
+  [listLink]="listLink"
+  [leave]="form.leaving"
+  [leaveQuestion]="leaveQuestion()"
+  (retry)="retry()"
+>
+  @if (view() === views.Form) {
+    <ht-hotel-form
+      [(value)]="model"
+      [receptionists]="receptionistOptions()"
+      [receptionistsFailed]="receptionistsFailed()"
+      (receptionistsRetry)="receptionists.reload()"
+      [refusals]="form.refusals()"
+      [photosBusy]="form.photos.uploading()"
+      [saveStatus]="form.saveStatus()"
+      [backLink]="listLink"
+      (submitted)="save($event)"
+    >
+      <ht-photos-queue
+        slot="photos"
+        [items]="form.photos.items()"
+        (filesChosen)="form.photos.add($event)"
+        (movedUp)="form.photos.moveUp($event)"
+        (movedDown)="form.photos.moveDown($event)"
+        (removed)="form.photos.remove($event)"
+      />
+    </ht-hotel-form>
+  }
+</ht-form-page>

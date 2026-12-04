@@ -1,0 +1,198 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Номери готелю</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/mockups/_factory/mockup-runtime.js"></script>
+  </head>
+  <body class="bg-background on-page text-text">
+    <ht-page>
+      <ht-photo-backdrop>
+        <img slot="photo" src="/brand/profile-background.webp" alt="" />
+        <div class="mx-auto flex w-full max-w-7xl flex-col gap-16 px-4 py-10 lg:px-8">
+          <!-- 1. Loaded -->
+          <section id="loaded" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · номери готелю завантажено: за назвою; немає архіву
+            </p>
+            <ht-page-head>
+              <h1 slot="title" class="font-heading text-title text-text">Номери</h1>
+              <span slot="lead"><data value="hotelName">Forest Lodge</data></span>
+            </ht-page-head>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p role="status" class="min-h-control content-center text-lead text-text">
+                <data value="roomsCount">3 номери</data>
+              </p>
+              <div class="flex flex-col gap-3 sm:flex-row">
+                <ht-link-button variant="secondary" href="/mockups/admin-hotels.html"
+                  >Готелі</ht-link-button
+                >
+                <ht-link-button variant="primary" href="/mockups/admin-room-form.html#new"
+                  ><ht-icon name="plus" slot="icon" class="size-4"></ht-icon>Додати</ht-link-button
+                >
+              </div>
+            </div>
+            <ht-admin-list>
+              <li>
+                <ht-admin-row>
+                  <ht-photo slot="photo"
+                    ><img
+                      src="/samples/cards/card-3.webp"
+                      alt=""
+                      width="400"
+                      height="300"
+                      loading="lazy"
+                  /></ht-photo>
+                  <data slot="title" value="roomName">Стандарт 101</data>
+                  <data slot="place" value="category">Стандарт</data>
+                  <li slot="facts"><data value="guests">2 гості</data></li>
+                  <li slot="facts"><data value="area">25 м²</data></li>
+                  <li slot="facts" class="font-semibold">
+                    <data value="pricePerNight">2 200 ₴ за ніч</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button variant="secondary" href="/mockups/admin-room-form.html#filled"
+                      >Змінити</ht-link-button
+                    >
+                    <ht-link-button variant="danger" href="#dialog-delete">Видалити</ht-link-button>
+                  </div>
+                </ht-admin-row>
+              </li>
+              <li>
+                <ht-admin-row>
+                  <ht-photo slot="photo"
+                    ><img
+                      src="/samples/cards/card-4.webp"
+                      alt=""
+                      width="400"
+                      height="300"
+                      loading="lazy"
+                  /></ht-photo>
+                  <data slot="title" value="roomName">Люкс 204</data>
+                  <data slot="place" value="category">Люкс</data>
+                  <li slot="facts"><data value="guests">4 гості</data></li>
+                  <li slot="facts"><data value="area">48 м²</data></li>
+                  <li slot="facts" class="font-semibold">
+                    <data value="pricePerNight">4 800 ₴ за ніч</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button variant="secondary" href="/mockups/admin-room-form.html#filled"
+                      >Змінити</ht-link-button
+                    >
+                    <ht-link-button variant="danger" href="#dialog-delete">Видалити</ht-link-button>
+                  </div>
+                </ht-admin-row>
+              </li>
+              <li>
+                <ht-admin-row>
+                  <ht-photo slot="photo"
+                    ><img
+                      src="/brand/placeholder.svg"
+                      alt=""
+                      width="400"
+                      height="300"
+                      loading="lazy"
+                  /></ht-photo>
+                  <data slot="title" value="roomName">Комфорт 112</data>
+                  <data slot="place" value="category">Комфорт</data>
+                  <li slot="facts"><data value="guests">1 гість</data></li>
+                  <li slot="facts"><data value="area">18 м²</data></li>
+                  <li slot="facts" class="font-semibold">
+                    <data value="pricePerNight">1 600 ₴ за ніч</data>
+                  </li>
+                  <div slot="actions" class="contents">
+                    <ht-link-button variant="secondary" href="/mockups/admin-room-form.html#filled"
+                      >Змінити</ht-link-button
+                    >
+                    <ht-link-button variant="danger" href="#dialog-delete">Видалити</ht-link-button>
+                  </div>
+                </ht-admin-row>
+              </li>
+            </ht-admin-list>
+          </section>
+
+          <!-- 2. Loading -->
+          <section id="loading" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · завантаження: картки-заглушки на місці рядків
+            </p>
+            <div role="status" class="flex flex-col gap-3">
+              <span class="sr-only">Завантаження номерів</span>
+              <ht-skeleton-card variant="row"></ht-skeleton-card>
+              <ht-skeleton-card variant="row"></ht-skeleton-card>
+              <ht-skeleton-card variant="row"></ht-skeleton-card>
+            </div>
+          </section>
+
+          <!-- 3. Empty -->
+          <section id="empty" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · у готелі ще немає номерів: додайте перший
+            </p>
+            <ht-empty-state>
+              <span slot="title">Номерів ще немає</span>
+              Додайте перший номер — гості побачать його на сторінці готелю.
+              <ht-link-button
+                slot="action"
+                variant="primary"
+                href="/mockups/admin-room-form.html#new"
+                ><ht-icon name="plus" slot="icon" class="size-4"></ht-icon>Додати</ht-link-button
+              >
+            </ht-empty-state>
+          </section>
+
+          <!-- 4. Error -->
+          <section id="error" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · запит не виконано: повідомлення і «Повторити»
+            </p>
+            <ht-error-state>
+              <span slot="title">Не вдалося завантажити номери</span>
+              Перевірте з'єднання й повторіть спробу.
+              <ht-button slot="action" variant="secondary">Повторити</ht-button>
+            </ht-error-state>
+          </section>
+
+          <!-- 5. The question before a deletion -->
+          <section id="dialog-delete" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Діалог · питання перед видаленням (закриття нічого не видаляє)
+            </p>
+            <ht-confirm-dialog variant="danger">
+              <span slot="title">Видалити номер?</span>
+              Номер <data value="roomName">Стандарт 101</data> зникне зі списків і пошуку. Завершені
+              бронювання збережуть його назву. Цю дію не можна відмінити.
+              <span slot="cancel">Скасувати</span>
+              <span slot="confirm">Видалити</span>
+            </ht-confirm-dialog>
+          </section>
+
+          <!-- 6. Deleted -->
+          <section id="deleted" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · видалено: тост, номер зник зі списку
+            </p>
+            <ht-toast>
+              <span slot="title">Номер видалено</span>
+              <data value="roomName">Стандарт 101</data> більше немає в списку.
+            </ht-toast>
+          </section>
+
+          <!-- 7. Deletion refused (409) -->
+          <section id="refused" class="flex flex-col gap-6">
+            <p data-showcase class="text-body-sm font-semibold text-text-secondary">
+              Стан · видалення відхилено (409): на номер є бронювання, що ще не завершилися
+            </p>
+            <ht-toast variant="error">
+              <span slot="title">Номер не видалено</span>
+              На номер <data value="roomName">Стандарт 101</data> є бронювання, що ще не
+              завершилися. Видаліть його, коли всі вони завершаться.
+            </ht-toast>
+          </section>
+        </div>
+      </ht-photo-backdrop>
+    </ht-page>
+  </body>
+</html>

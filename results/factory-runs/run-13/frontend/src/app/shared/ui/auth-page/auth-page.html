@@ -1,0 +1,13 @@
+<ht-page [variant]="bare">
+  <ht-photo-backdrop>
+    @if (photo(); as src) {
+      <img slot="photo" [ngSrc]="src" fill priority alt="" (error)="hidePhoto()" />
+    }
+    <div class="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-8 px-4 py-6 lg:px-8">
+      <ht-brand-logo class="w-fit" />
+      <div class="flex flex-1 flex-col items-center justify-center gap-16 pb-8 lg:items-end">
+        <ng-content />
+      </div>
+    </div>
+  </ht-photo-backdrop>
+</ht-page>

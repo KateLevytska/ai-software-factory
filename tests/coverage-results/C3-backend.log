@@ -1,0 +1,120 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/Users/Kateryna/Local Sites/thesis/ai-software-factory/workspace/hotel-booking-app/backend[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m test/features/admin-rooms/rooms.test.ts [2m([22m[2m48 tests[22m[2m)[22m[33m 6568[2mms[22m[39m
+     [33m[2m✓[22m[39m B-10 AC-1: POST saves the fields and the photos in their order and GET returns the same values with the price in the product currency @BKG-RES-003 @BKG-RES-001 [33m 356[2mms[22m[39m
+ [32m✓[39m test/features/desk/change.test.ts [2m([22m[2m32 tests[22m[2m)[22m[33m 5928[2mms[22m[39m
+     [33m[2m✓[22m[39m B-20 AC-1: a CONFIRMED booking changed to another room, dates and guests is saved in the same state @BKG-LC-001 @BKG-LC-002 @BKG-INV-001 [33m 396[2mms[22m[39m
+ [32m✓[39m test/features/admin-hotels/hotels.test.ts [2m([22m[2m43 tests[22m[2m)[22m[33m 5756[2mms[22m[39m
+     [33m[2m✓[22m[39m B-09 AC-1: POST saves the fields, the photos in their order and the receptionists in one answer, and GET returns the same values @BKG-RES-003 @BKG-RES-001 [33m 316[2mms[22m[39m
+ [32m✓[39m test/features/bookings/book.test.ts [2m([22m[2m40 tests[22m[2m)[22m[33m 5606[2mms[22m[39m
+     [33m[2m✓[22m[39m B-14 AC-1: a free room is booked REQUESTED for the customer and read at its id; another customer gets 404 @BKG-AUTH-001 @BKG-LC-001 @BKG-RES-001 [33m 310[2mms[22m[39m
+ [32m✓[39m test/features/desk/answer.test.ts [2m([22m[2m30 tests[22m[2m)[22m[33m 4750[2mms[22m[39m
+     [33m[2m✓[22m[39m B-19 AC-1: confirm moves a REQUESTED booking to CONFIRMED @BKG-LC-001 @BKG-DESK-001 [33m 304[2mms[22m[39m
+ [32m✓[39m test/features/auth/registration.test.ts [2m([22m[2m44 tests[22m[2m)[22m[33m 4872[2mms[22m[39m
+ [32m✓[39m test/features/bookings/change.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 4414[2mms[22m[39m
+     [33m[2m✓[22m[39m B-16 AC-1: a CONFIRMED booking changed to another room, dates and guests is saved and REQUESTED; its former stay is offered to others @BKG-LC-001 @BKG-LC-002 @BKG-INV-001 [33m 330[2mms[22m[39m
+ [32m✓[39m test/features/auth/sign-in.test.ts [2m([22m[2m22 tests[22m[2m)[22m[33m 3796[2mms[22m[39m
+     [33m[2m✓[22m[39m B-02 AC-4: 5 failed sign-ins lock the address, also against the right password, and a success between does not reset the count [33m 302[2mms[22m[39m
+ [32m✓[39m test/features/admin-hotels/hotel-deletion.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 4482[2mms[22m[39m
+     [33m[2m✓[22m[39m B-23 AC-1: a booking not yet over keeps the hotel: 409 naming BKG-RES-003, and the hotel and its room stay @BKG-RES-003 @BKG-LC-001 [33m 432[2mms[22m[39m
+     [33m[2m✓[22m[39m B-23 AC-2: a deleted hotel is 404 on its page and absent from the search, the destinations, the popular hotels, the admin and the desk @BKG-RES-003 [33m 320[2mms[22m[39m
+     [33m[2m✓[22m[39m B-23 AC-4: of a deletion and a booking sent at once exactly one is accepted, whichever comes first @BKG-RES-003 [33m 2405[2mms[22m[39m
+ [32m✓[39m test/features/test-support/test-cleanup.test.ts [2m([22m[2m25 tests[22m[2m)[22m[33m 3243[2mms[22m[39m
+ [32m✓[39m test/features/desk/list.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 2825[2mms[22m[39m
+     [33m[2m✓[22m[39m B-18 AC-1: lists only the bookings of the receptionist’s hotels @BKG-DESK-001 [33m 331[2mms[22m[39m
+ [32m✓[39m test/features/bookings/list.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 2778[2mms[22m[39m
+     [33m[2m✓[22m[39m B-15 AC-1: upcoming holds the open bookings, cancelled the closed ones, and nobody else's @BKG-AUTH-001 @BKG-LC-001 [33m 386[2mms[22m[39m
+ [32m✓[39m test/features/admin-staff/list.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 3090[2mms[22m[39m
+     [33m[2m✓[22m[39m B-24 AC-5: the staff has name, e-mail, role, hotels, date added, status and last sign-in, and a page is domain.pages.staff long [33m 351[2mms[22m[39m
+     [33m[2m✓[22m[39m B-24 AC-5: customers are never listed, the archive is apart from the staff @BKG-STAFF-001 [33m 301[2mms[22m[39m
+     [33m[2m✓[22m[39m B-24 AC-5: a part of the name, the e-mail or the hotel finds the member, anything else none [33m 363[2mms[22m[39m
+     [33m[2m✓[22m[39m B-24 AC-5: it is sorted by hotel, role, status, last sign-in and the date added, in the exact order, ties by id [33m 540[2mms[22m[39m
+ [32m✓[39m test/features/notifications/delivery.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2369[2mms[22m[39m
+     [33m[2m✓[22m[39m B-22 AC-1: a customer’s new booking tells each receptionist of its hotel once, and nobody else, and each can open it at the desk @BKG-NTF-001 @BKG-DESK-001 [33m 470[2mms[22m[39m
+ [32m✓[39m test/features/me/email-change.test.ts [2m([22m[2m18 tests[22m[2m)[22m[33m 2804[2mms[22m[39m
+ [32m✓[39m test/features/hotels/search.test.ts [2m([22m[2m21 tests[22m[2m)[22m[33m 2841[2mms[22m[39m
+ [32m✓[39m test/features/admin-staff/status.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2850[2mms[22m[39m
+     [33m[2m✓[22m[39m B-25 AC-1: a blocked account is 401 at its next request and at sign-in, and signs in again once unblocked @BKG-STAFF-001 [33m 415[2mms[22m[39m
+     [33m[2m✓[22m[39m B-25 AC-5: a blocked or archived member cannot sign in after a password reset @BKG-STAFF-001 [33m 365[2mms[22m[39m
+ [32m✓[39m test/features/desk/create.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 2707[2mms[22m[39m
+     [33m[2m✓[22m[39m B-21 AC-1: a customer’s e-mail gives one CONFIRMED booking the customer sees in GET /bookings, without a phone @BKG-DESK-001 @BKG-LC-001 @BKG-AUTH-001 [33m 399[2mms[22m[39m
+ [32m✓[39m test/features/desk/details.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 2255[2mms[22m[39m
+     [33m[2m✓[22m[39m B-18 AC-4: a customer’s booking shows its state, dates, nights, room, guests and the customer with the phone @BKG-DESK-001 [33m 318[2mms[22m[39m
+ [32m✓[39m test/features/admin-hotels/receptionists.test.ts [2m([22m[2m12 tests[22m[2m)[22m[33m 2458[2mms[22m[39m
+     [33m[2m✓[22m[39m B-09 AC-4: a hotel without a receptionist is saved, and one saved with them drops them when the save has none @BKG-STAFF-001 [33m 315[2mms[22m[39m
+     [33m[2m✓[22m[39m B-09 AC-6: only the ACTIVE receptionists are listed, by name, then by id, in pages with the total [33m 321[2mms[22m[39m
+ [32m✓[39m test/features/admin-rooms/room-deletion.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 2235[2mms[22m[39m
+     [33m[2m✓[22m[39m B-23 AC-1: a booking not yet over keeps the room: 409 naming BKG-RES-003 and the room stays @BKG-RES-003 @BKG-LC-001 [33m 445[2mms[22m[39m
+     [33m[2m✓[22m[39m B-23 AC-1: a room whose bookings are completed, cancelled or rejected is deleted, and only that room @BKG-RES-003 @BKG-LC-001 [33m 309[2mms[22m[39m
+ [32m✓[39m test/features/auth/password-reset.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 2335[2mms[22m[39m
+ [32m✓[39m test/features/auth/invitation.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2164[2mms[22m[39m
+     [33m[2m✓[22m[39m B-24 AC-3: the right code makes the account ACTIVE and signed in with its role, and the new password signs in @BKG-STAFF-001 [33m 355[2mms[22m[39m
+ [32m✓[39m test/features/photos/renditions.test.ts [2m([22m[2m15 tests[22m[2m)[22m[33m 2182[2mms[22m[39m
+ [32m✓[39m test/features/me/profile.test.ts [2m([22m[2m17 tests[22m[2m)[22m[33m 2250[2mms[22m[39m
+ [32m✓[39m test/features/auth/session.test.ts [2m([22m[2m16 tests[22m[2m)[22m[33m 2445[2mms[22m[39m
+     [33m[2m✓[22m[39m B-02 AC-6: gives new tokens of the same session, and the new access token works [33m 332[2mms[22m[39m
+ [32m✓[39m test/features/me/password.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 2506[2mms[22m[39m
+     [33m[2m✓[22m[39m B-07 AC-4: the right current password sets the new one: sign-in works with it and not with the old one @BKG-AUTH-003 [33m 418[2mms[22m[39m
+ [32m✓[39m test/features/test-support/test-clock.test.ts [2m([22m[2m20 tests[22m[2m)[22m[33m 2295[2mms[22m[39m
+ [32m✓[39m test/features/hotels/free-rooms.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 2048[2mms[22m[39m
+     [33m[2m✓[22m[39m B-11 AC-2: only a room that holds the guests and has no active booking overlapping the stay is offered @BKG-INV-001 @BKG-INV-002 [33m 353[2mms[22m[39m
+     [33m[2m✓[22m[39m B-11 AC-2: a room whose booking ends on the check-in date or starts on the check-out date, and one with a cancelled or a rejected booking, are offered @BKG-INV-001 @BKG-LC-001 [33m 316[2mms[22m[39m
+ [32m✓[39m test/features/bookings/review.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 1867[2mms[22m[39m
+     [33m[2m✓[22m[39m B-17 AC-1: stars, a comment or both are accepted and the booking then has a review @BKG-REV-001 [33m 412[2mms[22m[39m
+ [32m✓[39m test/features/bookings/details.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1762[2mms[22m[39m
+ [32m✓[39m test/features/admin-rooms/rooms-list.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1857[2mms[22m[39m
+     [33m[2m✓[22m[39m B-10 AC-3: rooms come by name, then by id, in pages that carry the total, and only the hotel's own @BKG-RES-003 [33m 330[2mms[22m[39m
+ [32m✓[39m test/features/photos/upload.test.ts [2m([22m[2m14 tests[22m[2m)[22m[33m 1871[2mms[22m[39m
+ [32m✓[39m test/features/test-support/test-users.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 1847[2mms[22m[39m
+     [33m[2m✓[22m[39m B-02 AC-8: creates an ACTIVE CUSTOMER with credentials that sign in, and a session that works @BKG-AUTH-003 [33m 306[2mms[22m[39m
+ [32m✓[39m test/features/test-support/test-bookings.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1669[2mms[22m[39m
+ [32m✓[39m test/features/admin-reports/hotels.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1513[2mms[22m[39m
+ [32m✓[39m test/features/admin-reports/staff.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1458[2mms[22m[39m
+ [32m✓[39m test/features/notifications/reads.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 1428[2mms[22m[39m
+     [33m[2m✓[22m[39m B-22 AC-5: lists the own notifications newest first, in pages, with the unread count @BKG-NTF-001 [33m 468[2mms[22m[39m
+ [32m✓[39m test/features/hotels/popular.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 1322[2mms[22m[39m
+ [32m✓[39m test/features/admin-staff/invite.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1448[2mms[22m[39m
+     [33m[2m✓[22m[39m B-24 AC-1: a receptionist with a hotel is INVITED with that hotel, gets a code, and cannot sign in yet @BKG-STAFF-001 [33m 317[2mms[22m[39m
+ [32m✓[39m test/features/me/photo.test.ts [2m([22m[2m9 tests[22m[2m)[22m[33m 1423[2mms[22m[39m
+ [32m✓[39m test/features/test-support/test-emails.test.ts [2m([22m[2m13 tests[22m[2m)[22m[33m 1210[2mms[22m[39m
+ [32m✓[39m test/features/admin-hotels/hotels-list.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 874[2mms[22m[39m
+ [32m✓[39m test/features/test-support/test-bookings-parallel.test.ts [2m([22m[2m3 tests[22m[2m)[22m[33m 830[2mms[22m[39m
+     [33m[2m✓[22m[39m B-11 AC-6: bookings of ten rooms sent together, three times, are all created while other tests make and remove their admins @BKG-INV-001 [33m 352[2mms[22m[39m
+ [32m✓[39m test/features/test-support/test-map-links.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 781[2mms[22m[39m
+ [32m✓[39m test/features/hotels/hotel.test.ts [2m([22m[2m5 tests[22m[2m)[22m[33m 728[2mms[22m[39m
+ [32m✓[39m test/features/notifications/retry.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 602[2mms[22m[39m
+     [33m[2m✓[22m[39m B-22 AC-3: leaves the booking saved, waits, and makes its notification when it is due again @BKG-EVT-001 [33m 381[2mms[22m[39m
+ [32m✓[39m test/core/booking-overlap.test.ts [2m([22m[2m11 tests[22m[2m)[22m[33m 423[2mms[22m[39m
+ [32m✓[39m test/features/hotels/destinations.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 577[2mms[22m[39m
+ [32m✓[39m test/core/photo-sweep.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 415[2mms[22m[39m
+ [32m✓[39m test/core/schema-constraints.test.ts [2m([22m[2m28 tests[22m[2m)[22m[33m 328[2mms[22m[39m
+ [32m✓[39m test/features/notifications/delivery-failures.test.ts [2m([22m[2m2 tests[22m[2m)[22m[32m 282[2mms[22m[39m
+ [32m✓[39m test/core/booking-constraints.test.ts [2m([22m[2m20 tests[22m[2m)[22m[32m 160[2mms[22m[39m
+ [32m✓[39m test/core/worker.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 220[2mms[22m[39m
+ [32m✓[39m test/core/schema-migrations.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 228[2mms[22m[39m
+ [32m✓[39m test/core/setup-admin.test.ts [2m([22m[2m9 tests[22m[2m)[22m[32m 191[2mms[22m[39m
+ [32m✓[39m test/core/formats.test.ts [2m([22m[2m41 tests[22m[2m)[22m[32m 87[2mms[22m[39m
+ [32m✓[39m test/core/building-blocks.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m test/core/file-storage.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m test/core/map-links.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 17[2mms[22m[39m
+ [32m✓[39m test/core/booking-state.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m test/core/clock.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m test/core/photo-bytes.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m test/core/security-config.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 3[2mms[22m[39m
+ [32m✓[39m test/core/page.test.ts [2m([22m[2m3 tests[22m[2m)[22m[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m65 passed[39m[22m[90m (65)[39m
+[2m      Tests [22m [1m[32m941 passed[39m[22m[90m (941)[39m
+[2m   Start at [22m 20:03:08
+[2m   Duration [22m 141.24s[2m (transform 535ms, setup 0ms, import 9.24s, tests 124.37s, environment 3ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+
+=============================== Coverage summary ===============================
+Statements   : 99.03% ( 2571/2596 )
+Branches     : 93.8% ( 938/1000 )
+Functions    : 99.76% ( 862/864 )
+Lines        : 99.53% ( 2330/2341 )
+================================================================================

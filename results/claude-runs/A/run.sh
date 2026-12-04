@@ -12,9 +12,13 @@
 set -euo pipefail
 
 KIT="$(cd "$(dirname "$0")" && pwd)"
-INPUTS="${INPUTS:-$(cd "$KIT/../experiment-a-plus-d-03" && pwd)}"        # PROMPT.md, decision-sheet.md, stack.md
-FACTORY="${FACTORY:-$KIT/../ai-software-factory}"                    # the brief, pricing.ts, the SDK's claude
-SKELETON="${SKELETON:-$FACTORY/workspace/hotel-booking-app}"          # the C workspace of the same run
+REPO="$(cd "$KIT/../../.." && pwd)"                                    # the root of the repository
+INPUTS="${INPUTS:-$(cd "$KIT/../A+D" && pwd)}"                          # PROMPT.md, decision-sheet.md, stack.md
+FACTORY="${FACTORY:-$REPO/factory}"                                     # the brief, pricing.ts, the SDK's claude
+SKELETON="${SKELETON:-$REPO/results/skeleton-run-13}"                   # the initial state of C: run-13's root commit
+# The skeleton is the root commit of run-13 (results/factory-runs/run-13.bundle): cloned here on the first run.
+SKELETON_BUNDLE="$REPO/results/factory-runs/run-13.bundle"
+if [ ! -d "$SKELETON/.git" ] && [ -f "$SKELETON_BUNDLE" ]; then git clone -q "$SKELETON_BUNDLE" "$SKELETON"; fi
 BRIEF="${BRIEF:-$FACTORY/factory/projects/hotel-booking/brief.md}"
 PRIMEUI_LICENSE_FILE="${PRIMEUI_LICENSE_FILE:-$FACTORY/sandbox/src/environments/primeui-license.ts}"
 MODEL="${MODEL:-claude-opus-5-5}"                                     # pinned id, never an alias

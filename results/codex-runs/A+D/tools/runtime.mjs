@@ -61,7 +61,7 @@ function configure(product, out, kit, factory, model, effort) {
     'GIT_CONFIG_KEY_1 = "user.email"', 'GIT_CONFIG_VALUE_1 = "agent@localhost"',
     '[permissions.experiment]', 'extends = ":workspace"',
     '[permissions.experiment.filesystem]',
-    ...[factory,kit,dirname(kit),join(homedir(),'Local Sites/thesis'),join(homedir(),'experiment-runs'),join(homedir(),'codex-experiment-runs'),join(homedir(),'codex-experiment-runs-02'),join(homedir(),'.codex'),join(homedir(),'.agents'),join(homedir(),'.claude'),'/etc/codex/skills'].map(p => `${q(resolve(p))} = "deny"`),
+    ...[factory,kit,dirname(kit),resolve(kit,'../../..'),join(homedir(),'Local Sites/thesis'),join(homedir(),'experiment-runs'),join(homedir(),'codex-experiment-runs'),join(homedir(),'codex-experiment-runs-02'),join(homedir(),'.codex'),join(homedir(),'.agents'),join(homedir(),'.claude'),'/etc/codex/skills'].map(p => `${q(resolve(p))} = "deny"`),
     // Deny sibling runs but grant this run's product explicitly.
     `${q(dirname(dirname(product)))} = "deny"`, `${q(product)} = "write"`, `${q(join(product,".git"))} = "write"`,
     ...protectedInputs.map(p => `${q(join(product,p))} = "read"`),

@@ -26,6 +26,14 @@ done
 
 if [ -f "$PRODUCT/DONE.md" ]; then echo "== DONE.md of the agent (how it says to run the product)"; sed -n '1,60p' "$PRODUCT/DONE.md"; echo; fi
 
+# A product copied without its dependencies (the repository keeps none): install them, and the settings from the example.
+for part in backend frontend; do
+  [ -d "$PRODUCT/$part/node_modules" ] && continue
+  echo "== npm ci in $part (once)"
+  (cd "$PRODUCT/$part" && npm ci) > "$LOGS/npm-ci-$part.log" 2>&1 || { echo "npm ci failed: $LOGS/npm-ci-$part.log"; exit 1; }
+done
+[ -f "$PRODUCT/backend/.env" ] || [ ! -f "$PRODUCT/backend/.env.example" ] || cp "$PRODUCT/backend/.env.example" "$PRODUCT/backend/.env"
+
 echo "== Database"
 (cd "$PRODUCT/backend" && npm run db:up) > "$LOGS/db.log" 2>&1 || { echo "db:up failed: $LOGS/db.log"; exit 1; }
 sleep 5

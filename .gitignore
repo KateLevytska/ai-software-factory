@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Dependencies and builds made when the factory or a product is started from this repository
+node_modules/
+dist/
+.angular/
+coverage/
+.preview/
+.preview-logs/
+factory/.demo-logs/
+
+# Settings a start creates from .env.example
+.env
+!.env.example
+
+# The skeleton of the runs, cloned from results/factory-runs/run-13.bundle on the first run
+results/skeleton-run-13/
+
+# A Codex kit's own login and local settings
+results/codex-runs/*/.login/
+results/codex-runs/*/settings.env
+
+# PrimeUI license keys (see src/environments/primeui-license.example.ts)
+**/src/environments/primeui-license.ts

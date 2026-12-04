@@ -13,6 +13,43 @@ Factory керує спеціалізованими AI-агентами, які 
 
 Контекст агента: `C(Aᵢ, t) = C_core ∪ C_domain ∪ C_stack ∪ C_local ∪ C_task ∪ C_artifacts`, де `C_project = C_stack ∪ C_local`.
 
+## Швидкий старт: консоль у демо-режимі
+
+Потрібні Node.js 24 (`.nvmrc`) і npm. Демо-режим не викликає моделей: детермінований тестовий провайдер проводить демо-проєкт hotel-booking через усі стани задач і гейти, тож нічого не витрачається.
+
+Одною командою: скрипт ставить залежності під час першого запуску, піднімає оркестратор і консоль та відкриває браузер. Ctrl+C зупиняє обидва.
+
+```bash
+factory/start-console.sh                   # або подвійний клік на factory/start-console.command (macOS)
+```
+
+Те саме вручну, у двох терміналах:
+
+```bash
+cd factory
+nvm use                                    # Node 24
+(cd apps/orchestrator && npm ci)
+(cd apps/console && npm ci)
+
+cd apps/orchestrator && npm start          # термінал 1: оркестратор, http://127.0.0.1:4300
+cd apps/console && npm start               # термінал 2: консоль, http://localhost:4200 (/api проксується на 4300)
+```
+
+У консолі натисніть **Start**: агенти беруть задачі, а на гейтах (специфікація, бренд, контракт, беклог, тема) фабрика чекає на рішення власника. Темп демо задає `FACTORY_STEP_MS` (типово 700 мс). Режим **Manual** вимикає автоматичний запуск беклогу, а агентів можна запускати по одному з **Agent lab**. Інтеграції (Jira, GitHub, Figma, пошта, Telegram) налаштовуються на сторінці **Integrations**. Їхні налаштування зберігаються в `factory/projects/hotel-booking/integrations/`, ця тека в git не потрапляє. Без налаштованої пошти листи лише записуються в `integrations/email.log`. Знімки екранів консолі є в [`../screenshots/`](../screenshots/).
+
+## Повторити прогін фабрики (режим C, як run-13)
+
+```bash
+cd factory
+npm run workspace:init                     # репозиторій продукту workspace/hotel-booking-app зі скелетів стеків
+cp workspace/hotel-booking-app/backend/.env.example workspace/hotel-booking-app/backend/.env
+(cd apps/orchestrator && npm ci)
+cd apps/orchestrator && FACTORY_PROVIDER=subscription FACTORY_DB=run.db npm start   # або FACTORY_PROVIDER=api ANTHROPIC_API_KEY=…
+cd apps/console && npm start               # другий термінал, далі Start у консолі
+```
+
+Вхід фабрики — бриф `factory/projects/hotel-booking/brief.md`. Рішення власниці, які вона ухвалила на гейтах run-13, записано в листі рішень [`../results/claude-runs/A+D/decision-sheet.md`](../results/claude-runs/A+D/decision-sheet.md). Фабрика сама піднімає базу продукту (Docker) і запускає продукт у **Product preview**. Тека `factory/` містить фабрику станом на 04.12.2026, а її оновлювали і під час run-13. Тому новий прогін повторює процес, а не дає побайтово той самий продукт. Продукт run-13 та його історія лежать у [`../results/factory-runs/`](../results/factory-runs/). Подробиці про змінні середовища — у розділі «Справжні агенти» нижче.
+
 ## Стан
 
 - [x] Етап 1 — роль Frontend Agent і стандарт стеку `angular22-primeng-tailwind`

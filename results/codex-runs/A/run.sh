@@ -8,9 +8,13 @@ if [ -f "$KIT/settings.env" ]; then set -a; source "$KIT/settings.env"; set +a; 
 INPUTS="$KIT"        # PROMPT.md, decision-sheet.md, stack.md
 FACTORY="$KIT/../inputs"
 FACTORY="$(cd "$FACTORY" && pwd)"
-SKELETON="$FACTORY/skeleton"
+REPO="$(cd "$KIT/../../.." && pwd)"                                    # the root of the repository
+SKELETON="${SKELETON:-$REPO/results/skeleton-run-13}"                   # run 13's root commit
+# The skeleton is the root commit of run-13 (results/factory-runs/run-13.bundle): cloned here on the first run.
+SKELETON_BUNDLE="$REPO/results/factory-runs/run-13.bundle"
+if [ ! -d "$SKELETON/.git" ] && [ -f "$SKELETON_BUNDLE" ]; then git clone -q "$SKELETON_BUNDLE" "$SKELETON"; fi
 BRIEF="${BRIEF:-$FACTORY/factory/projects/hotel-booking/brief.md}"
-PRIMEUI_LICENSE_FILE="${PRIMEUI_LICENSE_FILE:-$HOME/Local Sites/thesis/ai-software-factory/sandbox/src/environments/primeui-license.ts}"
+PRIMEUI_LICENSE_FILE="${PRIMEUI_LICENSE_FILE:-$REPO/factory/sandbox/src/environments/primeui-license.ts}"
 MODEL="${MODEL:-gpt-6.1-sol}"                                     # fixed choice for this series
 MAX_RESUMES="${MAX_RESUMES:-3}"
 BUDGET_HOURS="${BUDGET_HOURS:-12}"
@@ -76,6 +80,10 @@ else
   fi
   EXPECTED_SKELETON="$(node -p 'require("./SOURCE.json").skeletonRoot')"
   ACTUAL_SKELETON="$(git -C "$SKELETON" rev-list --max-parents=0 HEAD)"
+  # The published run-13.bundle has the same skeleton under another hash: its history was cleaned before publishing.
+  if [ "$ACTUAL_SKELETON" != "$EXPECTED_SKELETON" ] && [ "$(git -C "$SKELETON" remote get-url origin 2>/dev/null)" = "$SKELETON_BUNDLE" ]; then
+    EXPECTED_SKELETON="$ACTUAL_SKELETON"
+  fi
   [ "$ACTUAL_SKELETON" = "$EXPECTED_SKELETON" ] || { echo "Unexpected run 13 skeleton: $ACTUAL_SKELETON" >&2; exit 1; }
   mkdir -p "$LOGS"
   detect_flags

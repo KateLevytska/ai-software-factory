@@ -1,7 +1,7 @@
 #!/bin/bash
 # Double-click in Finder. If the latest run of mode A did not finish (a break, a closed window, a restart), offers to
 # continue it from where it stopped; otherwise checks the Mac, runs a dry run, then a new run with the Mac kept awake.
-# The window shows every step; the run writes to experiment-a-03/runs/<RUN_ID>/timeline.tsv.
+# The window shows every step; the run writes to runs/<RUN_ID>/timeline.tsv.
 cd "$(dirname "$0")" || exit 1
 # Finder starts this file in bash without ~/.zshrc: take the PATH of the user's own zsh (nvm's node, docker).
 USER_PATH="$(/bin/zsh -ilc 'printf %s "$PATH"' 2>/dev/null)"
@@ -43,7 +43,7 @@ fi
 RUN_ID="${RUN_ID:-$(next_run_id)}"
 
 echo "== Run id: $RUN_ID$([ "$CONTINUE" = 1 ] && echo ' (continue)')"; echo "== Checks"
-SDK_CLAUDE="$(cd .. && pwd)/ai-software-factory/apps/orchestrator/node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude"
+SDK_CLAUDE="$(cd ../../.. && pwd)/factory/apps/orchestrator/node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude"
 export CLAUDE_BIN="${CLAUDE_BIN:-$( [ -x "$SDK_CLAUDE" ] && echo "$SDK_CLAUDE" || command -v claude || true)}"
 step "claude"; [ -x "$CLAUDE_BIN" ] || pause_and_exit "claude not found: neither the Factory's Agent SDK nor PATH has it."; echo "$CLAUDE_BIN"
 step "node"; command -v node >/dev/null || pause_and_exit "node is not on PATH."; echo "$(node -v)"
